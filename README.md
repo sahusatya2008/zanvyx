@@ -18,7 +18,12 @@ make                 # build the C engine
 ./scripts/start.sh   # serve the UI and local inference engine
 ```
 
-Open <http://127.0.0.1:3000>.
+Open <http://127.0.0.1:3100>.
+
+> Port note: SatyaAI listens on **3100**. Port 3000 is used by the separate
+> SNSX SPACE app, whose Cloudflare tunnel serves `snsx.earth`; keeping the
+> ports distinct prevents either project from being served under the other's
+> domain. Override with `PORT=xxxx ./scripts/start.sh` if needed.
 
 If no checkpoint exists yet, train one first:
 

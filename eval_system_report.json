@@ -1,14 +1,14 @@
 {
   "mode": "system (grounding + arithmetic + optional neural fallback)",
-  "url": "http://127.0.0.1:3000",
+  "url": "http://127.0.0.1:3100",
   "model_fallback": false,
   "examples": 1347,
   "exact_correct": 1320,
   "contains_correct": 1347,
   "exact_accuracy": 0.98,
   "contains_accuracy": 1.0,
-  "wall_seconds": 3.1,
-  "mean_latency_ms": 2.3,
+  "wall_seconds": 0.65,
+  "mean_latency_ms": 0.5,
   "sources": {
     "arithmetic": 1300,
     "knowledge": 47
@@ -20,7 +20,7 @@
       "contains": 1300,
       "exact_accuracy": 1.0,
       "contains_accuracy": 1.0,
-      "mean_latency_ms": 1.6,
+      "mean_latency_ms": 0.5,
       "sources": {
         "arithmetic": 1300
       }
@@ -31,7 +31,7 @@
       "contains": 10,
       "exact_accuracy": 0.0,
       "contains_accuracy": 1.0,
-      "mean_latency_ms": 72.4,
+      "mean_latency_ms": 1.7,
       "sources": {
         "knowledge": 10
       }
@@ -42,7 +42,7 @@
       "contains": 8,
       "exact_accuracy": 0.0,
       "contains_accuracy": 1.0,
-      "mean_latency_ms": 4.3,
+      "mean_latency_ms": 0.5,
       "sources": {
         "knowledge": 8
       }
@@ -53,7 +53,7 @@
       "contains": 18,
       "exact_accuracy": 1.0,
       "contains_accuracy": 1.0,
-      "mean_latency_ms": 7.0,
+      "mean_latency_ms": 0.5,
       "sources": {
         "knowledge": 18
       }
@@ -64,7 +64,7 @@
       "contains": 11,
       "exact_accuracy": 0.1818,
       "contains_accuracy": 1.0,
-      "mean_latency_ms": 4.2,
+      "mean_latency_ms": 0.6,
       "sources": {
         "knowledge": 11
       }
@@ -78,7 +78,7 @@
       "source": "knowledge",
       "exact": false,
       "contains": true,
-      "latency_ms": 165.1
+      "latency_ms": 10.8
     },
     {
       "prompt": "What is the capital of Japan?",
@@ -87,7 +87,7 @@
       "source": "knowledge",
       "exact": false,
       "contains": true,
-      "latency_ms": 61.8
+      "latency_ms": 0.9
     },
     {
       "prompt": "What is the capital of Brazil?",
@@ -96,7 +96,7 @@
       "source": "knowledge",
       "exact": false,
       "contains": true,
-      "latency_ms": 10.9
+      "latency_ms": 0.9
     },
     {
       "prompt": "What is the capital of Canada?",
@@ -105,7 +105,7 @@
       "source": "knowledge",
       "exact": false,
       "contains": true,
-      "latency_ms": 52.1
+      "latency_ms": 0.9
     },
     {
       "prompt": "What is the capital of Kenya?",
@@ -114,7 +114,7 @@
       "source": "knowledge",
       "exact": false,
       "contains": true,
-      "latency_ms": 70.5
+      "latency_ms": 0.7
     },
     {
       "prompt": "On which continent is Brazil?",
@@ -123,7 +123,7 @@
       "source": "knowledge",
       "exact": false,
       "contains": true,
-      "latency_ms": 300.5
+      "latency_ms": 0.6
     },
     {
       "prompt": "On which continent is Egypt?",
@@ -132,7 +132,7 @@
       "source": "knowledge",
       "exact": false,
       "contains": true,
-      "latency_ms": 5.9
+      "latency_ms": 0.6
     },
     {
       "prompt": "What currency is used in Japan?",
@@ -141,7 +141,7 @@
       "source": "knowledge",
       "exact": false,
       "contains": true,
-      "latency_ms": 20.7
+      "latency_ms": 0.5
     },
     {
       "prompt": "What is the capital of Australia?",
@@ -150,7 +150,7 @@
       "source": "knowledge",
       "exact": false,
       "contains": true,
-      "latency_ms": 29.9
+      "latency_ms": 0.6
     },
     {
       "prompt": "What is the capital of India?",
@@ -159,7 +159,7 @@
       "source": "knowledge",
       "exact": false,
       "contains": true,
-      "latency_ms": 6.5
+      "latency_ms": 0.7
     },
     {
       "prompt": "What is gravity?",
@@ -168,7 +168,7 @@
       "source": "knowledge",
       "exact": false,
       "contains": true,
-      "latency_ms": 3.1
+      "latency_ms": 0.7
     },
     {
       "prompt": "What is photosynthesis?",
@@ -177,7 +177,7 @@
       "source": "knowledge",
       "exact": false,
       "contains": true,
-      "latency_ms": 6.6
+      "latency_ms": 0.5
     },
     {
       "prompt": "What is DNA?",
@@ -186,7 +186,7 @@
       "source": "knowledge",
       "exact": false,
       "contains": true,
-      "latency_ms": 5.3
+      "latency_ms": 0.5
     },
     {
       "prompt": "What is an atom?",
@@ -195,7 +195,7 @@
       "source": "knowledge",
       "exact": false,
       "contains": true,
-      "latency_ms": 7.9
+      "latency_ms": 1.4
     },
     {
       "prompt": "What is the speed of light?",
@@ -204,7 +204,7 @@
       "source": "knowledge",
       "exact": false,
       "contains": true,
-      "latency_ms": 3.2
+      "latency_ms": 0.5
     },
     {
       "prompt": "What is the powerhouse of the cell?",
@@ -213,7 +213,7 @@
       "source": "knowledge",
       "exact": false,
       "contains": true,
-      "latency_ms": 4.2
+      "latency_ms": 0.5
     },
     {
       "prompt": "What gas do plants absorb?",
@@ -222,7 +222,7 @@
       "source": "knowledge",
       "exact": false,
       "contains": true,
-      "latency_ms": 2.8
+      "latency_ms": 0.5
     },
     {
       "prompt": "What gas do humans breathe in?",
@@ -231,7 +231,7 @@
       "source": "knowledge",
       "exact": false,
       "contains": true,
-      "latency_ms": 2.0
+      "latency_ms": 0.5
     },
     {
       "prompt": "What is H2O?",
@@ -240,7 +240,7 @@
       "source": "knowledge",
       "exact": false,
       "contains": true,
-      "latency_ms": 2.4
+      "latency_ms": 0.5
     },
     {
       "prompt": "What is the boiling point of water?",
@@ -249,7 +249,7 @@
       "source": "knowledge",
       "exact": true,
       "contains": true,
-      "latency_ms": 4.1
+      "latency_ms": 0.5
     },
     {
       "prompt": "What is the freezing point of water?",
@@ -258,7 +258,7 @@
       "source": "knowledge",
       "exact": true,
       "contains": true,
-      "latency_ms": 4.1
+      "latency_ms": 0.7
     },
     {
       "prompt": "When did World War II end?",
@@ -267,7 +267,7 @@
       "source": "knowledge",
       "exact": true,
       "contains": true,
-      "latency_ms": 6.5
+      "latency_ms": 0.5
     },
     {
       "prompt": "When did World War II begin?",
@@ -276,7 +276,7 @@
       "source": "knowledge",
       "exact": true,
       "contains": true,
-      "latency_ms": 5.0
+      "latency_ms": 0.5
     },
     {
       "prompt": "When did World War I begin?",
@@ -285,7 +285,7 @@
       "source": "knowledge",
       "exact": true,
       "contains": true,
-      "latency_ms": 9.6
+      "latency_ms": 0.5
     },
     {
       "prompt": "When did World War I end?",
@@ -294,7 +294,7 @@
       "source": "knowledge",
       "exact": true,
       "contains": true,
-      "latency_ms": 2.6
+      "latency_ms": 0.5
     }
   ],
   "failures": []

@@ -39,7 +39,7 @@ def ask(base_url: str, prompt: str, model_fallback: bool) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--url", default="http://127.0.0.1:3000")
+    parser.add_argument("--url", default="http://127.0.0.1:3100")
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--model-fallback", action="store_true")
     parser.add_argument("--out", default=str(ROOT / "eval_system_report.json"))

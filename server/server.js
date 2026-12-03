@@ -20,7 +20,9 @@ const ROOT = path.resolve(__dirname, '..');
 const WEB = path.join(ROOT, 'web');
 const ENGINE = path.join(ROOT, 'engine', 'satya');
 const VOCAB = path.join(ROOT, 'datasets', 'vocab.bin');
-const PORT = Number(process.env.PORT || process.argv[2] || 3000);
+// Port 3000 is reserved by the SNSX SPACE app (which owns the snsx.earth
+// tunnel). SatyaAI uses 3100 so the two never shadow each other.
+const PORT = Number(process.env.PORT || process.argv[2] || 3100);
 const HOST = process.env.HOST || '127.0.0.1';
 const SYSTEM_PROMPT = 'You are SatyaAI, a helpful AI assistant.';
 
