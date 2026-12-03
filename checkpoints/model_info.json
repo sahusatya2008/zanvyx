@@ -1,7 +1,7 @@
 {
   "model": "SatyaAI",
   "checkpoint": "checkpoints/satya_best.bin",
-  "created_at": "2026-12-03T12:59:40.067802+00:00",
+  "created_at": "2026-12-03T14:44:47.977245+00:00",
   "architecture": "decoder-only transformer",
   "params": 1512000,
   "layers": 4,
@@ -10,35 +10,91 @@
   "context": 256,
   "ffn": 640,
   "vocab_size": 1460,
-  "step": 600,
+  "step": 2000,
   "best_step": 500,
-  "final_loss": 0.7927,
-  "val_loss": 0.7819,
-  "best_val_loss": 0.6219,
+  "final_loss": 0.5027,
+  "val_loss": 0.7155,
+  "best_val_loss": 0.6206,
   "val_history": [
     {
       "step": 100,
-      "val_loss": 0.7042
+      "val_loss": 0.6352
     },
     {
       "step": 200,
-      "val_loss": 0.8099
+      "val_loss": 0.7735
     },
     {
       "step": 300,
-      "val_loss": 0.7571
+      "val_loss": 0.7309
     },
     {
       "step": 400,
-      "val_loss": 0.9127
+      "val_loss": 0.9063
     },
     {
       "step": 500,
-      "val_loss": 0.6219
+      "val_loss": 0.6206
     },
     {
       "step": 600,
-      "val_loss": 0.7819
+      "val_loss": 0.7769
+    },
+    {
+      "step": 700,
+      "val_loss": 0.7911
+    },
+    {
+      "step": 800,
+      "val_loss": 0.6706
+    },
+    {
+      "step": 900,
+      "val_loss": 0.7079
+    },
+    {
+      "step": 1000,
+      "val_loss": 0.6614
+    },
+    {
+      "step": 1100,
+      "val_loss": 0.6281
+    },
+    {
+      "step": 1200,
+      "val_loss": 0.6215
+    },
+    {
+      "step": 1300,
+      "val_loss": 0.6717
+    },
+    {
+      "step": 1400,
+      "val_loss": 0.6714
+    },
+    {
+      "step": 1500,
+      "val_loss": 0.6897
+    },
+    {
+      "step": 1600,
+      "val_loss": 0.6444
+    },
+    {
+      "step": 1700,
+      "val_loss": 0.6961
+    },
+    {
+      "step": 1800,
+      "val_loss": 0.7688
+    },
+    {
+      "step": 1900,
+      "val_loss": 0.7075
+    },
+    {
+      "step": 2000,
+      "val_loss": 0.7155
     }
   ],
   "dataset": {
@@ -74,14 +130,14 @@
   "training": {
     "batch": 12,
     "threads": 6,
-    "max_steps": 600,
-    "learning_rate": 0.0001,
-    "warmup": 50,
+    "max_steps": 2000,
+    "learning_rate": 2e-05,
+    "warmup": 100,
     "optimizer": "AdamW",
     "schedule": "cosine decay with warmup",
     "answer_only_loss": true,
-    "init_model": "checkpoints/satya_base_best.bin",
-    "log": "satya_finetune_final.log"
+    "init_model": "checkpoints/satya_best.bin",
+    "log": "satya_finetune2.log"
   },
   "tokenizer": {
     "type": "byte-level BPE trained from scratch",

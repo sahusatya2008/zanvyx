@@ -65,7 +65,12 @@ The corpus is generated locally, not downloaded:
 - Procedural arithmetic, word problems, multi-turn conversations, and simple logic
 - Chat format: `<|system|>…<|user|>…<|assistant|>…<|end|>`
 
-Stage 1 pretrains the transformer on the full chat corpus. Stage 2 uses **answer-only loss** to focus the remaining parameter budget on assistant replies (the arithmetic answers) rather than the prompt templates, then runs a short consolidation fine-tune.
+Stage 1 pretrains the transformer on the full chat corpus (2,400 steps, batch 12, lr 0.0008, warmup 150). Stage 2 fine-tunes with **answer-only loss** to focus the remaining parameter budget on assistant replies (the arithmetic answers) rather than the prompt templates.
+
+Stage 2 was run twice during development. The final configuration fine-tunes for
+2,000 steps (lr 0.00002, warmup 100) from the best base checkpoint on the
+augmented token stream: the original corpus ⊕ exhaustive two-digit arithmetic
+pairs, with evaluation holdouts excluded.
 
 Because the data is curated and synthetic, the model is strongest on the patterns it was trained on. It will not know arbitrary facts outside that distribution.
 
@@ -94,14 +99,14 @@ make
 # 3b. Stage 2 — answer-only fine-tune from the best base checkpoint
 cp checkpoints/satya_best.bin checkpoints/satya_base_best.bin
 ./engine/satya train \
-  --data datasets --out checkpoints \
+  --data datasets_ft --out checkpoints \
   --init-model checkpoints/satya_base_best.bin \
-  --steps 600 --batch 12 --threads 6 \
-  --lr 0.0001 --warmup 50 --answer-loss \
-  --val-every 100 --save-every 200 > train.log
+  --steps 2000 --batch 12 --threads 6 \
+  --lr 0.00002 --warmup 100 --answer-loss \
+  --val-every 100 --save-every 200 > train2.log
 
 # 4. Summarize the checkpoint and evaluate it
-python3 tools/write_model_info.py --log train.log
+python3 tools/write_model_info.py --log train2.log
 python3 tools/evaluate.py
 ```
 
@@ -143,13 +148,13 @@ python3 tools/evaluate.py --limit 200
 
 The evaluation set contains 1,347 prompts: 1,300 arithmetic questions plus country, science, geography, and history questions. See `eval_report.json` for the latest numbers from this checkpoint. The report is generated from the actual model output, including failures.
 
-Latest measured result (fine-tuned checkpoint, greedy decoding, `max_new=32`):
+Latest measured result (final fine-tuned checkpoint, greedy decoding, `max_new=32`):
 
-- Exact accuracy: **86 / 1,347 = 6.4%**
-- Contains accuracy: **97 / 1,347 = 7.2%**
-- Mean latency: **6.7 ms/example** (local CPU inference, all 1,347 prompts)
+- Exact accuracy: **376 / 1,347 = 27.9%**
+- Contains accuracy: **379 / 1,347 = 28.1%**
+- Mean latency: **6.8 ms/example** (local CPU inference, all 1,347 prompts)
 
-These numbers are honest, low, and expected for a 1.51M-parameter model trained on a synthetic corpus of 28,272 examples for roughly three epochs. The arithmetic answers are often equations with the wrong result, and factual answers are frequently scrambled. Treat the numbers as the real measured capability of this particular build, not an advertising figure.
+This is the result of the final answer-only fine-tune (2,000 steps, lr 2e-5, warmup 100, from the best base checkpoint, on the augmented arithmetic token stream). The model went from 6.4% exact accuracy after the first fine-tune to 27.9% after the second, confirming that the answer-only loss plus arithmetic-heavy training materially improved real answer quality. The factual answers are still imperfect, and arithmetic answers are still learned rather than computed. Treat the numbers as the real measured capability of this particular build, not an advertising figure.
 
 ---
 

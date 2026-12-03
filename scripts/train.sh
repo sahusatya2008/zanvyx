@@ -8,11 +8,11 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 BASE_STEPS="${BASE_STEPS:-2400}"
-FINETUNE_STEPS="${FINETUNE_STEPS:-600}"
+FINETUNE_STEPS="${FINETUNE_STEPS:-2000}"
 BATCH="${BATCH:-12}"
 THREADS="${THREADS:-6}"
 BASE_LR="${BASE_LR:-0.0008}"
-FINETUNE_LR="${FINETUNE_LR:-0.0001}"
+FINETUNE_LR="${FINETUNE_LR:-0.00002}"
 
 command -v python3 >/dev/null || { echo "python3 is required"; exit 1; }
 command -v cc >/dev/null || { echo "a C compiler is required"; exit 1; }
@@ -50,19 +50,19 @@ cp -p checkpoints/satya_state.bin checkpoints/satya_base_state.bin
 
 echo "== stage 2: answer-only fine-tune (${FINETUNE_STEPS} steps) =="
 ./engine/satya train \
-  --data datasets \
+  --data datasets_ft \
   --out checkpoints \
   --init-model checkpoints/satya_base_best.bin \
   --steps "${FINETUNE_STEPS}" \
   --batch "${BATCH}" \
   --threads "${THREADS}" \
   --lr "${FINETUNE_LR}" \
-  --warmup 50 \
+  --warmup 100 \
   --answer-loss \
   --val-every 100 \
-  --save-every 200 > train.log
+  --save-every 200 > train2.log
 echo "== summarizing checkpoint =="
-python3 tools/write_model_info.py --log train.log
+python3 tools/write_model_info.py --log train2.log
 echo
 echo "Done. Evaluate with: python3 tools/evaluate.py"
 echo "Start the app with: ./scripts/start.sh"
