@@ -60,9 +60,24 @@ def clean(s):
 
 def tidy_answer(s):
     s = clean(s)
+    # Collapse a doubled terminal period ("Washington, D.C..") but leave a
+    # real ellipsis ("...") alone.
+    s = re.sub(r"(?<!\.)\.\.$", ".", s)
     if s and s[0].islower():
         s = s[0].upper() + s[1:]
     return s
+
+
+def end_sentence(s):
+    """Add a period only when the text does not already end a sentence.
+
+    Several capital names end in an abbreviation ("Washington, D.C."), so
+    blindly appending "." produced "Washington, D.C..".
+    """
+    s = clean(s)
+    if not s:
+        return s
+    return s if s[-1] in ".!?" else s + "."
 
 
 def lower_first(s):
@@ -157,7 +172,7 @@ def add_countries(idx):
         n, cap, cont = c["name"], c["capital"], c["continent"]
         cur, lang, fact = c["currency"], c["language"], c["fact"]
         ref = cref(n)
-        cap_answer = CAPITAL_OVERRIDES.get(n, f"The capital of {ref} is {cap}.")
+        cap_answer = CAPITAL_OVERRIDES.get(n, end_sentence(f"The capital of {ref} is {cap}"))
         for q in (
             f"What is the capital of {ref}?",
             f"What's the capital of {ref}?",
@@ -174,7 +189,7 @@ def add_countries(idx):
                 f"Which country has the capital {cap}?",
                 f"What country has {cap} as its capital?",
             ):
-                idx.add(q, f"{cap} is the capital of {ref}.")
+                idx.add(q, end_sentence(f"{cap} is the capital of {ref}"))
         for q in (
             f"On which continent is {ref}?",
             f"What continent is {ref} in?",
@@ -369,7 +384,10 @@ EXTRAS = [
      "The Sahara is the largest hot desert in the world."),
     (("What is the longest river?", "Which river is the longest?"),
      "The Nile is often considered the longest river in the world."),
-    (("What is the highest mountain?", "What is the tallest mountain?", "What is the highest mountain above sea level?"),
+    (("What is the highest mountain?", "What is the tallest mountain?",
+      "What is the highest mountain above sea level?",
+      "What is the highest mountain in the world?",
+      "What is the tallest mountain in the world?"),
      "Mount Everest is the highest mountain above sea level, at 8,849 meters."),
     (("What is the largest country?", "What is the biggest country by area?",
       "What is the largest country by area?", "Which country is the largest by area?"),

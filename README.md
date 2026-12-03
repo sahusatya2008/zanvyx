@@ -41,7 +41,7 @@ The live server also loads `datasets/knowledge.json`, a locally generated index 
 | Model | Decoder-only transformer: 4 layers, 4 heads, 160 embedding dims, 640 FFN dims, 256-token context, learned positional embeddings, pre-LN, GELU, tied output embedding |
 | Training | Forward + manual backward pass, AdamW, gradient clipping, warmup + cosine LR, multi-threaded gradient accumulation, checkpoint/resume, optional answer-only loss masking |
 | Inference | Incremental KV-cache decoder, temperature / top-k / top-p sampling, repetition penalty, stop tokens |
-| Grounding | 5,878-pair local knowledge index (`datasets/knowledge.json`) with IDF-weighted retrieval, plus a recursive-descent arithmetic parser (`server/reasoning.js`) |
+| Grounding | 5,880-pair local knowledge index (`datasets/knowledge.json`) with IDF-weighted retrieval, plus a recursive-descent arithmetic parser (`server/reasoning.js`) |
 | Server | Node.js standard-library HTTP server; persistent C subprocess over a hex line protocol |
 | UI | Vanilla HTML/CSS/JS chat interface; every answer comes from `POST /api/chat`, with a source badge (`knowledge base`, `arithmetic engine`, `neural model`, or honest `no local match`) |
 
@@ -65,7 +65,7 @@ The corpus is generated locally, not downloaded:
 - 1,038,941 training tokens, 25,480 validation tokens
 - 19,715 arithmetic examples and 4,991 word problems, including multi-digit addition, subtraction, multiplication, division, sequences, parity, primes, and rounding
 - Curated facts about countries, planets, animals, science, history, elements, geography, programming, and identity
-- 5,878 grounded question/answer pairs exported to `datasets/knowledge.json` and reused as additional factual chat examples
+- 5,880 grounded question/answer pairs exported to `datasets/knowledge.json` and reused as additional factual chat examples
 - Procedural arithmetic, word problems, multi-turn conversations, and simple logic
 - Chat format: `<|system|>…<|user|>…<|assistant|>…<|end|>`
 

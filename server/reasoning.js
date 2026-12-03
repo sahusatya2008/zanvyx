@@ -26,6 +26,7 @@ const STOP = new Set([
   'isnt', 'dont', 'doesnt', 'didnt', 's', 't', 're', 've', 'll', 'm', 'd',
   'give', 'name', 'list', 'show', 'know', 'like', 'want', 'some', 'any',
   'much', 'many', 'kind', 'type', 'sort', 'way', 'also', 'very', 'just',
+  'what', 'who', 'whom', 'whose', 'where', 'when', 'why', 'which', 'how',
 ]);
 
 /* Attribute words that identify what a question is really asking for. */
@@ -38,6 +39,20 @@ const INTENT_WORDS = [
   'longest', 'deepest', 'closest', 'farthest', 'hottest', 'coldest',
   'fastest', 'oldest', 'youngest',
 ];
+
+const ENTITY_INTENTS = new Set([
+  'capital', 'continent', 'currency', 'language', 'population', 'area',
+  'symbol', 'atomic', 'moons', 'moon', 'orbit', 'habitat', 'diet',
+  'eat', 'eats', 'live', 'lives', 'used', 'use', 'located',
+]);
+
+/* Self-contained superlatives ("which continent is the smallest?") do not
+ * need a named subject token; the selector itself identifies the answer. */
+const SELECTOR_WORDS = new Set([
+  'largest', 'smallest', 'highest', 'longest', 'deepest', 'closest',
+  'farthest', 'hottest', 'coldest', 'fastest', 'oldest', 'youngest',
+  'biggest', 'tallest', 'slowest', 'widest', 'narrowest',
+]);
 
 const CONTRACTIONS = [
   [/\bwhat's\b/g, 'what is'],
@@ -60,10 +75,38 @@ const CONTRACTIONS = [
   [/\bi'm\b/g, 'i am'],
   [/\byou're\b/g, 'you are'],
   [/\bthey're\b/g, 'they are'],
+  // Common country abbreviations.  These are expanded before tokenization so
+  // "the UK" reaches the "United Kingdom" entries in the knowledge index.
+  [/\bthe uae\b/g, 'the united arab emirates'],
+  [/\buae\b/g, 'united arab emirates'],
+  [/\bthe uk\b/g, 'the united kingdom'],
+  [/\buk\b/g, 'united kingdom'],
+  [/\bbritain\b/g, 'united kingdom'],
+  [/\bgreat britain\b/g, 'united kingdom'],
+  [/\busa\b/g, 'united states'],
+  [/\bunited states of america\b/g, 'united states'],
+  [/\buses\b/g, 'used'],
+  [/\busing\b/g, 'used'],
+  [/\buse\b/g, 'used'],
+  [/\bbiggest\b/g, 'largest'],
+  [/\btallest\b/g, 'highest'],
+  [/\bquickest\b/g, 'fastest'],
+  [/\bserves as\b/g, 'is'],
+  [/\bacts as\b/g, 'is'],
+  [/(?<!new )\bengland\b/g, 'united kingdom'],
 ];
 
 function normalize(text) {
+  // Expand all-caps country abbreviations before lowercasing.  "US" is
+  // otherwise a pronoun-shaped stop word and would silently disappear.
   let s = String(text || '')
+    .replace(/\bU\.S\.A\.?/gi, ' United States ')
+    .replace(/\bU\.S\./gi, ' United States ')
+    .replace(/\bUS\b/g, ' United States ')
+    .replace(/\bU\.K\./gi, ' United Kingdom ')
+    .replace(/\bUK\b/g, ' United Kingdom ')
+    .replace(/\bU\.A\.E\./gi, ' United Arab Emirates ')
+    .replace(/\bUAE\b/g, ' United Arab Emirates ')
     .toLowerCase()
     .replace(/[\u2018\u2019\u2032]/g, "'")
     .replace(/[\u201c\u201d]/g, '"');
@@ -85,9 +128,25 @@ function stem(token) {
   return token;
 }
 
+function stripEdge(token) {
+  return token.replace(/^[.\-]+/, '').replace(/[.\-]+$/, '');
+}
+
+/* Canonical form used for exact lookup.  It keeps internal decimals (3.14)
+ * but removes sentence punctuation that would otherwise make the last word
+ * ("kingdom.") differ from the indexed word ("kingdom"). */
+function canonical(text) {
+  return normalize(text)
+    .split(' ')
+    .map(stripEdge)
+    .filter(Boolean)
+    .join(' ');
+}
+
 function contentTokens(text) {
   return normalize(text)
     .split(' ')
+    .map(stripEdge)
     .filter((t) => t && !STOP.has(t) && /[a-z0-9]/.test(t))
     .map(stem);
 }
@@ -261,7 +320,7 @@ class Reasoner {
     }
     const df = new Map();
     this.entries.forEach((e, i) => {
-      const nq = normalize(e.q);
+      const nq = canonical(e.q);
       if (!this.exact.has(nq)) this.exact.set(nq, e.a);
       const toks = Array.from(new Set(contentTokens(e.q)));
       e._toks = new Set(toks);
@@ -276,6 +335,10 @@ class Reasoner {
     });
     const n = Math.max(1, this.entries.length);
     for (const [t, d] of df) this.idf.set(t, Math.log((n + 1) / (d + 1)) + 1);
+    // A word that appears nowhere in the index is not evidence: give it the
+    // maximum weight so an unknown name ("Narnia") cannot be outvoted by a
+    // common word ("king") in the same question.
+    this.unknownIdf = Math.log(n + 1) + 1;
 
     // A small alias table so common rewordings reach the right entry.
     this.aliases = [
@@ -293,7 +356,7 @@ class Reasoner {
 
   resolve(text) {
     const raw = String(text || '').trim();
-    const q = normalize(raw);
+    const q = canonical(raw);
     if (!q) return null;
 
     const arithmetic = solveArithmetic(raw);
@@ -306,8 +369,11 @@ class Reasoner {
     }
 
     // Short conversational messages: tolerant spelling match against the
-    // curated greeting/identity questions ("heyy" -> "hey", etc.).
-    if (q.length <= 16) {
+    // curated greeting/identity questions ("heyy" -> "hey", etc.).  Keep this
+    // to one or two words: running it on full questions is how "what do bees
+    // eat" used to land on "what do bears eat".
+    const words = q.split(' ').filter(Boolean);
+    if (q.length <= 14 && words.length <= 2) {
       let best = null;
       let bestDist = 99;
       for (const s of this.short) {
@@ -317,7 +383,7 @@ class Reasoner {
           best = s;
         }
       }
-      if (best && bestDist <= 2 && q.split(' ').length <= 4) {
+      if (best && bestDist <= 2) {
         return { text: best.a, source: 'knowledge' };
       }
     }
@@ -338,10 +404,13 @@ class Reasoner {
     if (!candidates.size) return null;
 
     let totalIdf = 0;
-    for (const t of distinct) totalIdf += this.idf.get(t) || 1;
+    for (const t of distinct) totalIdf += this.idf.get(t) ?? this.unknownIdf;
 
     const qBigrams = bigrams(queryTokens);
     const qIntents = distinct.filter((t) => INTENT_WORDS.includes(t));
+    const qHasEntity = distinct.some((t) => !INTENT_WORDS.includes(t));
+    const qNeedsEntity = distinct.some((t) => ENTITY_INTENTS.has(t));
+    const qHasSelector = distinct.some((t) => SELECTOR_WORDS.has(t));
 
     let best = null;
     let bestScore = -Infinity;
@@ -349,10 +418,12 @@ class Reasoner {
       const e = this.entries[i];
       let matchedIdf = 0;
       let matched = 0;
+      let matchedEntity = 0;
       for (const t of distinct) {
         if (e._toks.has(t)) {
           matchedIdf += this.idf.get(t) || 1;
           matched++;
+          if (!INTENT_WORDS.includes(t)) matchedEntity++;
         }
       }
       if (!matched) continue;
@@ -386,11 +457,18 @@ class Reasoner {
       const score = coverage * 2 + phraseScore * 0.65 + intentBonus + subjectBonus - lengthPenalty;
       if (score > bestScore) {
         bestScore = score;
-        best = { entry: e, coverage, matched };
+        best = { entry: e, coverage, matched, matchedEntity };
       }
     }
 
     if (!best) return null;
+
+    // "What is the capital of the US?" must not degrade into "capital" alone
+    // and pick Zambia.  If the question asks for an attribute of an entity,
+    // at least one real (non-intent) token has to match the answer entry.
+    if (qNeedsEntity && !qHasSelector && (!qHasEntity || best.matchedEntity === 0)) {
+      return null;
+    }
 
     const strong = bestScore >= 1.45 && best.coverage >= 0.72;
     const subjectMatch =

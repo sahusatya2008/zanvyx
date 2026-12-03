@@ -28,10 +28,19 @@ const cases = [
   ["What's the capital of France?", 'Paris'],
   ['capital of japan', 'Tokyo'],
   ['Which city is the capital of Brazil?', 'Brasilia'],
+  ['Which city serves as the capital of Japan?', 'Tokyo'],
+  ['What is the capital of the UK?', 'London'],
   ['Tokyo is the capital of which country?', 'Japan'],
   ['On which continent is Egypt?', 'Africa'],
   ['What continent is Brazil in?', 'South America'],
   ['What currency is used in Japan?', 'yen'],
+  ['Name the currency used in the UK.', 'pound'],
+  ['What is the capital of the USA?', 'Washington'],
+  ['What is the capital of the US?', 'Washington'],
+  ['What is the capital of the UAE?', 'Abu Dhabi'],
+  ['What is the capital of Britain?', 'London'],
+  ['What is the capital of England?', 'London'],
+  ['What currency does the UK use?', 'pound'],
   ['What language is spoken in France?', 'French'],
   ['Tell me about Saturn.', 'Saturn'],
   ['What is the capital of the United States?', 'Washington'],
@@ -45,6 +54,7 @@ const cases = [
 
   // Animals
   ['What does a honey bee eat?', 'nectar'],
+  ['What do bees eat?', 'nectar'],
   ['Where does a honey bee live?', 'habitat'],
   ['What kind of animal is a dolphin?', 'mammal'],
   ['Tell me about the penguin.', 'Penguin'],
@@ -55,7 +65,10 @@ const cases = [
   ['What is photosynthesis?', 'plants'],
   ['What was World War II?', '1939'],
   ['What is the largest ocean?', 'Pacific'],
+  ['What is the tallest mountain in the world?', 'Everest'],
+  ['Which continent is the smallest?', 'Australia'],
   ['What is the boiling point of water?', '100'],
+  ["What's the freezing point of water?", '0'],
   ['What is the symbol for Gold?', 'Au'],
   ['What is the atomic number of Carbon?', '6'],
 
@@ -87,7 +100,14 @@ for (const [q, want] of cases) {
 }
 
 // Negative cases: retrieval must not invent an answer for nonsense.
-const negatives = ['florble glim wander', 'xyzzy plugh'];
+const negatives = [
+  'florble glim wander',
+  'xyzzy plugh',
+  'What is the capital of Narnia?',
+  'What is the capital?',
+  'Who is the king of Narnia?',
+  'What is the currency of Narnia?',
+];
 for (const q of negatives) {
   const out = r.resolve(q);
   if (out) {

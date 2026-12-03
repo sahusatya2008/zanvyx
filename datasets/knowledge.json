@@ -5097,7 +5097,7 @@
  },
  {
   "q": "What is the capital of the United States?",
-  "a": "The capital of the United States is Washington, D.C.."
+  "a": "The capital of the United States is Washington, D.C."
  },
  {
   "q": "What continent is Cambodia in?",
@@ -7885,7 +7885,7 @@
  },
  {
   "q": "Which city is the capital of the United States?",
-  "a": "The capital of the United States is Washington, D.C.."
+  "a": "The capital of the United States is Washington, D.C."
  },
  {
   "q": "What is the capital of the Netherlands?",
@@ -9013,7 +9013,7 @@
  },
  {
   "q": "Tell me the capital of the United States.",
-  "a": "The capital of the United States is Washington, D.C.."
+  "a": "The capital of the United States is Washington, D.C."
  },
  {
   "q": "What language is spoken in Kenya?",
@@ -11617,7 +11617,7 @@
  },
  {
   "q": "What is the capital city of the United States?",
-  "a": "The capital of the United States is Washington, D.C.."
+  "a": "The capital of the United States is Washington, D.C."
  },
  {
   "q": "What is Africa?",
@@ -13593,15 +13593,15 @@
  },
  {
   "q": "What's the capital of the United States?",
-  "a": "The capital of the United States is Washington, D.C.."
+  "a": "The capital of the United States is Washington, D.C."
  },
  {
   "q": "What city is the capital of the United States?",
-  "a": "The capital of the United States is Washington, D.C.."
+  "a": "The capital of the United States is Washington, D.C."
  },
  {
   "q": "Name the capital of the United States.",
-  "a": "The capital of the United States is Washington, D.C.."
+  "a": "The capital of the United States is Washington, D.C."
  },
  {
   "q": "Which country has the capital Washington, D.C.?",
@@ -23325,6 +23325,14 @@
  },
  {
   "q": "What is the highest mountain above sea level?",
+  "a": "Mount Everest is the highest mountain above sea level, at 8,849 meters."
+ },
+ {
+  "q": "What is the highest mountain in the world?",
+  "a": "Mount Everest is the highest mountain above sea level, at 8,849 meters."
+ },
+ {
+  "q": "What is the tallest mountain in the world?",
   "a": "Mount Everest is the highest mountain above sea level, at 8,849 meters."
  },
  {
