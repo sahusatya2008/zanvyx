@@ -215,7 +215,7 @@ def main() -> int:
             "mean_latency_ms": round(row["latency_ms"] / row["total"], 1) if row["total"] else 0.0,
         }
     report = {
-        "model": str(model.relative_to(ROOT)),
+        "model": str(label),
         "params": engine.params,
         "context": engine.context,
         "examples": total,

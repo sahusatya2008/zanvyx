@@ -61,8 +61,8 @@ parameters  1,512,000
 
 The corpus is generated locally, not downloaded:
 
-- 30,739 training examples / 724 validation examples in the rebalanced corpus
-- 1,038,941 training tokens, 25,480 validation tokens
+- Deployed stage-3 corpus: 27,848 training / 424 validation examples, 927,637 training tokens / 13,915 validation tokens
+- Optional stage-4 rebalanced corpus: 30,739 training / 724 validation examples, 1,038,941 training tokens / 25,480 validation tokens
 - 19,715 arithmetic examples and 4,991 word problems, including multi-digit addition, subtraction, multiplication, division, sequences, parity, primes, and rounding
 - Curated facts about countries, planets, animals, science, history, elements, geography, programming, and identity
 - 5,880 grounded question/answer pairs exported to `datasets/knowledge.json` and reused as additional factual chat examples
@@ -71,7 +71,9 @@ The corpus is generated locally, not downloaded:
 
 Stage 1 pretrains the transformer on the full chat corpus (2,400 steps, batch 12, lr 0.0008, warmup 150). Stages 2 and 3 use **answer-only loss** to focus the parameter budget on assistant replies rather than the prompt templates.
 
-Stage 2 fine-tunes for 2,000 steps (lr 0.00002, warmup 100) from the best base checkpoint on the augmented token stream: the original corpus ⊕ exhaustive two-digit arithmetic pairs, with evaluation holdouts excluded. Stage 3 continues for a further 4,000 steps (lr 0.000005, warmup 100). Stage 4 (`tools/build_extended_corpus.py` + `tools/pack_corpus.py`) rebalances the corpus with factual examples and fine-tunes again without changing the tokenizer, so existing checkpoints stay compatible.
+Stage 2 fine-tunes for 2,000 steps (lr 0.00002, warmup 100) from the best base checkpoint on the augmented token stream: the original corpus ⊕ exhaustive two-digit arithmetic pairs, with evaluation holdouts excluded. Stage 3 continues for a further 4,000 steps (lr 0.000005, warmup 100).
+
+Stage 4 is an **optional experiment** (`RUN_STAGE4=1 ./scripts/train.sh`): `tools/build_extended_corpus.py` + `tools/pack_corpus.py` rebalance the corpus with factual examples and fine-tune without changing the tokenizer, so checkpoints stay compatible. The experiment was measured against stage 3 and was not adopted: an intermediate stage-4 checkpoint scored 8.7% exact on 150 held-out factual prompts versus 9.3% for stage 3, and arithmetic fell from 67.3% to 56.2% on a 200-prompt slice. The deployed checkpoint remains stage 3; the stage-4 corpus and tools are kept so the result is reproducible.
 
 Because the neural data is curated and synthetic, the model itself is strongest on the patterns it was trained on. The grounding layer exists precisely so that supported factual questions do not depend on the tiny model's memory.
 
@@ -115,17 +117,18 @@ cp checkpoints/satya_best.bin checkpoints/satya_ft2_best.bin
   --lr 0.000005 --warmup 100 --answer-loss \
   --val-every 100 --save-every 200 > train3.log
 
-# 3d. Stage 4 — rebalanced factual corpus, packed with the same tokenizer
-python3 tools/build_knowledge.py
-python3 tools/build_extended_corpus.py
-python3 tools/pack_corpus.py
-cp checkpoints/satya_best.bin checkpoints/satya_ft3_best.bin
-./engine/satya train \
-  --data datasets_v2 --out checkpoints_v2 \
-  --init-model checkpoints/satya_ft3_best.bin \
-  --steps 2000 --batch 12 --threads 6 \
-  --lr 0.000004 --warmup 100 --answer-loss \
-  --val-every 100 --save-every 100 > train4.log
+# 3d. Optional stage-4 experiment — rebalanced factual corpus, same tokenizer.
+#     This does NOT replace checkpoints/satya_best.bin; see Evaluation below.
+#     python3 tools/build_knowledge.py
+#     python3 tools/build_extended_corpus.py
+#     python3 tools/pack_corpus.py
+#     cp checkpoints/satya_best.bin checkpoints/satya_ft3_best.bin
+#     ./engine/satya train \
+#       --data datasets_v2 --out checkpoints_v2 \
+#       --init-model checkpoints/satya_ft3_best.bin \
+#       --steps 2000 --batch 12 --threads 6 \
+#       --lr 0.000004 --warmup 100 --answer-loss \
+#       --val-every 100 --save-every 100 > train4.log
 
 # 4. Summarize the checkpoint and evaluate both the model and the live system
 python3 tools/write_model_info.py --log train3.log
@@ -167,6 +170,8 @@ The training loop prints loss, learning rate, gradient norm, step time, and vali
 python3 tools/evaluate.py
 # or a quick stratified subset:
 python3 tools/evaluate.py --limit 200
+# compare any checkpoint on the same examples:
+python3 tools/evaluate.py --model checkpoints_v2/satya_best.bin --limit 200 --out eval_stage4.json
 ```
 
 The evaluation set contains 1,347 prompts: 1,300 arithmetic questions plus country, science, geography, and history questions. See `eval_report.json` for the latest neural-model numbers and `eval_system_report.json` for the full system. Both reports are generated from actual output, including failures.
