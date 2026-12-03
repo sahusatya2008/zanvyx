@@ -1,0 +1,98 @@
+{
+  "model": "SatyaAI",
+  "checkpoint": "checkpoints/satya_best.bin",
+  "created_at": "2026-12-03T12:59:40.067802+00:00",
+  "architecture": "decoder-only transformer",
+  "params": 1512000,
+  "layers": 4,
+  "heads": 4,
+  "embd": 160,
+  "context": 256,
+  "ffn": 640,
+  "vocab_size": 1460,
+  "step": 600,
+  "best_step": 500,
+  "final_loss": 0.7927,
+  "val_loss": 0.7819,
+  "best_val_loss": 0.6219,
+  "val_history": [
+    {
+      "step": 100,
+      "val_loss": 0.7042
+    },
+    {
+      "step": 200,
+      "val_loss": 0.8099
+    },
+    {
+      "step": 300,
+      "val_loss": 0.7571
+    },
+    {
+      "step": 400,
+      "val_loss": 0.9127
+    },
+    {
+      "step": 500,
+      "val_loss": 0.6219
+    },
+    {
+      "step": 600,
+      "val_loss": 0.7819
+    }
+  ],
+  "dataset": {
+    "examples_total": 28272,
+    "train_examples": 27848,
+    "val_examples": 424,
+    "train_tokens": 927637,
+    "val_tokens": 13915,
+    "train_bytes": 3676131,
+    "val_bytes": 55731,
+    "compression_bytes_per_token": 3.963,
+    "categories": {
+      "animals": 397,
+      "arithmetic": 19715,
+      "countries": 1294,
+      "elements": 174,
+      "general": 78,
+      "geography": 105,
+      "history": 90,
+      "identity": 76,
+      "language": 75,
+      "lists": 63,
+      "logic": 32,
+      "math_concepts": 46,
+      "multiturn": 444,
+      "planets": 63,
+      "programming": 89,
+      "science": 340,
+      "states": 200,
+      "word_problems": 4991
+    }
+  },
+  "training": {
+    "batch": 12,
+    "threads": 6,
+    "max_steps": 600,
+    "learning_rate": 0.0001,
+    "warmup": 50,
+    "optimizer": "AdamW",
+    "schedule": "cosine decay with warmup",
+    "answer_only_loss": true,
+    "init_model": "checkpoints/satya_base_best.bin",
+    "log": "satya_finetune_final.log"
+  },
+  "tokenizer": {
+    "type": "byte-level BPE trained from scratch",
+    "vocab_size": 1460,
+    "merges": 1200,
+    "specials": {
+      "<|system|>": 256,
+      "<|user|>": 257,
+      "<|assistant|>": 258,
+      "<|end|>": 259
+    }
+  },
+  "system_prompt": "You are SatyaAI, a helpful AI assistant."
+}

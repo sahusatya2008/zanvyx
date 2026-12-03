@@ -1,0 +1,25 @@
+# build artifacts
+engine/*.o
+engine/satya
+
+# generated large binaries (reproduce with scripts/train.sh)
+checkpoints/*.bin
+datasets/*.bin
+
+# local checkpoint backups and experimental runs
+checkpoints/base/
+checkpoints/ft_early/
+checkpoints/base_run/
+datasets_ft/
+
+# training logs and local reports
+train.log
+checkpoints_bench/
+*.log
+
+# python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store

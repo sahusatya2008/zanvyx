@@ -1,0 +1,424 @@
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 690 + 756.<|assistant|>690 + 756 = 1446.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 77 stickers and buys 87 more. How many stickers does Sam have now?<|assistant|>Sam has 164 stickers.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 16 * 8.<|assistant|>The answer is 128.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 126 + 701.<|assistant|>The answer is 827.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 294 plus 440?<|assistant|>The answer is 734.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>A rectangle is 16 centimeters long and 6 centimeters wide. What is its area?<|assistant|>The area is 96 square centimeters.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 12 times 4?<|assistant|>12 times 4 is 48.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 50 and 851.<|assistant|>50 + 851 = 901.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 681 minus 194?<|assistant|>681 - 194 = 487.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 833 plus 80?<|assistant|>The answer is 913.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 376 and 171.<|assistant|>376 + 171 = 547.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 868 + 106.<|assistant|>868 + 106 = 974.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 18 pencils and buys 84 more. How many pencils does Sam have now?<|assistant|>Sam has 102 pencils.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 324 / 18?<|assistant|>The answer is 18.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 46 / 2?<|assistant|>The answer is 23.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 998 + 443.<|assistant|>998 + 443 = 1441.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 69 rounded to the nearest 100?<|assistant|>69 rounded to the nearest 100 is 100.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What does solar system mean?<|assistant|>solar system means the Sun and the planets, moons, and other objects that orbit it.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 57 plus 377?<|assistant|>57 + 377 = 434.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 72 and 373.<|assistant|>72 + 373 = 445.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 623 minus 96?<|assistant|>The answer is 527.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 209 + 261.<|assistant|>The answer is 470.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 462 / 11?<|assistant|>The answer is 42.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Divide 384 by 16.<|assistant|>The answer is 24.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 395 - 47.<|assistant|>The answer is 348.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is a fact about Neptune?<|assistant|>Neptune is the farthest planet from the Sun and has extremely strong winds.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 555 - 85.<|assistant|>The answer is 470.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 10 * 17?<|assistant|>10 * 17 = 170.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 382 - 310?<|assistant|>The answer is 72.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 2 x 0?<|assistant|>2 x 0 = 0.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 602 + 968?<|assistant|>The answer is 1570.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 557 minus 338?<|assistant|>The answer is 219.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Is 96 a prime number?<|assistant|>No, 96 is not a prime number.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Which city is the capital of Alabama?<|assistant|>Montgomery is the capital of Alabama.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 25 * 9?<|assistant|>25 * 9 = 225.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Which planet is the fourth from the Sun?<|assistant|>Mars is the fourth planet from the Sun.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Is 24 even or odd?<|assistant|>24 is even.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Which is greater, 177 or 279?<|assistant|>279 is greater than 177.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 11 from 312.<|assistant|>The answer is 301.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 830 minus 13?<|assistant|>The answer is 817.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 86 stickers and buys 86 more. How many stickers does Sam have now?<|assistant|>Sam has 172 stickers.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 592 + 314?<|assistant|>The answer is 906.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 521 plus 594?<|assistant|>521 + 594 = 1115.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 14 + 678?<|assistant|>The answer is 692.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 487 - 18?<|assistant|>487 - 18 = 469.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 786 rounded to the nearest 10?<|assistant|>786 rounded to the nearest 10 is 790.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>A box has 6 cards. How many cards are in 3 boxes?<|assistant|>There are 18 cards.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 928 plus 441?<|assistant|>The answer is 1369.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 460 + 244.<|assistant|>460 + 244 = 704.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 45 / 5.<|assistant|>45 / 5 = 9.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 592 / 16?<|assistant|>592 / 16 = 37.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 364 + 161.<|assistant|>The answer is 525.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 20 from 932.<|assistant|>The answer is 912.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 214 + 975.<|assistant|>The answer is 1189.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 29 / 1.<|assistant|>The answer is 29.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 195 / 15.<|assistant|>The answer is 13.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 429 + 146?<|assistant|>429 + 146 = 575.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Is 7 even or odd?<|assistant|>7 is odd.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 653 - 332.<|assistant|>The answer is 321.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 111 from 610.<|assistant|>610 - 111 = 499.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 695 minus 666?<|assistant|>695 - 666 = 29.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 59 pencils and buys 72 more. How many pencils does Sam have now?<|assistant|>Sam has 131 pencils.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 71 + 487?<|assistant|>71 + 487 = 558.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 64 stickers and buys 87 more. How many stickers does Sam have now?<|assistant|>Sam has 151 stickers.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 137 dollars and spend 5. How much money is left?<|assistant|>You have 132 dollars left.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 312 + 431?<|assistant|>The answer is 743.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>A box has 7 cards. How many cards are in 4 boxes?<|assistant|>There are 28 cards.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 861 - 771?<|assistant|>861 - 771 = 90.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Continue the pattern: 8, 17, 26, 35, ?<|assistant|>44.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 80 books and buys 32 more. How many books does Sam have now?<|assistant|>Sam has 112 books.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 14 * 6.<|assistant|>The answer is 84.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 877 minus 461?<|assistant|>877 - 461 = 416.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 215 plus 384?<|assistant|>The answer is 599.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 268 rounded to the nearest 100?<|assistant|>268 rounded to the nearest 100 is 300.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 516 plus 0?<|assistant|>The answer is 516.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 58 - 44?<|assistant|>The answer is 14.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 149 + 346.<|assistant|>The answer is 495.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>A rectangle is 18 centimeters long and 11 centimeters wide. What is its area?<|assistant|>The area is 198 square centimeters.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 45 + 12?<|assistant|>45 + 12 = 57.<|user|>What about 57 + 45?<|assistant|>57 + 45 = 102.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 470 + 391?<|assistant|>The answer is 861.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 59 * 2?<|assistant|>59 * 2 = 118.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 283 + 215?<|assistant|>283 + 215 = 498.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 234 and 482.<|assistant|>The answer is 716.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 413 minus 55?<|assistant|>413 - 55 = 358.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 51 times 7?<|assistant|>The answer is 357.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 593 + 61.<|assistant|>The answer is 654.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 96 / 12.<|assistant|>The answer is 8.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 6 times 5?<|assistant|>6 times 5 is 30.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 160 divided by 20?<|assistant|>160 / 20 = 8.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 940 and 598.<|assistant|>The answer is 1538.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 186 + 944.<|assistant|>The answer is 1130.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 392 divided by 14?<|assistant|>392 / 14 = 28.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 830 plus 145?<|assistant|>830 + 145 = 975.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 49 marbles and buys 45 more. How many marbles does Sam have now?<|assistant|>Sam has 94 marbles.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 87 books and buys 92 more. How many books does Sam have now?<|assistant|>Sam has 179 books.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 142 - 92?<|assistant|>The answer is 50.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 5 pencils and buys 29 more. How many pencils does Sam have now?<|assistant|>Sam has 34 pencils.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 81 pencils and buys 4 more. How many pencils does Sam have now?<|assistant|>Sam has 85 pencils.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 731 - 372?<|assistant|>731 - 372 = 359.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Which city is the capital of Namibia?<|assistant|>The capital of Namibia is Windhoek.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 71 * 0?<|assistant|>71 * 0 = 0.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 609 + 84?<|assistant|>609 + 84 = 693.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 618 minus 571?<|assistant|>The answer is 47.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 177 - 161.<|assistant|>The answer is 16.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 480 - 117.<|assistant|>480 - 117 = 363.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 812 - 494.<|assistant|>The answer is 318.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Where does the camel live?<|assistant|>The camel lives in deserts of Africa and Asia.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 418 + 334.<|assistant|>The answer is 752.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 219 - 180?<|assistant|>219 - 180 = 39.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 383 and 445.<|assistant|>383 + 445 = 828.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 117 dollars and spend 42. How much money is left?<|assistant|>You have 75 dollars left.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 986 + 600?<|assistant|>986 + 600 = 1586.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 15 * 14.<|assistant|>15 * 14 = 210.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 186 plus 754?<|assistant|>The answer is 940.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 13 stickers and buys 42 more. How many stickers does Sam have now?<|assistant|>Sam has 55 stickers.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 61 dollars and spend 18. How much money is left?<|assistant|>You have 43 dollars left.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is the perimeter of a rectangle that is 2 centimeters by 8 centimeters?<|assistant|>The perimeter is 20 centimeters.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 93 books and buys 94 more. How many books does Sam have now?<|assistant|>Sam has 187 books.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>A box has 26 pencils. How many pencils are in 7 boxes?<|assistant|>There are 182 pencils.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 8 * 1?<|assistant|>8 * 1 = 8.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 44 apples and buys 92 more. How many apples does Sam have now?<|assistant|>Sam has 136 apples.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>There are 200 cookies shared equally among 10 children. How many cookies does each child get?<|assistant|>Each child gets 20 cookies.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 823 + 749?<|assistant|>The answer is 1572.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 733 - 252?<|assistant|>733 - 252 = 481.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What comes next in the sequence 41, 36, 31, 26?<|assistant|>The next number is 21.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 115 dollars and spend 26. How much money is left?<|assistant|>You have 89 dollars left.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 664 + 574?<|assistant|>664 + 574 = 1238.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 911 and 440.<|assistant|>911 + 440 = 1351.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is the atomic number of Silver?<|assistant|>The atomic number of Silver is 47.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 202 from 277.<|assistant|>277 - 202 = 75.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 87 stickers and buys 48 more. How many stickers does Sam have now?<|assistant|>Sam has 135 stickers.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 286 + 353?<|assistant|>The answer is 639.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 338 from 745.<|assistant|>745 - 338 = 407.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Define volume.<|assistant|>volume is the amount of space an object occupies.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What element has atomic number 47?<|assistant|>The element with atomic number 47 is Silver.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>There are 40 cookies shared equally among 4 children. How many cookies does each child get?<|assistant|>Each child gets 10 cookies.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Multiply 14 by 13.<|assistant|>The answer is 182.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 387 divided by 9?<|assistant|>The answer is 43.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 187 and 728.<|assistant|>187 + 728 = 915.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>A rectangle is 18 centimeters long and 6 centimeters wide. What is its area?<|assistant|>The area is 108 square centimeters.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 67 marbles and buys 59 more. How many marbles does Sam have now?<|assistant|>Sam has 126 marbles.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is the perimeter of a rectangle that is 2 centimeters by 2 centimeters?<|assistant|>The perimeter is 8 centimeters.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 576 and 497.<|assistant|>576 + 497 = 1073.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 272 from 411.<|assistant|>411 - 272 = 139.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Multiply 17 by 4.<|assistant|>The answer is 68.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 141 dollars and spend 108. How much money is left?<|assistant|>You have 33 dollars left.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 3 and 544.<|assistant|>3 + 544 = 547.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 510 / 17.<|assistant|>510 / 17 = 30.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 419 rounded to the nearest 10?<|assistant|>419 rounded to the nearest 10 is 420.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 214 - 53.<|assistant|>The answer is 161.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>A box has 11 cards. How many cards are in 7 boxes?<|assistant|>There are 77 cards.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 7 times 2?<|assistant|>The answer is 14.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>A box has 11 cookies. How many cookies are in 3 boxes?<|assistant|>There are 33 cookies.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 126 from 184.<|assistant|>184 - 126 = 58.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 599 plus 588?<|assistant|>599 + 588 = 1187.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 288 divided by 16?<|assistant|>The answer is 18.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>A box has 10 cards. How many cards are in 9 boxes?<|assistant|>There are 90 cards.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is The Southern Ocean?<|assistant|>The Southern Ocean surrounds Antarctica.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Where does a mouse live?<|assistant|>A mouse lives in many habitats worldwide.<|user|>What does a mouse eat?<|assistant|>A mouse eats seeds and insects.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Multiply 10 by 6.<|assistant|>10 * 6 = 60.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 836 + 704?<|assistant|>The answer is 1540.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Divide 315 by 7.<|assistant|>The answer is 45.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 76 books and buys 69 more. How many books does Sam have now?<|assistant|>Sam has 145 books.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What continent is South Korea in?<|assistant|>South Korea is located in Asia.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 773 - 576.<|assistant|>773 - 576 = 197.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 793 + 952?<|assistant|>The answer is 1745.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 145 minus 118?<|assistant|>The answer is 27.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 955 plus 317?<|assistant|>The answer is 1272.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 23 times 3?<|assistant|>The answer is 69.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 623 - 278.<|assistant|>623 - 278 = 345.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What comes next in the sequence 50, 46, 42, 38?<|assistant|>The next number is 34.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 45 * 3.<|assistant|>45 * 3 = 135.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 71 dollars and spend 1. How much money is left?<|assistant|>You have 70 dollars left.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What comes next in the sequence 21, 19, 17, 15?<|assistant|>The next number is 13.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 508 minus 274?<|assistant|>The answer is 234.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 427 minus 280?<|assistant|>427 - 280 = 147.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 216 - 155.<|assistant|>216 - 155 = 61.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 63 plus 582?<|assistant|>63 + 582 = 645.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 148 + 469.<|assistant|>The answer is 617.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 812 and 824.<|assistant|>The answer is 1636.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 70 books and buys 44 more. How many books does Sam have now?<|assistant|>Sam has 114 books.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Give me a fact about the donkey.<|assistant|>Donkeys are sturdy animals often used to carry loads.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>A rectangle is 6 centimeters long and 15 centimeters wide. What is its area?<|assistant|>The area is 90 square centimeters.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>There are 153 cookies shared equally among 9 children. How many cookies does each child get?<|assistant|>Each child gets 17 cookies.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 626 and 885.<|assistant|>The answer is 1511.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 79 times 3?<|assistant|>The answer is 237.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 180 dollars and spend 25. How much money is left?<|assistant|>You have 155 dollars left.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 24 * 8.<|assistant|>24 * 8 = 192.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 0 * 9.<|assistant|>0 * 9 = 0.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about Ethiopia.<|assistant|>Ethiopia is a country in Africa. Its capital is Addis Ababa, its currency is the Ethiopian birr, and its main language is Amharic. Ethiopia is an ancient country known for its highlands and coffee.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 342 + 9?<|assistant|>342 + 9 = 351.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 26 / 2?<|assistant|>The answer is 13.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 0 - 0?<|assistant|>0 - 0 = 0.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 19 * 10?<|assistant|>19 * 10 = 190.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What comes next in the sequence 14, 23, 32, 41?<|assistant|>The next number is 50.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 314 + 541.<|assistant|>314 + 541 = 855.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 850 / 17.<|assistant|>850 / 17 = 50.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 15 + 17?<|assistant|>15 + 17 = 32.<|user|>What about 32 + 15?<|assistant|>32 + 15 = 47.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>A box has 16 apples. How many apples are in 7 boxes?<|assistant|>There are 112 apples.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 394 and 113.<|assistant|>The answer is 507.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What comes next in the sequence 18, 13, 8, 3?<|assistant|>The next number is -2.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 720 rounded to the nearest 10?<|assistant|>720 rounded to the nearest 10 is 720.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 625 + 625.<|assistant|>625 + 625 = 1250.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 288 and 887.<|assistant|>288 + 887 = 1175.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 6 / 6?<|assistant|>The answer is 1.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>On which continent is Austria?<|assistant|>Austria is in Europe.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 78 books and buys 30 more. How many books does Sam have now?<|assistant|>Sam has 108 books.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Which is greater, 326 or 127?<|assistant|>326 is greater than 127.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 4 x 9?<|assistant|>4 x 9 = 36.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 264 minus 27?<|assistant|>The answer is 237.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Which city is the capital of Ivory Coast?<|assistant|>The capital of Ivory Coast is Yamoussoukro.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 79 rounded to the nearest 100?<|assistant|>79 rounded to the nearest 100 is 100.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 43 plus 301?<|assistant|>The answer is 344.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 82 marbles and buys 33 more. How many marbles does Sam have now?<|assistant|>Sam has 115 marbles.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Multiply 4 by 8.<|assistant|>The answer is 32.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 456 + 986?<|assistant|>The answer is 1442.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Define perimeter.<|assistant|>Perimeter is the total distance around a shape.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What comes next in the sequence 42, 40, 38, 36?<|assistant|>The next number is 34.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 1 times 14?<|assistant|>1 * 14 = 14.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 179 dollars and spend 88. How much money is left?<|assistant|>You have 91 dollars left.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 440 + 306.<|assistant|>The answer is 746.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 231 plus 910?<|assistant|>231 + 910 = 1141.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about South Korea.<|assistant|>South korea is a country in Asia. Its capital is Seoul, its currency is the South Korean won, and its main language is Korean. South Korea is known for technology, pop music, and food.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What language is spoken in Kuwait?<|assistant|>The main language of Kuwait is Arabic.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 95 times 3?<|assistant|>95 * 3 = 285.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Where does a rhinoceros live?<|assistant|>A rhinoceros lives in Africa and Asia.<|user|>What does a rhinoceros eat?<|assistant|>A rhinoceros eats plants.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 96 and 328.<|assistant|>96 + 328 = 424.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 7 marbles and buys 23 more. How many marbles does Sam have now?<|assistant|>Sam has 30 marbles.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Multiply 12 by 19.<|assistant|>12 * 19 = 228.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Multiply 22 by 4.<|assistant|>22 * 4 = 88.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Which city is the capital of Ghana?<|assistant|>The capital of Ghana is Accra.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 657 from 850.<|assistant|>850 - 657 = 193.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 250 + 110.<|assistant|>250 + 110 = 360.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 179 minus 5?<|assistant|>The answer is 174.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 49 dollars and spend 38. How much money is left?<|assistant|>You have 11 dollars left.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 492 + 10?<|assistant|>The answer is 502.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>If you have 2 groups of 7 objects, how many objects do you have?<|assistant|>You have 14 objects.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 53 + 712?<|assistant|>53 + 712 = 765.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>A box has 27 cookies. How many cookies are in 8 boxes?<|assistant|>There are 216 cookies.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Abuja is the capital of which country?<|assistant|>Abuja is the capital of Nigeria.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 137 + 939.<|assistant|>The answer is 1076.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 48 pencils and buys 96 more. How many pencils does Sam have now?<|assistant|>Sam has 144 pencils.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Define antibiotic.<|assistant|>antibiotic is a medicine that kills bacteria or stops their growth.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 57 from 823.<|assistant|>The answer is 766.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Continue the pattern: 0, 4, 8, 12, ?<|assistant|>16.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Which is greater, 290 or 676?<|assistant|>676 is greater than 290.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 169 + 371.<|assistant|>169 + 371 = 540.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 53 marbles and buys 86 more. How many marbles does Sam have now?<|assistant|>Sam has 139 marbles.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 211 and 632.<|assistant|>The answer is 843.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Multiply 8 by 12.<|assistant|>8 * 12 = 96.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>On which continent is Ukraine?<|assistant|>Ukraine is in Europe.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 67 dollars and spend 67. How much money is left?<|assistant|>You have 0 dollars left.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 664 rounded to the nearest 10?<|assistant|>664 rounded to the nearest 10 is 660.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 216 / 18?<|assistant|>216 / 18 = 12.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 2 marbles and buys 21 more. How many marbles does Sam have now?<|assistant|>Sam has 23 marbles.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is the capital of France?<|assistant|>The capital of France is Paris.<|user|>What language is spoken there?<|assistant|>The main language of France is French.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 316 + 359.<|assistant|>316 + 359 = 675.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Dublin is the capital of which country?<|assistant|>Dublin is the capital of Ireland.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 388 + 911.<|assistant|>388 + 911 = 1299.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 203 plus 662?<|assistant|>203 + 662 = 865.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>A box has 21 cards. How many cards are in 3 boxes?<|assistant|>There are 63 cards.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Divide 161 by 7.<|assistant|>161 / 7 = 23.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>On which continent is Thailand?<|assistant|>Thailand is in Asia.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Where does the frog live?<|assistant|>The frog lives in wetlands and forests.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 324 and 598.<|assistant|>The answer is 922.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 79 stickers and buys 13 more. How many stickers does Sam have now?<|assistant|>Sam has 92 stickers.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 468 divided by 18?<|assistant|>468 / 18 = 26.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 36 divided by 3?<|assistant|>36 / 3 = 12.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 11 times 10?<|assistant|>The answer is 110.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 54 from 131.<|assistant|>The answer is 77.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 645 plus 474?<|assistant|>The answer is 1119.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 8 x 6?<|assistant|>8 x 6 = 48.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 8 / 4.<|assistant|>The answer is 2.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Divide 35 by 7.<|assistant|>The answer is 5.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 51 marbles and buys 24 more. How many marbles does Sam have now?<|assistant|>Sam has 75 marbles.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 103 - 94?<|assistant|>103 - 94 = 9.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 20 * 3.<|assistant|>The answer is 60.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is bacteria?<|assistant|>bacteria is single-celled organisms without a nucleus.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 59 books and buys 53 more. How many books does Sam have now?<|assistant|>Sam has 112 books.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 838 plus 133?<|assistant|>The answer is 971.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 446 + 941?<|assistant|>446 + 941 = 1387.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Divide 124 by 4.<|assistant|>The answer is 31.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 621 - 611.<|assistant|>The answer is 10.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 59 dollars and spend 48. How much money is left?<|assistant|>You have 11 dollars left.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Which is greater, 256 or 105?<|assistant|>256 is greater than 105.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 57 apples and buys 21 more. How many apples does Sam have now?<|assistant|>Sam has 78 apples.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Divide 470 by 10.<|assistant|>470 / 10 = 47.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 705 and 413.<|assistant|>705 + 413 = 1118.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is the currency of Sweden?<|assistant|>The currency of Sweden is the Swedish krona.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 7 times 4?<|assistant|>7 times 4 is 28.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>A box has 8 pencils. How many pencils are in 2 boxes?<|assistant|>There are 16 pencils.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 823 and 877.<|assistant|>823 + 877 = 1700.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 37 stickers and buys 12 more. How many stickers does Sam have now?<|assistant|>Sam has 49 stickers.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Which is greater, 342 or 498?<|assistant|>498 is greater than 342.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Divide 308 by 7.<|assistant|>308 / 7 = 44.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Which is greater, 262 or 513?<|assistant|>513 is greater than 262.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 566 + 763?<|assistant|>The answer is 1329.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>A box has 15 cookies. How many cookies are in 2 boxes?<|assistant|>There are 30 cookies.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Continue the pattern: 5, 7, 9, 11, ?<|assistant|>13.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 112 minus 62?<|assistant|>The answer is 50.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 678 and 74.<|assistant|>678 + 74 = 752.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What comes next in the sequence 16, 24, 32, 40?<|assistant|>The next number is 48.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Multiply 70 by 4.<|assistant|>70 * 4 = 280.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 17 times 12?<|assistant|>17 * 12 = 204.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 8 from 745.<|assistant|>745 - 8 = 737.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 880 + 302?<|assistant|>The answer is 1182.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 32 * 2.<|assistant|>The answer is 64.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Multiply 91 by 0.<|assistant|>91 * 0 = 0.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Define API.<|assistant|>API is an interface that lets different programs communicate.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 158 minus 35?<|assistant|>The answer is 123.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 515 - 287?<|assistant|>The answer is 228.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 408 divided by 12?<|assistant|>The answer is 34.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 901 - 88?<|assistant|>901 - 88 = 813.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 26 + 38.<|assistant|>26 + 38 = 64.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>There are 100 cookies shared equally among 5 children. How many cookies does each child get?<|assistant|>Each child gets 20 cookies.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is the most populous country?<|assistant|>India is the most populous country in the world.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 13 times 14?<|assistant|>13 * 14 = 182.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 131 plus 441?<|assistant|>The answer is 572.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 49 dollars and spend 17. How much money is left?<|assistant|>You have 32 dollars left.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 785 - 232?<|assistant|>785 - 232 = 553.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 939 + 213.<|assistant|>The answer is 1152.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 397 plus 32?<|assistant|>397 + 32 = 429.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What comes next in the sequence 5, 7, 9, 11?<|assistant|>The next number is 13.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 0 / 19?<|assistant|>The answer is 0.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 159 + 874.<|assistant|>159 + 874 = 1033.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 1 apples and buys 69 more. How many apples does Sam have now?<|assistant|>Sam has 70 apples.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 888 + 342.<|assistant|>The answer is 1230.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 86 apples and buys 18 more. How many apples does Sam have now?<|assistant|>Sam has 104 apples.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 7 squared?<|assistant|>7 squared is 49.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 240 divided by 6?<|assistant|>240 / 6 = 40.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 0 / 17?<|assistant|>The answer is 0.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What comes next in the sequence 19, 28, 37, 46?<|assistant|>The next number is 55.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 745 and 293.<|assistant|>745 + 293 = 1038.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 697 plus 28?<|assistant|>697 + 28 = 725.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 49 apples and buys 8 more. How many apples does Sam have now?<|assistant|>Sam has 57 apples.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Divide 376 by 8.<|assistant|>376 / 8 = 47.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is the largest country in South America?<|assistant|>Brazil is the largest country in South America.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 17 * 4.<|assistant|>17 * 4 = 68.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 656 + 229?<|assistant|>The answer is 885.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 197 from 312.<|assistant|>The answer is 115.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about The Southern Ocean.<|assistant|>The Southern Ocean surrounds Antarctica.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 125 / 5.<|assistant|>The answer is 25.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is the currency of Haiti?<|assistant|>The currency of Haiti is the Haitian gourde.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 241 from 304.<|assistant|>The answer is 63.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 39 + 31?<|assistant|>39 + 31 = 70.<|user|>What about 70 + 39?<|assistant|>70 + 39 = 109.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 376 / 8.<|assistant|>The answer is 47.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Where does the goat live?<|assistant|>The goat lives in farms and mountains.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>A box has 3 pencils. How many pencils are in 6 boxes?<|assistant|>There are 18 pencils.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 47 + 40?<|assistant|>47 + 40 = 87.<|user|>What about 87 + 47?<|assistant|>87 + 47 = 134.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 51 / 3?<|assistant|>The answer is 17.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 795 - 378?<|assistant|>The answer is 417.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What does freezing mean?<|assistant|>freezing means the change of a liquid into a solid.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 962 plus 599?<|assistant|>The answer is 1561.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 77 plus 459?<|assistant|>The answer is 536.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 366 and 635.<|assistant|>366 + 635 = 1001.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 82 from 97.<|assistant|>The answer is 15.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 630 - 38.<|assistant|>The answer is 592.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What does a donkey eat?<|assistant|>A donkey eats grass and hay.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What continent is Dominican Republic in?<|assistant|>Dominican Republic is located in North America.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 736 + 593?<|assistant|>The answer is 1329.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 19 dollars and spend 13. How much money is left?<|assistant|>You have 6 dollars left.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 164 + 579?<|assistant|>164 + 579 = 743.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>There are 66 cookies shared equally among 11 children. How many cookies does each child get?<|assistant|>Each child gets 6 cookies.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 21 * 2.<|assistant|>The answer is 42.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 974 and 835.<|assistant|>The answer is 1809.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 15 minus 9?<|assistant|>The answer is 6.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Is 48 even or odd?<|assistant|>48 is even.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 95 dollars and spend 84. How much money is left?<|assistant|>You have 11 dollars left.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 262 minus 236?<|assistant|>262 - 236 = 26.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 42 apples and buys 45 more. How many apples does Sam have now?<|assistant|>Sam has 87 apples.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the Netherlands.<|assistant|>The netherlands is a country in Europe. Its capital is Amsterdam, its currency is the euro, and its main language is Dutch. The Netherlands is known for canals, bicycles, and windmills.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Divide 255 by 17.<|assistant|>The answer is 15.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is the symbol of Oxygen?<|assistant|>The symbol of Oxygen is O.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 19 * 18?<|assistant|>19 * 18 = 342.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Is 15 a prime number?<|assistant|>No, 15 is not a prime number.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is prey?<|assistant|>prey is an animal that is hunted by another animal.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 173 minus 35?<|assistant|>173 - 35 = 138.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Which is greater, 218 or 705?<|assistant|>705 is greater than 218.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 183 minus 166?<|assistant|>183 - 166 = 17.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 125 + 315.<|assistant|>125 + 315 = 440.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Which is greater, 77 or 231?<|assistant|>231 is greater than 77.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 380 minus 54?<|assistant|>The answer is 326.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 659 and 366.<|assistant|>The answer is 1025.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 16 - 6.<|assistant|>16 - 6 = 10.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>A box has 12 pencils. How many pencils are in 5 boxes?<|assistant|>There are 60 pencils.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 964 minus 274?<|assistant|>The answer is 690.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 103 plus 621?<|assistant|>103 + 621 = 724.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 72 dollars and spend 17. How much money is left?<|assistant|>You have 55 dollars left.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 421 plus 13?<|assistant|>The answer is 434.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Which is greater, 887 or 465?<|assistant|>887 is greater than 465.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 367 plus 954?<|assistant|>The answer is 1321.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Is 104 even or odd?<|assistant|>104 is even.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 152 dollars and spend 98. How much money is left?<|assistant|>You have 54 dollars left.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 950 - 707.<|assistant|>The answer is 243.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Which is greater, 430 or 175?<|assistant|>430 is greater than 175.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 869 - 807.<|assistant|>869 - 807 = 62.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 68 dollars and spend 62. How much money is left?<|assistant|>You have 6 dollars left.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 881 and 967.<|assistant|>881 + 967 = 1848.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 13 minus 7?<|assistant|>13 - 7 = 6.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Divide 360 by 20.<|assistant|>The answer is 18.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 95 marbles and buys 58 more. How many marbles does Sam have now?<|assistant|>Sam has 153 marbles.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 6 pencils and buys 43 more. How many pencils does Sam have now?<|assistant|>Sam has 49 pencils.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 178 from 540.<|assistant|>The answer is 362.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 97 apples and buys 94 more. How many apples does Sam have now?<|assistant|>Sam has 191 apples.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 415 and 681.<|assistant|>The answer is 1096.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Which is greater, 51 or 961?<|assistant|>961 is greater than 51.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 20 * 4.<|assistant|>The answer is 80.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 23 - 1.<|assistant|>The answer is 22.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 897 minus 251?<|assistant|>897 - 251 = 646.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 553 minus 406?<|assistant|>The answer is 147.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 78 and 23.<|assistant|>The answer is 101.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 666 + 824.<|assistant|>The answer is 1490.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 572 divided by 13?<|assistant|>The answer is 44.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 724 + 678?<|assistant|>The answer is 1402.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 445 - 385.<|assistant|>The answer is 60.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 430 - 274?<|assistant|>The answer is 156.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Multiply 18 by 17.<|assistant|>18 * 17 = 306.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 348 divided by 12?<|assistant|>The answer is 29.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 33 + 3?<|assistant|>33 + 3 = 36.<|user|>What about 36 + 33?<|assistant|>36 + 33 = 69.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Is 29 a prime number?<|assistant|>Yes, 29 is a prime number.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 845 + 806?<|assistant|>The answer is 1651.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 504 / 14?<|assistant|>504 / 14 = 36.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 874 and 375.<|assistant|>The answer is 1249.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 443 and 779.<|assistant|>The answer is 1222.<|end|>

@@ -1,0 +1,28 @@
+{
+  "examples_total": 28272,
+  "train_examples": 27848,
+  "val_examples": 424,
+  "categories": {
+    "animals": 397,
+    "arithmetic": 19715,
+    "countries": 1294,
+    "elements": 174,
+    "general": 78,
+    "geography": 105,
+    "history": 90,
+    "identity": 76,
+    "language": 75,
+    "lists": 63,
+    "logic": 32,
+    "math_concepts": 46,
+    "multiturn": 444,
+    "planets": 63,
+    "programming": 89,
+    "science": 340,
+    "states": 200,
+    "word_problems": 4991
+  },
+  "system_prompt": "You are SatyaAI, a helpful AI assistant.",
+  "train_bytes": 3676131,
+  "val_bytes": 55731
+}

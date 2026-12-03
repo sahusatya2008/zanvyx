@@ -1,0 +1,17 @@
+{
+  "vocab_size": 1460,
+  "merges": 1200,
+  "specials": {
+    "<|system|>": 256,
+    "<|user|>": 257,
+    "<|assistant|>": 258,
+    "<|end|>": 259
+  },
+  "train_tokens": 927637,
+  "val_tokens": 13915,
+  "train_bytes": 3676131,
+  "val_bytes": 55731,
+  "compression_bytes_per_token": 3.963,
+  "examples_train": 27848,
+  "examples_val": 424
+}

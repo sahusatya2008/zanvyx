@@ -1,0 +1,283 @@
+{
+  "model": "checkpoints/satya_best.bin",
+  "params": 1512000,
+  "context": 256,
+  "examples": 1347,
+  "max_new_tokens": 32,
+  "decoding": "greedy (temperature 0.01)",
+  "exact_correct": 86,
+  "contains_correct": 97,
+  "exact_accuracy": 0.0638,
+  "contains_accuracy": 0.072,
+  "wall_seconds": 9.09,
+  "mean_latency_ms": 6.7,
+  "categories": {
+    "arithmetic": {
+      "total": 1300,
+      "exact": 86,
+      "contains": 95,
+      "exact_accuracy": 0.0662,
+      "contains_accuracy": 0.0731,
+      "mean_latency_ms": 6.6
+    },
+    "countries": {
+      "total": 10,
+      "exact": 0,
+      "contains": 1,
+      "exact_accuracy": 0.0,
+      "contains_accuracy": 0.1,
+      "mean_latency_ms": 7.7
+    },
+    "geography": {
+      "total": 8,
+      "exact": 0,
+      "contains": 0,
+      "exact_accuracy": 0.0,
+      "contains_accuracy": 0.0,
+      "mean_latency_ms": 8.1
+    },
+    "history": {
+      "total": 18,
+      "exact": 0,
+      "contains": 0,
+      "exact_accuracy": 0.0,
+      "contains_accuracy": 0.0,
+      "mean_latency_ms": 10.9
+    },
+    "science": {
+      "total": 11,
+      "exact": 0,
+      "contains": 1,
+      "exact_accuracy": 0.0,
+      "contains_accuracy": 0.0909,
+      "mean_latency_ms": 9.2
+    }
+  },
+  "samples": [
+    {
+      "prompt": "What is the capital of France?",
+      "expected": "Paris",
+      "response": "The capital of Russia is Mancellin.",
+      "exact": false,
+      "contains": false,
+      "generated_tokens": 11,
+      "latency_ms": 7.7
+    },
+    {
+      "prompt": "What is the capital of Japan?",
+      "expected": "Tokyo",
+      "response": "The capital of Singapore is Beirobi.",
+      "exact": false,
+      "contains": false,
+      "generated_tokens": 11,
+      "latency_ms": 7.6
+    },
+    {
+      "prompt": "What is the capital of Brazil?",
+      "expected": "Brasilia",
+      "response": "The capital of China is Beirobi.",
+      "exact": false,
+      "contains": false,
+      "generated_tokens": 11,
+      "latency_ms": 7.9
+    },
+    {
+      "prompt": "What is the capital of Canada?",
+      "expected": "Ottawa",
+      "response": "The capital of Singapore is Beirobi.",
+      "exact": false,
+      "contains": false,
+      "generated_tokens": 11,
+      "latency_ms": 8.0
+    },
+    {
+      "prompt": "What is the capital of Kenya?",
+      "expected": "Nairobi",
+      "response": "The capital of Russia is Mancus.",
+      "exact": false,
+      "contains": false,
+      "generated_tokens": 10,
+      "latency_ms": 7.9
+    },
+    {
+      "prompt": "On which continent is Brazil?",
+      "expected": "South America",
+      "response": "South Africa has in Europe.",
+      "exact": false,
+      "contains": false,
+      "generated_tokens": 7,
+      "latency_ms": 6.5
+    },
+    {
+      "prompt": "On which continent is Egypt?",
+      "expected": "Africa",
+      "response": "South Africa has in Europe and Asia.",
+      "exact": false,
+      "contains": true,
+      "generated_tokens": 9,
+      "latency_ms": 7.1
+    },
+    {
+      "prompt": "What currency is used in Japan?",
+      "expected": "yen",
+      "response": "The currency used in Singapore is the euro.",
+      "exact": false,
+      "contains": false,
+      "generated_tokens": 9,
+      "latency_ms": 7.5
+    },
+    {
+      "prompt": "What is the capital of Australia?",
+      "expected": "Canberra",
+      "response": "The capital of China is Bewardenne.",
+      "exact": false,
+      "contains": false,
+      "generated_tokens": 12,
+      "latency_ms": 8.4
+    },
+    {
+      "prompt": "What is the capital of India?",
+      "expected": "New Delhi",
+      "response": "The capital of Singapore is Beirobi.",
+      "exact": false,
+      "contains": false,
+      "generated_tokens": 11,
+      "latency_ms": 8.2
+    },
+    {
+      "prompt": "What is gravity?",
+      "expected": "force",
+      "response": "Aritary is the largest planet from the Sun and has many lions.",
+      "exact": false,
+      "contains": false,
+      "generated_tokens": 18,
+      "latency_ms": 8.3
+    },
+    {
+      "prompt": "What is photosynthesis?",
+      "expected": "plants",
+      "response": "bbitat eats plants are the process instructures an organism.",
+      "exact": false,
+      "contains": true,
+      "generated_tokens": 18,
+      "latency_ms": 9.5
+    },
+    {
+      "prompt": "What is DNA?",
+      "expected": "genetic",
+      "response": "Indes is the process by which country in the Sun.",
+      "exact": false,
+      "contains": false,
+      "generated_tokens": 13,
+      "latency_ms": 6.9
+    },
+    {
+      "prompt": "What is an atom?",
+      "expected": "smallest unit",
+      "response": "An ant is the amount of an animal that orbits a planet.",
+      "exact": false,
+      "contains": false,
+      "generated_tokens": 17,
+      "latency_ms": 8.1
+    },
+    {
+      "prompt": "What is the speed of light?",
+      "expected": "299,792",
+      "response": "The amerre is the largest planet in the world.",
+      "exact": false,
+      "contains": false,
+      "generated_tokens": 12,
+      "latency_ms": 7.7
+    },
+    {
+      "prompt": "What is the powerhouse of the cell?",
+      "expected": "mitochondria",
+      "response": "The element with atomic number 3 is Mercury.",
+      "exact": false,
+      "contains": false,
+      "generated_tokens": 10,
+      "latency_ms": 8.0
+    },
+    {
+      "prompt": "What gas do plants absorb?",
+      "expected": "carbon dioxide",
+      "response": "I cannotosy to mus is the process by which soxing phoxide and phoxing.",
+      "exact": false,
+      "contains": false,
+      "generated_tokens": 30,
+      "latency_ms": 13.7
+    },
+    {
+      "prompt": "What gas do humans breathe in?",
+      "expected": "oxygen",
+      "response": "I cannot es to make calls in the world.",
+      "exact": false,
+      "contains": false,
+      "generated_tokens": 16,
+      "latency_ms": 10.3
+    },
+    {
+      "prompt": "What is H2O?",
+      "expected": "water",
+      "response": "Harta is the capital of which country in the United States.",
+      "exact": false,
+      "contains": false,
+      "generated_tokens": 14,
+      "latency_ms": 8.4
+    },
+    {
+      "prompt": "What is the boiling point of water?",
+      "expected": "100",
+      "response": "The sooductinterface in a diviling difference.",
+      "exact": false,
+      "contains": false,
+      "generated_tokens": 22,
+      "latency_ms": 11.5
+    },
+    {
+      "prompt": "What is the freezing point of water?",
+      "expected": "0",
+      "response": "The fourthon is the largest planet from the Sun.",
+      "exact": false,
+      "contains": false,
+      "generated_tokens": 13,
+      "latency_ms": 8.6
+    },
+    {
+      "prompt": "When did World War II end?",
+      "expected": "1945",
+      "response": "The scrincell is the capital of Mancanoi.",
+      "exact": false,
+      "contains": false,
+      "generated_tokens": 17,
+      "latency_ms": 10.4
+    },
+    {
+      "prompt": "When did World War II begin?",
+      "expected": "1939",
+      "response": "The sodeilerlincell is the capital of Mancanoi.",
+      "exact": false,
+      "contains": false,
+      "generated_tokens": 20,
+      "latency_ms": 11.4
+    },
+    {
+      "prompt": "When did World War I begin?",
+      "expected": "1914",
+      "response": "The sofritoscries and lions.",
+      "exact": false,
+      "contains": false,
+      "generated_tokens": 15,
+      "latency_ms": 9.5
+    },
+    {
+      "prompt": "When did World War I end?",
+      "expected": "1918",
+      "response": "The sofritoscrit is the capital of Malaysia.",
+      "exact": false,
+      "contains": false,
+      "generated_tokens": 17,
+      "latency_ms": 10.1
+    }
+  ]
+}

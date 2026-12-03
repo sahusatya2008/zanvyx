@@ -1,0 +1,6737 @@
+[
+  {
+    "prompt": "What is the capital of France?",
+    "expected": "Paris",
+    "category": "countries"
+  },
+  {
+    "prompt": "What is the capital of Japan?",
+    "expected": "Tokyo",
+    "category": "countries"
+  },
+  {
+    "prompt": "What is the capital of Brazil?",
+    "expected": "Brasilia",
+    "category": "countries"
+  },
+  {
+    "prompt": "What is the capital of Canada?",
+    "expected": "Ottawa",
+    "category": "countries"
+  },
+  {
+    "prompt": "What is the capital of Kenya?",
+    "expected": "Nairobi",
+    "category": "countries"
+  },
+  {
+    "prompt": "On which continent is Brazil?",
+    "expected": "South America",
+    "category": "countries"
+  },
+  {
+    "prompt": "On which continent is Egypt?",
+    "expected": "Africa",
+    "category": "countries"
+  },
+  {
+    "prompt": "What currency is used in Japan?",
+    "expected": "yen",
+    "category": "countries"
+  },
+  {
+    "prompt": "What is the capital of Australia?",
+    "expected": "Canberra",
+    "category": "countries"
+  },
+  {
+    "prompt": "What is the capital of India?",
+    "expected": "New Delhi",
+    "category": "countries"
+  },
+  {
+    "prompt": "What is gravity?",
+    "expected": "force",
+    "category": "science"
+  },
+  {
+    "prompt": "What is photosynthesis?",
+    "expected": "plants",
+    "category": "science"
+  },
+  {
+    "prompt": "What is DNA?",
+    "expected": "genetic",
+    "category": "science"
+  },
+  {
+    "prompt": "What is an atom?",
+    "expected": "smallest unit",
+    "category": "science"
+  },
+  {
+    "prompt": "What is the speed of light?",
+    "expected": "299,792",
+    "category": "science"
+  },
+  {
+    "prompt": "What is the powerhouse of the cell?",
+    "expected": "mitochondria",
+    "category": "science"
+  },
+  {
+    "prompt": "What gas do plants absorb?",
+    "expected": "carbon dioxide",
+    "category": "science"
+  },
+  {
+    "prompt": "What gas do humans breathe in?",
+    "expected": "oxygen",
+    "category": "science"
+  },
+  {
+    "prompt": "What is H2O?",
+    "expected": "water",
+    "category": "science"
+  },
+  {
+    "prompt": "What is the boiling point of water?",
+    "expected": "100",
+    "category": "science"
+  },
+  {
+    "prompt": "What is the freezing point of water?",
+    "expected": "0",
+    "category": "science"
+  },
+  {
+    "prompt": "When did World War II end?",
+    "expected": "1945",
+    "category": "history"
+  },
+  {
+    "prompt": "When did World War II begin?",
+    "expected": "1939",
+    "category": "history"
+  },
+  {
+    "prompt": "When did World War I begin?",
+    "expected": "1914",
+    "category": "history"
+  },
+  {
+    "prompt": "When did World War I end?",
+    "expected": "1918",
+    "category": "history"
+  },
+  {
+    "prompt": "When did the American Civil War begin?",
+    "expected": "1861",
+    "category": "history"
+  },
+  {
+    "prompt": "When did the American Civil War end?",
+    "expected": "1865",
+    "category": "history"
+  },
+  {
+    "prompt": "When did the first Moon landing happen?",
+    "expected": "1969",
+    "category": "history"
+  },
+  {
+    "prompt": "When did the Berlin Wall fall?",
+    "expected": "1989",
+    "category": "history"
+  },
+  {
+    "prompt": "When did the French Revolution begin?",
+    "expected": "1789",
+    "category": "history"
+  },
+  {
+    "prompt": "When did the American Revolution begin?",
+    "expected": "1775",
+    "category": "history"
+  },
+  {
+    "prompt": "When did the United States declare independence?",
+    "expected": "1776",
+    "category": "history"
+  },
+  {
+    "prompt": "When did the Soviet Union dissolve?",
+    "expected": "1991",
+    "category": "history"
+  },
+  {
+    "prompt": "When did India become independent?",
+    "expected": "1947",
+    "category": "history"
+  },
+  {
+    "prompt": "When was the People's Republic of China founded?",
+    "expected": "1949",
+    "category": "history"
+  },
+  {
+    "prompt": "When was the first human spaceflight?",
+    "expected": "1961",
+    "category": "history"
+  },
+  {
+    "prompt": "When was the printing press invented?",
+    "expected": "1440",
+    "category": "history"
+  },
+  {
+    "prompt": "When was the Magna Carta signed?",
+    "expected": "1215",
+    "category": "history"
+  },
+  {
+    "prompt": "When did Columbus reach the Americas?",
+    "expected": "1492",
+    "category": "history"
+  },
+  {
+    "prompt": "What is the largest ocean?",
+    "expected": "Pacific",
+    "category": "geography"
+  },
+  {
+    "prompt": "What is the longest river?",
+    "expected": "Nile",
+    "category": "geography"
+  },
+  {
+    "prompt": "What is the highest mountain?",
+    "expected": "Everest",
+    "category": "geography"
+  },
+  {
+    "prompt": "What is the largest desert?",
+    "expected": "Sahara",
+    "category": "geography"
+  },
+  {
+    "prompt": "What is the deepest lake?",
+    "expected": "Baikal",
+    "category": "geography"
+  },
+  {
+    "prompt": "What is the largest country by area?",
+    "expected": "Russia",
+    "category": "geography"
+  },
+  {
+    "prompt": "What is the smallest country?",
+    "expected": "Vatican",
+    "category": "geography"
+  },
+  {
+    "prompt": "How many continents are there?",
+    "expected": "seven",
+    "category": "geography"
+  },
+  {
+    "prompt": "What is 63 + 41?",
+    "expected": "104",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 40 + 89?",
+    "expected": "129",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 25 + 90?",
+    "expected": "115",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 13 + 70?",
+    "expected": "83",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 77 + 98?",
+    "expected": "175",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 74 + 64?",
+    "expected": "138",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 24 + 57?",
+    "expected": "81",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 89 + 31?",
+    "expected": "120",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 66 + 85?",
+    "expected": "151",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 72 + 53?",
+    "expected": "125",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 17 + 45?",
+    "expected": "62",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 63 + 54?",
+    "expected": "117",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 93 + 22?",
+    "expected": "115",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 45 + 84?",
+    "expected": "129",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 34 + 47?",
+    "expected": "81",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 28 + 38?",
+    "expected": "66",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 61 + 91?",
+    "expected": "152",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 98 + 92?",
+    "expected": "190",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 54 + 95?",
+    "expected": "149",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 19 + 87?",
+    "expected": "106",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 15 + 66?",
+    "expected": "81",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 35 + 90?",
+    "expected": "125",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 88 + 41?",
+    "expected": "129",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 83 + 73?",
+    "expected": "156",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 34 + 46?",
+    "expected": "80",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 53 + 93?",
+    "expected": "146",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 21 + 32?",
+    "expected": "53",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 96 + 64?",
+    "expected": "160",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 30 + 70?",
+    "expected": "100",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 98 + 72?",
+    "expected": "170",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 78 + 69?",
+    "expected": "147",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 61 + 80?",
+    "expected": "141",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 15 + 89?",
+    "expected": "104",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 + 19?",
+    "expected": "29",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 + 85?",
+    "expected": "95",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 63 + 15?",
+    "expected": "78",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 70 + 39?",
+    "expected": "109",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 93 + 79?",
+    "expected": "172",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 51 + 84?",
+    "expected": "135",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 31 + 66?",
+    "expected": "97",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 86 + 57?",
+    "expected": "143",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 15 + 81?",
+    "expected": "96",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 43 + 23?",
+    "expected": "66",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 97 + 14?",
+    "expected": "111",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 14 + 82?",
+    "expected": "96",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 45 + 26?",
+    "expected": "71",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 67 + 64?",
+    "expected": "131",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 16 + 50?",
+    "expected": "66",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 53 + 40?",
+    "expected": "93",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 86 + 89?",
+    "expected": "175",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 45 + 82?",
+    "expected": "127",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 46 + 55?",
+    "expected": "101",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 35 + 62?",
+    "expected": "97",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 44 + 25?",
+    "expected": "69",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 45 + 84?",
+    "expected": "129",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 13 + 13?",
+    "expected": "26",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 17 + 51?",
+    "expected": "68",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 49 + 49?",
+    "expected": "98",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 78 + 64?",
+    "expected": "142",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 + 36?",
+    "expected": "46",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 93 + 81?",
+    "expected": "174",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 26 + 12?",
+    "expected": "38",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 13 + 31?",
+    "expected": "44",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 48 + 83?",
+    "expected": "131",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 71 + 21?",
+    "expected": "92",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 77 + 44?",
+    "expected": "121",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 + 94?",
+    "expected": "105",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 43 + 73?",
+    "expected": "116",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 80 + 58?",
+    "expected": "138",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 90 + 22?",
+    "expected": "112",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 87 + 81?",
+    "expected": "168",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 50 + 96?",
+    "expected": "146",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 29 + 19?",
+    "expected": "48",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 31 + 80?",
+    "expected": "111",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 41 + 40?",
+    "expected": "81",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 59 + 52?",
+    "expected": "111",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 90 + 39?",
+    "expected": "129",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 92 + 88?",
+    "expected": "180",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 75 + 48?",
+    "expected": "123",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 31 + 24?",
+    "expected": "55",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 30 + 93?",
+    "expected": "123",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 70 + 50?",
+    "expected": "120",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 73 + 97?",
+    "expected": "170",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 83 + 43?",
+    "expected": "126",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 62 + 69?",
+    "expected": "131",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 76 + 31?",
+    "expected": "107",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 75 + 26?",
+    "expected": "101",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 17 + 34?",
+    "expected": "51",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 + 74?",
+    "expected": "85",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 42 + 20?",
+    "expected": "62",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 76 + 77?",
+    "expected": "153",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 15 + 84?",
+    "expected": "99",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 91 + 41?",
+    "expected": "132",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 58 + 26?",
+    "expected": "84",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 56 + 31?",
+    "expected": "87",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 28 + 89?",
+    "expected": "117",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 81 + 49?",
+    "expected": "130",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 64 + 96?",
+    "expected": "160",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 78 + 31?",
+    "expected": "109",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 50 + 51?",
+    "expected": "101",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 81 + 47?",
+    "expected": "128",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 63 + 70?",
+    "expected": "133",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 79 + 46?",
+    "expected": "125",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 55 + 56?",
+    "expected": "111",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 46 + 63?",
+    "expected": "109",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 60 + 15?",
+    "expected": "75",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 78 + 58?",
+    "expected": "136",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 22 + 29?",
+    "expected": "51",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 18 + 81?",
+    "expected": "99",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 99 + 70?",
+    "expected": "169",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 89 + 17?",
+    "expected": "106",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 35 + 28?",
+    "expected": "63",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 61 + 39?",
+    "expected": "100",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 84 + 33?",
+    "expected": "117",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 96 + 67?",
+    "expected": "163",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 30 + 59?",
+    "expected": "89",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 56 + 15?",
+    "expected": "71",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 37 + 85?",
+    "expected": "122",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 51 + 83?",
+    "expected": "134",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 89 + 72?",
+    "expected": "161",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 29 + 76?",
+    "expected": "105",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 94 + 58?",
+    "expected": "152",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 45 + 80?",
+    "expected": "125",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 31 + 94?",
+    "expected": "125",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 21 + 98?",
+    "expected": "119",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 93 + 47?",
+    "expected": "140",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 53 + 32?",
+    "expected": "85",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 34 + 52?",
+    "expected": "86",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 99 + 69?",
+    "expected": "168",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 53 + 56?",
+    "expected": "109",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 31 + 48?",
+    "expected": "79",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 71 + 68?",
+    "expected": "139",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 17 + 93?",
+    "expected": "110",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 18 + 19?",
+    "expected": "37",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 97 + 71?",
+    "expected": "168",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 76 + 51?",
+    "expected": "127",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 26 + 71?",
+    "expected": "97",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 80 + 73?",
+    "expected": "153",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 88 + 48?",
+    "expected": "136",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 20 + 70?",
+    "expected": "90",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 45 + 98?",
+    "expected": "143",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 88 + 56?",
+    "expected": "144",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 91 + 58?",
+    "expected": "149",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 87 + 61?",
+    "expected": "148",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 53 + 13?",
+    "expected": "66",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 72 + 47?",
+    "expected": "119",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 79 + 38?",
+    "expected": "117",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 35 + 54?",
+    "expected": "89",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 69 + 32?",
+    "expected": "101",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 84 + 74?",
+    "expected": "158",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 43 + 25?",
+    "expected": "68",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 89 + 77?",
+    "expected": "166",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 18 + 37?",
+    "expected": "55",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 58 + 51?",
+    "expected": "109",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 88 + 96?",
+    "expected": "184",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 66 + 55?",
+    "expected": "121",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 32 + 36?",
+    "expected": "68",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 73 + 39?",
+    "expected": "112",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 + 87?",
+    "expected": "97",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 66 + 62?",
+    "expected": "128",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 37 + 43?",
+    "expected": "80",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 52 + 82?",
+    "expected": "134",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 39 + 92?",
+    "expected": "131",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 13 + 78?",
+    "expected": "91",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 91 + 28?",
+    "expected": "119",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 63 + 71?",
+    "expected": "134",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 20 + 16?",
+    "expected": "36",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 42 + 43?",
+    "expected": "85",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 29 + 80?",
+    "expected": "109",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 18 + 42?",
+    "expected": "60",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 76 + 42?",
+    "expected": "118",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 55 + 32?",
+    "expected": "87",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 68 + 15?",
+    "expected": "83",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 53 + 45?",
+    "expected": "98",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 71 + 48?",
+    "expected": "119",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 89 + 51?",
+    "expected": "140",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 40 + 29?",
+    "expected": "69",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 29 + 54?",
+    "expected": "83",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 81 + 22?",
+    "expected": "103",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 81 + 79?",
+    "expected": "160",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 45 + 82?",
+    "expected": "127",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 66 + 58?",
+    "expected": "124",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 49 + 74?",
+    "expected": "123",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 33 + 84?",
+    "expected": "117",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 96 + 21?",
+    "expected": "117",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 30 + 48?",
+    "expected": "78",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 86 + 21?",
+    "expected": "107",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 + 60?",
+    "expected": "71",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 37 + 56?",
+    "expected": "93",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 81 + 22?",
+    "expected": "103",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 47 + 67?",
+    "expected": "114",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 70 + 43?",
+    "expected": "113",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 72 + 99?",
+    "expected": "171",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 85 + 38?",
+    "expected": "123",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 51 + 69?",
+    "expected": "120",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 24 + 96?",
+    "expected": "120",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 91 + 40?",
+    "expected": "131",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 35 + 44?",
+    "expected": "79",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 32 + 91?",
+    "expected": "123",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 51 + 67?",
+    "expected": "118",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 93 + 59?",
+    "expected": "152",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 30 + 85?",
+    "expected": "115",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 91 + 52?",
+    "expected": "143",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 28 + 59?",
+    "expected": "87",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 45 + 33?",
+    "expected": "78",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 58 + 97?",
+    "expected": "155",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 42 + 87?",
+    "expected": "129",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 14 + 70?",
+    "expected": "84",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 50 + 88?",
+    "expected": "138",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 99 + 63?",
+    "expected": "162",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 75 + 21?",
+    "expected": "96",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 92 + 94?",
+    "expected": "186",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 33 + 21?",
+    "expected": "54",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 89 + 92?",
+    "expected": "181",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 68 + 49?",
+    "expected": "117",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 40 + 29?",
+    "expected": "69",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 84 + 49?",
+    "expected": "133",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 19 + 89?",
+    "expected": "108",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 83 + 49?",
+    "expected": "132",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 43 + 37?",
+    "expected": "80",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 43 + 77?",
+    "expected": "120",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 54 + 22?",
+    "expected": "76",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 16 + 63?",
+    "expected": "79",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 36 + 10?",
+    "expected": "46",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 73 + 52?",
+    "expected": "125",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 55 + 59?",
+    "expected": "114",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 61 + 73?",
+    "expected": "134",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 42 + 67?",
+    "expected": "109",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 39 + 99?",
+    "expected": "138",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 36 + 70?",
+    "expected": "106",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 33 + 15?",
+    "expected": "48",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 97 + 23?",
+    "expected": "120",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 72 + 57?",
+    "expected": "129",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 42 + 84?",
+    "expected": "126",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 36 + 37?",
+    "expected": "73",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 38 + 87?",
+    "expected": "125",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 + 25?",
+    "expected": "36",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 45 + 37?",
+    "expected": "82",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 70 + 50?",
+    "expected": "120",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 82 + 40?",
+    "expected": "122",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 71 + 14?",
+    "expected": "85",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 43 + 96?",
+    "expected": "139",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 77 + 10?",
+    "expected": "87",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 82 + 71?",
+    "expected": "153",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 88 + 44?",
+    "expected": "132",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 61 + 94?",
+    "expected": "155",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 55 + 58?",
+    "expected": "113",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 + 86?",
+    "expected": "98",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 17 + 89?",
+    "expected": "106",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 86 + 82?",
+    "expected": "168",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 22 + 50?",
+    "expected": "72",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 35 + 18?",
+    "expected": "53",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 61 + 71?",
+    "expected": "132",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 91 + 32?",
+    "expected": "123",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 58 + 57?",
+    "expected": "115",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 17 + 89?",
+    "expected": "106",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 58 + 86?",
+    "expected": "144",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 39 + 61?",
+    "expected": "100",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 30 + 72?",
+    "expected": "102",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 73 + 36?",
+    "expected": "109",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 31 + 14?",
+    "expected": "45",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 84 + 64?",
+    "expected": "148",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 93 + 25?",
+    "expected": "118",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 56 + 78?",
+    "expected": "134",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 89 + 47?",
+    "expected": "136",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 81 + 55?",
+    "expected": "136",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 21 + 15?",
+    "expected": "36",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 42 + 68?",
+    "expected": "110",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 31 + 43?",
+    "expected": "74",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 69 + 47?",
+    "expected": "116",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 38 + 74?",
+    "expected": "112",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 13 + 81?",
+    "expected": "94",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 56 + 28?",
+    "expected": "84",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 97 + 34?",
+    "expected": "131",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 73 + 19?",
+    "expected": "92",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 88 + 29?",
+    "expected": "117",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 42 + 69?",
+    "expected": "111",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 70 + 26?",
+    "expected": "96",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 48 + 37?",
+    "expected": "85",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 86 + 56?",
+    "expected": "142",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 98 + 26?",
+    "expected": "124",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 65 + 19?",
+    "expected": "84",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 85 + 52?",
+    "expected": "137",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 25 + 18?",
+    "expected": "43",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 98 + 15?",
+    "expected": "113",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 17 + 19?",
+    "expected": "36",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 56 + 92?",
+    "expected": "148",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 25 + 86?",
+    "expected": "111",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 47 + 89?",
+    "expected": "136",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 55 + 34?",
+    "expected": "89",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 + 71?",
+    "expected": "82",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 46 + 27?",
+    "expected": "73",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 47 + 83?",
+    "expected": "130",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 73 + 67?",
+    "expected": "140",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 45 + 53?",
+    "expected": "98",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 83 + 72?",
+    "expected": "155",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 77 + 84?",
+    "expected": "161",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 65 + 25?",
+    "expected": "90",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 17 + 83?",
+    "expected": "100",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 78 + 25?",
+    "expected": "103",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 21 + 97?",
+    "expected": "118",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 60 + 10?",
+    "expected": "70",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 95 + 69?",
+    "expected": "164",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 29 + 73?",
+    "expected": "102",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 67 + 86?",
+    "expected": "153",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 46 + 98?",
+    "expected": "144",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 51 + 82?",
+    "expected": "133",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 33 + 72?",
+    "expected": "105",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 14 + 92?",
+    "expected": "106",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 99 + 43?",
+    "expected": "142",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 28 + 67?",
+    "expected": "95",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 80 + 50?",
+    "expected": "130",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 99 + 98?",
+    "expected": "197",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 68 + 65?",
+    "expected": "133",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 33 + 65?",
+    "expected": "98",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 18 + 46?",
+    "expected": "64",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 33 + 51?",
+    "expected": "84",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 45 + 62?",
+    "expected": "107",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 98 + 25?",
+    "expected": "123",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 79 + 43?",
+    "expected": "122",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 88 + 47?",
+    "expected": "135",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 43 + 28?",
+    "expected": "71",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 99 + 61?",
+    "expected": "160",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 95 + 61?",
+    "expected": "156",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 20 + 44?",
+    "expected": "64",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 86 + 58?",
+    "expected": "144",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 56 + 30?",
+    "expected": "86",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 72 + 73?",
+    "expected": "145",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 13 + 15?",
+    "expected": "28",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 85 + 49?",
+    "expected": "134",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 67 + 85?",
+    "expected": "152",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 34 + 60?",
+    "expected": "94",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 25 + 24?",
+    "expected": "49",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 24 + 64?",
+    "expected": "88",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 33 + 38?",
+    "expected": "71",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 60 + 88?",
+    "expected": "148",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 95 + 14?",
+    "expected": "109",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 92 + 68?",
+    "expected": "160",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 59 + 46?",
+    "expected": "105",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 82 + 56?",
+    "expected": "138",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 85 + 25?",
+    "expected": "110",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 68 + 81?",
+    "expected": "149",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 61 + 18?",
+    "expected": "79",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 + 25?",
+    "expected": "35",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 33 + 58?",
+    "expected": "91",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 62 + 34?",
+    "expected": "96",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 38 + 55?",
+    "expected": "93",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 47 + 43?",
+    "expected": "90",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 54 + 91?",
+    "expected": "145",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 53 + 61?",
+    "expected": "114",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 78 + 73?",
+    "expected": "151",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 16 + 76?",
+    "expected": "92",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 31 + 78?",
+    "expected": "109",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 84 + 89?",
+    "expected": "173",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 83 + 65?",
+    "expected": "148",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 30 + 74?",
+    "expected": "104",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 37 + 46?",
+    "expected": "83",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 14 + 90?",
+    "expected": "104",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 49 + 85?",
+    "expected": "134",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 78 + 77?",
+    "expected": "155",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 92 + 87?",
+    "expected": "179",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 90 + 78?",
+    "expected": "168",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 52 + 32?",
+    "expected": "84",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 78 + 52?",
+    "expected": "130",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 42 + 16?",
+    "expected": "58",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 53 + 25?",
+    "expected": "78",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 72 + 69?",
+    "expected": "141",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 86 + 85?",
+    "expected": "171",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 35 + 57?",
+    "expected": "92",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 37 + 32?",
+    "expected": "69",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 28 + 98?",
+    "expected": "126",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 68 + 71?",
+    "expected": "139",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 66 + 47?",
+    "expected": "113",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 76 + 54?",
+    "expected": "130",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 81 + 49?",
+    "expected": "130",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 94 + 88?",
+    "expected": "182",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 23 + 43?",
+    "expected": "66",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 74 + 20?",
+    "expected": "94",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 82 + 59?",
+    "expected": "141",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 71 + 25?",
+    "expected": "96",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 98 + 82?",
+    "expected": "180",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 69 + 35?",
+    "expected": "104",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 49 + 43?",
+    "expected": "92",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 41 + 88?",
+    "expected": "129",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 60 + 83?",
+    "expected": "143",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 21 + 92?",
+    "expected": "113",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 51 + 39?",
+    "expected": "90",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 34 + 44?",
+    "expected": "78",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 22 + 61?",
+    "expected": "83",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 38 + 92?",
+    "expected": "130",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 15 + 52?",
+    "expected": "67",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 57 + 13?",
+    "expected": "70",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 99 + 76?",
+    "expected": "175",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 + 61?",
+    "expected": "73",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 28 + 72?",
+    "expected": "100",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 48 + 23?",
+    "expected": "71",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 50 + 76?",
+    "expected": "126",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 + 63?",
+    "expected": "74",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 65 + 39?",
+    "expected": "104",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 65 + 94?",
+    "expected": "159",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 65 + 48?",
+    "expected": "113",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 82 + 82?",
+    "expected": "164",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 81 + 10?",
+    "expected": "91",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 83 + 65?",
+    "expected": "148",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 39 + 45?",
+    "expected": "84",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 99 + 45?",
+    "expected": "144",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 + 75?",
+    "expected": "85",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 51 + 61?",
+    "expected": "112",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 63 + 23?",
+    "expected": "86",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 24 + 72?",
+    "expected": "96",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 35 + 43?",
+    "expected": "78",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 32 + 68?",
+    "expected": "100",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 74 + 25?",
+    "expected": "99",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 29 + 24?",
+    "expected": "53",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 43 + 90?",
+    "expected": "133",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 85 + 39?",
+    "expected": "124",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 41 + 23?",
+    "expected": "64",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 81 + 29?",
+    "expected": "110",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 21 + 84?",
+    "expected": "105",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 19 + 14?",
+    "expected": "33",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 34 + 56?",
+    "expected": "90",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 53 + 29?",
+    "expected": "82",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 15 + 41?",
+    "expected": "56",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 46 + 14?",
+    "expected": "60",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 43 + 34?",
+    "expected": "77",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 41 + 72?",
+    "expected": "113",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 90 + 25?",
+    "expected": "115",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 48 + 62?",
+    "expected": "110",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 16 + 87?",
+    "expected": "103",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 17 + 82?",
+    "expected": "99",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 68 + 11?",
+    "expected": "79",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 22 + 18?",
+    "expected": "40",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 40 + 65?",
+    "expected": "105",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 41 + 44?",
+    "expected": "85",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 13 + 16?",
+    "expected": "29",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 92 + 45?",
+    "expected": "137",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 55 + 21?",
+    "expected": "76",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 28 + 74?",
+    "expected": "102",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 69 + 11?",
+    "expected": "80",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 47 + 36?",
+    "expected": "83",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 24 + 65?",
+    "expected": "89",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 18 + 44?",
+    "expected": "62",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 72 + 83?",
+    "expected": "155",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 62 + 45?",
+    "expected": "107",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 94 + 25?",
+    "expected": "119",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 23 + 64?",
+    "expected": "87",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 99 + 79?",
+    "expected": "178",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 48 + 83?",
+    "expected": "131",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 80 + 74?",
+    "expected": "154",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 93 + 41?",
+    "expected": "134",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 97 + 81?",
+    "expected": "178",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 29 + 65?",
+    "expected": "94",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 + 96?",
+    "expected": "107",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 23 + 24?",
+    "expected": "47",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 72 + 43?",
+    "expected": "115",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 20 + 62?",
+    "expected": "82",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 49 + 44?",
+    "expected": "93",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 28 + 99?",
+    "expected": "127",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 + 98?",
+    "expected": "108",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 55 + 19?",
+    "expected": "74",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 86 + 28?",
+    "expected": "114",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 47 + 33?",
+    "expected": "80",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 50 + 30?",
+    "expected": "80",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 23 + 15?",
+    "expected": "38",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 35 + 47?",
+    "expected": "82",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 74 + 92?",
+    "expected": "166",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 59 + 85?",
+    "expected": "144",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 20 + 27?",
+    "expected": "47",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 30 + 55?",
+    "expected": "85",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 49 + 55?",
+    "expected": "104",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 44 + 86?",
+    "expected": "130",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 65 + 94?",
+    "expected": "159",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 22 + 81?",
+    "expected": "103",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 51 + 22?",
+    "expected": "73",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 31 + 23?",
+    "expected": "54",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 24 + 86?",
+    "expected": "110",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 35 + 83?",
+    "expected": "118",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 + 59?",
+    "expected": "70",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 63 + 60?",
+    "expected": "123",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 40 + 81?",
+    "expected": "121",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 98 + 89?",
+    "expected": "187",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 + 52?",
+    "expected": "64",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 39 + 74?",
+    "expected": "113",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 53 + 68?",
+    "expected": "121",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 38 + 72?",
+    "expected": "110",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 28 + 10?",
+    "expected": "38",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 86 + 28?",
+    "expected": "114",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 84 + 78?",
+    "expected": "162",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 42 + 73?",
+    "expected": "115",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 69 + 58?",
+    "expected": "127",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 83 + 46?",
+    "expected": "129",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 97 + 89?",
+    "expected": "186",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 18 + 10?",
+    "expected": "28",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 90 + 78?",
+    "expected": "168",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 87 + 38?",
+    "expected": "125",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 96 + 38?",
+    "expected": "134",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 68 + 66?",
+    "expected": "134",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 51 + 89?",
+    "expected": "140",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 60 + 35?",
+    "expected": "95",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 34 + 75?",
+    "expected": "109",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 49 + 31?",
+    "expected": "80",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 53 + 98?",
+    "expected": "151",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 69 + 68?",
+    "expected": "137",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 49 + 69?",
+    "expected": "118",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 41 + 17?",
+    "expected": "58",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 98 + 95?",
+    "expected": "193",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 45 + 37?",
+    "expected": "82",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 35 + 84?",
+    "expected": "119",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 93 + 73?",
+    "expected": "166",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 74 + 11?",
+    "expected": "85",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 81 + 97?",
+    "expected": "178",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 76 + 29?",
+    "expected": "105",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 86 + 71?",
+    "expected": "157",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 88 + 86?",
+    "expected": "174",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 41 + 28?",
+    "expected": "69",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 99 + 52?",
+    "expected": "151",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 54 + 70?",
+    "expected": "124",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 72 + 44?",
+    "expected": "116",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 41 + 66?",
+    "expected": "107",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 29 + 10?",
+    "expected": "39",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 49 + 61?",
+    "expected": "110",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 67 + 96?",
+    "expected": "163",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 71 + 87?",
+    "expected": "158",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 97 + 85?",
+    "expected": "182",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 96 + 92?",
+    "expected": "188",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 51 + 54?",
+    "expected": "105",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 61 + 20?",
+    "expected": "81",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 46 + 79?",
+    "expected": "125",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 51 + 46?",
+    "expected": "97",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 77 + 49?",
+    "expected": "126",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 25 + 81?",
+    "expected": "106",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 56 + 91?",
+    "expected": "147",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 96 + 39?",
+    "expected": "135",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 83 + 76?",
+    "expected": "159",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 18 + 27?",
+    "expected": "45",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 57 + 16?",
+    "expected": "73",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 86 + 64?",
+    "expected": "150",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 79 + 30?",
+    "expected": "109",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 24 + 79?",
+    "expected": "103",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 40 + 40?",
+    "expected": "80",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 94 + 15?",
+    "expected": "109",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 78 + 59?",
+    "expected": "137",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 89 + 66?",
+    "expected": "155",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 32 + 35?",
+    "expected": "67",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 75 + 33?",
+    "expected": "108",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 90 + 36?",
+    "expected": "126",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 57 + 44?",
+    "expected": "101",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 66 + 87?",
+    "expected": "153",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 14 + 89?",
+    "expected": "103",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 33 + 68?",
+    "expected": "101",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 71 + 22?",
+    "expected": "93",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 70 + 13?",
+    "expected": "83",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 18 + 55?",
+    "expected": "73",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 22 + 61?",
+    "expected": "83",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 20 + 40?",
+    "expected": "60",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 39 + 95?",
+    "expected": "134",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 23 + 86?",
+    "expected": "109",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 34 + 67?",
+    "expected": "101",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 40 + 75?",
+    "expected": "115",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 19 + 80?",
+    "expected": "99",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 64 + 18?",
+    "expected": "82",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 29 + 20?",
+    "expected": "49",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 74 + 29?",
+    "expected": "103",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 94 + 45?",
+    "expected": "139",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 64 + 26?",
+    "expected": "90",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 50 + 26?",
+    "expected": "76",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 97 + 45?",
+    "expected": "142",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 63 + 11?",
+    "expected": "74",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 96 + 74?",
+    "expected": "170",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 62 + 79?",
+    "expected": "141",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 44 + 74?",
+    "expected": "118",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 54 + 87?",
+    "expected": "141",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 73 + 13?",
+    "expected": "86",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 17 + 88?",
+    "expected": "105",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 75 + 66?",
+    "expected": "141",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 76 + 68?",
+    "expected": "144",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 56 + 39?",
+    "expected": "95",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 41 + 26?",
+    "expected": "67",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 70 + 32?",
+    "expected": "102",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 88 + 53?",
+    "expected": "141",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 38 + 67?",
+    "expected": "105",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 23 + 67?",
+    "expected": "90",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 18 + 87?",
+    "expected": "105",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 48 + 38?",
+    "expected": "86",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 23 + 21?",
+    "expected": "44",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 26 + 62?",
+    "expected": "88",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 53 + 71?",
+    "expected": "124",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 54 + 13?",
+    "expected": "67",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 80 + 46?",
+    "expected": "126",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 33 + 87?",
+    "expected": "120",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 74 + 95?",
+    "expected": "169",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 28 + 27?",
+    "expected": "55",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 78 + 63?",
+    "expected": "141",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 88 + 14?",
+    "expected": "102",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 94 + 73?",
+    "expected": "167",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 74 + 71?",
+    "expected": "145",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 78 + 12?",
+    "expected": "90",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 13 + 61?",
+    "expected": "74",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 35 + 30?",
+    "expected": "65",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 47 + 92?",
+    "expected": "139",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 49 - 29?",
+    "expected": "20",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 94 - 10?",
+    "expected": "84",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 61 - 58?",
+    "expected": "3",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 28 - 5?",
+    "expected": "23",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 93 - 46?",
+    "expected": "47",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 59 - 18?",
+    "expected": "41",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 70 - 51?",
+    "expected": "19",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 46 - 27?",
+    "expected": "19",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 65 - 38?",
+    "expected": "27",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 72 - 1?",
+    "expected": "71",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 66 - 11?",
+    "expected": "55",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 22 - 13?",
+    "expected": "9",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 89 - 38?",
+    "expected": "51",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 93 - 10?",
+    "expected": "83",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 67 - 13?",
+    "expected": "54",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 42 - 39?",
+    "expected": "3",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 92 - 20?",
+    "expected": "72",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 96 - 66?",
+    "expected": "30",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 80 - 44?",
+    "expected": "36",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 84 - 70?",
+    "expected": "14",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 91 - 13?",
+    "expected": "78",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 80 - 7?",
+    "expected": "73",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 37 - 27?",
+    "expected": "10",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 22 - 9?",
+    "expected": "13",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 43 - 28?",
+    "expected": "15",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 70 - 69?",
+    "expected": "1",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 41 - 26?",
+    "expected": "15",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 20 - 8?",
+    "expected": "12",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 62 - 8?",
+    "expected": "54",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 74 - 37?",
+    "expected": "37",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 84 - 64?",
+    "expected": "20",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 87 - 27?",
+    "expected": "60",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 49 - 12?",
+    "expected": "37",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 73 - 45?",
+    "expected": "28",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 41 - 35?",
+    "expected": "6",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 72 - 25?",
+    "expected": "47",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 38 - 32?",
+    "expected": "6",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 22 - 3?",
+    "expected": "19",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 38 - 10?",
+    "expected": "28",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 64 - 64?",
+    "expected": "0",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 49 - 34?",
+    "expected": "15",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 64 - 42?",
+    "expected": "22",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 33 - 1?",
+    "expected": "32",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 89 - 52?",
+    "expected": "37",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 93 - 47?",
+    "expected": "46",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 66 - 56?",
+    "expected": "10",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 23 - 21?",
+    "expected": "2",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 98 - 1?",
+    "expected": "97",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 89 - 61?",
+    "expected": "28",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 81 - 12?",
+    "expected": "69",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 89 - 13?",
+    "expected": "76",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 89 - 60?",
+    "expected": "29",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 24 - 17?",
+    "expected": "7",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 75 - 25?",
+    "expected": "50",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 48 - 22?",
+    "expected": "26",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 34 - 32?",
+    "expected": "2",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 95 - 74?",
+    "expected": "21",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 57 - 47?",
+    "expected": "10",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 49 - 9?",
+    "expected": "40",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 29 - 24?",
+    "expected": "5",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 69 - 16?",
+    "expected": "53",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 80 - 27?",
+    "expected": "53",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 23 - 20?",
+    "expected": "3",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 58 - 28?",
+    "expected": "30",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 79 - 63?",
+    "expected": "16",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 66 - 0?",
+    "expected": "66",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 85 - 48?",
+    "expected": "37",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 93 - 73?",
+    "expected": "20",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 87 - 83?",
+    "expected": "4",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 76 - 21?",
+    "expected": "55",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 32 - 9?",
+    "expected": "23",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 98 - 93?",
+    "expected": "5",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 50 - 40?",
+    "expected": "10",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 82 - 72?",
+    "expected": "10",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 98 - 9?",
+    "expected": "89",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 20 - 0?",
+    "expected": "20",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 90 - 41?",
+    "expected": "49",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 42 - 6?",
+    "expected": "36",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 61 - 23?",
+    "expected": "38",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 24 - 17?",
+    "expected": "7",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 44 - 23?",
+    "expected": "21",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 87 - 82?",
+    "expected": "5",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 80 - 59?",
+    "expected": "21",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 96 - 17?",
+    "expected": "79",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 35 - 0?",
+    "expected": "35",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 29 - 10?",
+    "expected": "19",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 47 - 25?",
+    "expected": "22",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 87 - 68?",
+    "expected": "19",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 58 - 57?",
+    "expected": "1",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 99 - 4?",
+    "expected": "95",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 95 - 25?",
+    "expected": "70",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 26 - 20?",
+    "expected": "6",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 21 - 18?",
+    "expected": "3",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 54 - 30?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 94 - 74?",
+    "expected": "20",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 99 - 32?",
+    "expected": "67",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 89 - 74?",
+    "expected": "15",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 60 - 54?",
+    "expected": "6",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 20 - 10?",
+    "expected": "10",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 84 - 8?",
+    "expected": "76",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 63 - 11?",
+    "expected": "52",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 55 - 3?",
+    "expected": "52",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 83 - 45?",
+    "expected": "38",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 43 - 5?",
+    "expected": "38",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 79 - 52?",
+    "expected": "27",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 22 - 13?",
+    "expected": "9",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 62 - 36?",
+    "expected": "26",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 97 - 33?",
+    "expected": "64",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 59 - 57?",
+    "expected": "2",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 89 - 72?",
+    "expected": "17",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 81 - 54?",
+    "expected": "27",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 68 - 62?",
+    "expected": "6",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 59 - 31?",
+    "expected": "28",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 32 - 6?",
+    "expected": "26",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 93 - 63?",
+    "expected": "30",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 52 - 10?",
+    "expected": "42",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 38 - 21?",
+    "expected": "17",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 20 - 14?",
+    "expected": "6",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 58 - 36?",
+    "expected": "22",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 53 - 3?",
+    "expected": "50",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 31 - 16?",
+    "expected": "15",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 25 - 6?",
+    "expected": "19",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 40 - 1?",
+    "expected": "39",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 50 - 21?",
+    "expected": "29",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 29 - 21?",
+    "expected": "8",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 95 - 95?",
+    "expected": "0",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 49 - 24?",
+    "expected": "25",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 28 - 5?",
+    "expected": "23",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 21 - 7?",
+    "expected": "14",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 33 - 3?",
+    "expected": "30",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 58 - 35?",
+    "expected": "23",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 26 - 10?",
+    "expected": "16",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 32 - 24?",
+    "expected": "8",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 56 - 16?",
+    "expected": "40",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 93 - 45?",
+    "expected": "48",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 65 - 65?",
+    "expected": "0",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 66 - 41?",
+    "expected": "25",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 48 - 11?",
+    "expected": "37",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 75 - 28?",
+    "expected": "47",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 32 - 8?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 42 - 29?",
+    "expected": "13",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 95 - 50?",
+    "expected": "45",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 50 - 20?",
+    "expected": "30",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 41 - 14?",
+    "expected": "27",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 55 - 52?",
+    "expected": "3",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 48 - 4?",
+    "expected": "44",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 78 - 58?",
+    "expected": "20",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 64 - 28?",
+    "expected": "36",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 23 - 2?",
+    "expected": "21",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 93 - 70?",
+    "expected": "23",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 81 - 55?",
+    "expected": "26",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 38 - 28?",
+    "expected": "10",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 52 - 32?",
+    "expected": "20",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 94 - 81?",
+    "expected": "13",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 23 - 20?",
+    "expected": "3",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 20 - 5?",
+    "expected": "15",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 85 - 82?",
+    "expected": "3",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 20 - 18?",
+    "expected": "2",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 24 - 16?",
+    "expected": "8",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 41 - 21?",
+    "expected": "20",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 86 - 76?",
+    "expected": "10",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 33 - 20?",
+    "expected": "13",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 87 - 33?",
+    "expected": "54",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 36 - 21?",
+    "expected": "15",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 46 - 3?",
+    "expected": "43",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 20 - 1?",
+    "expected": "19",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 63 - 23?",
+    "expected": "40",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 78 - 60?",
+    "expected": "18",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 69 - 18?",
+    "expected": "51",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 22 - 1?",
+    "expected": "21",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 28 - 14?",
+    "expected": "14",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 58 - 0?",
+    "expected": "58",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 73 - 52?",
+    "expected": "21",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 95 - 37?",
+    "expected": "58",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 45 - 21?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 83 - 63?",
+    "expected": "20",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 61 - 35?",
+    "expected": "26",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 65 - 61?",
+    "expected": "4",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 87 - 66?",
+    "expected": "21",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 31 - 27?",
+    "expected": "4",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 59 - 44?",
+    "expected": "15",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 55 - 10?",
+    "expected": "45",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 51 - 32?",
+    "expected": "19",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 92 - 63?",
+    "expected": "29",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 48 - 35?",
+    "expected": "13",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 40 - 10?",
+    "expected": "30",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 23 - 21?",
+    "expected": "2",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 44 - 41?",
+    "expected": "3",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 86 - 80?",
+    "expected": "6",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 57 - 41?",
+    "expected": "16",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 89 - 32?",
+    "expected": "57",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 24 - 20?",
+    "expected": "4",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 77 - 30?",
+    "expected": "47",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 98 - 60?",
+    "expected": "38",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 89 - 17?",
+    "expected": "72",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 25 - 6?",
+    "expected": "19",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 33 - 1?",
+    "expected": "32",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 77 - 32?",
+    "expected": "45",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 95 - 84?",
+    "expected": "11",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 81 - 23?",
+    "expected": "58",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 39 - 11?",
+    "expected": "28",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 20 - 19?",
+    "expected": "1",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 30 - 17?",
+    "expected": "13",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 39 - 10?",
+    "expected": "29",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 86 - 54?",
+    "expected": "32",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 82 - 71?",
+    "expected": "11",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 79 - 77?",
+    "expected": "2",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 44 - 19?",
+    "expected": "25",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 32 - 13?",
+    "expected": "19",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 26 - 10?",
+    "expected": "16",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 65 - 20?",
+    "expected": "45",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 28 - 17?",
+    "expected": "11",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 77 - 62?",
+    "expected": "15",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 39 - 5?",
+    "expected": "34",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 77 - 55?",
+    "expected": "22",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 77 - 16?",
+    "expected": "61",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 81 - 44?",
+    "expected": "37",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 34 - 3?",
+    "expected": "31",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 99 - 22?",
+    "expected": "77",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 45 - 36?",
+    "expected": "9",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 25 - 1?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 41 - 28?",
+    "expected": "13",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 99 - 52?",
+    "expected": "47",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 21 - 9?",
+    "expected": "12",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 82 - 6?",
+    "expected": "76",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 75 - 47?",
+    "expected": "28",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 43 - 36?",
+    "expected": "7",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 33 - 31?",
+    "expected": "2",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 70 - 24?",
+    "expected": "46",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 66 - 64?",
+    "expected": "2",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 68 - 37?",
+    "expected": "31",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 24 - 0?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 36 - 8?",
+    "expected": "28",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 24 - 17?",
+    "expected": "7",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 87 - 75?",
+    "expected": "12",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 79 - 49?",
+    "expected": "30",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 87 - 56?",
+    "expected": "31",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 79 - 64?",
+    "expected": "15",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 71 - 62?",
+    "expected": "9",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 45 - 13?",
+    "expected": "32",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 81 - 31?",
+    "expected": "50",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 81 - 23?",
+    "expected": "58",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 98 - 56?",
+    "expected": "42",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 64 - 57?",
+    "expected": "7",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 85 - 57?",
+    "expected": "28",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 47 - 9?",
+    "expected": "38",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 86 - 50?",
+    "expected": "36",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 23 - 0?",
+    "expected": "23",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 63 - 62?",
+    "expected": "1",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 98 - 75?",
+    "expected": "23",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 56 - 38?",
+    "expected": "18",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 76 - 41?",
+    "expected": "35",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 28 - 13?",
+    "expected": "15",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 96 - 34?",
+    "expected": "62",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 86 - 3?",
+    "expected": "83",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 36 - 26?",
+    "expected": "10",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 40 - 32?",
+    "expected": "8",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 88 - 59?",
+    "expected": "29",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 99 - 45?",
+    "expected": "54",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 77 - 45?",
+    "expected": "32",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 29 - 8?",
+    "expected": "21",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 43 - 35?",
+    "expected": "8",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 54 - 19?",
+    "expected": "35",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 25 - 15?",
+    "expected": "10",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 88 - 49?",
+    "expected": "39",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 26 - 17?",
+    "expected": "9",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 42 - 5?",
+    "expected": "37",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 39 - 15?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 62 - 13?",
+    "expected": "49",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 36 - 22?",
+    "expected": "14",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 86 - 39?",
+    "expected": "47",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 49 - 11?",
+    "expected": "38",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 75 - 38?",
+    "expected": "37",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 54 - 41?",
+    "expected": "13",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 66 - 20?",
+    "expected": "46",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 63 - 14?",
+    "expected": "49",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 51 - 21?",
+    "expected": "30",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 71 - 23?",
+    "expected": "48",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 70 - 22?",
+    "expected": "48",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 81 - 65?",
+    "expected": "16",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 38 - 31?",
+    "expected": "7",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 73 - 62?",
+    "expected": "11",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 81 - 1?",
+    "expected": "80",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 89 - 0?",
+    "expected": "89",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 20 - 20?",
+    "expected": "0",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 47 - 27?",
+    "expected": "20",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 47 - 16?",
+    "expected": "31",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 51 - 45?",
+    "expected": "6",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 64 - 45?",
+    "expected": "19",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 95 - 48?",
+    "expected": "47",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 73 - 14?",
+    "expected": "59",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 59 - 18?",
+    "expected": "41",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 83 - 74?",
+    "expected": "9",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 31 - 16?",
+    "expected": "15",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 30 - 11?",
+    "expected": "19",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 84 - 67?",
+    "expected": "17",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 79 - 35?",
+    "expected": "44",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 46 - 1?",
+    "expected": "45",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 66 - 31?",
+    "expected": "35",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 23 - 0?",
+    "expected": "23",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 61 - 49?",
+    "expected": "12",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 53 - 44?",
+    "expected": "9",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 20 - 14?",
+    "expected": "6",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 79 - 15?",
+    "expected": "64",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 96 - 75?",
+    "expected": "21",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 61 - 4?",
+    "expected": "57",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 37 - 0?",
+    "expected": "37",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 81 - 65?",
+    "expected": "16",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 71 - 47?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 89 - 18?",
+    "expected": "71",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 38 - 21?",
+    "expected": "17",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 42 - 34?",
+    "expected": "8",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 93 - 36?",
+    "expected": "57",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 65 - 48?",
+    "expected": "17",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 22 - 9?",
+    "expected": "13",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 94 - 10?",
+    "expected": "84",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 95 - 59?",
+    "expected": "36",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 95 - 67?",
+    "expected": "28",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 32 - 5?",
+    "expected": "27",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 47 - 36?",
+    "expected": "11",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 84 - 60?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 43 - 18?",
+    "expected": "25",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 96 - 52?",
+    "expected": "44",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 68 - 46?",
+    "expected": "22",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 31 - 6?",
+    "expected": "25",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 94 - 81?",
+    "expected": "13",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 73 - 46?",
+    "expected": "27",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 20 - 14?",
+    "expected": "6",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 67 - 56?",
+    "expected": "11",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 97 - 90?",
+    "expected": "7",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 52 - 42?",
+    "expected": "10",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 79 - 2?",
+    "expected": "77",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 52 - 29?",
+    "expected": "23",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 34 - 29?",
+    "expected": "5",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 78 - 8?",
+    "expected": "70",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 72 - 12?",
+    "expected": "60",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 24 - 3?",
+    "expected": "21",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 93 - 26?",
+    "expected": "67",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 40 - 29?",
+    "expected": "11",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 83 - 41?",
+    "expected": "42",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 68 - 6?",
+    "expected": "62",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 90 - 77?",
+    "expected": "13",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 34 - 14?",
+    "expected": "20",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 75 - 47?",
+    "expected": "28",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 63 - 6?",
+    "expected": "57",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 56 - 56?",
+    "expected": "0",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 40 - 31?",
+    "expected": "9",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 94 - 90?",
+    "expected": "4",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 35 - 8?",
+    "expected": "27",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 61 - 33?",
+    "expected": "28",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 78 - 10?",
+    "expected": "68",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 93 - 63?",
+    "expected": "30",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 89 - 13?",
+    "expected": "76",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 74 - 32?",
+    "expected": "42",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 21 - 7?",
+    "expected": "14",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 74 - 9?",
+    "expected": "65",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 33 - 31?",
+    "expected": "2",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 35 - 35?",
+    "expected": "0",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 67 - 38?",
+    "expected": "29",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 57 - 14?",
+    "expected": "43",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 65 - 43?",
+    "expected": "22",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 26 - 14?",
+    "expected": "12",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 68 - 33?",
+    "expected": "35",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 91 - 26?",
+    "expected": "65",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 34 - 11?",
+    "expected": "23",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 94 - 61?",
+    "expected": "33",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 45 - 5?",
+    "expected": "40",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 23 - 3?",
+    "expected": "20",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 56 - 29?",
+    "expected": "27",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 41 - 27?",
+    "expected": "14",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 95 - 54?",
+    "expected": "41",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 80 - 20?",
+    "expected": "60",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 89 - 25?",
+    "expected": "64",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 70 - 14?",
+    "expected": "56",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 73 - 45?",
+    "expected": "28",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 88 - 72?",
+    "expected": "16",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 67 - 66?",
+    "expected": "1",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 44 - 43?",
+    "expected": "1",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 96 - 81?",
+    "expected": "15",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 32 - 8?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 59 - 20?",
+    "expected": "39",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 67 - 26?",
+    "expected": "41",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 46 - 17?",
+    "expected": "29",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 38 - 7?",
+    "expected": "31",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 31 - 13?",
+    "expected": "18",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 52 - 2?",
+    "expected": "50",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 62 - 51?",
+    "expected": "11",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 90 - 11?",
+    "expected": "79",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 36 - 3?",
+    "expected": "33",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 29 - 17?",
+    "expected": "12",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 75 - 49?",
+    "expected": "26",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 74 - 24?",
+    "expected": "50",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 96 - 34?",
+    "expected": "62",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 81 - 31?",
+    "expected": "50",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 76 - 40?",
+    "expected": "36",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 70 - 69?",
+    "expected": "1",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 46 - 17?",
+    "expected": "29",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 93 - 74?",
+    "expected": "19",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 23 - 21?",
+    "expected": "2",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 37 - 19?",
+    "expected": "18",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 7?",
+    "expected": "70",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 8?",
+    "expected": "16",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 7?",
+    "expected": "77",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 8 * 9?",
+    "expected": "72",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 4?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 4 * 5?",
+    "expected": "20",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 4?",
+    "expected": "12",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 6?",
+    "expected": "60",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 4?",
+    "expected": "12",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 4 * 5?",
+    "expected": "20",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 9 * 3?",
+    "expected": "27",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 2?",
+    "expected": "12",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 2?",
+    "expected": "20",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 8 * 5?",
+    "expected": "40",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 7 * 8?",
+    "expected": "56",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 4 * 3?",
+    "expected": "12",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 4?",
+    "expected": "8",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 3?",
+    "expected": "9",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 5?",
+    "expected": "10",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 4 * 7?",
+    "expected": "28",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 7 * 7?",
+    "expected": "49",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 2?",
+    "expected": "22",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 2?",
+    "expected": "4",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 9 * 4?",
+    "expected": "36",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 3?",
+    "expected": "18",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 4?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 7?",
+    "expected": "35",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 9?",
+    "expected": "108",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 7?",
+    "expected": "42",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 9?",
+    "expected": "18",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 2?",
+    "expected": "4",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 5?",
+    "expected": "55",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 8 * 8?",
+    "expected": "64",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 9 * 3?",
+    "expected": "27",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 8 * 4?",
+    "expected": "32",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 3?",
+    "expected": "6",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 4?",
+    "expected": "48",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 9 * 2?",
+    "expected": "18",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 6?",
+    "expected": "66",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 5?",
+    "expected": "50",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 5?",
+    "expected": "25",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 4?",
+    "expected": "40",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 8?",
+    "expected": "80",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 6?",
+    "expected": "30",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 6?",
+    "expected": "12",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 6?",
+    "expected": "36",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 9 * 3?",
+    "expected": "27",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 8?",
+    "expected": "48",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 7 * 5?",
+    "expected": "35",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 9 * 6?",
+    "expected": "54",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 8?",
+    "expected": "48",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 4?",
+    "expected": "12",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 6?",
+    "expected": "36",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 7?",
+    "expected": "14",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 4?",
+    "expected": "48",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 3?",
+    "expected": "6",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 9 * 9?",
+    "expected": "81",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 2?",
+    "expected": "22",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 6?",
+    "expected": "60",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 5?",
+    "expected": "50",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 4?",
+    "expected": "20",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 4?",
+    "expected": "40",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 7?",
+    "expected": "21",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 7 * 4?",
+    "expected": "28",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 7?",
+    "expected": "77",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 5?",
+    "expected": "10",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 7 * 2?",
+    "expected": "14",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 8 * 2?",
+    "expected": "16",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 9?",
+    "expected": "45",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 5?",
+    "expected": "60",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 9 * 7?",
+    "expected": "63",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 2?",
+    "expected": "10",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 8?",
+    "expected": "88",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 9?",
+    "expected": "90",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 9 * 6?",
+    "expected": "54",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 7?",
+    "expected": "14",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 4?",
+    "expected": "20",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 4?",
+    "expected": "8",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 2?",
+    "expected": "12",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 3?",
+    "expected": "18",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 4 * 5?",
+    "expected": "20",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 7?",
+    "expected": "84",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 3?",
+    "expected": "15",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 9?",
+    "expected": "90",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 5?",
+    "expected": "50",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 4?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 3?",
+    "expected": "36",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 3?",
+    "expected": "30",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 7 * 6?",
+    "expected": "42",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 3?",
+    "expected": "15",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 6?",
+    "expected": "60",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 6?",
+    "expected": "60",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 2?",
+    "expected": "4",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 2?",
+    "expected": "10",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 8?",
+    "expected": "40",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 5?",
+    "expected": "55",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 8?",
+    "expected": "48",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 3?",
+    "expected": "18",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 5?",
+    "expected": "55",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 7?",
+    "expected": "21",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 4 * 7?",
+    "expected": "28",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 8?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 8 * 6?",
+    "expected": "48",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 7 * 9?",
+    "expected": "63",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 8 * 6?",
+    "expected": "48",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 4 * 7?",
+    "expected": "28",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 8?",
+    "expected": "80",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 3?",
+    "expected": "18",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 7?",
+    "expected": "21",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 7?",
+    "expected": "21",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 5?",
+    "expected": "30",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 9 * 6?",
+    "expected": "54",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 8 * 6?",
+    "expected": "48",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 5?",
+    "expected": "60",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 9 * 7?",
+    "expected": "63",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 8 * 7?",
+    "expected": "56",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 8 * 3?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 7 * 5?",
+    "expected": "35",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 7?",
+    "expected": "21",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 9 * 8?",
+    "expected": "72",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 6?",
+    "expected": "30",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 7 * 5?",
+    "expected": "35",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 5?",
+    "expected": "60",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 4?",
+    "expected": "40",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 8?",
+    "expected": "96",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 9?",
+    "expected": "54",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 4?",
+    "expected": "44",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 6?",
+    "expected": "66",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 2?",
+    "expected": "10",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 5?",
+    "expected": "60",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 2?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 9 * 4?",
+    "expected": "36",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 7?",
+    "expected": "14",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 8?",
+    "expected": "88",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 5?",
+    "expected": "30",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 4 * 6?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 3?",
+    "expected": "6",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 4 * 8?",
+    "expected": "32",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 4 * 4?",
+    "expected": "16",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 3?",
+    "expected": "18",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 9 * 8?",
+    "expected": "72",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 2?",
+    "expected": "6",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 7 * 7?",
+    "expected": "49",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 7?",
+    "expected": "70",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 8?",
+    "expected": "16",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 7?",
+    "expected": "21",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 4 * 9?",
+    "expected": "36",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 8?",
+    "expected": "48",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 8?",
+    "expected": "96",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 6?",
+    "expected": "36",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 7 * 7?",
+    "expected": "49",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 7?",
+    "expected": "84",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 9 * 6?",
+    "expected": "54",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 2?",
+    "expected": "20",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 9?",
+    "expected": "18",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 4 * 5?",
+    "expected": "20",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 3?",
+    "expected": "33",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 5?",
+    "expected": "60",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 3?",
+    "expected": "36",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 8 * 2?",
+    "expected": "16",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 7?",
+    "expected": "77",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 2?",
+    "expected": "10",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 3?",
+    "expected": "9",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 4?",
+    "expected": "44",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 7 * 7?",
+    "expected": "49",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 4?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 7?",
+    "expected": "21",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 9 * 6?",
+    "expected": "54",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 4?",
+    "expected": "48",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 4 * 4?",
+    "expected": "16",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 9?",
+    "expected": "18",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 3?",
+    "expected": "15",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 8?",
+    "expected": "96",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 3?",
+    "expected": "6",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 7?",
+    "expected": "14",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 7?",
+    "expected": "84",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 4 * 7?",
+    "expected": "28",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 9?",
+    "expected": "45",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 9 * 2?",
+    "expected": "18",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 5?",
+    "expected": "30",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 6?",
+    "expected": "72",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 8?",
+    "expected": "80",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 3?",
+    "expected": "6",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 2?",
+    "expected": "22",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 4?",
+    "expected": "12",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 3?",
+    "expected": "18",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 8 * 8?",
+    "expected": "64",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 7 * 4?",
+    "expected": "28",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 2?",
+    "expected": "22",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 5?",
+    "expected": "50",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 6?",
+    "expected": "12",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 2?",
+    "expected": "6",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 9?",
+    "expected": "54",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 2?",
+    "expected": "20",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 7 * 5?",
+    "expected": "35",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 7?",
+    "expected": "77",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 6?",
+    "expected": "66",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 7 * 3?",
+    "expected": "21",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 7 * 8?",
+    "expected": "56",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 4?",
+    "expected": "44",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 8 * 2?",
+    "expected": "16",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 7 * 4?",
+    "expected": "28",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 8 * 4?",
+    "expected": "32",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 4 * 3?",
+    "expected": "12",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 9?",
+    "expected": "108",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 8?",
+    "expected": "40",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 6?",
+    "expected": "72",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 9?",
+    "expected": "90",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 4 * 3?",
+    "expected": "12",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 9?",
+    "expected": "27",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 9?",
+    "expected": "27",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 9 * 5?",
+    "expected": "45",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 4?",
+    "expected": "12",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 7 * 6?",
+    "expected": "42",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 4?",
+    "expected": "12",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 4?",
+    "expected": "20",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 8 * 5?",
+    "expected": "40",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 8?",
+    "expected": "16",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 8?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 3?",
+    "expected": "18",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 5?",
+    "expected": "30",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 9 * 6?",
+    "expected": "54",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 2?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 4?",
+    "expected": "20",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 7 * 7?",
+    "expected": "49",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 5?",
+    "expected": "25",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 2?",
+    "expected": "6",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 3?",
+    "expected": "33",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 6?",
+    "expected": "66",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 6?",
+    "expected": "60",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 8?",
+    "expected": "48",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 2?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 7?",
+    "expected": "21",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 4?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 9?",
+    "expected": "90",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 3?",
+    "expected": "18",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 7?",
+    "expected": "84",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 5?",
+    "expected": "25",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 9?",
+    "expected": "27",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 9?",
+    "expected": "108",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 6?",
+    "expected": "12",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 6?",
+    "expected": "66",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 3?",
+    "expected": "36",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 3?",
+    "expected": "9",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 8 * 3?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 8 * 9?",
+    "expected": "72",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 2?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 4 * 6?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 7 * 3?",
+    "expected": "21",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 5?",
+    "expected": "55",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 9?",
+    "expected": "54",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 5?",
+    "expected": "30",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 6?",
+    "expected": "12",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 9 * 6?",
+    "expected": "54",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 8?",
+    "expected": "80",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 5?",
+    "expected": "10",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 7 * 8?",
+    "expected": "56",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 2?",
+    "expected": "22",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 2?",
+    "expected": "22",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 8 * 4?",
+    "expected": "32",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 8?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 4?",
+    "expected": "8",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 9 * 6?",
+    "expected": "54",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 2?",
+    "expected": "12",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 6?",
+    "expected": "12",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 3?",
+    "expected": "33",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 3?",
+    "expected": "15",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 3?",
+    "expected": "18",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 3?",
+    "expected": "9",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 9 * 5?",
+    "expected": "45",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 8 * 4?",
+    "expected": "32",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 2 * 6?",
+    "expected": "12",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 4 * 2?",
+    "expected": "8",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 6 * 4?",
+    "expected": "24",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 2?",
+    "expected": "20",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 5?",
+    "expected": "55",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 5?",
+    "expected": "25",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 9 * 9?",
+    "expected": "81",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 2?",
+    "expected": "22",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 7?",
+    "expected": "84",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 5?",
+    "expected": "25",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 4 * 4?",
+    "expected": "16",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 5?",
+    "expected": "25",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 8 * 2?",
+    "expected": "16",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 5?",
+    "expected": "50",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 7 * 5?",
+    "expected": "35",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 7?",
+    "expected": "21",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 12 * 5?",
+    "expected": "60",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 5?",
+    "expected": "15",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 7?",
+    "expected": "21",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 8?",
+    "expected": "88",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 4 * 8?",
+    "expected": "32",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 3?",
+    "expected": "9",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 10 * 8?",
+    "expected": "80",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 3 * 5?",
+    "expected": "15",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 11 * 5?",
+    "expected": "55",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 9?",
+    "expected": "45",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 9 * 8?",
+    "expected": "72",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 5 * 8?",
+    "expected": "40",
+    "category": "arithmetic"
+  },
+  {
+    "prompt": "What is 7 * 5?",
+    "expected": "35",
+    "category": "arithmetic"
+  }
+]
