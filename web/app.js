@@ -1,7 +1,9 @@
 /* SatyaAI frontend — vanilla JavaScript, no dependencies.
  *
- * Every reply shown here comes from the local C transformer through
- * POST /api/chat.  Nothing is canned, scripted, or fetched from a cloud API.
+ * Every reply shown here comes from the local server through POST /api/chat:
+ * either the deterministic grounding layer (knowledge base / arithmetic) or,
+ * when explicitly requested, the local C transformer.  Nothing is canned,
+ * scripted, or fetched from a cloud API.
  */
 (() => {
   'use strict';
@@ -37,6 +39,13 @@
   const STORAGE_KEY = 'satya.settings.v1';
   const DEFAULT_SETTINGS = { temperature: 0.7, maxTokens: 96, topK: 40, topP: 0.95 };
   const SYSTEM_HINT = 'Local model · no external API';
+  const SOURCE_LABELS = {
+    knowledge: 'knowledge base',
+    arithmetic: 'arithmetic engine',
+    unknown: 'no local match',
+    model: 'neural model',
+  };
+  const sourceLabel = (source) => SOURCE_LABELS[source] || 'local';
 
   const state = {
     conversation: [],
@@ -527,10 +536,16 @@
       }
       state.conversation.push({ role: 'assistant', content: text });
       placeholder.bubble.innerHTML = renderMarkdown(text);
-      placeholder.meta.textContent = `${formatElapsed(data.elapsedMs)} · ${formatInt(data.generatedTokens)} tok`;
+      const source = sourceLabel(data.source);
+      if (data.generatedTokens > 0) {
+        placeholder.meta.textContent = `${source} · ${formatElapsed(data.elapsedMs)} · ${formatInt(data.generatedTokens)} tok`;
+        setHint(`${source} · ${formatInt(data.generatedTokens)} tokens · ${formatElapsed(data.elapsedMs)} · local`);
+      } else {
+        placeholder.meta.textContent = `${source} · instant`;
+        setHint(`${source} · answered locally without the neural model`);
+      }
       placeholder.msg.dataset.pending = 'false';
       addCopyButton(placeholder.body, text);
-      setHint(`${formatInt(data.generatedTokens)} tokens · ${formatElapsed(data.elapsedMs)} · local inference`);
       scrollToBottom();
     } catch (error) {
       if (requestId !== state.requestId) return;

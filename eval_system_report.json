@@ -1,0 +1,301 @@
+{
+  "mode": "system (grounding + arithmetic + optional neural fallback)",
+  "url": "http://127.0.0.1:3000",
+  "model_fallback": false,
+  "examples": 1347,
+  "exact_correct": 1320,
+  "contains_correct": 1347,
+  "exact_accuracy": 0.98,
+  "contains_accuracy": 1.0,
+  "wall_seconds": 14.03,
+  "mean_latency_ms": 10.3,
+  "sources": {
+    "arithmetic": 1300,
+    "knowledge": 47
+  },
+  "categories": {
+    "arithmetic": {
+      "total": 1300,
+      "exact": 1300,
+      "contains": 1300,
+      "exact_accuracy": 1.0,
+      "contains_accuracy": 1.0,
+      "mean_latency_ms": 9.9,
+      "sources": {
+        "arithmetic": 1300
+      }
+    },
+    "countries": {
+      "total": 10,
+      "exact": 0,
+      "contains": 10,
+      "exact_accuracy": 0.0,
+      "contains_accuracy": 1.0,
+      "mean_latency_ms": 33.7,
+      "sources": {
+        "knowledge": 10
+      }
+    },
+    "geography": {
+      "total": 8,
+      "exact": 0,
+      "contains": 8,
+      "exact_accuracy": 0.0,
+      "contains_accuracy": 1.0,
+      "mean_latency_ms": 24.2,
+      "sources": {
+        "knowledge": 8
+      }
+    },
+    "history": {
+      "total": 18,
+      "exact": 18,
+      "contains": 18,
+      "exact_accuracy": 1.0,
+      "contains_accuracy": 1.0,
+      "mean_latency_ms": 17.3,
+      "sources": {
+        "knowledge": 18
+      }
+    },
+    "science": {
+      "total": 11,
+      "exact": 2,
+      "contains": 11,
+      "exact_accuracy": 0.1818,
+      "contains_accuracy": 1.0,
+      "mean_latency_ms": 21.0,
+      "sources": {
+        "knowledge": 11
+      }
+    }
+  },
+  "samples": [
+    {
+      "prompt": "What is the capital of France?",
+      "expected": "Paris",
+      "response": "The capital of France is Paris.",
+      "source": "knowledge",
+      "exact": false,
+      "contains": true,
+      "latency_ms": 211.4
+    },
+    {
+      "prompt": "What is the capital of Japan?",
+      "expected": "Tokyo",
+      "response": "Tokyo is the capital of Japan.",
+      "source": "knowledge",
+      "exact": false,
+      "contains": true,
+      "latency_ms": 19.6
+    },
+    {
+      "prompt": "What is the capital of Brazil?",
+      "expected": "Brasilia",
+      "response": "The capital of Brazil is Brasilia.",
+      "source": "knowledge",
+      "exact": false,
+      "contains": true,
+      "latency_ms": 7.5
+    },
+    {
+      "prompt": "What is the capital of Canada?",
+      "expected": "Ottawa",
+      "response": "The capital of Canada is Ottawa.",
+      "source": "knowledge",
+      "exact": false,
+      "contains": true,
+      "latency_ms": 18.1
+    },
+    {
+      "prompt": "What is the capital of Kenya?",
+      "expected": "Nairobi",
+      "response": "The capital of Kenya is Nairobi.",
+      "source": "knowledge",
+      "exact": false,
+      "contains": true,
+      "latency_ms": 23.6
+    },
+    {
+      "prompt": "On which continent is Brazil?",
+      "expected": "South America",
+      "response": "Brazil is in South America.",
+      "source": "knowledge",
+      "exact": false,
+      "contains": true,
+      "latency_ms": 6.2
+    },
+    {
+      "prompt": "On which continent is Egypt?",
+      "expected": "Africa",
+      "response": "Egypt is in Africa.",
+      "source": "knowledge",
+      "exact": false,
+      "contains": true,
+      "latency_ms": 19.6
+    },
+    {
+      "prompt": "What currency is used in Japan?",
+      "expected": "yen",
+      "response": "The currency used in Japan is the Japanese yen.",
+      "source": "knowledge",
+      "exact": false,
+      "contains": true,
+      "latency_ms": 3.0
+    },
+    {
+      "prompt": "What is the capital of Australia?",
+      "expected": "Canberra",
+      "response": "The capital of Australia is Canberra.",
+      "source": "knowledge",
+      "exact": false,
+      "contains": true,
+      "latency_ms": 13.8
+    },
+    {
+      "prompt": "What is the capital of India?",
+      "expected": "New Delhi",
+      "response": "The capital of India is New Delhi.",
+      "source": "knowledge",
+      "exact": false,
+      "contains": true,
+      "latency_ms": 14.6
+    },
+    {
+      "prompt": "What is gravity?",
+      "expected": "force",
+      "response": "Gravity is the force that pulls objects with mass toward each other.",
+      "source": "knowledge",
+      "exact": false,
+      "contains": true,
+      "latency_ms": 19.1
+    },
+    {
+      "prompt": "What is photosynthesis?",
+      "expected": "plants",
+      "response": "Photosynthesis is the process by which plants use sunlight to make food from carbon dioxide and water.",
+      "source": "knowledge",
+      "exact": false,
+      "contains": true,
+      "latency_ms": 30.9
+    },
+    {
+      "prompt": "What is DNA?",
+      "expected": "genetic",
+      "response": "DNA is the molecule that carries genetic instructions in living things.",
+      "source": "knowledge",
+      "exact": false,
+      "contains": true,
+      "latency_ms": 16.1
+    },
+    {
+      "prompt": "What is an atom?",
+      "expected": "smallest unit",
+      "response": "Atom is the smallest unit of an element that retains its chemical properties.",
+      "source": "knowledge",
+      "exact": false,
+      "contains": true,
+      "latency_ms": 111.7
+    },
+    {
+      "prompt": "What is the speed of light?",
+      "expected": "299,792",
+      "response": "The speed of light is about 299,792 kilometers per second in a vacuum.",
+      "source": "knowledge",
+      "exact": false,
+      "contains": true,
+      "latency_ms": 8.1
+    },
+    {
+      "prompt": "What is the powerhouse of the cell?",
+      "expected": "mitochondria",
+      "response": "The mitochondria is the powerhouse of the cell.",
+      "source": "knowledge",
+      "exact": false,
+      "contains": true,
+      "latency_ms": 14.8
+    },
+    {
+      "prompt": "What gas do plants absorb?",
+      "expected": "carbon dioxide",
+      "response": "Plants absorb carbon dioxide from the air during photosynthesis.",
+      "source": "knowledge",
+      "exact": false,
+      "contains": true,
+      "latency_ms": 6.8
+    },
+    {
+      "prompt": "What gas do humans breathe in?",
+      "expected": "oxygen",
+      "response": "Humans breathe in oxygen and breathe out carbon dioxide.",
+      "source": "knowledge",
+      "exact": false,
+      "contains": true,
+      "latency_ms": 4.0
+    },
+    {
+      "prompt": "What is H2O?",
+      "expected": "water",
+      "response": "H2O is the chemical formula for water.",
+      "source": "knowledge",
+      "exact": false,
+      "contains": true,
+      "latency_ms": 4.9
+    },
+    {
+      "prompt": "What is the boiling point of water?",
+      "expected": "100",
+      "response": "Water boils at 100 degrees Celsius at sea level.",
+      "source": "knowledge",
+      "exact": true,
+      "contains": true,
+      "latency_ms": 5.1
+    },
+    {
+      "prompt": "What is the freezing point of water?",
+      "expected": "0",
+      "response": "Water freezes at 0 degrees Celsius at sea level.",
+      "source": "knowledge",
+      "exact": true,
+      "contains": true,
+      "latency_ms": 9.2
+    },
+    {
+      "prompt": "When did World War II end?",
+      "expected": "1945",
+      "response": "World War II ended in 1945.",
+      "source": "knowledge",
+      "exact": true,
+      "contains": true,
+      "latency_ms": 6.0
+    },
+    {
+      "prompt": "When did World War II begin?",
+      "expected": "1939",
+      "response": "World War II began in 1939.",
+      "source": "knowledge",
+      "exact": true,
+      "contains": true,
+      "latency_ms": 3.0
+    },
+    {
+      "prompt": "When did World War I begin?",
+      "expected": "1914",
+      "response": "World War I began in 1914.",
+      "source": "knowledge",
+      "exact": true,
+      "contains": true,
+      "latency_ms": 4.0
+    },
+    {
+      "prompt": "When did World War I end?",
+      "expected": "1918",
+      "response": "World War I ended in 1918.",
+      "source": "knowledge",
+      "exact": true,
+      "contains": true,
+      "latency_ms": 3.7
+    }
+  ],
+  "failures": []
+}

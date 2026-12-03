@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Reproduce the SatyaAI dataset, tokenizer, and full three-stage training run.
+# Reproduce the SatyaAI dataset, tokenizer, and full training run.
 #
 # Stage 1 pretrains the transformer on the full chat corpus.
-# Stages 2 and 3 fine-tune with answer-only loss so gradient capacity is spent
-# on assistant replies (the arithmetic answers) rather than the prompt templates.
+# Stages 2-4 fine-tune with answer-only loss on progressively more
+# balanced data so gradient capacity is spent on assistant replies rather
+# than the prompt templates.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -15,6 +16,8 @@ BASE_LR="${BASE_LR:-0.0008}"
 FINETUNE_LR="${FINETUNE_LR:-0.00002}"
 STAGE3_STEPS="${STAGE3_STEPS:-4000}"
 STAGE3_LR="${STAGE3_LR:-0.000005}"
+EXTENDED_STEPS="${EXTENDED_STEPS:-2000}"
+EXTENDED_LR="${EXTENDED_LR:-0.000004}"
 
 command -v python3 >/dev/null || { echo "python3 is required"; exit 1; }
 command -v cc >/dev/null || { echo "a C compiler is required"; exit 1; }
@@ -78,6 +81,23 @@ echo "== stage 3: long answer-only fine-tune (${STAGE3_STEPS} steps) =="
   --answer-loss \
   --val-every 100 \
   --save-every 200 > train3.log
+
+echo "== stage 4: rebalanced factual corpus (${EXTENDED_STEPS} steps) =="
+python3 tools/build_knowledge.py
+python3 tools/build_extended_corpus.py
+python3 tools/pack_corpus.py
+cp -p checkpoints/satya_best.bin checkpoints/satya_ft3_best.bin
+./engine/satya train \
+  --data datasets_v2 --out checkpoints_v2 \
+  --init-model checkpoints/satya_ft3_best.bin \
+  --steps "${EXTENDED_STEPS}" \
+  --batch "${BATCH}" \
+  --threads "${THREADS}" \
+  --lr "${EXTENDED_LR}" \
+  --warmup 100 \
+  --answer-loss \
+  --val-every 100 \
+  --save-every 100 > train4.log
 echo "== summarizing checkpoint =="
 python3 tools/write_model_info.py --log train3.log
 echo

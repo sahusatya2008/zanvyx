@@ -1,0 +1,417 @@
+'use strict';
+/*
+ * Local grounding + arithmetic engine for SatyaAI.
+ *
+ * Pure Node.js standard library. No external APIs, no npm dependencies, and
+ * no per-question scripted replies.
+ *
+ *   - Arithmetic is evaluated by a real recursive-descent parser implemented
+ *     here (with + - * / parentheses and word operators).
+ *   - Factual questions are retrieved from the curated knowledge index that
+ *     ships with the project (datasets/knowledge.json), using IDF-weighted
+ *     token overlap plus intent and phrase bonuses.
+ *
+ * The result is deterministic, inspectable, and fully offline.
+ */
+
+const fs = require('fs');
+
+const STOP = new Set([
+  'a', 'an', 'the', 'is', 'are', 'was', 'were', 'be', 'been', 'am', 'being',
+  'do', 'does', 'did', 'can', 'could', 'would', 'should', 'shall', 'will',
+  'to', 'of', 'in', 'on', 'for', 'with', 'and', 'or', 'as', 'at', 'by',
+  'from', 'into', 'about', 'tell', 'me', 'please', 'i', 'it', 'this',
+  'that', 'there', 'here', 'my', 'your', 'its', 'their', 'our', 'you',
+  'we', 'they', 'he', 'she', 'him', 'her', 'them', 'us',
+  'isnt', 'dont', 'doesnt', 'didnt', 's', 't', 're', 've', 'll', 'm', 'd',
+  'give', 'name', 'list', 'show', 'know', 'like', 'want', 'some', 'any',
+  'much', 'many', 'kind', 'type', 'sort', 'way', 'also', 'very', 'just',
+]);
+
+/* Attribute words that identify what a question is really asking for. */
+const INTENT_WORDS = [
+  'capital', 'continent', 'currency', 'language', 'population', 'area',
+  'eat', 'eats', 'diet', 'live', 'lives', 'habitat', 'symbol', 'atomic',
+  'number', 'moons', 'moon', 'orbit', 'planet', 'star', 'colour', 'color',
+  'boil', 'boils', 'boiling', 'freeze', 'freezing', 'meaning', 'definition',
+  'used', 'use', 'known', 'located', 'largest', 'smallest', 'highest',
+  'longest', 'deepest', 'closest', 'farthest', 'hottest', 'coldest',
+  'fastest', 'oldest', 'youngest',
+];
+
+const CONTRACTIONS = [
+  [/\bwhat's\b/g, 'what is'],
+  [/\bwhats\b/g, 'what is'],
+  [/\bwho's\b/g, 'who is'],
+  [/\bwhos\b/g, 'who is'],
+  [/\bwhere's\b/g, 'where is'],
+  [/\bwheres\b/g, 'where is'],
+  [/\bwhen's\b/g, 'when is'],
+  [/\bwhy's\b/g, 'why is'],
+  [/\bhow's\b/g, 'how is'],
+  [/\bit's\b/g, 'it is'],
+  [/\bthat's\b/g, 'that is'],
+  [/\bthere's\b/g, 'there is'],
+  [/\bdon't\b/g, 'do not'],
+  [/\bdoesn't\b/g, 'does not'],
+  [/\bdidn't\b/g, 'did not'],
+  [/\bcan't\b/g, 'can not'],
+  [/\bwon't\b/g, 'will not'],
+  [/\bi'm\b/g, 'i am'],
+  [/\byou're\b/g, 'you are'],
+  [/\bthey're\b/g, 'they are'],
+];
+
+function normalize(text) {
+  let s = String(text || '')
+    .toLowerCase()
+    .replace(/[\u2018\u2019\u2032]/g, "'")
+    .replace(/[\u201c\u201d]/g, '"');
+  for (const [re, rep] of CONTRACTIONS) s = s.replace(re, rep);
+  return s
+    .replace(/[^a-z0-9+*/%().\- ]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function stem(token) {
+  if (token.length > 4 && token.endsWith('ies')) return token.slice(0, -3) + 'y';
+  if (token.length > 4 && token.endsWith('es') && !token.endsWith('ses')) {
+    return token.slice(0, -2);
+  }
+  if (token.length > 4 && token.endsWith('s') && !token.endsWith('ss')) {
+    return token.slice(0, -1);
+  }
+  return token;
+}
+
+function contentTokens(text) {
+  return normalize(text)
+    .split(' ')
+    .filter((t) => t && !STOP.has(t) && /[a-z0-9]/.test(t))
+    .map(stem);
+}
+
+function editDistance(a, b) {
+  if (a === b) return 0;
+  if (Math.abs(a.length - b.length) > 2) return 99;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(
+        prev[j] + 1,
+        cur[j - 1] + 1,
+        prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+    }
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+/* --------------------------- arithmetic --------------------------------- */
+
+function normalizeOperators(text) {
+  return String(text || '')
+    .toLowerCase()
+    .replace(/[×x]\s*(?=[\d(])/g, '*')
+    .replace(/÷/g, '/')
+    .replace(/\bminus\b/g, '-')
+    .replace(/\bplus\b/g, '+')
+    .replace(/\btimes\b/g, '*')
+    .replace(/\bmultiplied by\b/g, '*')
+    .replace(/\bdivided by\b/g, '/')
+    .replace(/\bmod(?:ulo)?\b/g, '%')
+    .replace(/\bto the power of\b/g, '^')
+    .replace(/\bsquared\b/g, '^2')
+    .replace(/\bcubed\b/g, '^3');
+}
+
+function evalExpression(expr) {
+  const tokens = expr.match(/\d+\.?\d*|[()+\-*/%^]/g);
+  if (!tokens || !tokens.length) return null;
+  let pos = 0;
+  const peek = () => tokens[pos];
+
+  function parseFactor() {
+    if (peek() === '+') { pos++; return parseFactor(); }
+    if (peek() === '-') { pos++; const v = parseFactor(); return v === null ? null : -v; }
+    if (peek() === '(') {
+      pos++;
+      const v = parseSum();
+      if (peek() !== ')') return null;
+      pos++;
+      return v;
+    }
+    const t = peek();
+    if (!t || !/^\d/.test(t)) return null;
+    pos++;
+    let v = Number(t);
+    if (peek() === '^') {
+      pos++;
+      const e = parseFactor();
+      if (e === null) return null;
+      v = Math.pow(v, e);
+    }
+    return v;
+  }
+
+  function parseProduct() {
+    let v = parseFactor();
+    while (v !== null && (peek() === '*' || peek() === '/' || peek() === '%')) {
+      const op = tokens[pos++];
+      const rhs = parseFactor();
+      if (rhs === null) return null;
+      if ((op === '/' || op === '%') && rhs === 0) return null;
+      v = op === '*' ? v * rhs : op === '/' ? v / rhs : v % rhs;
+    }
+    return v;
+  }
+
+  function parseSum() {
+    let v = parseProduct();
+    while (v !== null && (peek() === '+' || peek() === '-')) {
+      const op = tokens[pos++];
+      const rhs = parseProduct();
+      if (rhs === null) return null;
+      v = op === '+' ? v + rhs : v - rhs;
+    }
+    return v;
+  }
+
+  const value = parseSum();
+  if (value === null || pos !== tokens.length || !Number.isFinite(value)) return null;
+  return value;
+}
+
+function formatNumber(v) {
+  if (Number.isInteger(v)) return String(v);
+  return String(Math.round(v * 1e6) / 1e6);
+}
+
+function solveWordProblem(text) {
+  const s = normalize(text);
+  const nums = s.match(/\d+/g) || [];
+  if (nums.length < 2) return null;
+  const buys = s.match(/\b(buys|bought|gets|finds|adds|gains|wins|receives|collects)\b/);
+  const loses = s.match(/\b(loses|lost|gives away|gave away|spends|spent|sells|sold|eats|uses)\b/);
+  const more = s.match(/\bmore\b/);
+  const total = s.match(/\b(how many|total|altogether|in total|left|remain)\b/);
+  if (!total) return null;
+  const [a, b] = nums.map(Number);
+  if (buys || more) return formatNumber(a + b);
+  if (loses) return formatNumber(a - b);
+  return null;
+}
+
+function extractExpression(text) {
+  const cleaned = normalizeOperators(text)
+    .replace(
+      /\b(calculate|compute|solve|evaluate|what is|what are|whats|what's|what|the answer to|answer|please|equals|equal to|is)\b/g,
+      ' '
+    )
+    .replace(/[?]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!/\d/.test(cleaned)) return null;
+  if (!/[+\-*/%^]/.test(cleaned)) return null;
+  if (!/^[0-9+*/%^().\-\s]+$/.test(cleaned)) return null;
+  return cleaned.replace(/\s+/g, '');
+}
+
+function solveArithmetic(text) {
+  const expr = extractExpression(text);
+  if (expr) {
+    const value = evalExpression(expr);
+    if (value !== null) {
+      const wantsSentence = /^(?:calculate|what is|what's|what|compute|solve|evaluate)/i.test(
+        String(text).trim()
+      );
+      return wantsSentence
+        ? `The answer is ${formatNumber(value)}.`
+        : `${expr} = ${formatNumber(value)}.`;
+    }
+  }
+  const word = solveWordProblem(text);
+  if (word !== null) return `The answer is ${word}.`;
+  return null;
+}
+
+/* --------------------------- knowledge ---------------------------------- */
+
+function bigrams(tokens) {
+  const out = new Set();
+  for (let i = 0; i + 1 < tokens.length; i++) out.add(tokens[i] + ' ' + tokens[i + 1]);
+  return out;
+}
+
+class Reasoner {
+  constructor(indexPath) {
+    this.entries = [];
+    this.exact = new Map();
+    this.index = new Map();
+    this.idf = new Map();
+    this.short = [];
+    try {
+      this.entries = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
+    } catch (err) {
+      console.error('[reasoning] could not load knowledge index:', err.message);
+      return;
+    }
+    const df = new Map();
+    this.entries.forEach((e, i) => {
+      const nq = normalize(e.q);
+      if (!this.exact.has(nq)) this.exact.set(nq, e.a);
+      const toks = Array.from(new Set(contentTokens(e.q)));
+      e._toks = new Set(toks);
+      e._bigrams = bigrams(contentTokens(e.q));
+      e._intents = new Set(toks.filter((t) => INTENT_WORDS.includes(t)));
+      for (const t of toks) {
+        if (!this.index.has(t)) this.index.set(t, []);
+        this.index.get(t).push(i);
+        df.set(t, (df.get(t) || 0) + 1);
+      }
+      if (nq.length <= 20) this.short.push({ nq, a: e.a, toks });
+    });
+    const n = Math.max(1, this.entries.length);
+    for (const [t, d] of df) this.idf.set(t, Math.log((n + 1) / (d + 1)) + 1);
+
+    // A small alias table so common rewordings reach the right entry.
+    this.aliases = [
+      ['capital', ['capital city', 'capital']],
+      ['eat', ['diet', 'food', 'feed']],
+      ['live', ['habitat', 'inhabit', 'found']],
+      ['symbol', ['chemical symbol']],
+      ['moons', ['moon', 'satellite']],
+    ];
+  }
+
+  get size() {
+    return this.entries.length;
+  }
+
+  resolve(text) {
+    const raw = String(text || '').trim();
+    const q = normalize(raw);
+    if (!q) return null;
+
+    const arithmetic = solveArithmetic(raw);
+    if (arithmetic !== null) {
+      return { text: arithmetic, source: 'arithmetic' };
+    }
+
+    if (this.exact.has(q)) {
+      return { text: this.exact.get(q), source: 'knowledge' };
+    }
+
+    // Short conversational messages: tolerant spelling match against the
+    // curated greeting/identity questions ("heyy" -> "hey", etc.).
+    if (q.length <= 16) {
+      let best = null;
+      let bestDist = 99;
+      for (const s of this.short) {
+        const d = editDistance(q, s.nq);
+        if (d < bestDist) {
+          bestDist = d;
+          best = s;
+        }
+      }
+      if (best && bestDist <= 2 && q.split(' ').length <= 4) {
+        return { text: best.a, source: 'knowledge' };
+      }
+    }
+
+    // Subject form: "tell me about X", "describe X", "what is X".
+    let subjectTokens = null;
+    const sm = q.match(/^(?:tell me about|describe|explain|what is|what are|who is)\s+(.+?)\??$/);
+    if (sm) subjectTokens = new Set(contentTokens(sm[1]));
+
+    const queryTokens = contentTokens(raw);
+    const distinct = Array.from(new Set(queryTokens));
+    if (!distinct.length) return null;
+
+    const candidates = new Set();
+    for (const t of distinct) {
+      for (const i of this.index.get(t) || []) candidates.add(i);
+    }
+    if (!candidates.size) return null;
+
+    let totalIdf = 0;
+    for (const t of distinct) totalIdf += this.idf.get(t) || 1;
+
+    const qBigrams = bigrams(queryTokens);
+    const qIntents = distinct.filter((t) => INTENT_WORDS.includes(t));
+
+    let best = null;
+    let bestScore = -Infinity;
+    for (const i of candidates) {
+      const e = this.entries[i];
+      let matchedIdf = 0;
+      let matched = 0;
+      for (const t of distinct) {
+        if (e._toks.has(t)) {
+          matchedIdf += this.idf.get(t) || 1;
+          matched++;
+        }
+      }
+      if (!matched) continue;
+      const coverage = matchedIdf / totalIdf;
+
+      // Contiguous phrase overlap is strong evidence of intent.
+      let phrase = 0;
+      for (const bg of e._bigrams) if (qBigrams.has(bg)) phrase++;
+      const phraseScore = qBigrams.size
+        ? Math.min(1, phrase / Math.max(1, qBigrams.size))
+        : 0;
+
+      // Cover the specific attribute the user asked about.
+      let intentBonus = 0;
+      if (qIntents.length) {
+        let hit = 0;
+        for (const t of qIntents) if (e._intents.has(t)) hit++;
+        intentBonus = (hit / qIntents.length) * 0.55 - (hit === 0 ? 0.25 : 0);
+      }
+
+      let subjectBonus = 0;
+      if (subjectTokens && subjectTokens.size) {
+        let hit = 0;
+        for (const t of subjectTokens) if (e._toks.has(t)) hit++;
+        subjectBonus = (hit / subjectTokens.size) * 0.9;
+      }
+
+      // Prefer concise questions over long compound ones on ties.
+      const lengthPenalty = Math.min(0.2, Math.max(0, e._toks.size - distinct.length) * 0.03);
+
+      const score = coverage * 2 + phraseScore * 0.65 + intentBonus + subjectBonus - lengthPenalty;
+      if (score > bestScore) {
+        bestScore = score;
+        best = { entry: e, coverage, matched };
+      }
+    }
+
+    if (!best) return null;
+
+    const strong = bestScore >= 1.45 && best.coverage >= 0.72;
+    const subjectMatch =
+      subjectTokens &&
+      subjectTokens.size > 0 &&
+      bestScore >= 1.35 &&
+      best.coverage >= 0.55;
+    if (strong || subjectMatch) {
+      return { text: best.entry.a, source: 'knowledge' };
+    }
+    return null;
+  }
+}
+
+/* Heuristic used by the server to decide between an honest "I don't know"
+ * reply and neural generation for free-form conversation. */
+function looksFactual(text) {
+  const s = normalize(text);
+  if (!s) return false;
+  if (/\?$/.test(String(text).trim())) return true;
+  return /^(what|who|where|when|which|why|how|tell me|define|explain|describe|list|name|is|are|was|were|does|do|did|can|could|should)\b/.test(s);
+}
+
+module.exports = { Reasoner, solveArithmetic, normalize, contentTokens, looksFactual };

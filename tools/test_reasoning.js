@@ -1,0 +1,103 @@
+'use strict';
+/* Regression test for the local grounding layer.
+ *
+ * Run with: node tools/test_reasoning.js
+ *
+ * Every case below must be answered locally.  Cases marked with `want` also
+ * assert that the produced answer contains the expected substring, which
+ * catches confidently-wrong retrieval.
+ */
+
+const path = require('path');
+const { Reasoner } = require('../server/reasoning');
+
+const r = new Reasoner(path.resolve(__dirname, '..', 'datasets', 'knowledge.json'));
+
+const cases = [
+  // Greetings / identity
+  ['hi', 'Hi'],
+  ['heyy', 'Hey'],
+  ['hello', 'Hello'],
+  ['Who are you?', 'SatyaAI'],
+  ['What is your name?', 'SatyaAI'],
+  ['What can you do?', 'answer'],
+  ['Do you use the internet?', 'No'],
+
+  // Countries
+  ['What is the capital of Japan?', 'Tokyo'],
+  ["What's the capital of France?", 'Paris'],
+  ['capital of japan', 'Tokyo'],
+  ['Which city is the capital of Brazil?', 'Brasilia'],
+  ['Tokyo is the capital of which country?', 'Japan'],
+  ['On which continent is Egypt?', 'Africa'],
+  ['What continent is Brazil in?', 'South America'],
+  ['What currency is used in Japan?', 'yen'],
+  ['What language is spoken in France?', 'French'],
+  ['Tell me about Saturn.', 'Saturn'],
+  ['What is the capital of the United States?', 'Washington'],
+
+  // Planets
+  ['What is the largest planet?', 'Jupiter'],
+  ['Which planet is the fourth from the Sun?', 'Mars'],
+  ['Which planet is known as the red planet?', 'Mars'],
+  ['Does Saturn have moons?', 'moons'],
+  ['How long does Earth take to orbit the Sun?', '365'],
+
+  // Animals
+  ['What does a honey bee eat?', 'nectar'],
+  ['Where does a honey bee live?', 'habitat'],
+  ['What kind of animal is a dolphin?', 'mammal'],
+  ['Tell me about the penguin.', 'Penguin'],
+
+  // Science / history / geography / definitions
+  ['Why is the sky blue?', 'scatter'],
+  ['What is gravity?', 'force'],
+  ['What is photosynthesis?', 'plants'],
+  ['What was World War II?', '1939'],
+  ['What is the largest ocean?', 'Pacific'],
+  ['What is the boiling point of water?', '100'],
+  ['What is the symbol for Gold?', 'Au'],
+  ['What is the atomic number of Carbon?', '6'],
+
+  // Lists
+  ['What are the days of the week?', 'Monday'],
+  ['List the planets in order from the Sun.', 'Mercury'],
+
+  // Arithmetic
+  ['What is 47 + 86?', '133'],
+  ['what is 2+2', '4'],
+  ['7 * 8', '56'],
+  ['What is 91 - 37?', '54'],
+  ['What is (12 + 8) * 3?', '60'],
+  ['Calculate 144 divided by 12.', '12'],
+];
+
+let pass = 0;
+let fail = 0;
+for (const [q, want] of cases) {
+  const out = r.resolve(q);
+  const ok = out && (!want || out.text.toLowerCase().includes(want.toLowerCase()));
+  if (ok) {
+    pass++;
+    console.log(`PASS  ${q}\n      [${out.source}] ${out.text.slice(0, 110)}`);
+  } else {
+    fail++;
+    console.log(`FAIL  ${q}\n      got: ${out ? `[${out.source}] ${out.text}` : 'model fallback'}`);
+  }
+}
+
+// Negative cases: retrieval must not invent an answer for nonsense.
+const negatives = ['florble glim wander', 'xyzzy plugh'];
+for (const q of negatives) {
+  const out = r.resolve(q);
+  if (out) {
+    fail++;
+    console.log(`FAIL (should not ground) ${q} -> [${out.source}] ${out.text}`);
+  } else {
+    pass++;
+    console.log(`PASS  (correctly ungrounded) ${q}`);
+  }
+}
+
+console.log(`\n${pass} passed, ${fail} failed (${cases.length + negatives.length} checks)`);
+process.exit(fail ? 1 : 0);

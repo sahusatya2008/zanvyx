@@ -10,7 +10,9 @@ datasets/*.bin
 checkpoints/base/
 checkpoints/ft_early/
 checkpoints/base_run/
+checkpoints_v2/
 datasets_ft/
+datasets_v2/
 
 # training logs and local reports
 train.log

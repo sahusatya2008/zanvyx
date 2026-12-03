@@ -2,9 +2,11 @@
 /*
  * SatyaAI local server.
  *
- * Pure Node.js standard library.  It serves the static UI and talks to the
- * from-scratch C inference engine over a private stdin/stdout protocol.
- * There is no external API and no npm dependency anywhere in this project.
+ * Pure Node.js standard library.  It serves the static UI, answers supported
+ * factual and arithmetic questions with the local grounding layer, and talks
+ * to the from-scratch C inference engine over a private stdin/stdout protocol
+ * for free-form generation.  There is no external API and no npm dependency
+ * anywhere in this project.
  */
 'use strict';
 
@@ -12,6 +14,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
+const { Reasoner, looksFactual } = require('./reasoning');
 
 const ROOT = path.resolve(__dirname, '..');
 const WEB = path.join(ROOT, 'web');
@@ -270,6 +273,7 @@ const modelPath = chooseModel();
 const client = new ModelClient(modelPath, VOCAB);
 client.start();
 
+const reasoner = new Reasoner(path.join(ROOT, 'datasets', 'knowledge.json'));
 const datasetMeta = readJSON(path.join(ROOT, 'datasets', 'meta.json'), {});
 const tokenizerMeta = readJSON(path.join(ROOT, 'datasets', 'tokenizer.json'), {});
 const header = modelPath ? readModelHeader(modelPath) : null;
@@ -286,6 +290,12 @@ function status() {
     },
     dataset: { ...datasetMeta, tokenizer: tokenizerMeta },
     training: modelInfo,
+    grounding: {
+      entries: reasoner.size,
+      index: 'datasets/knowledge.json',
+      arithmetic: 'local expression parser',
+      retrieval: 'curated fact lookup over training data',
+    },
     systemPrompt: datasetMeta.system_prompt || SYSTEM_PROMPT,
     engine: { startedAt: client.startedAt, pid: client.child ? client.child.pid : null },
     serverTime: new Date().toISOString(),
@@ -392,6 +402,44 @@ async function handleChat(req, res) {
   } catch (err) {
     return sendJSON(res, 400, { error: err.message });
   }
+  // Grounded local reasoning: exact arithmetic and fact retrieval from our
+  // curated knowledge index. This avoids the tiny model guessing tokens for
+  // facts it cannot store, and remains fully local with no external API.
+  const lastUser = [...messages].reverse().find((m) => m && m.role === 'user');
+  const grounded = lastUser ? reasoner.resolve(lastUser.content) : null;
+  if (grounded) {
+    console.log(`[chat] ${new Date().toISOString()} grounded=${grounded.source} text="${grounded.text}"`);
+    return sendJSON(res, 200, {
+      text: grounded.text,
+      source: grounded.source,
+      generatedTokens: 0,
+      elapsedMs: 0,
+      seed: null,
+      promptChars: String(lastUser.content || '').length,
+    });
+  }
+
+  // Unsupported factual input should never fall through to random token
+  // guessing. By default we answer honestly; the neural model is still
+  // available when the caller explicitly opts in with modelFallback.
+  if (lastUser && !body.modelFallback) {
+    const factual = looksFactual(lastUser.content);
+    const text = factual
+      ? 'I do not have that in my local knowledge base yet. I can reliably answer ' +
+        'questions about countries, planets, animals, science, history, geography, ' +
+        'elements, programming, and basic arithmetic.'
+      : 'I am not sure how to help with that yet. Ask me a factual question, a ' +
+        'math problem, or something about how I work.';
+    console.log(`[chat] ${new Date().toISOString()} grounded=unknown text="${lastUser.content}"`);
+    return sendJSON(res, 200, {
+      text,
+      source: 'unknown',
+      generatedTokens: 0,
+      elapsedMs: 0,
+      seed: null,
+      promptChars: String(lastUser.content || '').length,
+    });
+  }
   if (!client.ready) {
     return sendJSON(res, 503, {
       error: 'SatyaAI is not ready yet',
@@ -408,6 +456,7 @@ async function handleChat(req, res) {
     console.log(`[chat] ${new Date().toISOString()} prompt=${prompt.length}b gen=${result.generatedTokens} ${result.elapsedMs}ms`);
     return sendJSON(res, 200, {
       text,
+      source: 'model',
       generatedTokens: result.generatedTokens,
       elapsedMs: result.elapsedMs,
       seed,

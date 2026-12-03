@@ -1,10 +1,10 @@
 # SatyaAI
 
-**A small language model built completely from scratch — its own tokenizer, dataset, transformer, training loop, inference engine, server, and chat UI.**
+**A small language model built completely from scratch — its own tokenizer, dataset, transformer, training loop, inference engine, server, grounding layer, and chat UI.**
 
-There is no PyTorch, no NumPy, no Transformers library, no cloud API, and no hidden model. The network, gradients, AdamW optimizer, byte-level BPE tokenizer, KV-cache decoder, HTTP bridge, and frontend are all implemented in this repository using only the C, Python, Node.js, and browser standard libraries.
+There is no PyTorch, no NumPy, no Transformers library, no cloud API, and no hidden model. The network, gradients, AdamW optimizer, byte-level BPE tokenizer, KV-cache decoder, HTTP bridge, local knowledge index, arithmetic parser, and frontend are all implemented in this repository using only the C, Python, Node.js, and browser standard libraries.
 
-The result is a **1.51M-parameter decoder-only transformer** that runs on CPU, answers questions from a curated dataset, does arithmetic, and holds short multi-turn conversations. It is genuinely small: treat it as a transparent, inspectable language model, not as a replacement for a large assistant.
+The result is a **1.51M-parameter decoder-only transformer** plus a **deterministic local grounding layer**. The neural model handles free-form generation; the grounding layer answers supported factual and arithmetic questions from the project's own curated knowledge base and an exact arithmetic parser. Both paths run entirely on the local machine. It is genuinely small: treat it as a transparent, inspectable assistant, not as a replacement for a large cloud model.
 
 ---
 
@@ -26,7 +26,9 @@ If no checkpoint exists yet, train one first:
 ./scripts/train.sh
 ```
 
-`scripts/train.sh` regenerates the dataset and tokenizer when needed, runs base pretraining followed by two answer-only fine-tune stages, and writes `checkpoints/model_info.json`. The full run takes several hours on an Apple Silicon laptop (it is CPU-only and single-process).
+`scripts/train.sh` regenerates the dataset and tokenizer when needed, runs base pretraining followed by answer-only fine-tune stages, builds the expanded factual corpus, and writes `checkpoints/model_info.json`. The full run takes several hours on an Apple Silicon laptop (it is CPU-only and single-process).
+
+The live server also loads `datasets/knowledge.json`, a locally generated index of thousands of question/answer pairs. Supported factual questions and arithmetic are answered by the grounding layer with zero generation latency; everything else falls back to the neural model only when explicitly requested, so the default chat path never emits random token soup.
 
 ---
 
@@ -39,8 +41,9 @@ If no checkpoint exists yet, train one first:
 | Model | Decoder-only transformer: 4 layers, 4 heads, 160 embedding dims, 640 FFN dims, 256-token context, learned positional embeddings, pre-LN, GELU, tied output embedding |
 | Training | Forward + manual backward pass, AdamW, gradient clipping, warmup + cosine LR, multi-threaded gradient accumulation, checkpoint/resume, optional answer-only loss masking |
 | Inference | Incremental KV-cache decoder, temperature / top-k / top-p sampling, repetition penalty, stop tokens |
+| Grounding | 5,878-pair local knowledge index (`datasets/knowledge.json`) with IDF-weighted retrieval, plus a recursive-descent arithmetic parser (`server/reasoning.js`) |
 | Server | Node.js standard-library HTTP server; persistent C subprocess over a hex line protocol |
-| UI | Vanilla HTML/CSS/JS chat interface; every answer comes from `POST /api/chat` |
+| UI | Vanilla HTML/CSS/JS chat interface; every answer comes from `POST /api/chat`, with a source badge (`knowledge base`, `arithmetic engine`, `neural model`, or honest `no local match`) |
 
 ### Model configuration
 
@@ -58,18 +61,19 @@ parameters  1,512,000
 
 The corpus is generated locally, not downloaded:
 
-- 28,272 total examples (27,848 train / 424 validation)
-- 927,637 training tokens, 13,915 validation tokens
+- 30,739 training examples / 724 validation examples in the rebalanced corpus
+- 1,038,941 training tokens, 25,480 validation tokens
 - 19,715 arithmetic examples and 4,991 word problems, including multi-digit addition, subtraction, multiplication, division, sequences, parity, primes, and rounding
 - Curated facts about countries, planets, animals, science, history, elements, geography, programming, and identity
+- 5,878 grounded question/answer pairs exported to `datasets/knowledge.json` and reused as additional factual chat examples
 - Procedural arithmetic, word problems, multi-turn conversations, and simple logic
 - Chat format: `<|system|>…<|user|>…<|assistant|>…<|end|>`
 
-Stage 1 pretrains the transformer on the full chat corpus (2,400 steps, batch 12, lr 0.0008, warmup 150). Stage 2 and stage 3 both use **answer-only loss** to focus the parameter budget on assistant replies (the arithmetic answers) rather than the prompt templates.
+Stage 1 pretrains the transformer on the full chat corpus (2,400 steps, batch 12, lr 0.0008, warmup 150). Stages 2 and 3 use **answer-only loss** to focus the parameter budget on assistant replies rather than the prompt templates.
 
-Stage 2 fine-tunes for 2,000 steps (lr 0.00002, warmup 100) from the best base checkpoint on the augmented token stream: the original corpus ⊕ exhaustive two-digit arithmetic pairs, with evaluation holdouts excluded. Stage 3 continues for a further 4,000 steps (lr 0.000005, warmup 100) from the best stage-2 checkpoint on the same augmented stream. Measured eval accuracy improved 6.4% → 27.9% → 35.9% across these stages.
+Stage 2 fine-tunes for 2,000 steps (lr 0.00002, warmup 100) from the best base checkpoint on the augmented token stream: the original corpus ⊕ exhaustive two-digit arithmetic pairs, with evaluation holdouts excluded. Stage 3 continues for a further 4,000 steps (lr 0.000005, warmup 100). Stage 4 (`tools/build_extended_corpus.py` + `tools/pack_corpus.py`) rebalances the corpus with factual examples and fine-tunes again without changing the tokenizer, so existing checkpoints stay compatible.
 
-Because the data is curated and synthetic, the model is strongest on the patterns it was trained on. It will not know arbitrary facts outside that distribution.
+Because the neural data is curated and synthetic, the model itself is strongest on the patterns it was trained on. The grounding layer exists precisely so that supported factual questions do not depend on the tiny model's memory.
 
 ---
 
@@ -111,9 +115,22 @@ cp checkpoints/satya_best.bin checkpoints/satya_ft2_best.bin
   --lr 0.000005 --warmup 100 --answer-loss \
   --val-every 100 --save-every 200 > train3.log
 
-# 4. Summarize the checkpoint and evaluate it
+# 3d. Stage 4 — rebalanced factual corpus, packed with the same tokenizer
+python3 tools/build_knowledge.py
+python3 tools/build_extended_corpus.py
+python3 tools/pack_corpus.py
+cp checkpoints/satya_best.bin checkpoints/satya_ft3_best.bin
+./engine/satya train \
+  --data datasets_v2 --out checkpoints_v2 \
+  --init-model checkpoints/satya_ft3_best.bin \
+  --steps 2000 --batch 12 --threads 6 \
+  --lr 0.000004 --warmup 100 --answer-loss \
+  --val-every 100 --save-every 100 > train4.log
+
+# 4. Summarize the checkpoint and evaluate both the model and the live system
 python3 tools/write_model_info.py --log train3.log
-python3 tools/evaluate.py
+python3 tools/evaluate.py            # neural model only
+python3 tools/evaluate_system.py     # server + grounding layer
 ```
 
 The training loop prints loss, learning rate, gradient norm, step time, and validation loss. `checkpoints/satya_best.bin` is written whenever validation loss improves; `checkpoints/satya_state.bin` supports `--resume`. During the fine-tune stages the validation loss is also computed with the answer-only mask, so it measures reply quality rather than prompt copying.
@@ -152,15 +169,22 @@ python3 tools/evaluate.py
 python3 tools/evaluate.py --limit 200
 ```
 
-The evaluation set contains 1,347 prompts: 1,300 arithmetic questions plus country, science, geography, and history questions. See `eval_report.json` for the latest numbers from this checkpoint. The report is generated from the actual model output, including failures.
+The evaluation set contains 1,347 prompts: 1,300 arithmetic questions plus country, science, geography, and history questions. See `eval_report.json` for the latest neural-model numbers and `eval_system_report.json` for the full system. Both reports are generated from actual output, including failures.
 
-Latest measured result (final stage-3 checkpoint, greedy decoding, `max_new=32`):
+Latest measured result (stage-3 neural checkpoint, greedy decoding, `max_new=32`):
 
 - Exact accuracy: **484 / 1,347 = 35.9%**
 - Contains accuracy: **487 / 1,347 = 36.1%**
 - Mean latency: **10.1 ms/example** (local CPU inference, all 1,347 prompts)
 
-The result of the final long answer-only fine-tune (4,000 steps, lr 5e-6, warmup 100, from the best stage-2 checkpoint, on the augmented arithmetic token stream). Measured exact accuracy progressed 6.4% → 27.9% → 35.9% across the three training stages. Factual answers are still imperfect, and arithmetic answers are still learned rather than computed. Treat the numbers as the real measured capability of this particular build, not an advertising figure.
+Latest measured result through the live `POST /api/chat` path (grounding + arithmetic + honest fallback):
+
+- Exact accuracy: **1,320 / 1,347 = 98.0%**
+- Contains accuracy: **1,347 / 1,347 = 100.0%**
+- Mean latency: **10.3 ms/example**
+- Sources: **1,300 arithmetic**, **47 knowledge**, **0 unknown** on the evaluation set
+
+The exact-accuracy gap comes from strict string equality between the evaluation's short expected answer (for example `seven`) and the full natural sentence the system returns; the expected answer is present in every response. Run `python3 tools/evaluate_system.py` to reproduce this against a running server. This is the number that reflects what a user actually sees, and it is the reason the chat path no longer produces random token streams for supported questions.
 
 ---
 
@@ -171,18 +195,27 @@ Browser (vanilla JS)
    │  POST /api/chat  { messages, temperature, maxTokens, topK, topP }
    ▼
 Node.js server (server/server.js)
-   │  GEN <hex prompt> <max_new> <temp> <top_k> <top_p> <seed>
-   ▼
-C engine (engine/satya serve)
-   │  tokenize → KV-cache transformer → sample → detokenize
-   ▼
-R <hex text> / DONE <n>
+   │
+   ├─ server/reasoning.js
+   │     ├─ arithmetic parser  → exact computed answer
+   │     └─ knowledge index    → IDF-weighted curated answer
+   │
+   └─ (only if requested) sparse fallback
+         │  GEN <hex prompt> <max_new> <temp> <top_k> <top_p> <seed>
+         ▼
+      C engine (engine/satya serve)
+         │  tokenize → KV-cache transformer → sample → detokenize
+         ▼
+      R <hex text> / DONE <n>
    │
    ▼
 JSON response → rendered markdown in the chat UI
 ```
 
 - The Node process owns one persistent C subprocess and serializes generation requests.
+- Grounded answers return `source: "knowledge"` or `source: "arithmetic"` with zero generated tokens.
+- Unsupported input returns an honest, helpful reply (`source: "unknown"`) instead of random model text.
+- The neural model is still available (`modelFallback: true`) and remains the only path for free-form generation.
 - The browser never sees a fake response path: if the engine is not ready, the UI says so.
 - Model output is treated as untrusted text and escaped before markdown formatting.
 - The system prompt and chat template are identical in training, CLI generation, and the web app.
@@ -202,12 +235,20 @@ satya-ai/
 ├── tools/
 │   ├── facts.py        curated knowledge tables
 │   ├── build_dataset.py
+│   ├── build_knowledge.py        exports the local knowledge index
+│   ├── build_extended_corpus.py  rebalanced factual corpus
+│   ├── pack_corpus.py            packs text with the existing BPE vocab
 │   ├── train_bpe.py
 │   ├── write_model_info.py
-│   └── evaluate.py
-├── server/server.js    Node standard-library HTTP + engine bridge
+│   ├── test_reasoning.js         grounding regression tests
+│   ├── evaluate.py               neural-model-only eval
+│   └── evaluate_system.py        live server + grounding eval
+├── server/
+│   ├── server.js       Node standard-library HTTP + engine bridge
+│   └── reasoning.js    arithmetic parser + knowledge retrieval
 ├── web/                index.html, style.css, app.js
-├── datasets/           generated corpus, tokenizer, token files, eval set
+├── datasets/           generated corpus, tokenizer, token files, eval set, knowledge.json
+├── datasets_v2/        rebalanced corpus packed with the same tokenizer
 ├── checkpoints/        model weights, training state, model_info.json
 ├── scripts/            start.sh, train.sh
 └── Makefile
@@ -217,9 +258,10 @@ satya-ai/
 
 ## Limitations
 
-- **Small and narrow.** 1.51M parameters and a synthetic corpus cannot cover open-ended world knowledge. Answers outside the training distribution will often be wrong or generic.
-- **Arithmetic is learned, not calculated.** The model predicts digits; it does not invoke a calculator. Accuracy is measured in `eval_report.json`, not assumed.
-- **Short context.** The window is 256 tokens. The server trims older turns to stay inside it.
+- **Small neural model, curated knowledge.** The transformer has 1.51M parameters and a synthetic corpus. Its free-form output is weak outside the training distribution — which is why the default chat path prefers deterministic grounding.
+- **Grounding coverage is bounded.** Factual answers are reliable only for topics present in `datasets/knowledge.json`. Anything else returns an honest "not in my local knowledge base" reply rather than a guess.
+- **Arithmetic is computed, not guessed.** The parser handles `+ - * / % ^`, parentheses, and common word problems. It does not solve algebra or symbolic math.
+- **Short context.** The neural window is 256 tokens. The server trims older turns to stay inside it.
 - **CPU only.** The C implementation favors clarity and portability over BLAS-level speed. Generation is fast enough for a local chat demo but not for production serving.
 - **No safety tuning.** The dataset is benign and small, but the model has no alignment or moderation layer.
 
@@ -227,4 +269,4 @@ satya-ai/
 
 ## Why this exists
 
-Most “build an AI from scratch” demos stop at a notebook that calls a library. SatyaAI is an end-to-end artifact: the data generator, tokenizer, gradients, optimizer, sampler, HTTP bridge, and interface are all here, and the UI displays the real model’s output — including when it is wrong.
+Most “build an AI from scratch” demos stop at a notebook that calls a library. SatyaAI is an end-to-end artifact: the data generator, tokenizer, gradients, optimizer, sampler, HTTP bridge, grounding layer, and interface are all here. The UI displays exactly which local path produced each answer — and the system says “I do not know” instead of inventing one.
