@@ -5,20 +5,20 @@
   "examples": 1347,
   "max_new_tokens": 32,
   "decoding": "greedy (temperature 0.01)",
-  "exact_correct": 376,
-  "contains_correct": 379,
-  "exact_accuracy": 0.2791,
-  "contains_accuracy": 0.2814,
-  "wall_seconds": 9.17,
-  "mean_latency_ms": 6.8,
+  "exact_correct": 484,
+  "contains_correct": 487,
+  "exact_accuracy": 0.3593,
+  "contains_accuracy": 0.3615,
+  "wall_seconds": 13.71,
+  "mean_latency_ms": 10.1,
   "categories": {
     "arithmetic": {
       "total": 1300,
-      "exact": 376,
-      "contains": 377,
-      "exact_accuracy": 0.2892,
-      "contains_accuracy": 0.29,
-      "mean_latency_ms": 6.7
+      "exact": 484,
+      "contains": 486,
+      "exact_accuracy": 0.3723,
+      "contains_accuracy": 0.3738,
+      "mean_latency_ms": 9.7
     },
     "countries": {
       "total": 10,
@@ -26,7 +26,7 @@
       "contains": 1,
       "exact_accuracy": 0.0,
       "contains_accuracy": 0.1,
-      "mean_latency_ms": 7.7
+      "mean_latency_ms": 8.7
     },
     "geography": {
       "total": 8,
@@ -34,7 +34,7 @@
       "contains": 0,
       "exact_accuracy": 0.0,
       "contains_accuracy": 0.0,
-      "mean_latency_ms": 7.2
+      "mean_latency_ms": 11.7
     },
     "history": {
       "total": 18,
@@ -42,15 +42,15 @@
       "contains": 0,
       "exact_accuracy": 0.0,
       "contains_accuracy": 0.0,
-      "mean_latency_ms": 11.8
+      "mean_latency_ms": 27.5
     },
     "science": {
       "total": 11,
       "exact": 0,
-      "contains": 1,
+      "contains": 0,
       "exact_accuracy": 0.0,
-      "contains_accuracy": 0.0909,
-      "mean_latency_ms": 8.8
+      "contains_accuracy": 0.0,
+      "mean_latency_ms": 33.4
     }
   },
   "samples": [
@@ -61,16 +61,16 @@
       "exact": false,
       "contains": false,
       "generated_tokens": 11,
-      "latency_ms": 8.5
+      "latency_ms": 11.5
     },
     {
       "prompt": "What is the capital of Japan?",
       "expected": "Tokyo",
-      "response": "The capital of Singapore is Mancus.",
+      "response": "The capital of Singapore is Manburado.",
       "exact": false,
       "contains": false,
-      "generated_tokens": 10,
-      "latency_ms": 8.2
+      "generated_tokens": 13,
+      "latency_ms": 9.0
     },
     {
       "prompt": "What is the capital of Brazil?",
@@ -79,7 +79,7 @@
       "exact": false,
       "contains": false,
       "generated_tokens": 10,
-      "latency_ms": 7.9
+      "latency_ms": 8.3
     },
     {
       "prompt": "What is the capital of Canada?",
@@ -88,7 +88,7 @@
       "exact": false,
       "contains": false,
       "generated_tokens": 10,
-      "latency_ms": 8.3
+      "latency_ms": 7.5
     },
     {
       "prompt": "What is the capital of Kenya?",
@@ -97,7 +97,7 @@
       "exact": false,
       "contains": false,
       "generated_tokens": 10,
-      "latency_ms": 7.7
+      "latency_ms": 8.6
     },
     {
       "prompt": "On which continent is Brazil?",
@@ -106,16 +106,16 @@
       "exact": false,
       "contains": false,
       "generated_tokens": 7,
-      "latency_ms": 6.5
+      "latency_ms": 6.6
     },
     {
       "prompt": "On which continent is Egypt?",
       "expected": "Africa",
-      "response": "South Africa has in Europe and Asia.",
+      "response": "South Africa has in Asia.",
       "exact": false,
       "contains": true,
-      "generated_tokens": 9,
-      "latency_ms": 7.3
+      "generated_tokens": 7,
+      "latency_ms": 8.4
     },
     {
       "prompt": "What currency is used in Japan?",
@@ -124,16 +124,16 @@
       "exact": false,
       "contains": false,
       "generated_tokens": 9,
-      "latency_ms": 7.7
+      "latency_ms": 7.9
     },
     {
       "prompt": "What is the capital of Australia?",
       "expected": "Canberra",
-      "response": "The capital of China is Beoron.",
+      "response": "The capital of China is Bewardenneo.",
       "exact": false,
       "contains": false,
-      "generated_tokens": 10,
-      "latency_ms": 7.5
+      "generated_tokens": 13,
+      "latency_ms": 9.9
     },
     {
       "prompt": "What is the capital of India?",
@@ -142,43 +142,43 @@
       "exact": false,
       "contains": false,
       "generated_tokens": 13,
-      "latency_ms": 7.6
+      "latency_ms": 9.2
     },
     {
       "prompt": "What is gravity?",
       "expected": "force",
-      "response": "Aritary is the largest country in the world by area.",
+      "response": "Aritary is the largest country in the world by area and has many lakes.",
       "exact": false,
       "contains": false,
-      "generated_tokens": 14,
-      "latency_ms": 7.3
+      "generated_tokens": 19,
+      "latency_ms": 12.6
     },
     {
       "prompt": "What is photosynthesis?",
       "expected": "plants",
-      "response": "bbitat eats plants.",
+      "response": "mosynthesis is the process by moleculection of musment of living things.",
       "exact": false,
-      "contains": true,
-      "generated_tokens": 6,
-      "latency_ms": 6.4
+      "contains": false,
+      "generated_tokens": 22,
+      "latency_ms": 14.3
     },
     {
       "prompt": "What is DNA?",
       "expected": "genetic",
-      "response": "A great white shark is a mammal. It lives in domesticated worldwide and eats meat and plants. Cows are the largest living things and cannot",
+      "response": "A great white shark is a mammal. It lives in domesticated worldwide and eats meat and plants. Dames have long saves have beac",
       "exact": false,
       "contains": false,
       "generated_tokens": 32,
-      "latency_ms": 11.6
+      "latency_ms": 14.6
     },
     {
       "prompt": "What is an atom?",
       "expected": "smallest unit",
-      "response": "An energy is the scironection of a gas.",
+      "response": "An - sove is a gas into a gas.",
       "exact": false,
       "contains": false,
-      "generated_tokens": 14,
-      "latency_ms": 7.3
+      "generated_tokens": 12,
+      "latency_ms": 8.1
     },
     {
       "prompt": "What is the speed of light?",
@@ -187,70 +187,70 @@
       "exact": false,
       "contains": false,
       "generated_tokens": 12,
-      "latency_ms": 7.7
+      "latency_ms": 10.5
     },
     {
       "prompt": "What is the powerhouse of the cell?",
       "expected": "mitochondria",
-      "response": "The element with atomic number 3 is Manilkuary.",
+      "response": "The element with atomic number 3 is Milkilice.",
       "exact": false,
       "contains": false,
       "generated_tokens": 14,
-      "latency_ms": 8.6
+      "latency_ms": 13.8
     },
     {
       "prompt": "What gas do plants absorb?",
       "expected": "carbon dioxide",
-      "response": "I cannotosy to musetween in an organism.",
+      "response": "I cannotthed the human soxide and phwater wry to been in an animals.",
       "exact": false,
       "contains": false,
-      "generated_tokens": 17,
-      "latency_ms": 9.0
+      "generated_tokens": 30,
+      "latency_ms": 20.1
     },
     {
       "prompt": "What gas do humans breathe in?",
       "expected": "oxygen",
-      "response": "I cannot es in an organism in which sunlight.",
+      "response": "I cannottuction is the process by which soxing releculease.",
       "exact": false,
       "contains": false,
-      "generated_tokens": 16,
-      "latency_ms": 10.7
+      "generated_tokens": 22,
+      "latency_ms": 20.5
     },
     {
       "prompt": "What is H2O?",
       "expected": "water",
-      "response": "Hart is the capital of Mancowa.",
+      "response": "The function is a mammal. It lives in farms worldwide and eats grass and hay. Cows are the largest living things without a tasic",
       "exact": false,
       "contains": false,
-      "generated_tokens": 13,
-      "latency_ms": 7.8
+      "generated_tokens": 32,
+      "latency_ms": 107.0
     },
     {
       "prompt": "What is the boiling point of water?",
       "expected": "100",
-      "response": "The sooductinterface in a liquid into a gas.",
+      "response": "The soodine is the process of movement that reaches to make food.",
       "exact": false,
       "contains": false,
-      "generated_tokens": 17,
-      "latency_ms": 9.5
+      "generated_tokens": 21,
+      "latency_ms": 78.6
     },
     {
       "prompt": "What is the freezing point of water?",
       "expected": "0",
-      "response": "The fourthon was fought from 1960 to 195.",
+      "response": "The fourthon is the largest planet from the Sun.",
       "exact": false,
       "contains": false,
-      "generated_tokens": 20,
-      "latency_ms": 10.8
+      "generated_tokens": 13,
+      "latency_ms": 67.4
     },
     {
       "prompt": "When did World War II end?",
       "expected": "1945",
-      "response": "The scrinterface in 19159.",
+      "response": "The scrinterfrit is the capital of Manjam.",
       "exact": false,
       "contains": false,
-      "generated_tokens": 15,
-      "latency_ms": 9.9
+      "generated_tokens": 18,
+      "latency_ms": 54.0
     },
     {
       "prompt": "When did World War II begin?",
@@ -259,25 +259,25 @@
       "exact": false,
       "contains": false,
       "generated_tokens": 16,
-      "latency_ms": 10.1
+      "latency_ms": 56.4
     },
     {
       "prompt": "When did World War I begin?",
       "expected": "1914",
-      "response": "The sofritoscries and lowed to make that cannotamilks.",
+      "response": "The sofrincell is the capital of Mancow.",
       "exact": false,
       "contains": false,
-      "generated_tokens": 26,
-      "latency_ms": 13.1
+      "generated_tokens": 17,
+      "latency_ms": 40.9
     },
     {
       "prompt": "When did World War I end?",
       "expected": "1918",
-      "response": "The scrinterfect is the capital of Mancello.",
+      "response": "The scrinterfect is the process of musning region that relowed to make planet.",
       "exact": false,
       "contains": false,
-      "generated_tokens": 18,
-      "latency_ms": 11.8
+      "generated_tokens": 29,
+      "latency_ms": 48.8
     }
   ]
 }

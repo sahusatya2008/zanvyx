@@ -1,7 +1,7 @@
 {
   "model": "SatyaAI",
   "checkpoint": "checkpoints/satya_best.bin",
-  "created_at": "2026-12-03T14:44:47.977245+00:00",
+  "created_at": "2026-12-03T17:08:19.928779+00:00",
   "architecture": "decoder-only transformer",
   "params": 1512000,
   "layers": 4,
@@ -10,91 +10,171 @@
   "context": 256,
   "ffn": 640,
   "vocab_size": 1460,
-  "step": 2000,
-  "best_step": 500,
-  "final_loss": 0.5027,
-  "val_loss": 0.7155,
-  "best_val_loss": 0.6206,
+  "step": 4000,
+  "best_step": 3000,
+  "final_loss": 0.5229,
+  "val_loss": 0.7612,
+  "best_val_loss": 0.5371,
   "val_history": [
     {
       "step": 100,
-      "val_loss": 0.6352
+      "val_loss": 0.6269
     },
     {
       "step": 200,
-      "val_loss": 0.7735
+      "val_loss": 0.7642
     },
     {
       "step": 300,
-      "val_loss": 0.7309
+      "val_loss": 0.7199
     },
     {
       "step": 400,
-      "val_loss": 0.9063
+      "val_loss": 0.8983
     },
     {
       "step": 500,
-      "val_loss": 0.6206
+      "val_loss": 0.618
     },
     {
       "step": 600,
-      "val_loss": 0.7769
+      "val_loss": 0.7714
     },
     {
       "step": 700,
-      "val_loss": 0.7911
+      "val_loss": 0.7884
     },
     {
       "step": 800,
-      "val_loss": 0.6706
+      "val_loss": 0.6698
     },
     {
       "step": 900,
-      "val_loss": 0.7079
+      "val_loss": 0.7062
     },
     {
       "step": 1000,
-      "val_loss": 0.6614
+      "val_loss": 0.6599
     },
     {
       "step": 1100,
-      "val_loss": 0.6281
+      "val_loss": 0.6295
     },
     {
       "step": 1200,
-      "val_loss": 0.6215
+      "val_loss": 0.6284
     },
     {
       "step": 1300,
-      "val_loss": 0.6717
+      "val_loss": 0.6745
     },
     {
       "step": 1400,
-      "val_loss": 0.6714
+      "val_loss": 0.6779
     },
     {
       "step": 1500,
-      "val_loss": 0.6897
+      "val_loss": 0.6963
     },
     {
       "step": 1600,
-      "val_loss": 0.6444
+      "val_loss": 0.6492
     },
     {
       "step": 1700,
-      "val_loss": 0.6961
+      "val_loss": 0.7025
     },
     {
       "step": 1800,
-      "val_loss": 0.7688
+      "val_loss": 0.776
     },
     {
       "step": 1900,
-      "val_loss": 0.7075
+      "val_loss": 0.7128
     },
     {
       "step": 2000,
-      "val_loss": 0.7155
+      "val_loss": 0.7224
+    },
+    {
+      "step": 2100,
+      "val_loss": 0.5729
+    },
+    {
+      "step": 2200,
+      "val_loss": 0.7247
+    },
+    {
+      "step": 2300,
+      "val_loss": 0.6732
+    },
+    {
+      "step": 2400,
+      "val_loss": 0.6349
+    },
+    {
+      "step": 2500,
+      "val_loss": 0.6702
+    },
+    {
+      "step": 2600,
+      "val_loss": 0.6689
+    },
+    {
+      "step": 2700,
+      "val_loss": 0.7878
+    },
+    {
+      "step": 2800,
+      "val_loss": 0.7043
+    },
+    {
+      "step": 2900,
+      "val_loss": 0.7447
+    },
+    {
+      "step": 3000,
+      "val_loss": 0.5371
+    },
+    {
+      "step": 3100,
+      "val_loss": 0.725
+    },
+    {
+      "step": 3200,
+      "val_loss": 0.6838
+    },
+    {
+      "step": 3300,
+      "val_loss": 0.7234
+    },
+    {
+      "step": 3400,
+      "val_loss": 0.718
+    },
+    {
+      "step": 3500,
+      "val_loss": 0.7154
+    },
+    {
+      "step": 3600,
+      "val_loss": 0.7063
+    },
+    {
+      "step": 3700,
+      "val_loss": 0.7883
+    },
+    {
+      "step": 3800,
+      "val_loss": 0.753
+    },
+    {
+      "step": 3900,
+      "val_loss": 0.8031
+    },
+    {
+      "step": 4000,
+      "val_loss": 0.7612
     }
   ],
   "dataset": {
@@ -130,14 +210,15 @@
   "training": {
     "batch": 12,
     "threads": 6,
-    "max_steps": 2000,
-    "learning_rate": 2e-05,
+    "max_steps": 4000,
+    "learning_rate": 5e-06,
     "warmup": 100,
     "optimizer": "AdamW",
     "schedule": "cosine decay with warmup",
     "answer_only_loss": true,
-    "init_model": "checkpoints/satya_best.bin",
-    "log": "satya_finetune2.log"
+    "init_model": "checkpoints/satya_ft2_best.bin",
+    "log": "satya_finetune3.log",
+    "stage": "fine-tune #3 (answer-only loss, from fine-tune #2 best)"
   },
   "tokenizer": {
     "type": "byte-level BPE trained from scratch",

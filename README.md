@@ -26,7 +26,7 @@ If no checkpoint exists yet, train one first:
 ./scripts/train.sh
 ```
 
-`scripts/train.sh` regenerates the dataset and tokenizer when needed, runs two training stages (base pretraining, then answer-only fine-tuning), and writes `checkpoints/model_info.json`. The full run takes roughly 90–110 minutes on an Apple Silicon laptop (it is CPU-only and single-process).
+`scripts/train.sh` regenerates the dataset and tokenizer when needed, runs base pretraining followed by two answer-only fine-tune stages, and writes `checkpoints/model_info.json`. The full run takes several hours on an Apple Silicon laptop (it is CPU-only and single-process).
 
 ---
 
@@ -65,12 +65,9 @@ The corpus is generated locally, not downloaded:
 - Procedural arithmetic, word problems, multi-turn conversations, and simple logic
 - Chat format: `<|system|>…<|user|>…<|assistant|>…<|end|>`
 
-Stage 1 pretrains the transformer on the full chat corpus (2,400 steps, batch 12, lr 0.0008, warmup 150). Stage 2 fine-tunes with **answer-only loss** to focus the remaining parameter budget on assistant replies (the arithmetic answers) rather than the prompt templates.
+Stage 1 pretrains the transformer on the full chat corpus (2,400 steps, batch 12, lr 0.0008, warmup 150). Stage 2 and stage 3 both use **answer-only loss** to focus the parameter budget on assistant replies (the arithmetic answers) rather than the prompt templates.
 
-Stage 2 was run twice during development. The final configuration fine-tunes for
-2,000 steps (lr 0.00002, warmup 100) from the best base checkpoint on the
-augmented token stream: the original corpus ⊕ exhaustive two-digit arithmetic
-pairs, with evaluation holdouts excluded.
+Stage 2 fine-tunes for 2,000 steps (lr 0.00002, warmup 100) from the best base checkpoint on the augmented token stream: the original corpus ⊕ exhaustive two-digit arithmetic pairs, with evaluation holdouts excluded. Stage 3 continues for a further 4,000 steps (lr 0.000005, warmup 100) from the best stage-2 checkpoint on the same augmented stream. Measured eval accuracy improved 6.4% → 27.9% → 35.9% across these stages.
 
 Because the data is curated and synthetic, the model is strongest on the patterns it was trained on. It will not know arbitrary facts outside that distribution.
 
@@ -105,12 +102,21 @@ cp checkpoints/satya_best.bin checkpoints/satya_base_best.bin
   --lr 0.00002 --warmup 100 --answer-loss \
   --val-every 100 --save-every 200 > train2.log
 
+# 3c. Stage 3 — longer, gentler answer-only fine-tune from the stage-2 best
+cp checkpoints/satya_best.bin checkpoints/satya_ft2_best.bin
+./engine/satya train \
+  --data datasets_ft --out checkpoints \
+  --init-model checkpoints/satya_ft2_best.bin \
+  --steps 4000 --batch 12 --threads 6 \
+  --lr 0.000005 --warmup 100 --answer-loss \
+  --val-every 100 --save-every 200 > train3.log
+
 # 4. Summarize the checkpoint and evaluate it
-python3 tools/write_model_info.py --log train2.log
+python3 tools/write_model_info.py --log train3.log
 python3 tools/evaluate.py
 ```
 
-The training loop prints loss, learning rate, gradient norm, step time, and validation loss. `checkpoints/satya_best.bin` is written whenever validation loss improves; `checkpoints/satya_state.bin` supports `--resume`. During stage 2 the validation loss is also computed with the answer-only mask, so it measures reply quality rather than prompt copying.
+The training loop prints loss, learning rate, gradient norm, step time, and validation loss. `checkpoints/satya_best.bin` is written whenever validation loss improves; `checkpoints/satya_state.bin` supports `--resume`. During the fine-tune stages the validation loss is also computed with the answer-only mask, so it measures reply quality rather than prompt copying.
 
 ### Useful engine commands
 
@@ -148,13 +154,13 @@ python3 tools/evaluate.py --limit 200
 
 The evaluation set contains 1,347 prompts: 1,300 arithmetic questions plus country, science, geography, and history questions. See `eval_report.json` for the latest numbers from this checkpoint. The report is generated from the actual model output, including failures.
 
-Latest measured result (final fine-tuned checkpoint, greedy decoding, `max_new=32`):
+Latest measured result (final stage-3 checkpoint, greedy decoding, `max_new=32`):
 
-- Exact accuracy: **376 / 1,347 = 27.9%**
-- Contains accuracy: **379 / 1,347 = 28.1%**
-- Mean latency: **6.8 ms/example** (local CPU inference, all 1,347 prompts)
+- Exact accuracy: **484 / 1,347 = 35.9%**
+- Contains accuracy: **487 / 1,347 = 36.1%**
+- Mean latency: **10.1 ms/example** (local CPU inference, all 1,347 prompts)
 
-This is the result of the final answer-only fine-tune (2,000 steps, lr 2e-5, warmup 100, from the best base checkpoint, on the augmented arithmetic token stream). The model went from 6.4% exact accuracy after the first fine-tune to 27.9% after the second, confirming that the answer-only loss plus arithmetic-heavy training materially improved real answer quality. The factual answers are still imperfect, and arithmetic answers are still learned rather than computed. Treat the numbers as the real measured capability of this particular build, not an advertising figure.
+The result of the final long answer-only fine-tune (4,000 steps, lr 5e-6, warmup 100, from the best stage-2 checkpoint, on the augmented arithmetic token stream). Measured exact accuracy progressed 6.4% → 27.9% → 35.9% across the three training stages. Factual answers are still imperfect, and arithmetic answers are still learned rather than computed. Treat the numbers as the real measured capability of this particular build, not an advertising figure.
 
 ---
 
