@@ -136,10 +136,20 @@ def main() -> int:
     parser.add_argument("--max-new", type=int, default=32)
     parser.add_argument("--seed", type=int, default=12345)
     parser.add_argument("--out", default=str(ROOT / "eval_report.json"))
+    parser.add_argument(
+        "--model",
+        default="",
+        help="checkpoint to evaluate (default: checkpoints/satya_best.bin)",
+    )
     args = parser.parse_args()
 
-    model = next((p for p in MODEL_CANDIDATES if p.exists()), None)
-    if model is None:
+    if args.model:
+        model = Path(args.model)
+        if not model.is_absolute():
+            model = (ROOT / model).resolve()
+    else:
+        model = next((p for p in MODEL_CANDIDATES if p.exists()), None)
+    if model is None or not model.exists():
         print("no checkpoint found; train the model first", file=sys.stderr)
         return 1
     items = json.loads(EVAL.read_text())
@@ -152,7 +162,11 @@ def main() -> int:
         items = items[: args.limit]
 
     engine = Engine(model)
-    print(f"model: {model.relative_to(ROOT)}  params: {engine.params:,}  ctx: {engine.context}")
+    try:
+        label = model.relative_to(ROOT)
+    except ValueError:
+        label = model
+    print(f"model: {label}  params: {engine.params:,}  ctx: {engine.context}")
     print(f"examples: {len(items)}  greedy decoding, max_new={args.max_new}")
 
     by_cat = defaultdict(lambda: {"total": 0, "exact": 0, "contains": 0, "latency_ms": 0.0})
