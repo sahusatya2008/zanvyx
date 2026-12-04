@@ -93,6 +93,18 @@ const CONTRACTIONS = [
   [/\bquickest\b/g, 'fastest'],
   [/\bserves as\b/g, 'is'],
   [/\bacts as\b/g, 'is'],
+  [/\bcapitol\b/g, 'capital'],
+  [/\bcountrys\b/g, 'countries'],
+  [/\bwat\b/g, 'what'],
+  [/\bwot\b/g, 'what'],
+  [/\bhw\b/g, 'how'],
+  [/\bwhr\b/g, 'where'],
+  [/\bhow r u\b/g, 'how are you'],
+  [/\bpls\b/g, 'please'],
+  [/\bthx\b/g, 'thanks'],
+  [/\bty\b/g, 'thank you'],
+  [/\bcoz\b/g, 'because'],
+  [/\bcuz\b/g, 'because'],
   [/(?<!new )\bengland\b/g, 'united kingdom'],
 ];
 
@@ -160,7 +172,7 @@ function collapseRepeats(s) {
 function editDistance(a, b, maxDist = 2) {
   if (a === b) return 0;
   if (Math.abs(a.length - b.length) > maxDist) return 99;
-  const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {
     const cur = [i];
     let rowMin = cur[0];
@@ -173,9 +185,40 @@ function editDistance(a, b, maxDist = 2) {
       if (cur[j] < rowMin) rowMin = cur[j];
     }
     if (rowMin > maxDist) return 99;
-    prev.splice(0, prev.length, ...cur);
+    for (let j = 0; j < cur.length; j++) prev[j] = cur[j];
   }
   return prev[b.length];
+}
+
+function tokenSimilar(a, b) {
+  if (a === b) return true;
+  if (a.length < 4 || b.length < 4) return false;
+  const lenDiff = Math.abs(a.length - b.length);
+  // Short words need a near-exact shape; otherwise "narni" drifts to "pari".
+  if (a.length <= 5) return lenDiff <= 1 && editDistance(a, b, 1) <= 1;
+  // Longer words tolerate one or two edits.  A two-edit repair must preserve
+  // length: insertions/deletions there let an unknown name collapse onto a
+  // different, shorter word (the "narni" -> "pari" failure).
+  if (lenDiff === 0) return editDistance(a, b, 2) <= (a.length >= 8 ? 2 : 1);
+  return lenDiff <= 2 && editDistance(a, b, 2) <= 1;
+}
+
+/* Character n-grams give a cheap, local notion of word similarity.  It is
+ * used only to repair misspelled words before retrieval; a completely unknown
+ * entity still fails the guards below instead of being guessed. */
+function charNgrams(word, n = 3) {
+  const padded = '^' + word + '$';
+  const out = new Set();
+  for (let i = 0; i + n <= padded.length; i++) out.add(padded.slice(i, i + n));
+  return out;
+}
+
+function ngramSimilarity(a, b) {
+  if (a === b) return 1;
+  if (!a || !b) return 0;
+  let hit = 0;
+  for (const g of a) if (b.has(g)) hit++;
+  return hit / Math.max(1, a.size + b.size - hit);
 }
 
 /* --------------------------- arithmetic --------------------------------- */
@@ -385,13 +428,37 @@ class Reasoner {
     // common word ("king") in the same question.
     this.unknownIdf = Math.log(n + 1) + 1;
 
+    // Character n-grams for tolerant spelling of query words.
+    this.tokenNgrams = new Map();
+    for (const t of this.index.keys()) {
+      if (t.length >= 4) this.tokenNgrams.set(t, charNgrams(t));
+    }
+
+    // Single-topic definitions ("What is pollen?") are indexed by content
+    // token so follow-up questions can be answered directly and precisely.
+    this.definitions = new Map();
+    for (const e of this.entries) {
+      const nq = canonical(e.q);
+      if (!/^(?:what is|what s|what are|define|explain)\b/.test(nq)) continue;
+      const toks = Array.from(new Set(contentTokens(e.q)));
+      if (toks.length !== 1) continue;
+      if (!this.definitions.has(toks[0])) this.definitions.set(toks[0], e.a);
+    }
+
     // A small alias table so common rewordings reach the right entry.
     this.aliases = [
-      ['capital', ['capital city', 'capital']],
-      ['eat', ['diet', 'food', 'feed']],
-      ['live', ['habitat', 'inhabit', 'found']],
+      ['capital', ['capital city']],
+      ['eat', ['diet', 'food', 'feed', 'eats', 'ate']],
+      ['live', ['habitat', 'inhabit', 'found', 'lives', 'lived']],
       ['symbol', ['chemical symbol']],
       ['moons', ['moon', 'satellite']],
+      ['definition', ['means', 'meaning', 'define']],
+      ['size', ['big', 'small', 'large']],
+      ['speed', ['fast', 'quick', 'slow']],
+      ['temperature', ['hot', 'cold']],
+      ['money', ['currency', 'price', 'cost']],
+      ['animal', ['creature', 'beast']],
+      ['plant', ['flower', 'tree']],
     ];
   }
 
@@ -415,6 +482,14 @@ class Reasoner {
 
     if (this.exact.has(q)) {
       return { text: this.exact.get(q), source: 'knowledge' };
+    }
+
+    const rawTokens = contentTokens(raw);
+
+    // Direct definition lookup: a one-topic "what is X?" reaches the curated
+    // concept entry even if the surface phrasing differs from the stored one.
+    if (rawTokens.length === 1 && this.definitions.has(rawTokens[0])) {
+      return { text: this.definitions.get(rawTokens[0]), source: 'knowledge' };
     }
 
     // Short conversational messages: tolerant spelling match against the
@@ -444,8 +519,35 @@ class Reasoner {
     const sm = q.match(/^(?:tell me about|describe|explain|what is|what are|who is)\s+(.+?)\??$/);
     if (sm) subjectTokens = new Set(contentTokens(sm[1]));
 
-    const queryTokens = contentTokens(raw);
-    const distinct = Array.from(new Set(queryTokens));
+    // Expand query tokens with safe aliases and repair locally-detected
+    // spelling mistakes.  A typo is *replaced* by the closest known word so
+    // it does not count as a second, unknown evidence token.  Genuinely
+    // unknown entities stay unknown and are penalised below.
+    const resolved = new Set();
+    for (const t of rawTokens) {
+      for (const [key, words] of this.aliases) {
+        if (t !== key && words.includes(t)) resolved.add(key);
+      }
+      let mapped = t;
+      if (!this.index.has(t) && t.length >= 5) {
+        const tn = charNgrams(t);
+        let best = null;
+        let bestSim = 0;
+        for (const [cand, cn] of this.tokenNgrams) {
+          if (cand.length < 5) continue;
+          let sim = ngramSimilarity(tn, cn);
+          if (tokenSimilar(t, cand)) sim = Math.max(sim, 0.9);
+          if (sim > bestSim && sim >= 0.72) {
+            bestSim = sim;
+            best = cand;
+          }
+        }
+        if (best) mapped = best;
+      }
+      resolved.add(mapped);
+    }
+    const queryTokens = Array.from(resolved);
+    const distinct = queryTokens;
     if (!distinct.length) return null;
 
     const candidates = new Set();

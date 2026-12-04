@@ -26,6 +26,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from concepts import CONCEPTS  # noqa: E402
+from more_concepts import MORE_CONCEPTS  # noqa: E402
 from facts import (  # noqa: E402
     SYSTEM_PROMPT,
     COUNTRIES,
@@ -357,8 +358,12 @@ def add_definitions(idx, table, template="is"):
                 f"What is the definition of {term}?",
                 f"Define {term}.",
                 f"Explain {term}.",
+                f"Explain {term} simply.",
                 f"Tell me about {term}.",
                 f"What does {term} mean?",
+                f"What is the meaning of {term}?",
+                f"Can you explain {term}?",
+                f"Give me a simple definition of {term}.",
             )
         for q in questions:
             idx.add(q, answer)
@@ -504,6 +509,7 @@ def main():
     add_definitions(idx, SCIENCE, "is")
     add_definitions(idx, MATH_CONCEPTS, "is")
     add_definitions(idx, CONCEPTS, "is")
+    add_definitions(idx, MORE_CONCEPTS, "is")
     add_definitions(idx, LANGUAGE, "is")
     add_definitions(idx, PROGRAMMING, "is")
     add_definitions(idx, GEOGRAPHY, "is")

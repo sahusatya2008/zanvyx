@@ -33,7 +33,9 @@ If no checkpoint exists yet, train one first:
 
 `scripts/train.sh` regenerates the dataset and tokenizer when needed, runs base pretraining followed by answer-only fine-tune stages, builds the expanded factual corpus, and writes `checkpoints/model_info.json`. The full run takes several hours on an Apple Silicon laptop (it is CPU-only and single-process).
 
-The live server also loads `datasets/knowledge.json`, a locally generated index of thousands of question/answer pairs. Supported factual questions and arithmetic are answered by the grounding layer with zero generation latency; everything else falls back to the neural model only when explicitly requested, so the default chat path never emits random token soup.
+The live server also loads `datasets/knowledge.json`, a locally generated index of 14,647 question/answer pairs. Supported factual questions and arithmetic are answered by the grounding layer with zero generation latency; everything else falls back to the neural model only when explicitly requested, so the default chat path never emits random token soup.
+
+Retrieval is deliberately conservative. It repairs common typos and spelling variants against words that actually exist in the index (`pollin` → `pollen`, `wavelngth` → `wavelength`), expands a small alias table (`diet` → `eat`, `currency` → `money`), and answers single-topic definition questions directly. It does **not** map an unknown proper noun onto a different word: if no close local match exists, the entry stays unknown and the system returns an honest “not in my local knowledge base” reply.
 
 ---
 
@@ -46,7 +48,7 @@ The live server also loads `datasets/knowledge.json`, a locally generated index 
 | Model | Decoder-only transformer: 4 layers, 4 heads, 160 embedding dims, 640 FFN dims, 256-token context, learned positional embeddings, pre-LN, GELU, tied output embedding |
 | Training | Forward + manual backward pass, AdamW, gradient clipping, warmup + cosine LR, multi-threaded gradient accumulation, checkpoint/resume, optional answer-only loss masking |
 | Inference | Incremental KV-cache decoder, temperature / top-k / top-p sampling, repetition penalty, stop tokens |
-| Grounding | 5,880-pair local knowledge index (`datasets/knowledge.json`) with IDF-weighted retrieval, plus a recursive-descent arithmetic parser (`server/reasoning.js`) |
+| Grounding | 14,647-pair local knowledge index (`datasets/knowledge.json`) with IDF-weighted retrieval, typo/alias handling, direct concept definitions, and a recursive-descent arithmetic parser (`server/reasoning.js`) |
 | Server | Node.js standard-library HTTP server; persistent C subprocess over a hex line protocol |
 | UI | Vanilla HTML/CSS/JS chat interface; every answer comes from `POST /api/chat`, with a source badge (`knowledge base`, `arithmetic engine`, `neural model`, or honest `no local match`) |
 
@@ -70,7 +72,7 @@ The corpus is generated locally, not downloaded:
 - Optional stage-4 rebalanced corpus: 30,739 training / 724 validation examples, 1,038,941 training tokens / 25,480 validation tokens
 - 19,715 arithmetic examples and 4,991 word problems, including multi-digit addition, subtraction, multiplication, division, sequences, parity, primes, and rounding
 - Curated facts about countries, planets, animals, science, history, elements, geography, programming, and identity
-- 5,880 grounded question/answer pairs exported to `datasets/knowledge.json` and reused as additional factual chat examples
+- 14,647 grounded question/answer pairs exported to `datasets/knowledge.json` and reused as additional factual chat examples
 - Procedural arithmetic, word problems, multi-turn conversations, and simple logic
 - Chat format: `<|system|>…<|user|>…<|assistant|>…<|end|>`
 
@@ -191,7 +193,7 @@ Latest measured result through the live `POST /api/chat` path (grounding + arith
 
 - Exact accuracy: **1,320 / 1,347 = 98.0%**
 - Contains accuracy: **1,347 / 1,347 = 100.0%**
-- Mean latency: **10.3 ms/example**
+- Mean latency: **0.4 ms/example**
 - Sources: **1,300 arithmetic**, **47 knowledge**, **0 unknown** on the evaluation set
 
 The exact-accuracy gap comes from strict string equality between the evaluation's short expected answer (for example `seven`) and the full natural sentence the system returns; the expected answer is present in every response. Run `python3 tools/evaluate_system.py` to reproduce this against a running server. This is the number that reflects what a user actually sees, and it is the reason the chat path no longer produces random token streams for supported questions.

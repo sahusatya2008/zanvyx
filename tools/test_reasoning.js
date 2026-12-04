@@ -65,6 +65,14 @@ const cases = [
   ['what is nectar', 'sweet liquid'],
   ['what are pollen', 'powder'],
   ['what is wavelengths', 'distance between one crest'],
+  ['wat is pollen?', 'powder'],
+  ['what is pollin?', 'powder'],
+  ['what is wavelngth?', 'distance between one crest'],
+  ['define nectar', 'sweet liquid'],
+  ['what is the meaning of gravity?', 'force'],
+  ['explain photosynthesis simply', 'sunlight'],
+  ['what is the diet of a honey bee?', 'nectar'],
+  ['how r u', 'working well'],
   ['Where does a honey bee live?', 'habitat'],
   ['What kind of animal is a dolphin?', 'mammal'],
   ['Tell me about the penguin.', 'Penguin'],
@@ -97,6 +105,18 @@ const cases = [
   ['what is 6^2^2^2', '2821109907456'],
   ['what is 6^infinity', 'infinity'],
   ['what is integrations of sin inverse', 'arcsin'],
+
+  // Expanded concept coverage (health, economics, technology, space, laws)
+  ['what is diabetes?', 'blood sugar'],
+  ['what is a vaccine?', 'immune system'],
+  ['what is inflation?', 'prices'],
+  ['what is a rocket?', 'thrust'],
+  ['what is a copyright?', 'creative work'],
+  ['what is photosynthesis?', 'sunlight'],
+  ['what is a neural network?', 'brain'],
+  ['what is a monsoon?', 'rain'],
+  ['what is a parliament?', 'law-making'],
+  ['what is a pension?', 'after they stop working'],
 ];
 
 let pass = 0;
@@ -121,6 +141,20 @@ const negatives = [
   'What is the capital?',
   'Who is the king of Narnia?',
   'What is the currency of Narnia?',
+
+  // Near-miss unknown entities: fuzzy repair must NOT collapse an unknown
+  // name onto a different real word (regression for "narni" -> "pari").
+  'What is the capital of Narni?',
+  'What is Narni?',
+  'What is the capital of Narnias?',
+  'What is the currency of Narnias?',
+  'Who is the president of Zorbland?',
+  'What is the population of Xylophonia?',
+  'What is the capital of Wakanda?',
+  'What is flibbertigibbet?',
+  'What is the diet of a glorp?',
+  'What is blorptanium?',
+  'Tell me about quixarion',
 ];
 for (const q of negatives) {
   const out = r.resolve(q);
