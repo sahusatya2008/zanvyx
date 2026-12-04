@@ -13,11 +13,21 @@ checkpoints/base_run/
 checkpoints_v2/
 datasets_ft/
 datasets_v2/
+checkpoints_v3/
+checkpoints_v3_smoke/
+datasets_v3/
+datasets_v3_ft/
+checkpoints_v4/
+datasets_v4/
+datasets_v4_ft/
 
 # training logs and local reports
 train.log
 checkpoints_bench/
 *.log
+heldout_report.json
+eval_report.json
+eval_system_report.json
 
 # python
 __pycache__/

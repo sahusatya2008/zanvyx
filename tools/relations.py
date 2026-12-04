@@ -285,6 +285,16 @@ def add_relations(idx):
         ):
             idx.add(q, distance_answer)
 
+        diameter = f"{stats['diameter_km']:,}"
+        diameter_answer = f"{name} is about {diameter} kilometers in diameter."
+        for q in (
+            f"What is the diameter of {name}?",
+            f"What is the diameter of {name}",
+            f"How big is {name}?",
+            f"How large is {name}?",
+        ):
+            idx.add(q, diameter_answer)
+
     for near, far, _km, answer in DISTANCES:
         for q in (
             f"How far is the {near} from {far}?",

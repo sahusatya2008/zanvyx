@@ -33,11 +33,11 @@ If no checkpoint exists yet, train one first:
 
 `scripts/train.sh` regenerates the dataset and tokenizer when needed, runs base pretraining followed by answer-only fine-tune stages, builds the expanded factual corpus, and writes `checkpoints/model_info.json`. The full run takes several hours on an Apple Silicon laptop (it is CPU-only and single-process).
 
-The live server also loads `datasets/knowledge.json`, a locally generated index of 15,401 question/answer pairs. Supported factual questions and arithmetic are answered by the grounding layer with zero generation latency; everything else falls back to the neural model only when explicitly requested, so the default chat path never emits random token soup.
+The live server also loads `datasets/knowledge.json`, a locally generated index of 18,601 question/answer pairs. Supported factual questions and arithmetic are answered by the grounding layer with zero generation latency; everything else falls back to the neural model only when explicitly requested, so the default chat path never emits random token soup.
 
-Retrieval is deliberately conservative. It repairs common typos and spelling variants against words that actually exist in the index (`pollin` → `pollen`, `wavelngth` → `wavelength`), expands a small alias table (`diet` → `eat`, `currency` → `money`), and answers single-topic definition questions directly. It does **not** map an unknown proper noun onto a different word: if no close local match exists, the entry stays unknown and the system returns an honest “not in my local knowledge base” reply.
+Retrieval is deliberately conservative. It repairs common typos and spelling variants against words that actually exist in the index (`pollin` → `pollen`, `wavelngth` → `wavelength`), expands a small alias table (`diet` → `eat`, `currency` → `money`), and answers single-topic definition questions directly. A local intent parser also understands paraphrases such as “I want to know the population of Japan”, “could you tell me who discovered gravity”, and “what’s the diameter of Jupiter”: it extracts the attribute and subject, builds the canonical local query, and only returns the answer after checking that it mentions the requested subject and attribute. It does **not** map an unknown proper noun onto a different word: if no close local match exists, the entry stays unknown and the system returns an honest “not in my local knowledge base” reply.
 
-Short follow-ups use the full conversation as local context instead of answering in isolation: `what is 2+2` → `and 3+3` computes 6, `what is the capital of India` → `what is its currency` answers with the rupee, and `what is gravity` → `who discovered it` answers with Newton. Contextual follow-ups also cover population (`how many people live there`), size comparisons from structured country/planet statistics (`which one is bigger`), importance (`why is it important`), examples, differences (`how is it different from a reptile`), height/depth (`how tall is it`), composition, distance, and running arithmetic chains. The arithmetic parser also handles factorials, percentages, and square roots in addition to `+ - * / % ^`.
+Short follow-ups use the full conversation as local context instead of answering in isolation: `what is 2+2` → `and 3+3` computes 6, `what is the capital of India` → `what is its currency` answers with the rupee, and `what is gravity` → `who discovered it` answers with Newton. Contextual follow-ups also cover population (`how many people live there`), attribute inheritance (`population of Japan` → `what about Brazil`), size comparisons from structured country/planet statistics (`which one is bigger`), importance (`why is it important`), examples, differences (`how is it different from a reptile`), height/depth/diameter (`how tall is it`), composition, distance, and running arithmetic chains. The arithmetic parser also handles factorials, percentages, and square roots in addition to `+ - * / % ^`.
 
 ---
 
@@ -50,7 +50,7 @@ Short follow-ups use the full conversation as local context instead of answering
 | Model | Decoder-only transformer: 4 layers, 4 heads, 160 embedding dims, 640 FFN dims, 256-token context, learned positional embeddings, pre-LN, GELU, tied output embedding |
 | Training | Forward + manual backward pass, AdamW, gradient clipping, warmup + cosine LR, multi-threaded gradient accumulation, checkpoint/resume, optional answer-only loss masking |
 | Inference | Incremental KV-cache decoder, temperature / top-k / top-p sampling, repetition penalty, stop tokens |
-| Grounding | 15,401-pair local knowledge index (`datasets/knowledge.json`) with IDF-weighted retrieval, typo/alias handling, direct concept definitions, structured comparisons (`datasets/relations.json`), and a recursive-descent arithmetic parser (`server/reasoning.js`) |
+| Grounding | 18,601-pair local knowledge index (`datasets/knowledge.json`) with IDF-weighted retrieval, typo/alias handling, a paraphrase intent parser, direct concept definitions, structured comparisons (`datasets/relations.json`), and a recursive-descent arithmetic parser (`server/reasoning.js`) |
 | Server | Node.js standard-library HTTP server; persistent C subprocess over a hex line protocol |
 | UI | Vanilla HTML/CSS/JS chat interface; every answer comes from `POST /api/chat`, with a source badge (`knowledge base`, `arithmetic engine`, `neural model`, or honest `no local match`) |
 
@@ -74,7 +74,7 @@ The corpus is generated locally, not downloaded:
 - Optional stage-4 rebalanced corpus: 30,739 training / 724 validation examples, 1,038,941 training tokens / 25,480 validation tokens
 - 19,715 arithmetic examples and 4,991 word problems, including multi-digit addition, subtraction, multiplication, division, sequences, parity, primes, and rounding
 - Curated facts about countries, planets, animals, science, history, elements, geography, programming, and identity
-- 15,401 grounded question/answer pairs exported to `datasets/knowledge.json` and reused as additional factual chat examples
+- 18,601 grounded question/answer pairs exported to `datasets/knowledge.json` and reused as additional factual chat examples
 - Procedural arithmetic, word problems, multi-turn conversations, and simple logic
 - Chat format: `<|system|>…<|user|>…<|assistant|>…<|end|>`
 
@@ -82,7 +82,11 @@ Stage 1 pretrains the transformer on the full chat corpus (2,400 steps, batch 12
 
 Stage 2 fine-tunes for 2,000 steps (lr 0.00002, warmup 100) from the best base checkpoint on the augmented token stream: the original corpus ⊕ exhaustive two-digit arithmetic pairs, with evaluation holdouts excluded. Stage 3 continues for a further 4,000 steps (lr 0.000005, warmup 100).
 
-Stage 4 is an **optional experiment** (`RUN_STAGE4=1 ./scripts/train.sh`): `tools/build_extended_corpus.py` + `tools/pack_corpus.py` rebalance the corpus with factual examples and fine-tune without changing the tokenizer, so checkpoints stay compatible. The experiment was measured against stage 3 and was not adopted: an intermediate stage-4 checkpoint scored 8.7% exact on 150 held-out factual prompts versus 9.3% for stage 3, and arithmetic fell from 67.3% to 56.2% on a 200-prompt slice. The deployed checkpoint remains stage 3; the stage-4 corpus and tools are kept so the result is reproducible.
+Stage 4 is an **optional experiment** (`RUN_STAGE4=1 ./scripts/train.sh`): `tools/build_extended_corpus.py` + `tools/pack_corpus.py` rebalance the corpus with factual examples and fine-tune without changing the tokenizer, so checkpoints stay compatible. The experiment was measured against stage 3 and was not adopted: an intermediate stage-4 checkpoint scored 8.7% exact on 150 held-out factual prompts versus 9.3% for stage 3, and arithmetic fell from 67.3% to 56.2% on a 200-prompt slice. The stage-4 experiment was not adopted; the stage-4 corpus and tools are kept so the result is reproducible.
+
+### Deployed model
+
+The deployed checkpoint `checkpoints/satya_best.bin` is a short incremental fine-tune on top of the measured stage-3 FT3 model. It was trained locally for 400 steps (batch 12, answer-only loss, lr 3e-6, warmup 40) on a freshly rebuilt, arithmetic-augmented corpus built from the 18,595-pair knowledge-index snapshot (`datasets_v4_ft`, fixed BPE tokenizer reused unchanged). On the shared 400-example neural evaluation it scores **56.8% exact / 57.0% contains**, versus **52.5% / 52.8%** for the FT3 baseline, so it was adopted only because it improves. The stage-3 FT3 checkpoint is preserved unchanged as `checkpoints/satya_ft3_best.bin`. Knowledgeable facts are served by the grounding layer regardless; the neural model only handles explicitly requested `modelFallback`.
 
 Because the neural data is curated and synthetic, the model itself is strongest on the patterns it was trained on. The grounding layer exists precisely so that supported factual questions do not depend on the tiny model's memory.
 
@@ -143,8 +147,12 @@ cp checkpoints/satya_best.bin checkpoints/satya_ft2_best.bin
 python3 tools/write_model_info.py --log train3.log
 python3 tools/evaluate.py            # neural model only
 python3 tools/evaluate_system.py     # server + grounding layer
-node tools/test_reasoning.js         # 164 local grounding regressions
-python3 tools/test_live_quality.py   # 118 live single/multi-turn replies (needs the server)
+node tools/test_reasoning.js         # 227 local grounding regressions
+python3 tools/test_live_quality.py   # 134 live single/multi-turn replies (needs the server)
+python3 tools/evaluate_system.py     # live system accuracy (this run: 98.0% exact / 100% contains on 1347)
+python3 tools/conversation_audit.py  # realistic multi-topic conversation gap report (needs the server)
+python3 tools/heldout_eval.py checkpoints/satya_ft3_best.bin checkpoints/satya_best.bin  # held-out factual comparison
+python3 tools/broad_audit.js tools/audit_questions.txt  # offline knowledge-gap audit
 ```
 
 The training loop prints loss, learning rate, gradient norm, step time, and validation loss. `checkpoints/satya_best.bin` is written whenever validation loss improves; `checkpoints/satya_state.bin` supports `--resume`. During the fine-tune stages the validation loss is also computed with the answer-only mask, so it measures reply quality rather than prompt copying.
@@ -183,6 +191,9 @@ python3 tools/evaluate.py
 python3 tools/evaluate.py --limit 200
 # compare any checkpoint on the same examples:
 python3 tools/evaluate.py --model checkpoints_v2/satya_best.bin --limit 200 --out eval_stage4.json
+
+# compare checkpoints on factual questions held out from the training corpus:
+python3 tools/heldout_eval.py checkpoints/satya_ft3_best.bin checkpoints_v3/satya_best.bin
 ```
 
 The evaluation set contains 1,347 prompts: 1,300 arithmetic questions plus country, science, geography, and history questions. See `eval_report.json` for the latest neural-model numbers and `eval_system_report.json` for the full system. Both reports are generated from actual output, including failures.

@@ -661,7 +661,7 @@ negative_syllogisms = [
     ("fish", "mammals", "a salmon", "salmon"),
     ("reptiles", "birds", "a snake", "snake"),
     ("plants", "animals", "a fern", "fern"),
-    ("vehicles", "buildings", "a bicycle", "bicycle"),
+    ("vehicles", "building", "a bicycle", "bicycle"),
 ]
 for group, other, subject, single_name in negative_syllogisms:
     add(f"No {group} are {other}. {subject.capitalize()} is a {single_name}. Is {subject} {article(other)} {other}?",

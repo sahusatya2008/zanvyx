@@ -33,6 +33,10 @@ from relations import (  # noqa: E402
     DIFFERENCES,
     add_relations,
 )
+from general_knowledge import (  # noqa: E402
+    EXTRA_DIFFERENCES,
+    add_general_knowledge,
+)
 from facts import (  # noqa: E402
     SYSTEM_PROMPT,
     COUNTRIES,
@@ -624,6 +628,7 @@ def main():
     add_lists(idx)
     add_relations(idx)
     add_extras(idx)
+    add_general_knowledge(idx)
 
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(idx.entries, f, ensure_ascii=False, indent=1)
@@ -631,14 +636,15 @@ def main():
 
     # Structured data used by the runtime for size comparisons ("which one is
     # bigger?") that cannot be reduced to a single stored answer.
+    differences = {f"{a}|{b}": answer for a, b, answer in DIFFERENCES}
+    differences.update({f"{b}|{a}": answer for a, b, answer in DIFFERENCES})
+    for a, b, answer in EXTRA_DIFFERENCES:
+        differences[f"{a}|{b}"] = answer
+        differences[f"{b}|{a}"] = answer
     relations = {
         "countries": COUNTRY_STATS,
         "planets": PLANET_STATS,
-        "differences": {
-            f"{a}|{b}": answer for a, b, answer in DIFFERENCES
-        } | {
-            f"{b}|{a}": answer for a, b, answer in DIFFERENCES
-        },
+        "differences": differences,
     }
     with open(RELATIONS_OUT, "w", encoding="utf-8") as f:
         json.dump(relations, f, ensure_ascii=False, indent=1)

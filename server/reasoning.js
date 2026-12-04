@@ -328,14 +328,294 @@ const ATTR_OK = {
   symbol: /\b(?:symbol|element)\b/i,
   color: /\b(?:colou?r|red|blue|green|yellow|black|white|brown|grey|gray|orange|purple|pink)\b/i,
   height: /\b(?:tall|height|high|meters?|metres?|feet|foot|ft|m)\b/i,
+  length: /\b(?:long|length|kilometers?|kilometres?|km|miles|meters?|metres?)\b/i,
   depth: /\b(?:deep|depth|meters?|metres?|feet|foot|ft|m)\b/i,
+  diameter: /\b(?:diameter|kilometers?|kilometres?|\bkm\b)\b/i,
+  atomicnumber: /\b(?:atomic number|proton number|\bnumber\s+\d+\b)/i,
+  elementtype: /\b(?:element|metal|nonmetal|metalloid|halogen|gas)\b/i,
+  distance: /\b(?:far|distance|kilometers?|kilometres?|miles|\bkm\b)/i,
+  importance: /\b(?:important|because|matters?|significant)/i,
+  example: /\b(?:example|such as|for instance|include)/i,
+  inventor: /\b(?:discovered|invented|credited|developed|built|founded)/i,
+  when: /\b(?:\d{3,4}|year|bce|ce)\b/i,
+  composition: /\b(?:made\s+of|composed\s+of|hydrogen|oxygen|carbon|rock|metal|water)/i,
 };
+
+const LEN_UNITS = {
+  m: 1, meter: 1, metre: 1, meters: 1, metres: 1,
+  km: 1000, kilometer: 1000, kilometre: 1000, kilometers: 1000, kilometres: 1000,
+  cm: 0.01, centimeter: 0.01, centimetre: 0.01, centimeters: 0.01, centimetres: 0.01,
+  mm: 0.001, millimeter: 0.001, millimetre: 0.001, millimeters: 0.001, millimetres: 0.001,
+  inch: 0.0254, inches: 0.0254, in: 0.0254,
+  ft: 0.3048, foot: 0.3048, feet: 0.3048,
+  yd: 0.9144, yard: 0.9144, yards: 0.9144,
+  mile: 1609.344, miles: 1609.344,
+};
+const MASS_UNITS = {
+  g: 1, gram: 1, grams: 1,
+  kg: 1000, kilogram: 1000, kilograms: 1000,
+  oz: 28.349523, ounce: 28.349523, ounces: 28.349523,
+  lb: 453.59237, lbs: 453.59237, pound: 453.59237, pounds: 453.59237,
+};
+const TEMP_UNITS = new Set(['c', 'celsius', 'centigrade', 'f', 'fahrenheit', 'k', 'kelvin']);
+
+function unitKey(u) { return String(u || '').toLowerCase(); }
+
+// Convert a referenced measurement from the previous answer into a new unit.
+function conversionFollowup(s, prevAssistant) {
+  const text = String(prevAssistant || '');
+  if (!text) return null;
+  // Detect a conversion request and the target unit.  Longest names first so
+  // "miles" is preferred over "m", and a trailing boundary prevents matching
+  // inside longer words.
+  const allLen = Object.keys(LEN_UNITS);
+  const allMass = Object.keys(MASS_UNITS);
+  const unitKeys = [...allLen, ...allMass, ...TEMP_UNITS].sort((a, b) => b.length - a.length);
+  const targetUnitRe = '(' + unitKeys.join('|') + ')';
+  const ask =
+    new RegExp(`\\bhow many ${targetUnitRe}\\b.*\\b(?:that|it|this)\\b`, 'i').test(s) ||
+    new RegExp(`\\bconvert (?:that|it|this) to ${targetUnitRe}\\b`, 'i').test(s) ||
+    new RegExp(`\\b(?:that|it|this) in ${targetUnitRe}\\b`, 'i').test(s);
+  if (!ask) return null;
+  const tm = s.match(new RegExp(`\\b(?:how many ${targetUnitRe}|convert (?:that|it|this) to ${targetUnitRe}|(?:that|it|this) in ${targetUnitRe})\\b`, 'i'));
+  if (!tm) return null;
+  const target = unitKey(tm[1] || tm[2] || tm[3]);
+  const round = (x) => String(Math.round(x * 100) / 100);
+
+  // Find measurements in the previous answer.
+  const lenMassKeys = [...allLen, ...allMass].sort((a, b) => b.length - a.length).join('|');
+  const measRe = new RegExp(`(-?\\d[\\d,]*\\.?\\d*)\\s*(${lenMassKeys})\\b`, 'gi');
+  const tempRe = /(-?\d[\d,]*\.?\d*)\s*(?:degrees?\s*)?(?:°\s*)?(c|celsius|centigrade|f|fahrenheit|k|kelvin)\b/gi;
+  const measures = [];
+  let mm;
+  while ((mm = measRe.exec(text)) !== null) {
+    measures.push({ value: parseFloat(mm[1].replace(/,/g, '')), unit: unitKey(mm[2]) });
+  }
+  while ((mm = tempRe.exec(text)) !== null) {
+    measures.push({ value: parseFloat(mm[1].replace(/,/g, '')), unit: unitKey(mm[2]) });
+  }
+  if (!measures.length) return null;
+
+  // temperature target
+  if (TEMP_UNITS.has(target)) {
+    const t = measures.find((m) => TEMP_UNITS.has(m.unit));
+    if (!t) return null;
+    const toC = (v, u) => {
+      if (u === 'f' || u === 'fahrenheit') return (v - 32) * 5 / 9;
+      if (u === 'k' || u === 'kelvin') return v - 273.15;
+      return v;
+    };
+    const celsius = toC(t.value, t.unit);
+    const orig = `${t.value}`;
+    if (target === 'f' || target === 'fahrenheit') {
+      return `${orig}${t.unit.startsWith('f') ? 'F' : ''} is about ${round(celsius * 9 / 5 + 32)} degrees Fahrenheit.`;
+    }
+    if (target === 'k' || target === 'kelvin') {
+      return `${orig} is about ${round(celsius + 273.15)} kelvin.`;
+    }
+    return `${orig} is about ${round(celsius)} degrees Celsius.`;
+  }
+
+  if (allLen.includes(target)) {
+    const m = measures.find((x) => allLen.includes(x.unit)) || measures[0];
+    if (!allLen.includes(m.unit)) return null;
+    const base = m.value * LEN_UNITS[m.unit];
+    return `${m.value} ${m.unit} is about ${round(base / LEN_UNITS[target])} ${target}.`;
+  }
+  if (allMass.includes(target)) {
+    const m = measures.find((x) => allMass.includes(x.unit)) || measures[0];
+    if (!allMass.includes(m.unit)) return null;
+    const base = m.value * MASS_UNITS[m.unit];
+    return `${m.value} ${m.unit} is about ${round(base / MASS_UNITS[target])} ${target}.`;
+  }
+  return null;
+}
 
 function mentionsAll(answer, candidate) {
   const toks = contentTokens(candidate).filter((t) => !META_WORDS.has(t));
   if (!toks.length) return false;
   const ac = ' ' + contentTokens(answer).join(' ') + ' ';
   return toks.every((t) => ac.includes(' ' + t + ' ') || ac.includes(t));
+}
+
+/* ---- local language understanding -------------------------------------
+ * The retrieval scorer is strong on exact and near-exact phrasings, but it
+ * can mis-route a politely worded or paraphrased question.  This parser
+ * extracts an intent and a subject from ordinary English and lets the caller
+ * build a canonical lookup, which is then verified against the answer.
+ * It is deterministic regex logic over the same normalised text, not a
+ * per-question table. */
+function stripLeadIns(s) {
+  let t = String(s || '').trim();
+  for (let i = 0; i < 3; i++) {
+    const before = t;
+    t = t
+      .replace(/^(?:hey|hi|hello|ok|okay)\s+(?:there\s+)?/i, '')
+      .replace(/^please\s+/i, '')
+      .replace(/^(?:can|could|would|will|do|does|did)\s+you\s+(?:please\s+)?/i, '')
+      .replace(/^(?:i\s+(?:want|wanna|would\s+like|need)\s+to\s+know|i\s+wanna\s+know|i\s+am\s+curious\s+about|tell\s+me|i\s+need)\s+/i, '')
+      .replace(/^(?:what|how)\s+(?:can|do)\s+you\s+tell\s+me\s+about\s+/i, 'tell me about ')
+      .trim();
+    if (t === before) break;
+  }
+  return t;
+}
+
+function cleanSubject(s) {
+  return String(s || '')
+    .replace(/[\s?.!]+$/, '')
+    .replace(/^(?:a|an|the)\s+/i, '')
+    .replace(/^(?:the\s+)?(?:city|country|planet|element|animal)\s+of\s+/i, '')
+    .trim();
+}
+
+/* Return { intent, subject, target } for a factual question. */
+function parseIntent(text) {
+  const q = canonical(text);
+  const t = stripLeadIns(q);
+  const out = { q, t, intent: null, subject: null, target: null };
+  if (!t) return out;
+
+  // Comparison / difference first: they carry two subjects.
+  let m = t.match(/^(?:what\s+is\s+the\s+)?(?:difference\s+between|compare)\s+(.+?)\s+(?:and|versus|vs)\s+(.+)$/);
+  if (m) {
+    out.intent = 'difference';
+    out.subject = cleanSubject(m[1]);
+    out.target = cleanSubject(m[2]);
+    return out;
+  }
+  m = t.match(/^how\s+is\s+(?:a|an|the)?\s*(.+?)\s+different\s+from\s+(?:a|an|the)?\s*(.+)$/);
+  if (m) {
+    out.intent = 'difference';
+    out.subject = cleanSubject(m[1]);
+    out.target = cleanSubject(m[2]);
+    return out;
+  }
+  m = t.match(/^(?:which|what)\s+(?:one\s+)?is\s+(?:bigger|larger|smaller)\b/);
+  if (m) {
+    out.intent = 'compare';
+    return out;
+  }
+
+  // Attribute questions of the form "<attribute> of X".
+  m = t.match(/\b(capital city|type of element|atomic number|chemical symbol|capital|currency|money|language|continent|population|area|size|diameter|symbol|moons?|diet|food|habitat|height|depth|distance)\s+of\s+(.+)$/);
+  if (m) {
+    const attrWord = m[1];
+    const map = {
+      capital: 'capital', 'capital city': 'capital', currency: 'currency', money: 'currency',
+      language: 'language', continent: 'continent', population: 'population', area: 'area',
+      size: 'area', diameter: 'diameter', symbol: 'symbol', 'chemical symbol': 'symbol',
+      'atomic number': 'atomicnumber', 'type of element': 'elementtype', moon: 'moons',
+      moons: 'moons', diet: 'diet', food: 'diet', habitat: 'habitat', height: 'height',
+      depth: 'depth', distance: 'distance',
+    };
+    out.intent = map[attrWord] || attrWord;
+    out.subject = cleanSubject(m[2]);
+    return out;
+  }
+
+  // Natural-language attribute phrasings.
+  if (/\b(?:population|how many people|how many inhabitants|people live|how many live)\b/.test(t)) {
+    m = t.match(/(?:population\s+of|people\s+(?:live|living)\s+in|inhabitants?\s+of|live\s+in)\s+(.+)$/);
+    out.intent = 'population';
+    out.subject = m ? cleanSubject(m[1]) : null;
+    return out;
+  }
+  if (/\b(?:how\s+(?:big|large)|size)\b/.test(t)) {
+    m = t.match(/^how\s+(?:big|large)\s+is\s+(?:the\s+)?(.+)$/) ||
+        t.match(/^(?:what\s+is\s+)?the\s+size\s+of\s+(?:the\s+)?(.+)$/);
+    out.intent = 'area';
+    out.subject = m ? cleanSubject(m[1]) : null;
+    return out;
+  }
+  if (/\b(?:which|what)\s+continent\b/.test(t)) {
+    m = t.match(/^(?:on\s+)?(?:which|what)\s+continent\s+(?:is|are)\s+(?:the\s+)?(.+?)(?:\s+(?:in|on|located))?$/) ||
+        t.match(/^(?:which|what)\s+continent\s+does\s+(?:the\s+)?(.+?)\s+belong\s+to$/);
+    out.intent = 'continent';
+    out.subject = m ? cleanSubject(m[1]) : null;
+    return out;
+  }
+  if (/\b(?:what|which)\s+language\b|\blanguage\s+(?:is\s+spoken|do\s+they\s+speak)\b/.test(t)) {
+    m = t.match(/(?:language\s+(?:is\s+spoken|do\s+they\s+speak)\s+in|language\s+of|language\s+in)\s+(?:the\s+)?(.+)$/);
+    out.intent = 'language';
+    out.subject = m ? cleanSubject(m[1]) : null;
+    return out;
+  }
+  if (/\b(?:how tall|how high|height)\b/.test(t)) {
+    m = t.match(/^how\s+(?:tall|high)\s+is\s+(?:the\s+)?(.+)$/);
+    out.intent = 'height';
+    out.subject = m ? cleanSubject(m[1]) : null;
+    return out;
+  }
+  if (/\b(?:how deep|depth)\b/.test(t)) {
+    m = t.match(/^(?:how\s+deep\s+is|what\s+is\s+the\s+depth\s+of)\s+(?:the\s+)?(.+)$/);
+    out.intent = 'depth';
+    out.subject = m ? cleanSubject(m[1]) : null;
+    return out;
+  }
+  if (/\b(?:how far|distance)\b/.test(t)) {
+    m = t.match(/^how\s+far\s+is\s+(?:the\s+)?(.+?)(?:\s+from\s+(?:the\s+)?(.+))?$/);
+    out.intent = 'distance';
+    out.subject = m ? cleanSubject(m[1]) : null;
+    out.target = m && m[2] ? cleanSubject(m[2]) : null;
+    return out;
+  }
+  if (/\b(?:how many moons|moons does|satellites does)\b/.test(t)) {
+    m = t.match(/(?:moons?|satellites?)\s+(?:does|do|of)\s+(?:the\s+)?(.+?)(?:\s+have)?$/);
+    out.intent = 'moons';
+    out.subject = m ? cleanSubject(m[1]) : null;
+    return out;
+  }
+  if (/\b(?:why is|why does|why do|importance)\b/.test(t) && /\bimportant\b|\bmatter\b/.test(t)) {
+    m = t.match(/^why\s+(?:is|does|do)\s+(?:the\s+)?(.+?)\s+(?:important|matter)$/);
+    out.intent = 'importance';
+    out.subject = m ? cleanSubject(m[1]) : null;
+    return out;
+  }
+  if (/\bexample\b/.test(t)) {
+    m = t.match(/(?:example\s+of)\s+(?:a|an|the)?\s*(.+)$/);
+    out.intent = 'example';
+    out.subject = m ? cleanSubject(m[1]) : null;
+    return out;
+  }
+  if (/\b(?:tell me more|more about|elaborate)\b/.test(t)) {
+    m = t.match(/(?:more about|about)\s+(?:a|an|the)?\s*(.+)$/);
+    out.intent = 'detail';
+    out.subject = m ? cleanSubject(m[1]) : null;
+    return out;
+  }
+  if (/\b(?:who\s+(?:discovered|invented|created|built|founded)|what\s+did\s+.+?\s+(?:invent|discover))\b/.test(t)) {
+    m = t.match(/^(?:who\s+(?:discovered|invented|created|built|founded)|what\s+did\s+.+?\s+(?:invent|discover))\s+(?:the\s+)?(.+)$/);
+    out.intent = 'inventor';
+    out.subject = m ? cleanSubject(m[1]) : null;
+    return out;
+  }
+  if (/\bwhen\b/.test(t)) {
+    m = t.match(/^when\s+(?:did|was|were|is)\s+(?:the\s+)?(.+?)(?:\s+happen|\s+occur|\s+begin|\s+start|\s+end)?$/);
+    out.intent = 'when';
+    out.subject = m ? cleanSubject(m[1]) : null;
+    return out;
+  }
+  if (/\b(?:made of|made from|composed of|composition)\b/.test(t)) {
+    m = t.match(/(?:made\s+of|made\s+from|composed\s+of|composition\s+of)\s+(?:the\s+)?(.+)$/);
+    out.intent = 'composition';
+    out.subject = m ? cleanSubject(m[1]) : null;
+    return out;
+  }
+  if (/\b(?:how\s+(?:do|does)|why\s+(?:is|does|do)|explain|describe|what\s+is|what\s+are|define|tell\s+me\s+about)\b/.test(t)) {
+    m = t.match(/^(?:how\s+(?:do|does)\s+(?:.+?\s+)?(?:work|happen)|why\s+(?:is|does|do)\s+(?:the\s+)?(.+?)(?:\s+work|\s+happen)?|explain\s+(?:the\s+)?(.+?)(?:\s+simply)?|describe\s+(?:the\s+)?(.+)|what\s+(?:is|are)\s+(?:the\s+|a\s+|an\s+)?(.+?)(?:\s+mean)?|define\s+(?:the\s+)?(.+)|tell\s+me\s+about\s+(?:the\s+|a\s+|an\s+)?(.+))$/);
+    if (m) {
+      out.intent = 'definition';
+      out.subject = cleanSubject(m.slice(1).find(Boolean));
+    }
+    return out;
+  }
+  // Bare topic: "photosynthesis?", "black hole".
+  if (!/\b(?:what|who|how|why|when|where|which)\b/.test(t) && t.split(' ').length <= 4) {
+    out.intent = 'definition';
+    out.subject = cleanSubject(t);
+  }
+  return out;
 }
 
 /* --------------------------- arithmetic --------------------------------- */
@@ -539,6 +819,75 @@ function solveConceptMath(text) {
       return 'Infinity is not a finite number; arithmetic with infinity depends on the operation and is not a normal numeric answer.';
     }
   }
+
+  // Elementary geometry with explicit measurements.  These are computed, not
+  // looked up, so any reasonable numbers work.
+  const round = (x) => {
+    const v = Math.round(x * 100) / 100;
+    return String(v);
+  };
+  let m = s.match(/area of a circle (?:with )?(?:a )?radius ([\d.]+)/);
+  if (m) {
+    const r = Number(m[1]);
+    return `The area of a circle with radius ${m[1]} is about ${round(Math.PI * r * r)} square units.`;
+  }
+  m = s.match(/area of a circle (?:with )?(?:a )?diameter ([\d.]+)/);
+  if (m) {
+    const r = Number(m[1]) / 2;
+    return `The area of a circle with diameter ${m[1]} is about ${round(Math.PI * r * r)} square units.`;
+  }
+  m = s.match(/circumference of a circle (?:with )?(?:a )?radius ([\d.]+)/);
+  if (m) {
+    return `The circumference of a circle with radius ${m[1]} is about ${round(2 * Math.PI * Number(m[1]))} units.`;
+  }
+  m = s.match(/circumference of a circle (?:with )?(?:a )?diameter ([\d.]+)/);
+  if (m) {
+    return `The circumference of a circle with diameter ${m[1]} is about ${round(Math.PI * Number(m[1]))} units.`;
+  }
+  m = s.match(/area of a square (?:with )?(?:a )?side (?:of )?([\d.]+)/);
+  if (m) {
+    return `The area of a square with side ${m[1]} is ${round(Number(m[1]) ** 2)} square units.`;
+  }
+  m = s.match(/area of a rectangle (?:with )?length ([\d.]+) (?:and )?(?:width|width of) ([\d.]+)/);
+  if (m) {
+    return `The area of the rectangle is ${round(Number(m[1]) * Number(m[2]))} square units.`;
+  }
+  m = s.match(/area of a triangle (?:with )?base ([\d.]+) (?:and )?(?:height|height of) ([\d.]+)/);
+  if (m) {
+    return `The area of the triangle is ${round(0.5 * Number(m[1]) * Number(m[2]))} square units.`;
+  }
+  m = s.match(/volume of a cube (?:with )?(?:a )?side (?:of )?([\d.]+)/);
+  if (m) {
+    return `The volume of a cube with side ${m[1]} is ${round(Number(m[1]) ** 3)} cubic units.`;
+  }
+  m = s.match(/volume of a (?:box|rectangular prism) (?:with )?length ([\d.]+) (?:and )?width ([\d.]+) (?:and )?height ([\d.]+)/);
+  if (m) {
+    return `The volume of the box is ${round(Number(m[1]) * Number(m[2]) * Number(m[3]))} cubic units.`;
+  }
+  m = s.match(/hypotenuse of a right triangle (?:with )?(?:legs|sides) ([\d.]+) (?:and )?([\d.]+)/);
+  if (m) {
+    const a = Number(m[1]);
+    const b = Number(m[2]);
+    return `The hypotenuse is about ${round(Math.sqrt(a * a + b * b))} units.`;
+  }
+  const polyNames = { pentagon: 5, hexagon: 6, heptagon: 7, octagon: 8, nonagon: 9, decagon: 10 };
+  const pm = s.match(/sum of (?:the )?(?:interior )?angles (?:in|of) (?:a |an )?(pentagon|hexagon|heptagon|octagon|nonagon|decagon)/);
+  if (pm) {
+    const n = polyNames[pm[1]];
+    const art = /^[aeiou]/.test(pm[1]) ? 'an' : 'a';
+    return `The sum of the interior angles of ${art} ${pm[1]} is ${(n - 2) * 180} degrees.`;
+  }
+  const gp = s.match(/sum of (?:the )?(?:interior )?angles (?:in|of) a polygon (?:with )?(\d+) sides/);
+  if (gp) {
+    const n = Number(gp[1]);
+    if (n >= 3) return `The sum of the interior angles of a polygon with ${n} sides is ${(n - 2) * 180} degrees.`;
+  }
+  if (/sum of (?:the )?angles in a triangle|angles of a triangle add up/.test(s)) {
+    return 'The sum of the angles in a triangle is 180 degrees.';
+  }
+  if (/sum of (?:the )?angles in a quadrilateral|angles of a quadrilateral add up/.test(s)) {
+    return 'The sum of the angles in a quadrilateral is 360 degrees.';
+  }
   return null;
 }
 
@@ -662,7 +1011,7 @@ class Reasoner {
     return best || t;
   }
 
-  resolve(text) {
+  resolve(text, opts = {}) {
     const raw = String(text || '').trim();
     const q = canonical(raw);
     if (!q) return null;
@@ -689,6 +1038,14 @@ class Reasoner {
     // concept entry even if the surface phrasing differs from the stored one.
     if (singleToken && this.definitions.has(singleToken)) {
       return { text: this.definitions.get(singleToken), source: 'knowledge' };
+    }
+
+    // Structured language understanding for paraphrased questions.  It builds
+    // a canonical query from the parsed intent and verifies the answer before
+    // returning it, so it cannot invent facts for unknown subjects.
+    if (opts.structured !== false) {
+      const structured = this.structuredLookup(raw);
+      if (structured) return structured;
     }
 
     // Short conversational messages: tolerant spelling match against the
@@ -842,6 +1199,13 @@ class Reasoner {
   looksLikeFollowup(text) {
     const s = canonical(text);
     const raw = String(text || '').toLowerCase();
+    // "How many continents are there?" is a complete question.  Existential
+    // "there" is not a reference to the previous turn, so only treat it as a
+    // follow-up when another pronoun or a contextual verb is present.
+    if (/^how many\b.*\bare there\b/.test(s) &&
+        !/\b(?:live|it|its|this|that|them|they)\b/.test(s)) {
+      return false;
+    }
     return /^(?:and|then|what about|how about|give (?:me )?an? example|example|tell me more|more about|why is it|how far|how is it|how are they|which one|what did (?:he|she|they)|add|plus|subtract|multiply|divide)\b/.test(s) ||
       PRONOUN_RE.test(raw);
   }
@@ -972,6 +1336,133 @@ class Reasoner {
         text: `${capFirst(x)}: ${dx} ${capFirst(y)}: ${dy}`,
         source: 'knowledge',
       };
+    }
+    return null;
+  }
+
+  /* Turn a parsed intent into the canonical question the knowledge index
+   * already stores, then verify that the retrieved answer really talks about
+   * the requested attribute and subject.  This is deterministic local NLU:
+   * the templates are general English phrasings, not per-question answers. */
+  structuredLookup(text) {
+    const p = parseIntent(text);
+    if (!p.intent) return null;
+
+    const findRelation = (map, name) => {
+      const low = String(name || '').toLowerCase();
+      for (const key of Object.keys(map || {})) {
+        if (key.toLowerCase() === low) return [key, map[key]];
+      }
+      return null;
+    };
+
+    if (p.intent === 'difference') {
+      if (!p.subject || !p.target) return null;
+      const diff = this.compareTopics(p.subject, p.target);
+      if (diff) return diff;
+      // "compare France and Japan" has no curated prose difference, but the
+      // structured tables can still compare area and population honestly.
+      const ca = findRelation(this.relations.countries, p.subject);
+      const cb = findRelation(this.relations.countries, p.target);
+      if (ca && cb) return this.compareSize(ca[0], cb[0]);
+      const pa = findRelation(this.relations.planets, p.subject);
+      const pb = findRelation(this.relations.planets, p.target);
+      if (pa && pb) return this.compareSize(pa[0], pb[0]);
+      return null;
+    }
+    // "which one is bigger?" needs the conversation, not a single query.
+    if (p.intent === 'compare') return null;
+
+    const subject = p.subject ? cleanSubject(p.subject) : '';
+    if (!subject) return null;
+
+    const lookup = (q) => this.resolve(q, { structured: false });
+
+    // Structured tables answer a few attributes more precisely than prose.
+    if (p.intent === 'diameter') {
+      const hit = findRelation(this.relations.planets, subject);
+      if (hit && hit[1].diameter_km) {
+        return {
+          text: `${hit[0]} is about ${formatInt(hit[1].diameter_km)} kilometers in diameter.`,
+          source: 'knowledge',
+        };
+      }
+    }
+    if (p.intent === 'population') {
+      const hit = findRelation(this.relations.countries, subject);
+      if (hit && hit[1].population) {
+        return {
+          text: `${hit[0]} has a population of about ${humanCount(hit[1].population)} people.`,
+          source: 'knowledge',
+        };
+      }
+    }
+    if (p.intent === 'area') {
+      const hit = findRelation(this.relations.countries, subject);
+      if (hit && hit[1].area_km2) {
+        return {
+          text: `${hit[0]} covers about ${formatInt(hit[1].area_km2)} square kilometers.`,
+          source: 'knowledge',
+        };
+      }
+    }
+
+    const templates = {
+      population: ['what is the population of {s}', 'how many people live in {s}'],
+      capital: ['what is the capital of {s}', 'tell me the capital of {s}'],
+      currency: ['what is the currency of {s}', 'what currency is used in {s}'],
+      language: ['what language is spoken in {s}', 'what is the main language of {s}'],
+      continent: ['what continent is {s} in', 'on which continent is {s}'],
+      area: ['what is the area of {s}', 'how large is {s}', 'how big is {s}'],
+      diameter: ['what is the diameter of {s}', 'how big is {s}'],
+      symbol: ['what is the symbol of {s}'],
+      atomicnumber: ['what is the atomic number of {s}'],
+      elementtype: ['what type of element is {s}', 'what kind of element is {s}'],
+      moons: ['how many moons does {s} have'],
+      diet: ['what does {s} eat', 'what does a {s} eat'],
+      habitat: ['where does {s} live', 'where does a {s} live', 'what is the habitat of {s}'],
+      height: ['how tall is {s}', 'how high is {s}'],
+      depth: ['how deep is {s}', 'what is the depth of {s}'],
+      distance: ['how far is {s} from {t}'],
+      importance: ['why is {s} important', 'why does {s} matter'],
+      example: ['what is an example of {s}', 'give me an example of {s}'],
+      detail: ['tell me more about {s}'],
+      inventor: ['who discovered {s}', 'who invented {s}', 'what did {s} invent', 'what did {s} discover'],
+      when: ['when did {s} happen', 'when did {s}', 'when was {s}'],
+      composition: ['what is {s} made of'],
+      definition: ['what is {s}', 'what is a {s}', 'tell me about {s}'],
+    };
+
+    const queries = [];
+    const push = (q) => { if (q && !queries.includes(q)) queries.push(q); };
+    // The lead-in-stripped wording is often already the stored question.
+    push(p.t);
+    const tpls = templates[p.intent] || [];
+    const subjectForms = Array.from(new Set([subject, `the ${subject}`]));
+    const targetForms = p.target
+      ? Array.from(new Set([p.target, `the ${p.target}`]))
+      : [null];
+    for (const s of subjectForms) {
+      for (const tpl of tpls) {
+        for (const t of targetForms) {
+          if (tpl.includes('{t}') && !t) continue;
+          push(tpl.replace(/\{s\}/g, s).replace(/\{t\}/g, t || ''));
+        }
+      }
+    }
+
+    // A trailing verb in a "when" subject ("berlin wall fall") is not part of
+    // the entity name, so it must not block the answer check.
+    const verifySubject = p.intent === 'when'
+      ? subject.replace(/\s+(?:fall|end|begin|start|happen|occur|rise|dissolve)$/, '')
+      : subject;
+
+    for (const q of queries) {
+      const out = lookup(q);
+      if (!out || out.source !== 'knowledge') continue;
+      if (ATTR_OK[p.intent] && !ATTR_OK[p.intent].test(out.text)) continue;
+      if (verifySubject && !mentionsAll(out.text, verifySubject)) continue;
+      return out;
     }
     return null;
   }
@@ -1110,6 +1601,20 @@ class Reasoner {
       }
     }
 
+    // 8b. "what was he known for?" -> "what was <person> known for?".
+    if (/\bknown for\b/.test(s)) {
+      for (const c of candidates) {
+        for (const q of [`what was ${c} known for`, `what is ${c} known for`]) {
+          const out = this.resolve(q);
+          if (out && out.source === 'knowledge' && mentionsAll(out.text, c)) return out;
+        }
+      }
+    }
+
+    // 8c. Unit conversion of a referenced measurement ("how many feet is that?").
+    const conv = conversionFollowup(s, `${prevAssistant} ${prevUser}`);
+    if (conv) return { text: conv, source: 'arithmetic' };
+
     // 9. Attribute follow-ups: currency/population/moons/area/...
     const attrMap = [
       ['population', /\b(?:population|people|inhabitants?|live)\b/],
@@ -1124,7 +1629,9 @@ class Reasoner {
       ['symbol', /\b(?:symbol|chemical symbol)\b/],
       ['color', /\bcolou?r\b/],
       ['height', /\b(?:tall|height|high)\b/],
+      ['length', /\b(?:how long|length)\b/],
       ['depth', /\b(?:deep|depth)\b/],
+      ['diameter', /\b(?:diameter|how big|how large)\b/],
     ];
     for (const [attr, re] of attrMap) {
       if (!re.test(s)) continue;
@@ -1134,8 +1641,20 @@ class Reasoner {
         if (attr === 'population') {
           queries.unshift(`what is the population of ${c}`, `how many people live in ${c}`);
         }
+        if (attr === 'language') {
+          queries.unshift(`what language is spoken in ${c}`, `what is the main language of ${c}`);
+        }
+        if (attr === 'continent') {
+          queries.unshift(`what continent is ${c} in`, `on which continent is ${c}`);
+        }
+        if (attr === 'diameter') {
+          queries.unshift(`what is the diameter of ${c}`, `how big is ${c}`, `how large is ${c}`);
+        }
         if (attr === 'height') {
           queries.unshift(`how tall is ${c}`, `how high is ${c}`, `how tall is the ${c}`, `how high is the ${c}`);
+        }
+        if (attr === 'length') {
+          queries.unshift(`how long is ${c}`, `how long is the ${c}`, `what is the length of ${c}`);
         }
         if (attr === 'depth') {
           queries.unshift(`how deep is ${c}`, `how deep is the ${c}`, `what is the depth of ${c}`);
@@ -1168,9 +1687,31 @@ class Reasoner {
       }
     }
 
-    // 11. "what about X" / "and X".
+    // 11. "what about X" / "and X".  If the previous question asked for an
+    // attribute, carry that attribute over to the new topic ("population of
+    // Japan" -> "what about Brazil") before treating X as a fresh subject.
     const topicOnly = s.match(/^(?:what about|how about|and)\s+(.+)$/);
     if (topicOnly) {
+      const topic = cleanSubject(topicOnly[1]);
+      const prevIntent = parseIntent(prevUser).intent;
+      const inherit = {
+        population: `what is the population of ${topic}`,
+        capital: `what is the capital of ${topic}`,
+        currency: `what is the currency of ${topic}`,
+        language: `what language is spoken in ${topic}`,
+        continent: `what continent is ${topic} in`,
+        area: `what is the area of ${topic}`,
+        diameter: `what is the diameter of ${topic}`,
+        height: `how tall is ${topic}`,
+        depth: `how deep is ${topic}`,
+        moons: `how many moons does ${topic} have`,
+        diet: `what does ${topic} eat`,
+        habitat: `where does ${topic} live`,
+      }[prevIntent];
+      if (inherit) {
+        const out = this.resolve(inherit);
+        if (out && out.source === 'knowledge') return out;
+      }
       const out = this.resolve(topicOnly[1]);
       if (out) return out;
     }

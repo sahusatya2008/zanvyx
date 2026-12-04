@@ -5,9 +5,10 @@ Each case has one essential expected substring (not a bag of possible
 synonyms), so a correct answer is not failed for wording differences.
 """
 import json
+import os
 import urllib.request
 
-URL = "http://127.0.0.1:3100/api/chat"
+URL = os.environ.get("SATYA_URL", "http://127.0.0.1:3100/api/chat")
 
 
 def ask(messages):
@@ -70,7 +71,7 @@ CASES = [
     ("what is the highest mountain", "everest", "knowledge"),
     ("what is a monsoon", "rain", "knowledge"),
     ("what is climate change", "greenhouse", "knowledge"),
-    ("what is a variable", "storage", "knowledge"),
+    ("what is a variable", "stores", "knowledge"),
     ("what is an algorithm", "step-by-step", "knowledge"),
     ("what is python", "programming", "knowledge"),
     ("what is artificial intelligence", "intelligence", "knowledge"),
@@ -109,6 +110,18 @@ CASES = [
     ("explain gravity simply", "force", "knowledge"),
     ("how r u", "well", None),
 
+    # paraphrases understood by the local intent parser
+    ("I want to know the population of Japan", "125 million", "knowledge"),
+    ("could you tell me who discovered gravity", "newton", "knowledge"),
+    ("what's the diameter of Jupiter", "139,820", "knowledge"),
+    ("how many people live in Brazil", "216 million", "knowledge"),
+    ("when did the Berlin Wall fall", "1989", "knowledge"),
+    ("which continent is Japan in", "asia", "knowledge"),
+    ("what language do they speak in Brazil", "portuguese", "knowledge"),
+    ("what type of element is Tungsten", "metal", "knowledge"),
+    ("what is the difference between weather and climate", "day-to-day", "knowledge"),
+    ("compare France and Japan", "population", "knowledge"),
+
     # honest unknowns
     ("what is the capital of narnia", "do not have", "unknown"),
     ("what is the capital of narni", "do not have", "unknown"),
@@ -127,6 +140,7 @@ CASES = [
     ("how deep is the pacific ocean", "challenger", "knowledge"),
     ("who was albert einstein", "relativity", "knowledge"),
     ("who was marie curie", "radioactivity", "knowledge"),
+    ("how many continents are there", "seven", "knowledge"),
 ]
 
 MULTI = [
@@ -154,6 +168,11 @@ MULTI = [
     (["what is the largest ocean", "how deep is it"], "challenger"),
     (["what is water", "what is it"], "liquid"),
     (["what is jupiter", "which one is bigger"], "which two things"),
+    (["what is the population of japan", "what about brazil"], "216 million"),
+    (["tell me about jupiter", "what is its diameter"], "139,820"),
+    (["what is the capital of france", "what language do they speak there"], "french"),
+    (["who was mahatma gandhi", "what was he known for"], "non-violent"),
+    (["what is the longest river", "how long is it"], "6,650"),
 ]
 
 

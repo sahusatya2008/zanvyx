@@ -11,6 +11,7 @@ files with the existing BPE merges so the current checkpoint stays compatible.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import random
@@ -43,6 +44,14 @@ def load_lines(path: Path) -> list[str]:
 
 
 def main() -> int:
+    global DATA, OUT
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--data", default=str(DATA), help="directory with train/val/knowledge")
+    parser.add_argument("--out", default=str(OUT), help="output directory for train/val text")
+    args = parser.parse_args()
+    DATA = Path(args.data)
+    OUT = Path(args.out)
+
     OUT.mkdir(parents=True, exist_ok=True)
     train = load_lines(DATA / "train.txt")
     val = load_lines(DATA / "val.txt")
