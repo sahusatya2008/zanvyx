@@ -33,7 +33,7 @@ If no checkpoint exists yet, train one first:
 
 `scripts/train.sh` regenerates the dataset and tokenizer when needed, runs base pretraining followed by answer-only fine-tune stages, builds the expanded factual corpus, and writes `checkpoints/model_info.json`. The full run takes several hours on an Apple Silicon laptop (it is CPU-only and single-process).
 
-The live server also loads `datasets/knowledge.json`, a locally generated index of 18,601 question/answer pairs. Supported factual questions and arithmetic are answered by the grounding layer with zero generation latency; everything else falls back to the neural model only when explicitly requested, so the default chat path never emits random token soup.
+The live server also loads `datasets/knowledge.json`, a locally generated index of 18,625 question/answer pairs. Supported factual questions and arithmetic are answered by the grounding layer with zero generation latency; everything else falls back to the neural model only when explicitly requested, so the default chat path never emits random token soup.
 
 Retrieval is deliberately conservative. It repairs common typos and spelling variants against words that actually exist in the index (`pollin` → `pollen`, `wavelngth` → `wavelength`), expands a small alias table (`diet` → `eat`, `currency` → `money`), and answers single-topic definition questions directly. A local intent parser also understands paraphrases such as “I want to know the population of Japan”, “could you tell me who discovered gravity”, and “what’s the diameter of Jupiter”: it extracts the attribute and subject, builds the canonical local query, and only returns the answer after checking that it mentions the requested subject and attribute. It does **not** map an unknown proper noun onto a different word: if no close local match exists, the entry stays unknown and the system returns an honest “not in my local knowledge base” reply.
 
@@ -50,7 +50,7 @@ Short follow-ups use the full conversation as local context instead of answering
 | Model | Decoder-only transformer: 4 layers, 4 heads, 160 embedding dims, 640 FFN dims, 256-token context, learned positional embeddings, pre-LN, GELU, tied output embedding |
 | Training | Forward + manual backward pass, AdamW, gradient clipping, warmup + cosine LR, multi-threaded gradient accumulation, checkpoint/resume, optional answer-only loss masking |
 | Inference | Incremental KV-cache decoder, temperature / top-k / top-p sampling, repetition penalty, stop tokens |
-| Grounding | 18,601-pair local knowledge index (`datasets/knowledge.json`) with IDF-weighted retrieval, typo/alias handling, a paraphrase intent parser, direct concept definitions, structured comparisons (`datasets/relations.json`), and a recursive-descent arithmetic parser (`server/reasoning.js`) |
+| Grounding | 18,625-pair local knowledge index (`datasets/knowledge.json`) with IDF-weighted retrieval, typo/alias handling, a paraphrase intent parser, direct concept definitions, structured comparisons (`datasets/relations.json`), and a recursive-descent arithmetic parser (`server/reasoning.js`) |
 | Server | Node.js standard-library HTTP server; persistent C subprocess over a hex line protocol |
 | UI | Vanilla HTML/CSS/JS chat interface; every answer comes from `POST /api/chat`, with a source badge (`knowledge base`, `arithmetic engine`, `neural model`, or honest `no local match`) |
 
@@ -74,7 +74,7 @@ The corpus is generated locally, not downloaded:
 - Optional stage-4 rebalanced corpus: 30,739 training / 724 validation examples, 1,038,941 training tokens / 25,480 validation tokens
 - 19,715 arithmetic examples and 4,991 word problems, including multi-digit addition, subtraction, multiplication, division, sequences, parity, primes, and rounding
 - Curated facts about countries, planets, animals, science, history, elements, geography, programming, and identity
-- 18,601 grounded question/answer pairs exported to `datasets/knowledge.json` and reused as additional factual chat examples
+- 18,625 grounded question/answer pairs exported to `datasets/knowledge.json` and reused as additional factual chat examples
 - Procedural arithmetic, word problems, multi-turn conversations, and simple logic
 - Chat format: `<|system|>…<|user|>…<|assistant|>…<|end|>`
 
@@ -147,7 +147,7 @@ cp checkpoints/satya_best.bin checkpoints/satya_ft2_best.bin
 python3 tools/write_model_info.py --log train3.log
 python3 tools/evaluate.py            # neural model only
 python3 tools/evaluate_system.py     # server + grounding layer
-node tools/test_reasoning.js         # 227 local grounding regressions
+node tools/test_reasoning.js         # 241 local grounding regressions
 python3 tools/test_live_quality.py   # 134 live single/multi-turn replies (needs the server)
 python3 tools/evaluate_system.py     # live system accuracy (this run: 98.0% exact / 100% contains on 1347)
 python3 tools/conversation_audit.py  # realistic multi-topic conversation gap report (needs the server)

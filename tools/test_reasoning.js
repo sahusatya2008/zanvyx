@@ -109,6 +109,21 @@ const cases = [
   ['when did the french revolution end', '1799'],
   ['what is a table tennis', 'racket sport'],
   ['what is the largest fish', 'whale shark'],
+  // transcript regressions: small talk, sky, trigonometry, square, calculus
+  ['heyy buddy', 'Hey'],
+  ['what', 'clarify'],
+  ['what is sky', 'atmosphere'],
+  ['what is cji', 'Chief Justice'],
+  ['what actually is elements in trigonometry', 'trigonometric ratios'],
+  ['what is 2 square', '4'],
+  ['what is 3 square', '9'],
+  ['integration of 2x', 'x^2 + C'],
+  ['integration of x^2', 'x^3/3'],
+  ['integral of 2x', 'x^2 + C'],
+  ['integrate x', 'x^2/2'],
+  ['derivative of x^2', '2x'],
+  ['integrate 1/x', 'ln|x|'],
+  ['integral of sin x', 'cannot symbolically integrate'],
 
   // Planets
   ['What is the largest planet?', 'Jupiter'],

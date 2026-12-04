@@ -127,6 +127,7 @@ function normalize(text) {
     .replace(/[\u2018\u2019\u2032]/g, "'")
     .replace(/[\u201c\u201d]/g, '"');
   for (const [re, rep] of CONTRACTIONS) s = s.replace(re, rep);
+  s = s.replace(/\bwhat\s+(?:actually|exactly|really|precisely)\s+(is|are)\b/g, 'what $1');
   return s
     .replace(/[^a-z0-9+*/%().\- ]+/g, ' ')
     .replace(/\s+/g, ' ')
@@ -632,6 +633,7 @@ function normalizeOperators(text) {
     .replace(/\bdivided by\b/g, '/')
     .replace(/\bmod(?:ulo)?\b/g, '%')
     .replace(/\bto the power of\b/g, '^')
+    .replace(/\bsquare\b(?!\s*(?:root|kilomet|kilometer|kilometre|mile|meter|metre|foot|feet|inch|unit|km|cm|mm))/g, 'squared')
     .replace(/\bsquared\b/g, '^2')
     .replace(/\bcubed\b/g, '^3');
 }
@@ -759,6 +761,142 @@ function solveSpecialMath(text) {
   return null;
 }
 
+/* ------------------------- symbolic integration ------------------------- */
+// Integrate simple polynomials (and 1/x) in x.  Returns a human-readable
+// result or null when the integrand is outside this small symbolic subset.
+function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a || 1; }
+
+function renderTerm(t, first) {
+  // t = { num, den, xpow|null } rendered as a signed term num/den * x^xpow.
+  let { num, den, xpow } = t;
+  if (num === 0) return '';
+  const g = gcd(num, den); num /= g; den /= g;
+  if (den < 0) { num = -num; den = -den; }
+  const sign = num < 0 ? '-' : (first ? '' : '+');
+  const a = Math.abs(num);
+  if (xpow === null || xpow === 0) {
+    return sign + (den === 1 ? `${a}` : `${a}/${den}`);
+  }
+  const x = xpow === 1 ? 'x' : `x^${xpow}`;
+  let body;
+  if (a === 1 && den === 1) body = x;
+  else if (den === 1) body = `${a}${x}`;
+  else if (a === 1) body = `${x}/${den}`;
+  else body = `${a}${x}/${den}`;
+  return sign + body;
+}
+
+function splitPolyTerms(s) {
+  // split on top-level + and - (ignore sign after '^')
+  const out = []; let cur = ''; let prev = '';
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if ((ch === '+' || ch === '-') && cur !== '' && prev !== '^' && prev !== '+' && prev !== '-' && prev !== '*' && prev !== '/' && prev !== 'e') {
+      out.push(cur); cur = ch; prev = ch; continue;
+    }
+    cur += ch; prev = ch;
+  }
+  if (cur !== '') out.push(cur);
+  return out;
+}
+
+function parsePolyTerm(term) {
+  let t = term.replace(/\s+/g, '').toLowerCase();
+  if (t === '') return null;
+  // 1/x is x^-1
+  if (t === '1/x' || t === '1/x^1') return { coef: 1, exp: -1, ok: true };
+  t = t.replace(/(\d(?:\.\d+)?)x/g, '$1*x').replace(/x(\d(?:\.\d+)?)/g, 'x*$1');
+  // constant
+  if (!t.includes('x')) {
+    const v = Number(t);
+    if (Number.isFinite(v)) return { constant: v, ok: true };
+    return null;
+  }
+  // coefficient * x ^ exponent  (coefficient may be implicit, exponent optional)
+  const m = t.match(/^([+-]?(?:\d+(?:\.\d+)?|\.\d+))?\*?x(?:\^([+-]?\d+(?:\.\d+)?))?$/);
+  if (m) {
+    const coef = m[1] !== undefined ? Number(m[1]) : 1;
+    const exp = m[2] !== undefined ? Number(m[2]) : 1;
+    if (Number.isFinite(coef) && Number.isFinite(exp)) return { coef, exp, ok: true };
+  }
+  // x * coefficient
+  const m2 = t.match(/^x\*([+-]?(?:\d+(?:\.\d+)?|\.\d+))(?:\^([+-]?\d+(?:\.\d+)?))?$/);
+  if (m2) {
+    const coef = Number(m2[1]);
+    const exp = m2[2] !== undefined ? Number(m2[2]) : 1;
+    if (Number.isFinite(coef) && Number.isFinite(exp)) return { coef, exp, ok: true };
+  }
+  return null;
+}
+
+function integrateSimple(exprRaw) {
+  let expr = String(exprRaw || '').toLowerCase().replace(/\s+/g, '').trim();
+  if (!expr) return null;
+  expr = expr.replace(/dx$/, '');
+  if (expr.startsWith('(') && expr.endsWith(')')) expr = expr.slice(1, -1);
+  // implicit multiplication 2x -> 2*x
+  expr = expr.replace(/(\d(?:\.\d+)?)x/g, '$1*x');
+  // 1/x or x^-1 -> ln|x|
+  const inverse = /^(?:1\/x|x\^-1|x\^\(-1\))$/.test(expr);
+  const terms = splitPolyTerms(expr);
+  const parts = [];
+  let first = true;
+  if (inverse) return 'ln|x| + C';
+  for (const term of terms) {
+    const p = parsePolyTerm(term);
+    if (!p) return null;
+    if (p.constant !== undefined) {
+      const v = p.constant;
+      if (v !== 0) {
+        // integer/decimal constant -> c*x  (render as fraction when possible)
+        const num = Math.round(v * 1e9); const den = 1e9;
+        parts.push(renderTerm({ num, den, xpow: 1 }, first)); first = false;
+      }
+      continue;
+    }
+    const exp = p.exp;
+    if (exp === -1) {
+      parts.push((first ? '' : '+') + 'ln|x|'); first = false; continue;
+    }
+    // integral of a*x^n = a*x^(n+1)/(n+1)
+    const n1 = exp + 1;
+    const coef = p.coef;
+    let num, den;
+    if (Number.isInteger(coef) && Number.isInteger(n1)) { num = coef; den = n1; }
+    else { num = Math.round(coef * 1e6); den = Math.round(n1 * 1e6); }
+    parts.push(renderTerm({ num, den, xpow: n1 }, first)); first = false;
+  }
+  if (!parts.length) return '0 + C';
+  let out = parts.join('').replace(/^\+/, '').replace(/\+-/g, '-').replace(/--/g, '+');
+  return out + ' + C';
+}
+
+function differentiateSimple(exprRaw) {
+  let expr = String(exprRaw || '').toLowerCase().replace(/\s+/g, '').trim();
+  if (!expr) return null;
+  if (expr.startsWith('(') && expr.endsWith(')')) expr = expr.slice(1, -1);
+  expr = expr.replace(/(\d(?:\.\d+)?)x/g, '$1*x');
+  const terms = splitPolyTerms(expr);
+  const parts = [];
+  let first = true;
+  for (const term of terms) {
+    const p = parsePolyTerm(term);
+    if (!p) return null;
+    if (p.constant !== undefined) continue;            // derivative of constant = 0
+    // a*x^n -> a*n*x^(n-1)
+    const newCoef = p.coef * p.exp;
+    if (newCoef === 0) continue;
+    const newExp = p.exp - 1;
+    let num, den;
+    if (Number.isInteger(newCoef)) { num = newCoef; den = 1; }
+    else { num = Math.round(newCoef * 1e6); den = 1e6; }
+    parts.push(renderTerm({ num, den, xpow: newExp }, first)); first = false;
+  }
+  if (!parts.length) return '0';
+  let out = parts.join('').replace(/^\+/, '').replace(/\+-/g, '-').replace(/--/g, '+');
+  return out;
+}
+
 function solveArithmetic(text) {
   const special = solveSpecialMath(text);
   if (special) {
@@ -799,6 +937,42 @@ function solveConceptMath(text) {
   }
   if (/\bderivat\w*\b/.test(s) && /\b(sin\s*inverse|inverse\s*sin|arcsin|asin)\b/.test(s)) {
     return 'The derivative of arcsin(x) is 1/√(1 − x²), for −1 < x < 1.';
+  }
+
+  // Symbolic differentiation of simple polynomials in x.
+  const rawDeriv = String(text || '').toLowerCase().replace(/[?]/g, ' ').replace(/\s+/g, ' ').trim();
+  const arcsinDerivative = /\bderivat\w*\b/.test(rawDeriv) && /\b(sin\s*inverse|inverse\s*sin|arcsin|asin)\b/.test(rawDeriv);
+  if (!arcsinDerivative && /\b(derivat\w*|differentiat\w*|d\s*\/\s*dx)\b/.test(rawDeriv)) {
+    const dm = rawDeriv.match(/(?:derivative\s+of|differentiate|d\/dx|derivative)\s*(?:the\s+)?(.+)$/);
+    if (dm) {
+      let fn = dm[1].trim().replace(/\s+dx$/, '').trim();
+      fn = fn.replace(/^\(/, '(').replace(/\)$/, ')');
+      const result = differentiateSimple(fn);
+      if (result !== null) return `The derivative of ${fn} is ${result}.`;
+      return `I can differentiate simple polynomials in x, but I cannot symbolically differentiate "${fn}". Try a term like 2x, x^2, x^3 + 1, or 1/x.`;
+    }
+  }
+
+  // Symbolic integration of simple polynomials in x (and 1/x).  Uses the raw
+  // text so "x^2" is not mangled by normalization.  Handled here so it never
+  // falls through to noisy retrieval.  Unsupported integrands are declined
+  // honestly rather than guessing.
+  const rawLower = String(text || '').toLowerCase().replace(/[?]/g, ' ').replace(/\s+/g, ' ').trim();
+  const arcsinIntegral = /\b(integrat\w*|integral)\b/.test(rawLower) &&
+    /\b(sin\s*inverse|inverse\s*sin|arcsin|asin|sin\^-?1)\b/.test(rawLower);
+  if (!arcsinIntegral && /\b(integrat\w*|integral|∫)\b/.test(rawLower)) {
+    const im = rawLower.match(/(?:integration|integral|integrate|∫)\s*(?:of\s+)?(.+)$/);
+    if (im) {
+      let integrand = im[1].trim()
+        .replace(/\s+(?:with\s+respect\s+to|wrt|w\.r\.t\.)\s+x.*$/, '')
+        .replace(/\s+dx\b.*$/, '')
+        .replace(/\bdx$/, '')
+        .trim();
+      integrand = integrand.replace(/^the\s+/, '');
+      const result = integrateSimple(integrand);
+      if (result) return `The integral of ${integrand} dx is ${result}.`;
+      return `I can integrate simple polynomials in x, but I cannot symbolically integrate "${integrand}". Try a term like 2x, x^2, x^3 + 1, or 1/x.`;
+    }
   }
 
   // normalize() drops "^", so accept both "6^infinity" and "6 to the power
@@ -1015,6 +1189,9 @@ class Reasoner {
     const raw = String(text || '').trim();
     const q = canonical(raw);
     if (!q) return null;
+    if (/^(?:what|huh|sorry|pardon|eh)$/.test(q)) {
+      return { text: 'Could you clarify what you mean? Ask a factual question, a math problem, or something about how I work.', source: 'knowledge' };
+    }
 
     const arithmetic = solveArithmetic(raw);
     if (arithmetic !== null) {
@@ -1057,9 +1234,10 @@ class Reasoner {
       const squashed = collapseRepeats(q);
       let best = null;
       let bestDist = 99;
+      const stripped = collapseRepeats(q.replace(/\s+(?:buddy|friend|dude|mate|man|pal|bro|sis|there|you|folks|guys)\s*$/, ''));
       for (const s of this.short) {
         if (s.nq.length > 16 || s.nq.split(' ').length > 2) continue;
-        const d = editDistance(squashed, collapseRepeats(s.nq), 2);
+        const d = Math.min(editDistance(squashed, collapseRepeats(s.nq), 2), editDistance(stripped, collapseRepeats(s.nq), 2));
         if (d < bestDist) {
           bestDist = d;
           best = s;
