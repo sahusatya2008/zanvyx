@@ -408,7 +408,9 @@ async function handleChat(req, res) {
   // curated knowledge index. This avoids the tiny model guessing tokens for
   // facts it cannot store, and remains fully local with no external API.
   const lastUser = [...messages].reverse().find((m) => m && m.role === 'user');
-  const grounded = lastUser ? reasoner.resolve(lastUser.content) : null;
+  // resolveChat rewrites short follow-ups using the previous turn's subject
+  // or arithmetic result; standalone questions take the normal path.
+  const grounded = lastUser ? reasoner.resolveChat(messages) : null;
   if (grounded) {
     console.log(`[chat] ${new Date().toISOString()} grounded=${grounded.source} text="${grounded.text}"`);
     return sendJSON(res, 200, {

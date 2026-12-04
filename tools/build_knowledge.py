@@ -342,8 +342,12 @@ def add_animals(idx):
 
 def add_definitions(idx, table, template="is"):
     for term, desc in table:
+        # Some curated descriptions already start with a linking verb
+        # ("is the largest ocean").  Do not produce "The Pacific Ocean is is ...".
+        starts_with_verb = bool(re.match(r"^(?:is|are|was|were)\b", clean(desc), re.I))
         if template == "was":
-            answer = f"{cap_first(term)} {lower_first(desc)}."
+            answer = (f"{cap_first(term)} {lower_first(desc)}." if starts_with_verb
+                      else f"{cap_first(term)} was {lower_first(desc)}.")
             questions = (
                 f"What was {term}?",
                 f"What happened in {term}?",
@@ -351,7 +355,8 @@ def add_definitions(idx, table, template="is"):
                 f"Explain {term}.",
             )
         else:
-            answer = f"{cap_first(term)} is {lower_first(desc)}."
+            answer = (f"{cap_first(term)} {lower_first(desc)}." if starts_with_verb
+                      else f"{cap_first(term)} is {lower_first(desc)}.")
             questions = (
                 f"What is {term}?",
                 f"What's {term}?",
@@ -488,6 +493,61 @@ EXTRAS = [
       "Integrate sin inverse.", "What is the integration of sin inverse?",
       "Integrate arcsin x.", "What is integral of sin^-1 x?"),
      "The integral of arcsin(x) is x·arcsin(x) + sqrt(1 − x²) + C."),
+
+    # Composition questions.  Without these, "what is water made of" used to
+    # collide with "who made you" and return an answer about SatyaAI itself.
+    (("What is water made of?", "What is water composed of?"),
+     "Water is made of hydrogen and oxygen; one water molecule is H2O, with two hydrogen atoms and one oxygen atom."),
+    (("What is the sun made of?", "What is the Sun made of?"),
+     "The Sun is made mostly of hydrogen and helium."),
+    (("What is air made of?",),
+     "Air is mostly nitrogen and oxygen, with small amounts of other gases such as argon and carbon dioxide."),
+    (("What is the moon made of?", "What is the Moon made of?"),
+     "The Moon is made of rock and dust. Its surface is a layer of broken rock called regolith."),
+    (("What is Earth made of?",),
+     "Earth is made of rock and metal: a solid inner core, a liquid outer core, a rocky mantle, and a thin crust."),
+    (("What is a base in chemistry?", "What is a chemical base?"),
+     "A base is a substance with a pH above 7 that can accept hydrogen ions. Bases are also called alkaline."),
+
+    # Basic counts and astronomy facts that people ask directly.
+    (("How many moons does Earth have?", "How many moons does the Earth have?",
+      "Does Earth have one moon?"),
+     "Earth has one natural satellite, the Moon."),
+    (("Does Saturn have rings?", "Does Saturn have a ring system?"),
+     "Yes, Saturn is famous for its rings, which are made mostly of ice and rock."),
+    (("Who discovered gravity?", "Who discovered the law of gravity?"),
+     "Isaac Newton is credited with discovering the law of universal gravitation."),
+
+    # World history dates.
+    (("When did World War 2 end?", "When did World War II end?",
+      "When did the Second World War end?"),
+     "World War II ended in 1945."),
+    (("When did World War 2 start?", "When did World War II start?"),
+     "World War II started in 1939."),
+    (("When did World War 1 start?", "When did World War I start?"),
+     "World War I started in 1914."),
+    (("When did World War 1 end?", "When did World War I end?"),
+     "World War I ended in 1918."),
+
+    # Follow-up examples for common categories.
+    (("What is an example of a mammal?", "Give me an example of a mammal."),
+     "A dog is a mammal. Other examples include cats, whales, and humans."),
+    (("What is an example of a bird?", "Give me an example of a bird."),
+     "An owl is a bird. Other examples include eagles, sparrows, and penguins."),
+    (("What is an example of a reptile?", "Give me an example of a reptile."),
+     "A crocodile is a reptile. Other examples include snakes, lizards, and turtles."),
+    (("What is an example of an insect?", "Give me an example of an insect."),
+     "A butterfly is an insect. Other examples include bees, ants, and beetles."),
+    (("What is an example of a fish?", "Give me an example of a fish."),
+     "A salmon is a fish. Other examples include sharks, tuna, and goldfish."),
+    (("What is an example of an amphibian?", "Give me an example of an amphibian."),
+     "A frog is an amphibian. Other examples include toads and salamanders."),
+
+    # Small talk that users actually type.
+    (("Good night", "Goodnight", "Night"),
+     "Good night! I will be here whenever you want to ask something else."),
+    (("Good morning",),
+     "Good morning! What would you like to know today?"),
 ]
 
 

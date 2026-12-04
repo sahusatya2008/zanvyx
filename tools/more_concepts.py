@@ -577,4 +577,20 @@ MORE_CONCEPTS = [
     ("summary", "a short statement of the main points of something"),
     ("list", "a series of items written one after another"),
     ("example of", "a case that illustrates a category"),
+
+    # --- common classes and human feelings --------------------------------
+    ("mammal", "a warm-blooded animal that has hair or fur and feeds its young with milk"),
+    ("bird", "a warm-blooded animal with feathers, wings, and usually the ability to fly"),
+    ("reptile", "a cold-blooded animal with scales that usually lays eggs on land"),
+    ("insect", "a small animal with six legs, a body in three parts, and often wings"),
+    ("fish", "an animal that lives in water, breathes with gills, and usually has fins"),
+    ("amphibian", "an animal such as a frog that can live both in water and on land"),
+    ("animal", "a living thing that can move, eat food, and respond to its surroundings"),
+    ("plant", "a living thing that uses sunlight to make its own food and usually has roots, stems, and leaves"),
+    ("love", "a deep feeling of affection and care for another person or thing"),
+    ("happiness", "a feeling of joy, contentment, and well-being"),
+    ("sadness", "a feeling of unhappiness or sorrow"),
+    ("fear", "a feeling of worry or terror caused by danger or a threat"),
+    ("anger", "a strong feeling of annoyance or displeasure"),
+    ("surprise", "a feeling caused by something unexpected"),
 ]

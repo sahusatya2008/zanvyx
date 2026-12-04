@@ -117,6 +117,45 @@ const cases = [
   ['what is a monsoon?', 'rain'],
   ['what is a parliament?', 'law-making'],
   ['what is a pension?', 'after they stop working'],
+
+  // Quality regressions: definition questions must not answer a related
+  // superlative, and "made of" must not collide with "who made you".
+  ['what is water made of?', 'hydrogen'],
+  ['what is the sun made of?', 'helium'],
+  ['what is a mammal?', 'warm-blooded'],
+  ['what is a bird?', 'feathers'],
+  ['what is a reptile?', 'cold-blooded'],
+  ['what is an insect?', 'six legs'],
+  ['what is a fish?', 'gills'],
+  ['what is an amphibian?', 'frog'],
+  ['what is love?', 'affection'],
+  ['what is happiness?', 'joy'],
+  ['when did world war 2 end?', '1945'],
+  ['when did world war 1 start?', '1914'],
+  ['how many moons does earth have?', 'one'],
+  ['does saturn have rings?', 'rings'],
+  ['what is a base in chemistry?', 'alkaline'],
+  ['wht is the capital of india?', 'new delhi'],
+  ['good night', 'good night'],
+
+  // Additional arithmetic forms computed locally.
+  ['what is 9 factorial', '362880'],
+  ['9!', '362880'],
+  ['what is 15% of 200', '30'],
+  ['what is the square root of 144', '12'],
+];
+
+// Multi-turn follow-ups use the previous user turn as context.
+const multi = [
+  [['what is the capital of japan', 'what about france'], 'paris'],
+  [['what is 2+2', 'and 3+3'], '6'],
+  [['what is the capital of india', 'what is its currency'], 'rupee'],
+  [['what is a mammal', 'give an example'], 'dog'],
+  [['what is gravity', 'who discovered it'], 'newton'],
+  [['what is the capital of france', 'and germany'], 'berlin'],
+  [['what is 10*10', 'divide that by 4'], '25'],
+  [['what is 10*10', 'multiply that by 2'], '200'],
+  [['what is 10*10', 'add 5'], '105'],
 ];
 
 let pass = 0;
@@ -167,5 +206,23 @@ for (const q of negatives) {
   }
 }
 
-console.log(`\n${pass} passed, ${fail} failed (${cases.length + negatives.length} checks)`);
+for (const [turns, want] of multi) {
+  const messages = [];
+  let out = null;
+  for (const t of turns) {
+    messages.push({ role: 'user', content: t });
+    out = r.resolveChat(messages);
+    messages.push({ role: 'assistant', content: out ? out.text : '' });
+  }
+  const ok = out && out.text.toLowerCase().includes(want.toLowerCase());
+  if (ok) {
+    pass++;
+    console.log(`PASS  ${turns.join(' >> ')}\n      [${out.source}] ${out.text.slice(0, 110)}`);
+  } else {
+    fail++;
+    console.log(`FAIL  ${turns.join(' >> ')}\n      want '${want}', got: ${out ? `[${out.source}] ${out.text}` : 'model fallback'}`);
+  }
+}
+
+console.log(`\n${pass} passed, ${fail} failed (${cases.length + negatives.length + multi.length} checks)`);
 process.exit(fail ? 1 : 0);

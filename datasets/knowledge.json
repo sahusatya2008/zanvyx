@@ -11313,7 +11313,7 @@
  },
  {
   "q": "Good morning.",
-  "a": "Good morning! How can I help you today?"
+  "a": "Good morning! What would you like to know today?"
  },
  {
   "q": "Which city is the capital of Ethiopia?",
@@ -55076,6 +55076,622 @@
   "a": "Example of is a case that illustrates a category."
  },
  {
+  "q": "What is mammal?",
+  "a": "Mammal is a warm-blooded animal that has hair or fur and feeds its young with milk."
+ },
+ {
+  "q": "What's mammal?",
+  "a": "Mammal is a warm-blooded animal that has hair or fur and feeds its young with milk."
+ },
+ {
+  "q": "What is the definition of mammal?",
+  "a": "Mammal is a warm-blooded animal that has hair or fur and feeds its young with milk."
+ },
+ {
+  "q": "Define mammal.",
+  "a": "Mammal is a warm-blooded animal that has hair or fur and feeds its young with milk."
+ },
+ {
+  "q": "Explain mammal.",
+  "a": "Mammal is a warm-blooded animal that has hair or fur and feeds its young with milk."
+ },
+ {
+  "q": "Explain mammal simply.",
+  "a": "Mammal is a warm-blooded animal that has hair or fur and feeds its young with milk."
+ },
+ {
+  "q": "Tell me about mammal.",
+  "a": "Mammal is a warm-blooded animal that has hair or fur and feeds its young with milk."
+ },
+ {
+  "q": "What does mammal mean?",
+  "a": "Mammal is a warm-blooded animal that has hair or fur and feeds its young with milk."
+ },
+ {
+  "q": "What is the meaning of mammal?",
+  "a": "Mammal is a warm-blooded animal that has hair or fur and feeds its young with milk."
+ },
+ {
+  "q": "Can you explain mammal?",
+  "a": "Mammal is a warm-blooded animal that has hair or fur and feeds its young with milk."
+ },
+ {
+  "q": "Give me a simple definition of mammal.",
+  "a": "Mammal is a warm-blooded animal that has hair or fur and feeds its young with milk."
+ },
+ {
+  "q": "What is bird?",
+  "a": "Bird is a warm-blooded animal with feathers, wings, and usually the ability to fly."
+ },
+ {
+  "q": "What's bird?",
+  "a": "Bird is a warm-blooded animal with feathers, wings, and usually the ability to fly."
+ },
+ {
+  "q": "What is the definition of bird?",
+  "a": "Bird is a warm-blooded animal with feathers, wings, and usually the ability to fly."
+ },
+ {
+  "q": "Define bird.",
+  "a": "Bird is a warm-blooded animal with feathers, wings, and usually the ability to fly."
+ },
+ {
+  "q": "Explain bird.",
+  "a": "Bird is a warm-blooded animal with feathers, wings, and usually the ability to fly."
+ },
+ {
+  "q": "Explain bird simply.",
+  "a": "Bird is a warm-blooded animal with feathers, wings, and usually the ability to fly."
+ },
+ {
+  "q": "Tell me about bird.",
+  "a": "Bird is a warm-blooded animal with feathers, wings, and usually the ability to fly."
+ },
+ {
+  "q": "What does bird mean?",
+  "a": "Bird is a warm-blooded animal with feathers, wings, and usually the ability to fly."
+ },
+ {
+  "q": "What is the meaning of bird?",
+  "a": "Bird is a warm-blooded animal with feathers, wings, and usually the ability to fly."
+ },
+ {
+  "q": "Can you explain bird?",
+  "a": "Bird is a warm-blooded animal with feathers, wings, and usually the ability to fly."
+ },
+ {
+  "q": "Give me a simple definition of bird.",
+  "a": "Bird is a warm-blooded animal with feathers, wings, and usually the ability to fly."
+ },
+ {
+  "q": "What is reptile?",
+  "a": "Reptile is a cold-blooded animal with scales that usually lays eggs on land."
+ },
+ {
+  "q": "What's reptile?",
+  "a": "Reptile is a cold-blooded animal with scales that usually lays eggs on land."
+ },
+ {
+  "q": "What is the definition of reptile?",
+  "a": "Reptile is a cold-blooded animal with scales that usually lays eggs on land."
+ },
+ {
+  "q": "Define reptile.",
+  "a": "Reptile is a cold-blooded animal with scales that usually lays eggs on land."
+ },
+ {
+  "q": "Explain reptile.",
+  "a": "Reptile is a cold-blooded animal with scales that usually lays eggs on land."
+ },
+ {
+  "q": "Explain reptile simply.",
+  "a": "Reptile is a cold-blooded animal with scales that usually lays eggs on land."
+ },
+ {
+  "q": "Tell me about reptile.",
+  "a": "Reptile is a cold-blooded animal with scales that usually lays eggs on land."
+ },
+ {
+  "q": "What does reptile mean?",
+  "a": "Reptile is a cold-blooded animal with scales that usually lays eggs on land."
+ },
+ {
+  "q": "What is the meaning of reptile?",
+  "a": "Reptile is a cold-blooded animal with scales that usually lays eggs on land."
+ },
+ {
+  "q": "Can you explain reptile?",
+  "a": "Reptile is a cold-blooded animal with scales that usually lays eggs on land."
+ },
+ {
+  "q": "Give me a simple definition of reptile.",
+  "a": "Reptile is a cold-blooded animal with scales that usually lays eggs on land."
+ },
+ {
+  "q": "What is insect?",
+  "a": "Insect is a small animal with six legs, a body in three parts, and often wings."
+ },
+ {
+  "q": "What's insect?",
+  "a": "Insect is a small animal with six legs, a body in three parts, and often wings."
+ },
+ {
+  "q": "What is the definition of insect?",
+  "a": "Insect is a small animal with six legs, a body in three parts, and often wings."
+ },
+ {
+  "q": "Define insect.",
+  "a": "Insect is a small animal with six legs, a body in three parts, and often wings."
+ },
+ {
+  "q": "Explain insect.",
+  "a": "Insect is a small animal with six legs, a body in three parts, and often wings."
+ },
+ {
+  "q": "Explain insect simply.",
+  "a": "Insect is a small animal with six legs, a body in three parts, and often wings."
+ },
+ {
+  "q": "Tell me about insect.",
+  "a": "Insect is a small animal with six legs, a body in three parts, and often wings."
+ },
+ {
+  "q": "What does insect mean?",
+  "a": "Insect is a small animal with six legs, a body in three parts, and often wings."
+ },
+ {
+  "q": "What is the meaning of insect?",
+  "a": "Insect is a small animal with six legs, a body in three parts, and often wings."
+ },
+ {
+  "q": "Can you explain insect?",
+  "a": "Insect is a small animal with six legs, a body in three parts, and often wings."
+ },
+ {
+  "q": "Give me a simple definition of insect.",
+  "a": "Insect is a small animal with six legs, a body in three parts, and often wings."
+ },
+ {
+  "q": "What is fish?",
+  "a": "Fish is an animal that lives in water, breathes with gills, and usually has fins."
+ },
+ {
+  "q": "What's fish?",
+  "a": "Fish is an animal that lives in water, breathes with gills, and usually has fins."
+ },
+ {
+  "q": "What is the definition of fish?",
+  "a": "Fish is an animal that lives in water, breathes with gills, and usually has fins."
+ },
+ {
+  "q": "Define fish.",
+  "a": "Fish is an animal that lives in water, breathes with gills, and usually has fins."
+ },
+ {
+  "q": "Explain fish.",
+  "a": "Fish is an animal that lives in water, breathes with gills, and usually has fins."
+ },
+ {
+  "q": "Explain fish simply.",
+  "a": "Fish is an animal that lives in water, breathes with gills, and usually has fins."
+ },
+ {
+  "q": "Tell me about fish.",
+  "a": "Fish is an animal that lives in water, breathes with gills, and usually has fins."
+ },
+ {
+  "q": "What does fish mean?",
+  "a": "Fish is an animal that lives in water, breathes with gills, and usually has fins."
+ },
+ {
+  "q": "What is the meaning of fish?",
+  "a": "Fish is an animal that lives in water, breathes with gills, and usually has fins."
+ },
+ {
+  "q": "Can you explain fish?",
+  "a": "Fish is an animal that lives in water, breathes with gills, and usually has fins."
+ },
+ {
+  "q": "Give me a simple definition of fish.",
+  "a": "Fish is an animal that lives in water, breathes with gills, and usually has fins."
+ },
+ {
+  "q": "What is amphibian?",
+  "a": "Amphibian is an animal such as a frog that can live both in water and on land."
+ },
+ {
+  "q": "What's amphibian?",
+  "a": "Amphibian is an animal such as a frog that can live both in water and on land."
+ },
+ {
+  "q": "What is the definition of amphibian?",
+  "a": "Amphibian is an animal such as a frog that can live both in water and on land."
+ },
+ {
+  "q": "Define amphibian.",
+  "a": "Amphibian is an animal such as a frog that can live both in water and on land."
+ },
+ {
+  "q": "Explain amphibian.",
+  "a": "Amphibian is an animal such as a frog that can live both in water and on land."
+ },
+ {
+  "q": "Explain amphibian simply.",
+  "a": "Amphibian is an animal such as a frog that can live both in water and on land."
+ },
+ {
+  "q": "Tell me about amphibian.",
+  "a": "Amphibian is an animal such as a frog that can live both in water and on land."
+ },
+ {
+  "q": "What does amphibian mean?",
+  "a": "Amphibian is an animal such as a frog that can live both in water and on land."
+ },
+ {
+  "q": "What is the meaning of amphibian?",
+  "a": "Amphibian is an animal such as a frog that can live both in water and on land."
+ },
+ {
+  "q": "Can you explain amphibian?",
+  "a": "Amphibian is an animal such as a frog that can live both in water and on land."
+ },
+ {
+  "q": "Give me a simple definition of amphibian.",
+  "a": "Amphibian is an animal such as a frog that can live both in water and on land."
+ },
+ {
+  "q": "What is animal?",
+  "a": "Animal is a living thing that can move, eat food, and respond to its surroundings."
+ },
+ {
+  "q": "What's animal?",
+  "a": "Animal is a living thing that can move, eat food, and respond to its surroundings."
+ },
+ {
+  "q": "What is the definition of animal?",
+  "a": "Animal is a living thing that can move, eat food, and respond to its surroundings."
+ },
+ {
+  "q": "Define animal.",
+  "a": "Animal is a living thing that can move, eat food, and respond to its surroundings."
+ },
+ {
+  "q": "Explain animal.",
+  "a": "Animal is a living thing that can move, eat food, and respond to its surroundings."
+ },
+ {
+  "q": "Explain animal simply.",
+  "a": "Animal is a living thing that can move, eat food, and respond to its surroundings."
+ },
+ {
+  "q": "Tell me about animal.",
+  "a": "Animal is a living thing that can move, eat food, and respond to its surroundings."
+ },
+ {
+  "q": "What does animal mean?",
+  "a": "Animal is a living thing that can move, eat food, and respond to its surroundings."
+ },
+ {
+  "q": "What is the meaning of animal?",
+  "a": "Animal is a living thing that can move, eat food, and respond to its surroundings."
+ },
+ {
+  "q": "Can you explain animal?",
+  "a": "Animal is a living thing that can move, eat food, and respond to its surroundings."
+ },
+ {
+  "q": "Give me a simple definition of animal.",
+  "a": "Animal is a living thing that can move, eat food, and respond to its surroundings."
+ },
+ {
+  "q": "What is plant?",
+  "a": "Plant is a living thing that uses sunlight to make its own food and usually has roots, stems, and leaves."
+ },
+ {
+  "q": "What's plant?",
+  "a": "Plant is a living thing that uses sunlight to make its own food and usually has roots, stems, and leaves."
+ },
+ {
+  "q": "What is the definition of plant?",
+  "a": "Plant is a living thing that uses sunlight to make its own food and usually has roots, stems, and leaves."
+ },
+ {
+  "q": "Define plant.",
+  "a": "Plant is a living thing that uses sunlight to make its own food and usually has roots, stems, and leaves."
+ },
+ {
+  "q": "Explain plant.",
+  "a": "Plant is a living thing that uses sunlight to make its own food and usually has roots, stems, and leaves."
+ },
+ {
+  "q": "Explain plant simply.",
+  "a": "Plant is a living thing that uses sunlight to make its own food and usually has roots, stems, and leaves."
+ },
+ {
+  "q": "Tell me about plant.",
+  "a": "Plant is a living thing that uses sunlight to make its own food and usually has roots, stems, and leaves."
+ },
+ {
+  "q": "What does plant mean?",
+  "a": "Plant is a living thing that uses sunlight to make its own food and usually has roots, stems, and leaves."
+ },
+ {
+  "q": "What is the meaning of plant?",
+  "a": "Plant is a living thing that uses sunlight to make its own food and usually has roots, stems, and leaves."
+ },
+ {
+  "q": "Can you explain plant?",
+  "a": "Plant is a living thing that uses sunlight to make its own food and usually has roots, stems, and leaves."
+ },
+ {
+  "q": "Give me a simple definition of plant.",
+  "a": "Plant is a living thing that uses sunlight to make its own food and usually has roots, stems, and leaves."
+ },
+ {
+  "q": "What is love?",
+  "a": "Love is a deep feeling of affection and care for another person or thing."
+ },
+ {
+  "q": "What's love?",
+  "a": "Love is a deep feeling of affection and care for another person or thing."
+ },
+ {
+  "q": "What is the definition of love?",
+  "a": "Love is a deep feeling of affection and care for another person or thing."
+ },
+ {
+  "q": "Define love.",
+  "a": "Love is a deep feeling of affection and care for another person or thing."
+ },
+ {
+  "q": "Explain love.",
+  "a": "Love is a deep feeling of affection and care for another person or thing."
+ },
+ {
+  "q": "Explain love simply.",
+  "a": "Love is a deep feeling of affection and care for another person or thing."
+ },
+ {
+  "q": "Tell me about love.",
+  "a": "Love is a deep feeling of affection and care for another person or thing."
+ },
+ {
+  "q": "What does love mean?",
+  "a": "Love is a deep feeling of affection and care for another person or thing."
+ },
+ {
+  "q": "What is the meaning of love?",
+  "a": "Love is a deep feeling of affection and care for another person or thing."
+ },
+ {
+  "q": "Can you explain love?",
+  "a": "Love is a deep feeling of affection and care for another person or thing."
+ },
+ {
+  "q": "Give me a simple definition of love.",
+  "a": "Love is a deep feeling of affection and care for another person or thing."
+ },
+ {
+  "q": "What is happiness?",
+  "a": "Happiness is a feeling of joy, contentment, and well-being."
+ },
+ {
+  "q": "What's happiness?",
+  "a": "Happiness is a feeling of joy, contentment, and well-being."
+ },
+ {
+  "q": "What is the definition of happiness?",
+  "a": "Happiness is a feeling of joy, contentment, and well-being."
+ },
+ {
+  "q": "Define happiness.",
+  "a": "Happiness is a feeling of joy, contentment, and well-being."
+ },
+ {
+  "q": "Explain happiness.",
+  "a": "Happiness is a feeling of joy, contentment, and well-being."
+ },
+ {
+  "q": "Explain happiness simply.",
+  "a": "Happiness is a feeling of joy, contentment, and well-being."
+ },
+ {
+  "q": "Tell me about happiness.",
+  "a": "Happiness is a feeling of joy, contentment, and well-being."
+ },
+ {
+  "q": "What does happiness mean?",
+  "a": "Happiness is a feeling of joy, contentment, and well-being."
+ },
+ {
+  "q": "What is the meaning of happiness?",
+  "a": "Happiness is a feeling of joy, contentment, and well-being."
+ },
+ {
+  "q": "Can you explain happiness?",
+  "a": "Happiness is a feeling of joy, contentment, and well-being."
+ },
+ {
+  "q": "Give me a simple definition of happiness.",
+  "a": "Happiness is a feeling of joy, contentment, and well-being."
+ },
+ {
+  "q": "What is sadness?",
+  "a": "Sadness is a feeling of unhappiness or sorrow."
+ },
+ {
+  "q": "What's sadness?",
+  "a": "Sadness is a feeling of unhappiness or sorrow."
+ },
+ {
+  "q": "What is the definition of sadness?",
+  "a": "Sadness is a feeling of unhappiness or sorrow."
+ },
+ {
+  "q": "Define sadness.",
+  "a": "Sadness is a feeling of unhappiness or sorrow."
+ },
+ {
+  "q": "Explain sadness.",
+  "a": "Sadness is a feeling of unhappiness or sorrow."
+ },
+ {
+  "q": "Explain sadness simply.",
+  "a": "Sadness is a feeling of unhappiness or sorrow."
+ },
+ {
+  "q": "Tell me about sadness.",
+  "a": "Sadness is a feeling of unhappiness or sorrow."
+ },
+ {
+  "q": "What does sadness mean?",
+  "a": "Sadness is a feeling of unhappiness or sorrow."
+ },
+ {
+  "q": "What is the meaning of sadness?",
+  "a": "Sadness is a feeling of unhappiness or sorrow."
+ },
+ {
+  "q": "Can you explain sadness?",
+  "a": "Sadness is a feeling of unhappiness or sorrow."
+ },
+ {
+  "q": "Give me a simple definition of sadness.",
+  "a": "Sadness is a feeling of unhappiness or sorrow."
+ },
+ {
+  "q": "What is fear?",
+  "a": "Fear is a feeling of worry or terror caused by danger or a threat."
+ },
+ {
+  "q": "What's fear?",
+  "a": "Fear is a feeling of worry or terror caused by danger or a threat."
+ },
+ {
+  "q": "What is the definition of fear?",
+  "a": "Fear is a feeling of worry or terror caused by danger or a threat."
+ },
+ {
+  "q": "Define fear.",
+  "a": "Fear is a feeling of worry or terror caused by danger or a threat."
+ },
+ {
+  "q": "Explain fear.",
+  "a": "Fear is a feeling of worry or terror caused by danger or a threat."
+ },
+ {
+  "q": "Explain fear simply.",
+  "a": "Fear is a feeling of worry or terror caused by danger or a threat."
+ },
+ {
+  "q": "Tell me about fear.",
+  "a": "Fear is a feeling of worry or terror caused by danger or a threat."
+ },
+ {
+  "q": "What does fear mean?",
+  "a": "Fear is a feeling of worry or terror caused by danger or a threat."
+ },
+ {
+  "q": "What is the meaning of fear?",
+  "a": "Fear is a feeling of worry or terror caused by danger or a threat."
+ },
+ {
+  "q": "Can you explain fear?",
+  "a": "Fear is a feeling of worry or terror caused by danger or a threat."
+ },
+ {
+  "q": "Give me a simple definition of fear.",
+  "a": "Fear is a feeling of worry or terror caused by danger or a threat."
+ },
+ {
+  "q": "What is anger?",
+  "a": "Anger is a strong feeling of annoyance or displeasure."
+ },
+ {
+  "q": "What's anger?",
+  "a": "Anger is a strong feeling of annoyance or displeasure."
+ },
+ {
+  "q": "What is the definition of anger?",
+  "a": "Anger is a strong feeling of annoyance or displeasure."
+ },
+ {
+  "q": "Define anger.",
+  "a": "Anger is a strong feeling of annoyance or displeasure."
+ },
+ {
+  "q": "Explain anger.",
+  "a": "Anger is a strong feeling of annoyance or displeasure."
+ },
+ {
+  "q": "Explain anger simply.",
+  "a": "Anger is a strong feeling of annoyance or displeasure."
+ },
+ {
+  "q": "Tell me about anger.",
+  "a": "Anger is a strong feeling of annoyance or displeasure."
+ },
+ {
+  "q": "What does anger mean?",
+  "a": "Anger is a strong feeling of annoyance or displeasure."
+ },
+ {
+  "q": "What is the meaning of anger?",
+  "a": "Anger is a strong feeling of annoyance or displeasure."
+ },
+ {
+  "q": "Can you explain anger?",
+  "a": "Anger is a strong feeling of annoyance or displeasure."
+ },
+ {
+  "q": "Give me a simple definition of anger.",
+  "a": "Anger is a strong feeling of annoyance or displeasure."
+ },
+ {
+  "q": "What is surprise?",
+  "a": "Surprise is a feeling caused by something unexpected."
+ },
+ {
+  "q": "What's surprise?",
+  "a": "Surprise is a feeling caused by something unexpected."
+ },
+ {
+  "q": "What is the definition of surprise?",
+  "a": "Surprise is a feeling caused by something unexpected."
+ },
+ {
+  "q": "Define surprise.",
+  "a": "Surprise is a feeling caused by something unexpected."
+ },
+ {
+  "q": "Explain surprise.",
+  "a": "Surprise is a feeling caused by something unexpected."
+ },
+ {
+  "q": "Explain surprise simply.",
+  "a": "Surprise is a feeling caused by something unexpected."
+ },
+ {
+  "q": "Tell me about surprise.",
+  "a": "Surprise is a feeling caused by something unexpected."
+ },
+ {
+  "q": "What does surprise mean?",
+  "a": "Surprise is a feeling caused by something unexpected."
+ },
+ {
+  "q": "What is the meaning of surprise?",
+  "a": "Surprise is a feeling caused by something unexpected."
+ },
+ {
+  "q": "Can you explain surprise?",
+  "a": "Surprise is a feeling caused by something unexpected."
+ },
+ {
+  "q": "Give me a simple definition of surprise.",
+  "a": "Surprise is a feeling caused by something unexpected."
+ },
+ {
   "q": "What is noun?",
   "a": "Noun is a word that names a person, place, thing, or idea."
  },
@@ -56553,39 +57169,39 @@
  },
  {
   "q": "What's The Pacific Ocean?",
-  "a": "The Pacific Ocean is is the largest and deepest ocean on Earth."
+  "a": "The Pacific Ocean is the largest and deepest ocean on Earth."
  },
  {
   "q": "What is the definition of The Pacific Ocean?",
-  "a": "The Pacific Ocean is is the largest and deepest ocean on Earth."
+  "a": "The Pacific Ocean is the largest and deepest ocean on Earth."
  },
  {
   "q": "Define The Pacific Ocean.",
-  "a": "The Pacific Ocean is is the largest and deepest ocean on Earth."
+  "a": "The Pacific Ocean is the largest and deepest ocean on Earth."
  },
  {
   "q": "Explain The Pacific Ocean.",
-  "a": "The Pacific Ocean is is the largest and deepest ocean on Earth."
+  "a": "The Pacific Ocean is the largest and deepest ocean on Earth."
  },
  {
   "q": "Explain The Pacific Ocean simply.",
-  "a": "The Pacific Ocean is is the largest and deepest ocean on Earth."
+  "a": "The Pacific Ocean is the largest and deepest ocean on Earth."
  },
  {
   "q": "What does The Pacific Ocean mean?",
-  "a": "The Pacific Ocean is is the largest and deepest ocean on Earth."
+  "a": "The Pacific Ocean is the largest and deepest ocean on Earth."
  },
  {
   "q": "What is the meaning of The Pacific Ocean?",
-  "a": "The Pacific Ocean is is the largest and deepest ocean on Earth."
+  "a": "The Pacific Ocean is the largest and deepest ocean on Earth."
  },
  {
   "q": "Can you explain The Pacific Ocean?",
-  "a": "The Pacific Ocean is is the largest and deepest ocean on Earth."
+  "a": "The Pacific Ocean is the largest and deepest ocean on Earth."
  },
  {
   "q": "Give me a simple definition of The Pacific Ocean.",
-  "a": "The Pacific Ocean is is the largest and deepest ocean on Earth."
+  "a": "The Pacific Ocean is the largest and deepest ocean on Earth."
  },
  {
   "q": "What's The Atlantic Ocean?",
@@ -56625,39 +57241,39 @@
  },
  {
   "q": "What's The Indian Ocean?",
-  "a": "The Indian Ocean is is the third-largest ocean and lies between Africa, Asia, and Australia."
+  "a": "The Indian Ocean is the third-largest ocean and lies between Africa, Asia, and Australia."
  },
  {
   "q": "What is the definition of The Indian Ocean?",
-  "a": "The Indian Ocean is is the third-largest ocean and lies between Africa, Asia, and Australia."
+  "a": "The Indian Ocean is the third-largest ocean and lies between Africa, Asia, and Australia."
  },
  {
   "q": "Define The Indian Ocean.",
-  "a": "The Indian Ocean is is the third-largest ocean and lies between Africa, Asia, and Australia."
+  "a": "The Indian Ocean is the third-largest ocean and lies between Africa, Asia, and Australia."
  },
  {
   "q": "Explain The Indian Ocean.",
-  "a": "The Indian Ocean is is the third-largest ocean and lies between Africa, Asia, and Australia."
+  "a": "The Indian Ocean is the third-largest ocean and lies between Africa, Asia, and Australia."
  },
  {
   "q": "Explain The Indian Ocean simply.",
-  "a": "The Indian Ocean is is the third-largest ocean and lies between Africa, Asia, and Australia."
+  "a": "The Indian Ocean is the third-largest ocean and lies between Africa, Asia, and Australia."
  },
  {
   "q": "What does The Indian Ocean mean?",
-  "a": "The Indian Ocean is is the third-largest ocean and lies between Africa, Asia, and Australia."
+  "a": "The Indian Ocean is the third-largest ocean and lies between Africa, Asia, and Australia."
  },
  {
   "q": "What is the meaning of The Indian Ocean?",
-  "a": "The Indian Ocean is is the third-largest ocean and lies between Africa, Asia, and Australia."
+  "a": "The Indian Ocean is the third-largest ocean and lies between Africa, Asia, and Australia."
  },
  {
   "q": "Can you explain The Indian Ocean?",
-  "a": "The Indian Ocean is is the third-largest ocean and lies between Africa, Asia, and Australia."
+  "a": "The Indian Ocean is the third-largest ocean and lies between Africa, Asia, and Australia."
  },
  {
   "q": "Give me a simple definition of The Indian Ocean.",
-  "a": "The Indian Ocean is is the third-largest ocean and lies between Africa, Asia, and Australia."
+  "a": "The Indian Ocean is the third-largest ocean and lies between Africa, Asia, and Australia."
  },
  {
   "q": "What's The Southern Ocean?",
@@ -56697,155 +57313,155 @@
  },
  {
   "q": "What's The Arctic Ocean?",
-  "a": "The Arctic Ocean is is the smallest and northernmost ocean."
+  "a": "The Arctic Ocean is the smallest and northernmost ocean."
  },
  {
   "q": "What is the definition of The Arctic Ocean?",
-  "a": "The Arctic Ocean is is the smallest and northernmost ocean."
+  "a": "The Arctic Ocean is the smallest and northernmost ocean."
  },
  {
   "q": "Define The Arctic Ocean.",
-  "a": "The Arctic Ocean is is the smallest and northernmost ocean."
+  "a": "The Arctic Ocean is the smallest and northernmost ocean."
  },
  {
   "q": "Explain The Arctic Ocean.",
-  "a": "The Arctic Ocean is is the smallest and northernmost ocean."
+  "a": "The Arctic Ocean is the smallest and northernmost ocean."
  },
  {
   "q": "Explain The Arctic Ocean simply.",
-  "a": "The Arctic Ocean is is the smallest and northernmost ocean."
+  "a": "The Arctic Ocean is the smallest and northernmost ocean."
  },
  {
   "q": "What does The Arctic Ocean mean?",
-  "a": "The Arctic Ocean is is the smallest and northernmost ocean."
+  "a": "The Arctic Ocean is the smallest and northernmost ocean."
  },
  {
   "q": "What is the meaning of The Arctic Ocean?",
-  "a": "The Arctic Ocean is is the smallest and northernmost ocean."
+  "a": "The Arctic Ocean is the smallest and northernmost ocean."
  },
  {
   "q": "Can you explain The Arctic Ocean?",
-  "a": "The Arctic Ocean is is the smallest and northernmost ocean."
+  "a": "The Arctic Ocean is the smallest and northernmost ocean."
  },
  {
   "q": "Give me a simple definition of The Arctic Ocean.",
-  "a": "The Arctic Ocean is is the smallest and northernmost ocean."
+  "a": "The Arctic Ocean is the smallest and northernmost ocean."
  },
  {
   "q": "What's Mount Everest?",
-  "a": "Mount Everest is is the highest mountain above sea level, at 8,849 meters."
+  "a": "Mount Everest is the highest mountain above sea level, at 8,849 meters."
  },
  {
   "q": "What is the definition of Mount Everest?",
-  "a": "Mount Everest is is the highest mountain above sea level, at 8,849 meters."
+  "a": "Mount Everest is the highest mountain above sea level, at 8,849 meters."
  },
  {
   "q": "Define Mount Everest.",
-  "a": "Mount Everest is is the highest mountain above sea level, at 8,849 meters."
+  "a": "Mount Everest is the highest mountain above sea level, at 8,849 meters."
  },
  {
   "q": "Explain Mount Everest.",
-  "a": "Mount Everest is is the highest mountain above sea level, at 8,849 meters."
+  "a": "Mount Everest is the highest mountain above sea level, at 8,849 meters."
  },
  {
   "q": "Explain Mount Everest simply.",
-  "a": "Mount Everest is is the highest mountain above sea level, at 8,849 meters."
+  "a": "Mount Everest is the highest mountain above sea level, at 8,849 meters."
  },
  {
   "q": "What does Mount Everest mean?",
-  "a": "Mount Everest is is the highest mountain above sea level, at 8,849 meters."
+  "a": "Mount Everest is the highest mountain above sea level, at 8,849 meters."
  },
  {
   "q": "What is the meaning of Mount Everest?",
-  "a": "Mount Everest is is the highest mountain above sea level, at 8,849 meters."
+  "a": "Mount Everest is the highest mountain above sea level, at 8,849 meters."
  },
  {
   "q": "Can you explain Mount Everest?",
-  "a": "Mount Everest is is the highest mountain above sea level, at 8,849 meters."
+  "a": "Mount Everest is the highest mountain above sea level, at 8,849 meters."
  },
  {
   "q": "Give me a simple definition of Mount Everest.",
-  "a": "Mount Everest is is the highest mountain above sea level, at 8,849 meters."
+  "a": "Mount Everest is the highest mountain above sea level, at 8,849 meters."
  },
  {
   "q": "What is K2?",
-  "a": "K2 is is the second-highest mountain in the world."
+  "a": "K2 is the second-highest mountain in the world."
  },
  {
   "q": "What's K2?",
-  "a": "K2 is is the second-highest mountain in the world."
+  "a": "K2 is the second-highest mountain in the world."
  },
  {
   "q": "What is the definition of K2?",
-  "a": "K2 is is the second-highest mountain in the world."
+  "a": "K2 is the second-highest mountain in the world."
  },
  {
   "q": "Define K2.",
-  "a": "K2 is is the second-highest mountain in the world."
+  "a": "K2 is the second-highest mountain in the world."
  },
  {
   "q": "Explain K2.",
-  "a": "K2 is is the second-highest mountain in the world."
+  "a": "K2 is the second-highest mountain in the world."
  },
  {
   "q": "Explain K2 simply.",
-  "a": "K2 is is the second-highest mountain in the world."
+  "a": "K2 is the second-highest mountain in the world."
  },
  {
   "q": "Tell me about K2.",
-  "a": "K2 is is the second-highest mountain in the world."
+  "a": "K2 is the second-highest mountain in the world."
  },
  {
   "q": "What does K2 mean?",
-  "a": "K2 is is the second-highest mountain in the world."
+  "a": "K2 is the second-highest mountain in the world."
  },
  {
   "q": "What is the meaning of K2?",
-  "a": "K2 is is the second-highest mountain in the world."
+  "a": "K2 is the second-highest mountain in the world."
  },
  {
   "q": "Can you explain K2?",
-  "a": "K2 is is the second-highest mountain in the world."
+  "a": "K2 is the second-highest mountain in the world."
  },
  {
   "q": "Give me a simple definition of K2.",
-  "a": "K2 is is the second-highest mountain in the world."
+  "a": "K2 is the second-highest mountain in the world."
  },
  {
   "q": "What's The Andes?",
-  "a": "The Andes is is the longest continental mountain range in the world."
+  "a": "The Andes is the longest continental mountain range in the world."
  },
  {
   "q": "What is the definition of The Andes?",
-  "a": "The Andes is is the longest continental mountain range in the world."
+  "a": "The Andes is the longest continental mountain range in the world."
  },
  {
   "q": "Define The Andes.",
-  "a": "The Andes is is the longest continental mountain range in the world."
+  "a": "The Andes is the longest continental mountain range in the world."
  },
  {
   "q": "Explain The Andes.",
-  "a": "The Andes is is the longest continental mountain range in the world."
+  "a": "The Andes is the longest continental mountain range in the world."
  },
  {
   "q": "Explain The Andes simply.",
-  "a": "The Andes is is the longest continental mountain range in the world."
+  "a": "The Andes is the longest continental mountain range in the world."
  },
  {
   "q": "What does The Andes mean?",
-  "a": "The Andes is is the longest continental mountain range in the world."
+  "a": "The Andes is the longest continental mountain range in the world."
  },
  {
   "q": "What is the meaning of The Andes?",
-  "a": "The Andes is is the longest continental mountain range in the world."
+  "a": "The Andes is the longest continental mountain range in the world."
  },
  {
   "q": "Can you explain The Andes?",
-  "a": "The Andes is is the longest continental mountain range in the world."
+  "a": "The Andes is the longest continental mountain range in the world."
  },
  {
   "q": "Give me a simple definition of The Andes.",
-  "a": "The Andes is is the longest continental mountain range in the world."
+  "a": "The Andes is the longest continental mountain range in the world."
  },
  {
   "q": "What's The Himalayas?",
@@ -56885,939 +57501,939 @@
  },
  {
   "q": "What's The Nile?",
-  "a": "The Nile is is often considered the longest river in the world."
+  "a": "The Nile is often considered the longest river in the world."
  },
  {
   "q": "What is the definition of The Nile?",
-  "a": "The Nile is is often considered the longest river in the world."
+  "a": "The Nile is often considered the longest river in the world."
  },
  {
   "q": "Define The Nile.",
-  "a": "The Nile is is often considered the longest river in the world."
+  "a": "The Nile is often considered the longest river in the world."
  },
  {
   "q": "Explain The Nile.",
-  "a": "The Nile is is often considered the longest river in the world."
+  "a": "The Nile is often considered the longest river in the world."
  },
  {
   "q": "Explain The Nile simply.",
-  "a": "The Nile is is often considered the longest river in the world."
+  "a": "The Nile is often considered the longest river in the world."
  },
  {
   "q": "What does The Nile mean?",
-  "a": "The Nile is is often considered the longest river in the world."
+  "a": "The Nile is often considered the longest river in the world."
  },
  {
   "q": "What is the meaning of The Nile?",
-  "a": "The Nile is is often considered the longest river in the world."
+  "a": "The Nile is often considered the longest river in the world."
  },
  {
   "q": "Can you explain The Nile?",
-  "a": "The Nile is is often considered the longest river in the world."
+  "a": "The Nile is often considered the longest river in the world."
  },
  {
   "q": "Give me a simple definition of The Nile.",
-  "a": "The Nile is is often considered the longest river in the world."
+  "a": "The Nile is often considered the longest river in the world."
  },
  {
   "q": "What's The Amazon?",
-  "a": "The Amazon is is the largest river by discharge volume."
+  "a": "The Amazon is the largest river by discharge volume."
  },
  {
   "q": "What is the definition of The Amazon?",
-  "a": "The Amazon is is the largest river by discharge volume."
+  "a": "The Amazon is the largest river by discharge volume."
  },
  {
   "q": "Define The Amazon.",
-  "a": "The Amazon is is the largest river by discharge volume."
+  "a": "The Amazon is the largest river by discharge volume."
  },
  {
   "q": "Explain The Amazon.",
-  "a": "The Amazon is is the largest river by discharge volume."
+  "a": "The Amazon is the largest river by discharge volume."
  },
  {
   "q": "Explain The Amazon simply.",
-  "a": "The Amazon is is the largest river by discharge volume."
+  "a": "The Amazon is the largest river by discharge volume."
  },
  {
   "q": "What does The Amazon mean?",
-  "a": "The Amazon is is the largest river by discharge volume."
+  "a": "The Amazon is the largest river by discharge volume."
  },
  {
   "q": "What is the meaning of The Amazon?",
-  "a": "The Amazon is is the largest river by discharge volume."
+  "a": "The Amazon is the largest river by discharge volume."
  },
  {
   "q": "Can you explain The Amazon?",
-  "a": "The Amazon is is the largest river by discharge volume."
+  "a": "The Amazon is the largest river by discharge volume."
  },
  {
   "q": "Give me a simple definition of The Amazon.",
-  "a": "The Amazon is is the largest river by discharge volume."
+  "a": "The Amazon is the largest river by discharge volume."
  },
  {
   "q": "What's The Yangtze?",
-  "a": "The Yangtze is is the longest river in Asia."
+  "a": "The Yangtze is the longest river in Asia."
  },
  {
   "q": "What is the definition of The Yangtze?",
-  "a": "The Yangtze is is the longest river in Asia."
+  "a": "The Yangtze is the longest river in Asia."
  },
  {
   "q": "Define The Yangtze.",
-  "a": "The Yangtze is is the longest river in Asia."
+  "a": "The Yangtze is the longest river in Asia."
  },
  {
   "q": "Explain The Yangtze.",
-  "a": "The Yangtze is is the longest river in Asia."
+  "a": "The Yangtze is the longest river in Asia."
  },
  {
   "q": "Explain The Yangtze simply.",
-  "a": "The Yangtze is is the longest river in Asia."
+  "a": "The Yangtze is the longest river in Asia."
  },
  {
   "q": "What does The Yangtze mean?",
-  "a": "The Yangtze is is the longest river in Asia."
+  "a": "The Yangtze is the longest river in Asia."
  },
  {
   "q": "What is the meaning of The Yangtze?",
-  "a": "The Yangtze is is the longest river in Asia."
+  "a": "The Yangtze is the longest river in Asia."
  },
  {
   "q": "Can you explain The Yangtze?",
-  "a": "The Yangtze is is the longest river in Asia."
+  "a": "The Yangtze is the longest river in Asia."
  },
  {
   "q": "Give me a simple definition of The Yangtze.",
-  "a": "The Yangtze is is the longest river in Asia."
+  "a": "The Yangtze is the longest river in Asia."
  },
  {
   "q": "What's The Mississippi?",
-  "a": "The Mississippi is is a major river in North America."
+  "a": "The Mississippi is a major river in North America."
  },
  {
   "q": "What is the definition of The Mississippi?",
-  "a": "The Mississippi is is a major river in North America."
+  "a": "The Mississippi is a major river in North America."
  },
  {
   "q": "Define The Mississippi.",
-  "a": "The Mississippi is is a major river in North America."
+  "a": "The Mississippi is a major river in North America."
  },
  {
   "q": "Explain The Mississippi.",
-  "a": "The Mississippi is is a major river in North America."
+  "a": "The Mississippi is a major river in North America."
  },
  {
   "q": "Explain The Mississippi simply.",
-  "a": "The Mississippi is is a major river in North America."
+  "a": "The Mississippi is a major river in North America."
  },
  {
   "q": "What does The Mississippi mean?",
-  "a": "The Mississippi is is a major river in North America."
+  "a": "The Mississippi is a major river in North America."
  },
  {
   "q": "What is the meaning of The Mississippi?",
-  "a": "The Mississippi is is a major river in North America."
+  "a": "The Mississippi is a major river in North America."
  },
  {
   "q": "Can you explain The Mississippi?",
-  "a": "The Mississippi is is a major river in North America."
+  "a": "The Mississippi is a major river in North America."
  },
  {
   "q": "Give me a simple definition of The Mississippi.",
-  "a": "The Mississippi is is a major river in North America."
+  "a": "The Mississippi is a major river in North America."
  },
  {
   "q": "What's The Sahara?",
-  "a": "The Sahara is is the largest hot desert in the world."
+  "a": "The Sahara is the largest hot desert in the world."
  },
  {
   "q": "What is the definition of The Sahara?",
-  "a": "The Sahara is is the largest hot desert in the world."
+  "a": "The Sahara is the largest hot desert in the world."
  },
  {
   "q": "Define The Sahara.",
-  "a": "The Sahara is is the largest hot desert in the world."
+  "a": "The Sahara is the largest hot desert in the world."
  },
  {
   "q": "Explain The Sahara.",
-  "a": "The Sahara is is the largest hot desert in the world."
+  "a": "The Sahara is the largest hot desert in the world."
  },
  {
   "q": "Explain The Sahara simply.",
-  "a": "The Sahara is is the largest hot desert in the world."
+  "a": "The Sahara is the largest hot desert in the world."
  },
  {
   "q": "What does The Sahara mean?",
-  "a": "The Sahara is is the largest hot desert in the world."
+  "a": "The Sahara is the largest hot desert in the world."
  },
  {
   "q": "What is the meaning of The Sahara?",
-  "a": "The Sahara is is the largest hot desert in the world."
+  "a": "The Sahara is the largest hot desert in the world."
  },
  {
   "q": "Can you explain The Sahara?",
-  "a": "The Sahara is is the largest hot desert in the world."
+  "a": "The Sahara is the largest hot desert in the world."
  },
  {
   "q": "Give me a simple definition of The Sahara.",
-  "a": "The Sahara is is the largest hot desert in the world."
+  "a": "The Sahara is the largest hot desert in the world."
  },
  {
   "q": "What's The Gobi?",
-  "a": "The Gobi is is a large desert in Asia."
+  "a": "The Gobi is a large desert in Asia."
  },
  {
   "q": "What is the definition of The Gobi?",
-  "a": "The Gobi is is a large desert in Asia."
+  "a": "The Gobi is a large desert in Asia."
  },
  {
   "q": "Define The Gobi.",
-  "a": "The Gobi is is a large desert in Asia."
+  "a": "The Gobi is a large desert in Asia."
  },
  {
   "q": "Explain The Gobi.",
-  "a": "The Gobi is is a large desert in Asia."
+  "a": "The Gobi is a large desert in Asia."
  },
  {
   "q": "Explain The Gobi simply.",
-  "a": "The Gobi is is a large desert in Asia."
+  "a": "The Gobi is a large desert in Asia."
  },
  {
   "q": "What does The Gobi mean?",
-  "a": "The Gobi is is a large desert in Asia."
+  "a": "The Gobi is a large desert in Asia."
  },
  {
   "q": "What is the meaning of The Gobi?",
-  "a": "The Gobi is is a large desert in Asia."
+  "a": "The Gobi is a large desert in Asia."
  },
  {
   "q": "Can you explain The Gobi?",
-  "a": "The Gobi is is a large desert in Asia."
+  "a": "The Gobi is a large desert in Asia."
  },
  {
   "q": "Give me a simple definition of The Gobi.",
-  "a": "The Gobi is is a large desert in Asia."
+  "a": "The Gobi is a large desert in Asia."
  },
  {
   "q": "What's The Atacama?",
-  "a": "The Atacama is is one of the driest places on Earth."
+  "a": "The Atacama is one of the driest places on Earth."
  },
  {
   "q": "What is the definition of The Atacama?",
-  "a": "The Atacama is is one of the driest places on Earth."
+  "a": "The Atacama is one of the driest places on Earth."
  },
  {
   "q": "Define The Atacama.",
-  "a": "The Atacama is is one of the driest places on Earth."
+  "a": "The Atacama is one of the driest places on Earth."
  },
  {
   "q": "Explain The Atacama.",
-  "a": "The Atacama is is one of the driest places on Earth."
+  "a": "The Atacama is one of the driest places on Earth."
  },
  {
   "q": "Explain The Atacama simply.",
-  "a": "The Atacama is is one of the driest places on Earth."
+  "a": "The Atacama is one of the driest places on Earth."
  },
  {
   "q": "What does The Atacama mean?",
-  "a": "The Atacama is is one of the driest places on Earth."
+  "a": "The Atacama is one of the driest places on Earth."
  },
  {
   "q": "What is the meaning of The Atacama?",
-  "a": "The Atacama is is one of the driest places on Earth."
+  "a": "The Atacama is one of the driest places on Earth."
  },
  {
   "q": "Can you explain The Atacama?",
-  "a": "The Atacama is is one of the driest places on Earth."
+  "a": "The Atacama is one of the driest places on Earth."
  },
  {
   "q": "Give me a simple definition of The Atacama.",
-  "a": "The Atacama is is one of the driest places on Earth."
+  "a": "The Atacama is one of the driest places on Earth."
  },
  {
   "q": "What's The Caspian Sea?",
-  "a": "The Caspian Sea is is the largest inland body of water in the world."
+  "a": "The Caspian Sea is the largest inland body of water in the world."
  },
  {
   "q": "What is the definition of The Caspian Sea?",
-  "a": "The Caspian Sea is is the largest inland body of water in the world."
+  "a": "The Caspian Sea is the largest inland body of water in the world."
  },
  {
   "q": "Define The Caspian Sea.",
-  "a": "The Caspian Sea is is the largest inland body of water in the world."
+  "a": "The Caspian Sea is the largest inland body of water in the world."
  },
  {
   "q": "Explain The Caspian Sea.",
-  "a": "The Caspian Sea is is the largest inland body of water in the world."
+  "a": "The Caspian Sea is the largest inland body of water in the world."
  },
  {
   "q": "Explain The Caspian Sea simply.",
-  "a": "The Caspian Sea is is the largest inland body of water in the world."
+  "a": "The Caspian Sea is the largest inland body of water in the world."
  },
  {
   "q": "What does The Caspian Sea mean?",
-  "a": "The Caspian Sea is is the largest inland body of water in the world."
+  "a": "The Caspian Sea is the largest inland body of water in the world."
  },
  {
   "q": "What is the meaning of The Caspian Sea?",
-  "a": "The Caspian Sea is is the largest inland body of water in the world."
+  "a": "The Caspian Sea is the largest inland body of water in the world."
  },
  {
   "q": "Can you explain The Caspian Sea?",
-  "a": "The Caspian Sea is is the largest inland body of water in the world."
+  "a": "The Caspian Sea is the largest inland body of water in the world."
  },
  {
   "q": "Give me a simple definition of The Caspian Sea.",
-  "a": "The Caspian Sea is is the largest inland body of water in the world."
+  "a": "The Caspian Sea is the largest inland body of water in the world."
  },
  {
   "q": "What's Lake Baikal?",
-  "a": "Lake Baikal is is the deepest lake in the world."
+  "a": "Lake Baikal is the deepest lake in the world."
  },
  {
   "q": "What is the definition of Lake Baikal?",
-  "a": "Lake Baikal is is the deepest lake in the world."
+  "a": "Lake Baikal is the deepest lake in the world."
  },
  {
   "q": "Define Lake Baikal.",
-  "a": "Lake Baikal is is the deepest lake in the world."
+  "a": "Lake Baikal is the deepest lake in the world."
  },
  {
   "q": "Explain Lake Baikal.",
-  "a": "Lake Baikal is is the deepest lake in the world."
+  "a": "Lake Baikal is the deepest lake in the world."
  },
  {
   "q": "Explain Lake Baikal simply.",
-  "a": "Lake Baikal is is the deepest lake in the world."
+  "a": "Lake Baikal is the deepest lake in the world."
  },
  {
   "q": "What does Lake Baikal mean?",
-  "a": "Lake Baikal is is the deepest lake in the world."
+  "a": "Lake Baikal is the deepest lake in the world."
  },
  {
   "q": "What is the meaning of Lake Baikal?",
-  "a": "Lake Baikal is is the deepest lake in the world."
+  "a": "Lake Baikal is the deepest lake in the world."
  },
  {
   "q": "Can you explain Lake Baikal?",
-  "a": "Lake Baikal is is the deepest lake in the world."
+  "a": "Lake Baikal is the deepest lake in the world."
  },
  {
   "q": "Give me a simple definition of Lake Baikal.",
-  "a": "Lake Baikal is is the deepest lake in the world."
+  "a": "Lake Baikal is the deepest lake in the world."
  },
  {
   "q": "What's Lake Superior?",
-  "a": "Lake Superior is is the largest freshwater lake by area in the world."
+  "a": "Lake Superior is the largest freshwater lake by area in the world."
  },
  {
   "q": "What is the definition of Lake Superior?",
-  "a": "Lake Superior is is the largest freshwater lake by area in the world."
+  "a": "Lake Superior is the largest freshwater lake by area in the world."
  },
  {
   "q": "Define Lake Superior.",
-  "a": "Lake Superior is is the largest freshwater lake by area in the world."
+  "a": "Lake Superior is the largest freshwater lake by area in the world."
  },
  {
   "q": "Explain Lake Superior.",
-  "a": "Lake Superior is is the largest freshwater lake by area in the world."
+  "a": "Lake Superior is the largest freshwater lake by area in the world."
  },
  {
   "q": "Explain Lake Superior simply.",
-  "a": "Lake Superior is is the largest freshwater lake by area in the world."
+  "a": "Lake Superior is the largest freshwater lake by area in the world."
  },
  {
   "q": "What does Lake Superior mean?",
-  "a": "Lake Superior is is the largest freshwater lake by area in the world."
+  "a": "Lake Superior is the largest freshwater lake by area in the world."
  },
  {
   "q": "What is the meaning of Lake Superior?",
-  "a": "Lake Superior is is the largest freshwater lake by area in the world."
+  "a": "Lake Superior is the largest freshwater lake by area in the world."
  },
  {
   "q": "Can you explain Lake Superior?",
-  "a": "Lake Superior is is the largest freshwater lake by area in the world."
+  "a": "Lake Superior is the largest freshwater lake by area in the world."
  },
  {
   "q": "Give me a simple definition of Lake Superior.",
-  "a": "Lake Superior is is the largest freshwater lake by area in the world."
+  "a": "Lake Superior is the largest freshwater lake by area in the world."
  },
  {
   "q": "What's The Grand Canyon?",
-  "a": "The Grand Canyon is is a large canyon carved by the Colorado River."
+  "a": "The Grand Canyon is a large canyon carved by the Colorado River."
  },
  {
   "q": "What is the definition of The Grand Canyon?",
-  "a": "The Grand Canyon is is a large canyon carved by the Colorado River."
+  "a": "The Grand Canyon is a large canyon carved by the Colorado River."
  },
  {
   "q": "Define The Grand Canyon.",
-  "a": "The Grand Canyon is is a large canyon carved by the Colorado River."
+  "a": "The Grand Canyon is a large canyon carved by the Colorado River."
  },
  {
   "q": "Explain The Grand Canyon.",
-  "a": "The Grand Canyon is is a large canyon carved by the Colorado River."
+  "a": "The Grand Canyon is a large canyon carved by the Colorado River."
  },
  {
   "q": "Explain The Grand Canyon simply.",
-  "a": "The Grand Canyon is is a large canyon carved by the Colorado River."
+  "a": "The Grand Canyon is a large canyon carved by the Colorado River."
  },
  {
   "q": "What does The Grand Canyon mean?",
-  "a": "The Grand Canyon is is a large canyon carved by the Colorado River."
+  "a": "The Grand Canyon is a large canyon carved by the Colorado River."
  },
  {
   "q": "What is the meaning of The Grand Canyon?",
-  "a": "The Grand Canyon is is a large canyon carved by the Colorado River."
+  "a": "The Grand Canyon is a large canyon carved by the Colorado River."
  },
  {
   "q": "Can you explain The Grand Canyon?",
-  "a": "The Grand Canyon is is a large canyon carved by the Colorado River."
+  "a": "The Grand Canyon is a large canyon carved by the Colorado River."
  },
  {
   "q": "Give me a simple definition of The Grand Canyon.",
-  "a": "The Grand Canyon is is a large canyon carved by the Colorado River."
+  "a": "The Grand Canyon is a large canyon carved by the Colorado River."
  },
  {
   "q": "What's The Amazon rainforest?",
-  "a": "The Amazon rainforest is is the largest tropical rainforest in the world."
+  "a": "The Amazon rainforest is the largest tropical rainforest in the world."
  },
  {
   "q": "What is the definition of The Amazon rainforest?",
-  "a": "The Amazon rainforest is is the largest tropical rainforest in the world."
+  "a": "The Amazon rainforest is the largest tropical rainforest in the world."
  },
  {
   "q": "Define The Amazon rainforest.",
-  "a": "The Amazon rainforest is is the largest tropical rainforest in the world."
+  "a": "The Amazon rainforest is the largest tropical rainforest in the world."
  },
  {
   "q": "Explain The Amazon rainforest.",
-  "a": "The Amazon rainforest is is the largest tropical rainforest in the world."
+  "a": "The Amazon rainforest is the largest tropical rainforest in the world."
  },
  {
   "q": "Explain The Amazon rainforest simply.",
-  "a": "The Amazon rainforest is is the largest tropical rainforest in the world."
+  "a": "The Amazon rainforest is the largest tropical rainforest in the world."
  },
  {
   "q": "What does The Amazon rainforest mean?",
-  "a": "The Amazon rainforest is is the largest tropical rainforest in the world."
+  "a": "The Amazon rainforest is the largest tropical rainforest in the world."
  },
  {
   "q": "What is the meaning of The Amazon rainforest?",
-  "a": "The Amazon rainforest is is the largest tropical rainforest in the world."
+  "a": "The Amazon rainforest is the largest tropical rainforest in the world."
  },
  {
   "q": "Can you explain The Amazon rainforest?",
-  "a": "The Amazon rainforest is is the largest tropical rainforest in the world."
+  "a": "The Amazon rainforest is the largest tropical rainforest in the world."
  },
  {
   "q": "Give me a simple definition of The Amazon rainforest.",
-  "a": "The Amazon rainforest is is the largest tropical rainforest in the world."
+  "a": "The Amazon rainforest is the largest tropical rainforest in the world."
  },
  {
   "q": "What's The Great Barrier Reef?",
-  "a": "The Great Barrier Reef is is the largest coral reef system in the world."
+  "a": "The Great Barrier Reef is the largest coral reef system in the world."
  },
  {
   "q": "What is the definition of The Great Barrier Reef?",
-  "a": "The Great Barrier Reef is is the largest coral reef system in the world."
+  "a": "The Great Barrier Reef is the largest coral reef system in the world."
  },
  {
   "q": "Define The Great Barrier Reef.",
-  "a": "The Great Barrier Reef is is the largest coral reef system in the world."
+  "a": "The Great Barrier Reef is the largest coral reef system in the world."
  },
  {
   "q": "Explain The Great Barrier Reef.",
-  "a": "The Great Barrier Reef is is the largest coral reef system in the world."
+  "a": "The Great Barrier Reef is the largest coral reef system in the world."
  },
  {
   "q": "Explain The Great Barrier Reef simply.",
-  "a": "The Great Barrier Reef is is the largest coral reef system in the world."
+  "a": "The Great Barrier Reef is the largest coral reef system in the world."
  },
  {
   "q": "What does The Great Barrier Reef mean?",
-  "a": "The Great Barrier Reef is is the largest coral reef system in the world."
+  "a": "The Great Barrier Reef is the largest coral reef system in the world."
  },
  {
   "q": "What is the meaning of The Great Barrier Reef?",
-  "a": "The Great Barrier Reef is is the largest coral reef system in the world."
+  "a": "The Great Barrier Reef is the largest coral reef system in the world."
  },
  {
   "q": "Can you explain The Great Barrier Reef?",
-  "a": "The Great Barrier Reef is is the largest coral reef system in the world."
+  "a": "The Great Barrier Reef is the largest coral reef system in the world."
  },
  {
   "q": "Give me a simple definition of The Great Barrier Reef.",
-  "a": "The Great Barrier Reef is is the largest coral reef system in the world."
+  "a": "The Great Barrier Reef is the largest coral reef system in the world."
  },
  {
   "q": "What's The Dead Sea?",
-  "a": "The Dead Sea is is the lowest point on land."
+  "a": "The Dead Sea is the lowest point on land."
  },
  {
   "q": "What is the definition of The Dead Sea?",
-  "a": "The Dead Sea is is the lowest point on land."
+  "a": "The Dead Sea is the lowest point on land."
  },
  {
   "q": "Define The Dead Sea.",
-  "a": "The Dead Sea is is the lowest point on land."
+  "a": "The Dead Sea is the lowest point on land."
  },
  {
   "q": "Explain The Dead Sea.",
-  "a": "The Dead Sea is is the lowest point on land."
+  "a": "The Dead Sea is the lowest point on land."
  },
  {
   "q": "Explain The Dead Sea simply.",
-  "a": "The Dead Sea is is the lowest point on land."
+  "a": "The Dead Sea is the lowest point on land."
  },
  {
   "q": "What does The Dead Sea mean?",
-  "a": "The Dead Sea is is the lowest point on land."
+  "a": "The Dead Sea is the lowest point on land."
  },
  {
   "q": "What is the meaning of The Dead Sea?",
-  "a": "The Dead Sea is is the lowest point on land."
+  "a": "The Dead Sea is the lowest point on land."
  },
  {
   "q": "Can you explain The Dead Sea?",
-  "a": "The Dead Sea is is the lowest point on land."
+  "a": "The Dead Sea is the lowest point on land."
  },
  {
   "q": "Give me a simple definition of The Dead Sea.",
-  "a": "The Dead Sea is is the lowest point on land."
+  "a": "The Dead Sea is the lowest point on land."
  },
  {
   "q": "What's Victoria Falls?",
-  "a": "Victoria Falls is is a large waterfall on the Zambezi River."
+  "a": "Victoria Falls is a large waterfall on the Zambezi River."
  },
  {
   "q": "What is the definition of Victoria Falls?",
-  "a": "Victoria Falls is is a large waterfall on the Zambezi River."
+  "a": "Victoria Falls is a large waterfall on the Zambezi River."
  },
  {
   "q": "Define Victoria Falls.",
-  "a": "Victoria Falls is is a large waterfall on the Zambezi River."
+  "a": "Victoria Falls is a large waterfall on the Zambezi River."
  },
  {
   "q": "Explain Victoria Falls.",
-  "a": "Victoria Falls is is a large waterfall on the Zambezi River."
+  "a": "Victoria Falls is a large waterfall on the Zambezi River."
  },
  {
   "q": "Explain Victoria Falls simply.",
-  "a": "Victoria Falls is is a large waterfall on the Zambezi River."
+  "a": "Victoria Falls is a large waterfall on the Zambezi River."
  },
  {
   "q": "What does Victoria Falls mean?",
-  "a": "Victoria Falls is is a large waterfall on the Zambezi River."
+  "a": "Victoria Falls is a large waterfall on the Zambezi River."
  },
  {
   "q": "What is the meaning of Victoria Falls?",
-  "a": "Victoria Falls is is a large waterfall on the Zambezi River."
+  "a": "Victoria Falls is a large waterfall on the Zambezi River."
  },
  {
   "q": "Can you explain Victoria Falls?",
-  "a": "Victoria Falls is is a large waterfall on the Zambezi River."
+  "a": "Victoria Falls is a large waterfall on the Zambezi River."
  },
  {
   "q": "Give me a simple definition of Victoria Falls.",
-  "a": "Victoria Falls is is a large waterfall on the Zambezi River."
+  "a": "Victoria Falls is a large waterfall on the Zambezi River."
  },
  {
   "q": "What's Angel Falls?",
-  "a": "Angel Falls is is the highest waterfall in the world."
+  "a": "Angel Falls is the highest waterfall in the world."
  },
  {
   "q": "What is the definition of Angel Falls?",
-  "a": "Angel Falls is is the highest waterfall in the world."
+  "a": "Angel Falls is the highest waterfall in the world."
  },
  {
   "q": "Define Angel Falls.",
-  "a": "Angel Falls is is the highest waterfall in the world."
+  "a": "Angel Falls is the highest waterfall in the world."
  },
  {
   "q": "Explain Angel Falls.",
-  "a": "Angel Falls is is the highest waterfall in the world."
+  "a": "Angel Falls is the highest waterfall in the world."
  },
  {
   "q": "Explain Angel Falls simply.",
-  "a": "Angel Falls is is the highest waterfall in the world."
+  "a": "Angel Falls is the highest waterfall in the world."
  },
  {
   "q": "What does Angel Falls mean?",
-  "a": "Angel Falls is is the highest waterfall in the world."
+  "a": "Angel Falls is the highest waterfall in the world."
  },
  {
   "q": "What is the meaning of Angel Falls?",
-  "a": "Angel Falls is is the highest waterfall in the world."
+  "a": "Angel Falls is the highest waterfall in the world."
  },
  {
   "q": "Can you explain Angel Falls?",
-  "a": "Angel Falls is is the highest waterfall in the world."
+  "a": "Angel Falls is the highest waterfall in the world."
  },
  {
   "q": "Give me a simple definition of Angel Falls.",
-  "a": "Angel Falls is is the highest waterfall in the world."
+  "a": "Angel Falls is the highest waterfall in the world."
  },
  {
   "q": "What's Russia?",
-  "a": "Russia is is the largest country in the world by area."
+  "a": "Russia is the largest country in the world by area."
  },
  {
   "q": "What is the definition of Russia?",
-  "a": "Russia is is the largest country in the world by area."
+  "a": "Russia is the largest country in the world by area."
  },
  {
   "q": "Define Russia.",
-  "a": "Russia is is the largest country in the world by area."
+  "a": "Russia is the largest country in the world by area."
  },
  {
   "q": "Explain Russia.",
-  "a": "Russia is is the largest country in the world by area."
+  "a": "Russia is the largest country in the world by area."
  },
  {
   "q": "Explain Russia simply.",
-  "a": "Russia is is the largest country in the world by area."
+  "a": "Russia is the largest country in the world by area."
  },
  {
   "q": "What does Russia mean?",
-  "a": "Russia is is the largest country in the world by area."
+  "a": "Russia is the largest country in the world by area."
  },
  {
   "q": "What is the meaning of Russia?",
-  "a": "Russia is is the largest country in the world by area."
+  "a": "Russia is the largest country in the world by area."
  },
  {
   "q": "Can you explain Russia?",
-  "a": "Russia is is the largest country in the world by area."
+  "a": "Russia is the largest country in the world by area."
  },
  {
   "q": "Give me a simple definition of Russia.",
-  "a": "Russia is is the largest country in the world by area."
+  "a": "Russia is the largest country in the world by area."
  },
  {
   "q": "What's Canada?",
-  "a": "Canada is is the second-largest country in the world by area."
+  "a": "Canada is the second-largest country in the world by area."
  },
  {
   "q": "What is the definition of Canada?",
-  "a": "Canada is is the second-largest country in the world by area."
+  "a": "Canada is the second-largest country in the world by area."
  },
  {
   "q": "Define Canada.",
-  "a": "Canada is is the second-largest country in the world by area."
+  "a": "Canada is the second-largest country in the world by area."
  },
  {
   "q": "Explain Canada.",
-  "a": "Canada is is the second-largest country in the world by area."
+  "a": "Canada is the second-largest country in the world by area."
  },
  {
   "q": "Explain Canada simply.",
-  "a": "Canada is is the second-largest country in the world by area."
+  "a": "Canada is the second-largest country in the world by area."
  },
  {
   "q": "What does Canada mean?",
-  "a": "Canada is is the second-largest country in the world by area."
+  "a": "Canada is the second-largest country in the world by area."
  },
  {
   "q": "What is the meaning of Canada?",
-  "a": "Canada is is the second-largest country in the world by area."
+  "a": "Canada is the second-largest country in the world by area."
  },
  {
   "q": "Can you explain Canada?",
-  "a": "Canada is is the second-largest country in the world by area."
+  "a": "Canada is the second-largest country in the world by area."
  },
  {
   "q": "Give me a simple definition of Canada.",
-  "a": "Canada is is the second-largest country in the world by area."
+  "a": "Canada is the second-largest country in the world by area."
  },
  {
   "q": "What's Vatican City?",
-  "a": "Vatican City is is the smallest country in the world by area."
+  "a": "Vatican City is the smallest country in the world by area."
  },
  {
   "q": "What is the definition of Vatican City?",
-  "a": "Vatican City is is the smallest country in the world by area."
+  "a": "Vatican City is the smallest country in the world by area."
  },
  {
   "q": "Define Vatican City.",
-  "a": "Vatican City is is the smallest country in the world by area."
+  "a": "Vatican City is the smallest country in the world by area."
  },
  {
   "q": "Explain Vatican City.",
-  "a": "Vatican City is is the smallest country in the world by area."
+  "a": "Vatican City is the smallest country in the world by area."
  },
  {
   "q": "Explain Vatican City simply.",
-  "a": "Vatican City is is the smallest country in the world by area."
+  "a": "Vatican City is the smallest country in the world by area."
  },
  {
   "q": "What does Vatican City mean?",
-  "a": "Vatican City is is the smallest country in the world by area."
+  "a": "Vatican City is the smallest country in the world by area."
  },
  {
   "q": "What is the meaning of Vatican City?",
-  "a": "Vatican City is is the smallest country in the world by area."
+  "a": "Vatican City is the smallest country in the world by area."
  },
  {
   "q": "Can you explain Vatican City?",
-  "a": "Vatican City is is the smallest country in the world by area."
+  "a": "Vatican City is the smallest country in the world by area."
  },
  {
   "q": "Give me a simple definition of Vatican City.",
-  "a": "Vatican City is is the smallest country in the world by area."
+  "a": "Vatican City is the smallest country in the world by area."
  },
  {
   "q": "What's Africa?",
-  "a": "Africa is is the second-largest continent by area."
+  "a": "Africa is the second-largest continent by area."
  },
  {
   "q": "What is the definition of Africa?",
-  "a": "Africa is is the second-largest continent by area."
+  "a": "Africa is the second-largest continent by area."
  },
  {
   "q": "Define Africa.",
-  "a": "Africa is is the second-largest continent by area."
+  "a": "Africa is the second-largest continent by area."
  },
  {
   "q": "Explain Africa.",
-  "a": "Africa is is the second-largest continent by area."
+  "a": "Africa is the second-largest continent by area."
  },
  {
   "q": "Explain Africa simply.",
-  "a": "Africa is is the second-largest continent by area."
+  "a": "Africa is the second-largest continent by area."
  },
  {
   "q": "What does Africa mean?",
-  "a": "Africa is is the second-largest continent by area."
+  "a": "Africa is the second-largest continent by area."
  },
  {
   "q": "What is the meaning of Africa?",
-  "a": "Africa is is the second-largest continent by area."
+  "a": "Africa is the second-largest continent by area."
  },
  {
   "q": "Can you explain Africa?",
-  "a": "Africa is is the second-largest continent by area."
+  "a": "Africa is the second-largest continent by area."
  },
  {
   "q": "Give me a simple definition of Africa.",
-  "a": "Africa is is the second-largest continent by area."
+  "a": "Africa is the second-largest continent by area."
  },
  {
   "q": "What's Asia?",
-  "a": "Asia is is the largest continent by area and population."
+  "a": "Asia is the largest continent by area and population."
  },
  {
   "q": "What is the definition of Asia?",
-  "a": "Asia is is the largest continent by area and population."
+  "a": "Asia is the largest continent by area and population."
  },
  {
   "q": "Define Asia.",
-  "a": "Asia is is the largest continent by area and population."
+  "a": "Asia is the largest continent by area and population."
  },
  {
   "q": "Explain Asia.",
-  "a": "Asia is is the largest continent by area and population."
+  "a": "Asia is the largest continent by area and population."
  },
  {
   "q": "Explain Asia simply.",
-  "a": "Asia is is the largest continent by area and population."
+  "a": "Asia is the largest continent by area and population."
  },
  {
   "q": "What does Asia mean?",
-  "a": "Asia is is the largest continent by area and population."
+  "a": "Asia is the largest continent by area and population."
  },
  {
   "q": "What is the meaning of Asia?",
-  "a": "Asia is is the largest continent by area and population."
+  "a": "Asia is the largest continent by area and population."
  },
  {
   "q": "Can you explain Asia?",
-  "a": "Asia is is the largest continent by area and population."
+  "a": "Asia is the largest continent by area and population."
  },
  {
   "q": "Give me a simple definition of Asia.",
-  "a": "Asia is is the largest continent by area and population."
+  "a": "Asia is the largest continent by area and population."
  },
  {
   "q": "What's Europe?",
-  "a": "Europe is is a continent in the Northern Hemisphere."
+  "a": "Europe is a continent in the Northern Hemisphere."
  },
  {
   "q": "What is the definition of Europe?",
-  "a": "Europe is is a continent in the Northern Hemisphere."
+  "a": "Europe is a continent in the Northern Hemisphere."
  },
  {
   "q": "Define Europe.",
-  "a": "Europe is is a continent in the Northern Hemisphere."
+  "a": "Europe is a continent in the Northern Hemisphere."
  },
  {
   "q": "Explain Europe.",
-  "a": "Europe is is a continent in the Northern Hemisphere."
+  "a": "Europe is a continent in the Northern Hemisphere."
  },
  {
   "q": "Explain Europe simply.",
-  "a": "Europe is is a continent in the Northern Hemisphere."
+  "a": "Europe is a continent in the Northern Hemisphere."
  },
  {
   "q": "What does Europe mean?",
-  "a": "Europe is is a continent in the Northern Hemisphere."
+  "a": "Europe is a continent in the Northern Hemisphere."
  },
  {
   "q": "What is the meaning of Europe?",
-  "a": "Europe is is a continent in the Northern Hemisphere."
+  "a": "Europe is a continent in the Northern Hemisphere."
  },
  {
   "q": "Can you explain Europe?",
-  "a": "Europe is is a continent in the Northern Hemisphere."
+  "a": "Europe is a continent in the Northern Hemisphere."
  },
  {
   "q": "Give me a simple definition of Europe.",
-  "a": "Europe is is a continent in the Northern Hemisphere."
+  "a": "Europe is a continent in the Northern Hemisphere."
  },
  {
   "q": "What's North America?",
-  "a": "North America is is a continent that includes Canada, the United States, and Mexico."
+  "a": "North America is a continent that includes Canada, the United States, and Mexico."
  },
  {
   "q": "What is the definition of North America?",
-  "a": "North America is is a continent that includes Canada, the United States, and Mexico."
+  "a": "North America is a continent that includes Canada, the United States, and Mexico."
  },
  {
   "q": "Define North America.",
-  "a": "North America is is a continent that includes Canada, the United States, and Mexico."
+  "a": "North America is a continent that includes Canada, the United States, and Mexico."
  },
  {
   "q": "Explain North America.",
-  "a": "North America is is a continent that includes Canada, the United States, and Mexico."
+  "a": "North America is a continent that includes Canada, the United States, and Mexico."
  },
  {
   "q": "Explain North America simply.",
-  "a": "North America is is a continent that includes Canada, the United States, and Mexico."
+  "a": "North America is a continent that includes Canada, the United States, and Mexico."
  },
  {
   "q": "What does North America mean?",
-  "a": "North America is is a continent that includes Canada, the United States, and Mexico."
+  "a": "North America is a continent that includes Canada, the United States, and Mexico."
  },
  {
   "q": "What is the meaning of North America?",
-  "a": "North America is is a continent that includes Canada, the United States, and Mexico."
+  "a": "North America is a continent that includes Canada, the United States, and Mexico."
  },
  {
   "q": "Can you explain North America?",
-  "a": "North America is is a continent that includes Canada, the United States, and Mexico."
+  "a": "North America is a continent that includes Canada, the United States, and Mexico."
  },
  {
   "q": "Give me a simple definition of North America.",
-  "a": "North America is is a continent that includes Canada, the United States, and Mexico."
+  "a": "North America is a continent that includes Canada, the United States, and Mexico."
  },
  {
   "q": "What's South America?",
-  "a": "South America is is a continent that includes Brazil, Argentina, and Peru."
+  "a": "South America is a continent that includes Brazil, Argentina, and Peru."
  },
  {
   "q": "What is the definition of South America?",
-  "a": "South America is is a continent that includes Brazil, Argentina, and Peru."
+  "a": "South America is a continent that includes Brazil, Argentina, and Peru."
  },
  {
   "q": "Define South America.",
-  "a": "South America is is a continent that includes Brazil, Argentina, and Peru."
+  "a": "South America is a continent that includes Brazil, Argentina, and Peru."
  },
  {
   "q": "Explain South America.",
-  "a": "South America is is a continent that includes Brazil, Argentina, and Peru."
+  "a": "South America is a continent that includes Brazil, Argentina, and Peru."
  },
  {
   "q": "Explain South America simply.",
-  "a": "South America is is a continent that includes Brazil, Argentina, and Peru."
+  "a": "South America is a continent that includes Brazil, Argentina, and Peru."
  },
  {
   "q": "What does South America mean?",
-  "a": "South America is is a continent that includes Brazil, Argentina, and Peru."
+  "a": "South America is a continent that includes Brazil, Argentina, and Peru."
  },
  {
   "q": "What is the meaning of South America?",
-  "a": "South America is is a continent that includes Brazil, Argentina, and Peru."
+  "a": "South America is a continent that includes Brazil, Argentina, and Peru."
  },
  {
   "q": "Can you explain South America?",
-  "a": "South America is is a continent that includes Brazil, Argentina, and Peru."
+  "a": "South America is a continent that includes Brazil, Argentina, and Peru."
  },
  {
   "q": "Give me a simple definition of South America.",
-  "a": "South America is is a continent that includes Brazil, Argentina, and Peru."
+  "a": "South America is a continent that includes Brazil, Argentina, and Peru."
  },
  {
   "q": "What's Australia?",
-  "a": "Australia is is the smallest continent and is also a country."
+  "a": "Australia is the smallest continent and is also a country."
  },
  {
   "q": "What is the definition of Australia?",
-  "a": "Australia is is the smallest continent and is also a country."
+  "a": "Australia is the smallest continent and is also a country."
  },
  {
   "q": "Define Australia.",
-  "a": "Australia is is the smallest continent and is also a country."
+  "a": "Australia is the smallest continent and is also a country."
  },
  {
   "q": "Explain Australia.",
-  "a": "Australia is is the smallest continent and is also a country."
+  "a": "Australia is the smallest continent and is also a country."
  },
  {
   "q": "Explain Australia simply.",
-  "a": "Australia is is the smallest continent and is also a country."
+  "a": "Australia is the smallest continent and is also a country."
  },
  {
   "q": "What does Australia mean?",
-  "a": "Australia is is the smallest continent and is also a country."
+  "a": "Australia is the smallest continent and is also a country."
  },
  {
   "q": "What is the meaning of Australia?",
-  "a": "Australia is is the smallest continent and is also a country."
+  "a": "Australia is the smallest continent and is also a country."
  },
  {
   "q": "Can you explain Australia?",
-  "a": "Australia is is the smallest continent and is also a country."
+  "a": "Australia is the smallest continent and is also a country."
  },
  {
   "q": "Give me a simple definition of Australia.",
-  "a": "Australia is is the smallest continent and is also a country."
+  "a": "Australia is the smallest continent and is also a country."
  },
  {
   "q": "What's Antarctica?",
-  "a": "Antarctica is is the coldest continent and is covered by ice."
+  "a": "Antarctica is the coldest continent and is covered by ice."
  },
  {
   "q": "What is the definition of Antarctica?",
-  "a": "Antarctica is is the coldest continent and is covered by ice."
+  "a": "Antarctica is the coldest continent and is covered by ice."
  },
  {
   "q": "Define Antarctica.",
-  "a": "Antarctica is is the coldest continent and is covered by ice."
+  "a": "Antarctica is the coldest continent and is covered by ice."
  },
  {
   "q": "Explain Antarctica.",
-  "a": "Antarctica is is the coldest continent and is covered by ice."
+  "a": "Antarctica is the coldest continent and is covered by ice."
  },
  {
   "q": "Explain Antarctica simply.",
-  "a": "Antarctica is is the coldest continent and is covered by ice."
+  "a": "Antarctica is the coldest continent and is covered by ice."
  },
  {
   "q": "What does Antarctica mean?",
-  "a": "Antarctica is is the coldest continent and is covered by ice."
+  "a": "Antarctica is the coldest continent and is covered by ice."
  },
  {
   "q": "What is the meaning of Antarctica?",
-  "a": "Antarctica is is the coldest continent and is covered by ice."
+  "a": "Antarctica is the coldest continent and is covered by ice."
  },
  {
   "q": "Can you explain Antarctica?",
-  "a": "Antarctica is is the coldest continent and is covered by ice."
+  "a": "Antarctica is the coldest continent and is covered by ice."
  },
  {
   "q": "Give me a simple definition of Antarctica.",
-  "a": "Antarctica is is the coldest continent and is covered by ice."
+  "a": "Antarctica is the coldest continent and is covered by ice."
  },
  {
   "q": "What was the pyramids of Giza?",
@@ -57833,51 +58449,51 @@
  },
  {
   "q": "What was cuneiform writing?",
-  "a": "Cuneiform writing developed in ancient Mesopotamia around 3200 BCE."
+  "a": "Cuneiform writing was developed in ancient Mesopotamia around 3200 BCE."
  },
  {
   "q": "What happened in cuneiform writing?",
-  "a": "Cuneiform writing developed in ancient Mesopotamia around 3200 BCE."
+  "a": "Cuneiform writing was developed in ancient Mesopotamia around 3200 BCE."
  },
  {
   "q": "Explain cuneiform writing.",
-  "a": "Cuneiform writing developed in ancient Mesopotamia around 3200 BCE."
+  "a": "Cuneiform writing was developed in ancient Mesopotamia around 3200 BCE."
  },
  {
   "q": "What was the Indus Valley Civilization?",
-  "a": "The Indus Valley Civilization flourished in South Asia around 2500 BCE."
+  "a": "The Indus Valley Civilization was flourished in South Asia around 2500 BCE."
  },
  {
   "q": "What happened in the Indus Valley Civilization?",
-  "a": "The Indus Valley Civilization flourished in South Asia around 2500 BCE."
+  "a": "The Indus Valley Civilization was flourished in South Asia around 2500 BCE."
  },
  {
   "q": "Explain the Indus Valley Civilization.",
-  "a": "The Indus Valley Civilization flourished in South Asia around 2500 BCE."
+  "a": "The Indus Valley Civilization was flourished in South Asia around 2500 BCE."
  },
  {
   "q": "What was ancient Greece?",
-  "a": "Ancient Greece developed democracy, philosophy, and theater."
+  "a": "Ancient Greece was developed democracy, philosophy, and theater."
  },
  {
   "q": "What happened in ancient Greece?",
-  "a": "Ancient Greece developed democracy, philosophy, and theater."
+  "a": "Ancient Greece was developed democracy, philosophy, and theater."
  },
  {
   "q": "Explain ancient Greece.",
-  "a": "Ancient Greece developed democracy, philosophy, and theater."
+  "a": "Ancient Greece was developed democracy, philosophy, and theater."
  },
  {
   "q": "What was the Roman Empire?",
-  "a": "The Roman Empire at its height controlled much of Europe and the Mediterranean."
+  "a": "The Roman Empire was at its height controlled much of Europe and the Mediterranean."
  },
  {
   "q": "What happened in the Roman Empire?",
-  "a": "The Roman Empire at its height controlled much of Europe and the Mediterranean."
+  "a": "The Roman Empire was at its height controlled much of Europe and the Mediterranean."
  },
  {
   "q": "Explain the Roman Empire.",
-  "a": "The Roman Empire at its height controlled much of Europe and the Mediterranean."
+  "a": "The Roman Empire was at its height controlled much of Europe and the Mediterranean."
  },
  {
   "q": "What was the Great Wall of China?",
@@ -57893,15 +58509,15 @@
  },
  {
   "q": "What was the Silk Road?",
-  "a": "The Silk Road connected China with the Mediterranean through trade."
+  "a": "The Silk Road was connected China with the Mediterranean through trade."
  },
  {
   "q": "What happened in the Silk Road?",
-  "a": "The Silk Road connected China with the Mediterranean through trade."
+  "a": "The Silk Road was connected China with the Mediterranean through trade."
  },
  {
   "q": "Explain the Silk Road.",
-  "a": "The Silk Road connected China with the Mediterranean through trade."
+  "a": "The Silk Road was connected China with the Mediterranean through trade."
  },
  {
   "q": "What was the fall of the Western Roman Empire?",
@@ -57917,15 +58533,15 @@
  },
  {
   "q": "What was the Middle Ages?",
-  "a": "The Middle Ages followed the fall of Rome and lasted roughly a thousand years in Europe."
+  "a": "The Middle Ages was followed the fall of Rome and lasted roughly a thousand years in Europe."
  },
  {
   "q": "What happened in the Middle Ages?",
-  "a": "The Middle Ages followed the fall of Rome and lasted roughly a thousand years in Europe."
+  "a": "The Middle Ages was followed the fall of Rome and lasted roughly a thousand years in Europe."
  },
  {
   "q": "Explain the Middle Ages.",
-  "a": "The Middle Ages followed the fall of Rome and lasted roughly a thousand years in Europe."
+  "a": "The Middle Ages was followed the fall of Rome and lasted roughly a thousand years in Europe."
  },
  {
   "q": "What was the Magna Carta?",
@@ -57965,75 +58581,75 @@
  },
  {
   "q": "What was Columbus's first voyage?",
-  "a": "Columbus's first voyage reached the Americas in 1492."
+  "a": "Columbus's first voyage was reached the Americas in 1492."
  },
  {
   "q": "What happened in Columbus's first voyage?",
-  "a": "Columbus's first voyage reached the Americas in 1492."
+  "a": "Columbus's first voyage was reached the Americas in 1492."
  },
  {
   "q": "Explain Columbus's first voyage.",
-  "a": "Columbus's first voyage reached the Americas in 1492."
+  "a": "Columbus's first voyage was reached the Americas in 1492."
  },
  {
   "q": "What was the Reformation?",
-  "a": "The Reformation began in 1517 with Martin Luther's protests against the Catholic Church."
+  "a": "The Reformation was began in 1517 with Martin Luther's protests against the Catholic Church."
  },
  {
   "q": "What happened in the Reformation?",
-  "a": "The Reformation began in 1517 with Martin Luther's protests against the Catholic Church."
+  "a": "The Reformation was began in 1517 with Martin Luther's protests against the Catholic Church."
  },
  {
   "q": "Explain the Reformation.",
-  "a": "The Reformation began in 1517 with Martin Luther's protests against the Catholic Church."
+  "a": "The Reformation was began in 1517 with Martin Luther's protests against the Catholic Church."
  },
  {
   "q": "What was the Scientific Revolution?",
-  "a": "The Scientific Revolution transformed science in the 16th and 17th centuries."
+  "a": "The Scientific Revolution was transformed science in the 16th and 17th centuries."
  },
  {
   "q": "What happened in the Scientific Revolution?",
-  "a": "The Scientific Revolution transformed science in the 16th and 17th centuries."
+  "a": "The Scientific Revolution was transformed science in the 16th and 17th centuries."
  },
  {
   "q": "Explain the Scientific Revolution.",
-  "a": "The Scientific Revolution transformed science in the 16th and 17th centuries."
+  "a": "The Scientific Revolution was transformed science in the 16th and 17th centuries."
  },
  {
   "q": "What was the American Revolution?",
-  "a": "The American Revolution led to the independence of the United States in 1776."
+  "a": "The American Revolution was led to the independence of the United States in 1776."
  },
  {
   "q": "What happened in the American Revolution?",
-  "a": "The American Revolution led to the independence of the United States in 1776."
+  "a": "The American Revolution was led to the independence of the United States in 1776."
  },
  {
   "q": "Explain the American Revolution.",
-  "a": "The American Revolution led to the independence of the United States in 1776."
+  "a": "The American Revolution was led to the independence of the United States in 1776."
  },
  {
   "q": "What was the French Revolution?",
-  "a": "The French Revolution began in 1789 and changed French society and politics."
+  "a": "The French Revolution was began in 1789 and changed French society and politics."
  },
  {
   "q": "What happened in the French Revolution?",
-  "a": "The French Revolution began in 1789 and changed French society and politics."
+  "a": "The French Revolution was began in 1789 and changed French society and politics."
  },
  {
   "q": "Explain the French Revolution.",
-  "a": "The French Revolution began in 1789 and changed French society and politics."
+  "a": "The French Revolution was began in 1789 and changed French society and politics."
  },
  {
   "q": "What was the Industrial Revolution?",
-  "a": "The Industrial Revolution began in Britain in the 18th century and spread around the world."
+  "a": "The Industrial Revolution was began in Britain in the 18th century and spread around the world."
  },
  {
   "q": "What happened in the Industrial Revolution?",
-  "a": "The Industrial Revolution began in Britain in the 18th century and spread around the world."
+  "a": "The Industrial Revolution was began in Britain in the 18th century and spread around the world."
  },
  {
   "q": "Explain the Industrial Revolution.",
-  "a": "The Industrial Revolution began in Britain in the 18th century and spread around the world."
+  "a": "The Industrial Revolution was began in Britain in the 18th century and spread around the world."
  },
  {
   "q": "What was the American Civil War?",
@@ -58049,15 +58665,15 @@
  },
  {
   "q": "What was the Meiji Restoration?",
-  "a": "The Meiji Restoration began in 1868 and modernized Japan."
+  "a": "The Meiji Restoration was began in 1868 and modernized Japan."
  },
  {
   "q": "What happened in the Meiji Restoration?",
-  "a": "The Meiji Restoration began in 1868 and modernized Japan."
+  "a": "The Meiji Restoration was began in 1868 and modernized Japan."
  },
  {
   "q": "Explain the Meiji Restoration.",
-  "a": "The Meiji Restoration began in 1868 and modernized Japan."
+  "a": "The Meiji Restoration was began in 1868 and modernized Japan."
  },
  {
   "q": "What was World War I?",
@@ -58073,27 +58689,27 @@
  },
  {
   "q": "What was the Russian Revolution?",
-  "a": "The Russian Revolution took place in 1917."
+  "a": "The Russian Revolution was took place in 1917."
  },
  {
   "q": "What happened in the Russian Revolution?",
-  "a": "The Russian Revolution took place in 1917."
+  "a": "The Russian Revolution was took place in 1917."
  },
  {
   "q": "Explain the Russian Revolution.",
-  "a": "The Russian Revolution took place in 1917."
+  "a": "The Russian Revolution was took place in 1917."
  },
  {
   "q": "What was the Great Depression?",
-  "a": "The Great Depression began with the stock market crash of 1929."
+  "a": "The Great Depression was began with the stock market crash of 1929."
  },
  {
   "q": "What happened in the Great Depression?",
-  "a": "The Great Depression began with the stock market crash of 1929."
+  "a": "The Great Depression was began with the stock market crash of 1929."
  },
  {
   "q": "Explain the Great Depression.",
-  "a": "The Great Depression began with the stock market crash of 1929."
+  "a": "The Great Depression was began with the stock market crash of 1929."
  },
  {
   "q": "What was World War II?",
@@ -58133,15 +58749,15 @@
  },
  {
   "q": "What was the founding of the People's Republic of China?",
-  "a": "The founding of the People's Republic of China took place in 1949."
+  "a": "The founding of the People's Republic of China was took place in 1949."
  },
  {
   "q": "What happened in the founding of the People's Republic of China?",
-  "a": "The founding of the People's Republic of China took place in 1949."
+  "a": "The founding of the People's Republic of China was took place in 1949."
  },
  {
   "q": "Explain the founding of the People's Republic of China.",
-  "a": "The founding of the People's Republic of China took place in 1949."
+  "a": "The founding of the People's Republic of China was took place in 1949."
  },
  {
   "q": "What was the Korean War?",
@@ -58181,27 +58797,27 @@
  },
  {
   "q": "What was the fall of the Berlin Wall?",
-  "a": "The fall of the Berlin Wall took place in 1989."
+  "a": "The fall of the Berlin Wall was took place in 1989."
  },
  {
   "q": "What happened in the fall of the Berlin Wall?",
-  "a": "The fall of the Berlin Wall took place in 1989."
+  "a": "The fall of the Berlin Wall was took place in 1989."
  },
  {
   "q": "Explain the fall of the Berlin Wall.",
-  "a": "The fall of the Berlin Wall took place in 1989."
+  "a": "The fall of the Berlin Wall was took place in 1989."
  },
  {
   "q": "What was the dissolution of the Soviet Union?",
-  "a": "The dissolution of the Soviet Union occurred in 1991."
+  "a": "The dissolution of the Soviet Union was occurred in 1991."
  },
  {
   "q": "What happened in the dissolution of the Soviet Union?",
-  "a": "The dissolution of the Soviet Union occurred in 1991."
+  "a": "The dissolution of the Soviet Union was occurred in 1991."
  },
  {
   "q": "Explain the dissolution of the Soviet Union.",
-  "a": "The dissolution of the Soviet Union occurred in 1991."
+  "a": "The dissolution of the Soviet Union was occurred in 1991."
  },
  {
   "q": "What was the European Union?",
@@ -58217,43 +58833,43 @@
  },
  {
   "q": "What was the World Wide Web?",
-  "a": "The World Wide Web became publicly available in the early 1990s."
+  "a": "The World Wide Web was became publicly available in the early 1990s."
  },
  {
   "q": "What happened in the World Wide Web?",
-  "a": "The World Wide Web became publicly available in the early 1990s."
+  "a": "The World Wide Web was became publicly available in the early 1990s."
  },
  {
   "q": "Explain the World Wide Web.",
-  "a": "The World Wide Web became publicly available in the early 1990s."
+  "a": "The World Wide Web was became publicly available in the early 1990s."
  },
  {
   "q": "What was the September 11 attacks?",
-  "a": "The September 11 attacks took place in the United States in 2001."
+  "a": "The September 11 attacks was took place in the United States in 2001."
  },
  {
   "q": "What happened in the September 11 attacks?",
-  "a": "The September 11 attacks took place in the United States in 2001."
+  "a": "The September 11 attacks was took place in the United States in 2001."
  },
  {
   "q": "Tell me about the September 11 attacks.",
-  "a": "The September 11 attacks took place in the United States in 2001."
+  "a": "The September 11 attacks was took place in the United States in 2001."
  },
  {
   "q": "Explain the September 11 attacks.",
-  "a": "The September 11 attacks took place in the United States in 2001."
+  "a": "The September 11 attacks was took place in the United States in 2001."
  },
  {
   "q": "What was the Paris Agreement?",
-  "a": "The Paris Agreement on climate change was adopted in 2015."
+  "a": "The Paris Agreement was on climate change was adopted in 2015."
  },
  {
   "q": "What happened in the Paris Agreement?",
-  "a": "The Paris Agreement on climate change was adopted in 2015."
+  "a": "The Paris Agreement was on climate change was adopted in 2015."
  },
  {
   "q": "Explain the Paris Agreement.",
-  "a": "The Paris Agreement on climate change was adopted in 2015."
+  "a": "The Paris Agreement was on climate change was adopted in 2015."
  },
  {
   "q": "What are days of the week?",
@@ -58586,5 +59202,153 @@
  {
   "q": "What is integral of sin^-1 x?",
   "a": "The integral of arcsin(x) is x·arcsin(x) + sqrt(1 − x²) + C."
+ },
+ {
+  "q": "What is water made of?",
+  "a": "Water is made of hydrogen and oxygen; one water molecule is H2O, with two hydrogen atoms and one oxygen atom."
+ },
+ {
+  "q": "What is water composed of?",
+  "a": "Water is made of hydrogen and oxygen; one water molecule is H2O, with two hydrogen atoms and one oxygen atom."
+ },
+ {
+  "q": "What is the sun made of?",
+  "a": "The Sun is made mostly of hydrogen and helium."
+ },
+ {
+  "q": "What is air made of?",
+  "a": "Air is mostly nitrogen and oxygen, with small amounts of other gases such as argon and carbon dioxide."
+ },
+ {
+  "q": "What is the moon made of?",
+  "a": "The Moon is made of rock and dust. Its surface is a layer of broken rock called regolith."
+ },
+ {
+  "q": "What is Earth made of?",
+  "a": "Earth is made of rock and metal: a solid inner core, a liquid outer core, a rocky mantle, and a thin crust."
+ },
+ {
+  "q": "What is a base in chemistry?",
+  "a": "A base is a substance with a pH above 7 that can accept hydrogen ions. Bases are also called alkaline."
+ },
+ {
+  "q": "What is a chemical base?",
+  "a": "A base is a substance with a pH above 7 that can accept hydrogen ions. Bases are also called alkaline."
+ },
+ {
+  "q": "How many moons does Earth have?",
+  "a": "Earth has one natural satellite, the Moon."
+ },
+ {
+  "q": "How many moons does the Earth have?",
+  "a": "Earth has one natural satellite, the Moon."
+ },
+ {
+  "q": "Does Earth have one moon?",
+  "a": "Earth has one natural satellite, the Moon."
+ },
+ {
+  "q": "Does Saturn have rings?",
+  "a": "Yes, Saturn is famous for its rings, which are made mostly of ice and rock."
+ },
+ {
+  "q": "Does Saturn have a ring system?",
+  "a": "Yes, Saturn is famous for its rings, which are made mostly of ice and rock."
+ },
+ {
+  "q": "Who discovered gravity?",
+  "a": "Isaac Newton is credited with discovering the law of universal gravitation."
+ },
+ {
+  "q": "Who discovered the law of gravity?",
+  "a": "Isaac Newton is credited with discovering the law of universal gravitation."
+ },
+ {
+  "q": "When did World War 2 end?",
+  "a": "World War II ended in 1945."
+ },
+ {
+  "q": "When did the Second World War end?",
+  "a": "World War II ended in 1945."
+ },
+ {
+  "q": "When did World War 2 start?",
+  "a": "World War II started in 1939."
+ },
+ {
+  "q": "When did World War II start?",
+  "a": "World War II started in 1939."
+ },
+ {
+  "q": "When did World War 1 start?",
+  "a": "World War I started in 1914."
+ },
+ {
+  "q": "When did World War I start?",
+  "a": "World War I started in 1914."
+ },
+ {
+  "q": "When did World War 1 end?",
+  "a": "World War I ended in 1918."
+ },
+ {
+  "q": "What is an example of a mammal?",
+  "a": "A dog is a mammal. Other examples include cats, whales, and humans."
+ },
+ {
+  "q": "Give me an example of a mammal.",
+  "a": "A dog is a mammal. Other examples include cats, whales, and humans."
+ },
+ {
+  "q": "What is an example of a bird?",
+  "a": "An owl is a bird. Other examples include eagles, sparrows, and penguins."
+ },
+ {
+  "q": "Give me an example of a bird.",
+  "a": "An owl is a bird. Other examples include eagles, sparrows, and penguins."
+ },
+ {
+  "q": "What is an example of a reptile?",
+  "a": "A crocodile is a reptile. Other examples include snakes, lizards, and turtles."
+ },
+ {
+  "q": "Give me an example of a reptile.",
+  "a": "A crocodile is a reptile. Other examples include snakes, lizards, and turtles."
+ },
+ {
+  "q": "What is an example of an insect?",
+  "a": "A butterfly is an insect. Other examples include bees, ants, and beetles."
+ },
+ {
+  "q": "Give me an example of an insect.",
+  "a": "A butterfly is an insect. Other examples include bees, ants, and beetles."
+ },
+ {
+  "q": "What is an example of a fish?",
+  "a": "A salmon is a fish. Other examples include sharks, tuna, and goldfish."
+ },
+ {
+  "q": "Give me an example of a fish.",
+  "a": "A salmon is a fish. Other examples include sharks, tuna, and goldfish."
+ },
+ {
+  "q": "What is an example of an amphibian?",
+  "a": "A frog is an amphibian. Other examples include toads and salamanders."
+ },
+ {
+  "q": "Give me an example of an amphibian.",
+  "a": "A frog is an amphibian. Other examples include toads and salamanders."
+ },
+ {
+  "q": "Good night",
+  "a": "Good night! I will be here whenever you want to ask something else."
+ },
+ {
+  "q": "Goodnight",
+  "a": "Good night! I will be here whenever you want to ask something else."
+ },
+ {
+  "q": "Night",
+  "a": "Good night! I will be here whenever you want to ask something else."
  }
 ]

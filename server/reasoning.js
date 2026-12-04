@@ -105,6 +105,9 @@ const CONTRACTIONS = [
   [/\bty\b/g, 'thank you'],
   [/\bcoz\b/g, 'because'],
   [/\bcuz\b/g, 'because'],
+  [/\bwht\b/g, 'what'],
+  [/\bwut\b/g, 'what'],
+  [/\bwhcih\b/g, 'which'],
   [/(?<!new )\bengland\b/g, 'united kingdom'],
 ];
 
@@ -221,6 +224,15 @@ function ngramSimilarity(a, b) {
   return hit / Math.max(1, a.size + b.size - hit);
 }
 
+/* Extract the computed number from a solved arithmetic expression so a
+ * follow-up ("divide that by 4") can continue from the previous answer. */
+function numericResult(text) {
+  const solved = solveArithmetic(text);
+  if (solved === null) return null;
+  const m = String(solved).match(/-?\d+(?:\.\d+)?/);
+  return m ? m[0] : null;
+}
+
 /* --------------------------- arithmetic --------------------------------- */
 
 function normalizeOperators(text) {
@@ -331,7 +343,47 @@ function extractExpression(text) {
   return cleaned.replace(/\s+/g, '');
 }
 
+/* Math forms that are not plain infix expressions: factorials, percentages,
+ * and square roots.  They are computed locally, never looked up or guessed. */
+function solveSpecialMath(text) {
+  const raw = String(text || '');
+  const s = normalize(text);
+  let m = raw.match(/(\d+)\s*!/) ||
+    s.match(/\bfactorial of (\d+)\b/) ||
+    s.match(/(\d+)\s+factorial\b/);
+  if (m) {
+    const n = Number(m[1]);
+    if (Number.isInteger(n) && n >= 0 && n <= 170) {
+      let value = 1;
+      for (let i = 2; i <= n; i++) value *= i;
+      if (Number.isFinite(value)) return { value, expr: `${n}!` };
+    }
+  }
+
+  m = s.match(/(\d+(?:\.\d+)?)\s*(?:%|percent)\s+of\s+(\d+(?:\.\d+)?)/);
+  if (m) {
+    return {
+      value: (Number(m[1]) / 100) * Number(m[2]),
+      expr: `${m[1]}% of ${m[2]}`,
+    };
+  }
+
+  m = s.match(/(?:square root of|sqrt)\s*\(?\s*(\d+(?:\.\d+)?)\s*\)?/);
+  if (m) return { value: Math.sqrt(Number(m[1])), expr: `sqrt(${m[1]})` };
+
+  return null;
+}
+
 function solveArithmetic(text) {
+  const special = solveSpecialMath(text);
+  if (special) {
+    const wantsSentence = /^(?:calculate|what is|what's|what|compute|solve|evaluate|find)/i.test(
+      String(text).trim()
+    );
+    return wantsSentence
+      ? `The answer is ${formatNumber(special.value)}.`
+      : `${special.expr} = ${formatNumber(special.value)}.`;
+  }
   const expr = extractExpression(text);
   if (expr) {
     const value = evalExpression(expr);
@@ -466,6 +518,25 @@ class Reasoner {
     return this.entries.length;
   }
 
+  /* Repair a misspelled word against vocabulary that actually exists in the
+   * index.  Unknown words are returned unchanged. */
+  repairToken(t) {
+    if (this.index.has(t) || t.length < 5) return t;
+    const tn = charNgrams(t);
+    let best = null;
+    let bestSim = 0;
+    for (const [cand, cn] of this.tokenNgrams) {
+      if (cand.length < 5) continue;
+      let sim = ngramSimilarity(tn, cn);
+      if (tokenSimilar(t, cand)) sim = Math.max(sim, 0.9);
+      if (sim > bestSim && sim >= 0.72) {
+        bestSim = sim;
+        best = cand;
+      }
+    }
+    return best || t;
+  }
+
   resolve(text) {
     const raw = String(text || '').trim();
     const q = canonical(raw);
@@ -485,11 +556,14 @@ class Reasoner {
     }
 
     const rawTokens = contentTokens(raw);
+    const definitionIntent = /^(?:what is|what s|what are|define|explain)\b/.test(q);
+    const singleToken = rawTokens.length === 1 ? this.repairToken(rawTokens[0]) : null;
+    const singleDefinitionToken = definitionIntent && singleToken ? singleToken : null;
 
     // Direct definition lookup: a one-topic "what is X?" reaches the curated
     // concept entry even if the surface phrasing differs from the stored one.
-    if (rawTokens.length === 1 && this.definitions.has(rawTokens[0])) {
-      return { text: this.definitions.get(rawTokens[0]), source: 'knowledge' };
+    if (singleToken && this.definitions.has(singleToken)) {
+      return { text: this.definitions.get(singleToken), source: 'knowledge' };
     }
 
     // Short conversational messages: tolerant spelling match against the
@@ -528,23 +602,7 @@ class Reasoner {
       for (const [key, words] of this.aliases) {
         if (t !== key && words.includes(t)) resolved.add(key);
       }
-      let mapped = t;
-      if (!this.index.has(t) && t.length >= 5) {
-        const tn = charNgrams(t);
-        let best = null;
-        let bestSim = 0;
-        for (const [cand, cn] of this.tokenNgrams) {
-          if (cand.length < 5) continue;
-          let sim = ngramSimilarity(tn, cn);
-          if (tokenSimilar(t, cand)) sim = Math.max(sim, 0.9);
-          if (sim > bestSim && sim >= 0.72) {
-            bestSim = sim;
-            best = cand;
-          }
-        }
-        if (best) mapped = best;
-      }
-      resolved.add(mapped);
+      resolved.add(this.repairToken(t));
     }
     const queryTokens = Array.from(resolved);
     const distinct = queryTokens;
@@ -629,10 +687,124 @@ class Reasoner {
       subjectTokens.size > 0 &&
       bestScore >= 1.35 &&
       best.coverage >= 0.55;
+    // A composition question ("what is water made of") is not the same as
+    // "who made you".  Require the winning entry to actually describe a
+    // material instead of merely sharing the word "made".
+    if (/\bmade of\b/.test(q)) {
+      const entryText = canonical(best.entry.q) + ' ' + canonical(best.entry.a);
+      if (!/\bmade of\b/.test(entryText)) return null;
+    }
+
+    // A bare "what is X?" must resolve to a definition of X, not to an
+    // unrelated superlative fact ("what is a mammal" -> largest mammal).
+    if (singleDefinitionToken) {
+      const first = canonical(best.entry.a)
+        .split(' ')
+        .find((t) => !STOP.has(t));
+      if (first !== singleDefinitionToken) return null;
+    }
+
     if (strong || subjectMatch) {
       return { text: best.entry.a, source: 'knowledge' };
     }
     return null;
+  }
+
+  /* Is this message a continuation of the previous turn rather than a
+   * standalone question?  Pronouns and short continuations qualify. */
+  looksLikeFollowup(text) {
+    const s = canonical(text);
+    const raw = String(text || '').toLowerCase();
+    return /^(?:and|then|what about|how about|give (?:me )?an? example|example|who (?:discovered|invented) (?:it|this|that)|add|plus|subtract|multiply|divide)\b/.test(s) ||
+      /\b(?:it|its|that|this|them|they|his|her|their)\b/.test(raw);
+  }
+
+  /* Content words in the previous question that could be the subject of a
+   * follow-up, with the most recent first. */
+  followupTopics(prev) {
+    return contentTokens(prev)
+      .filter((t) => !INTENT_WORDS.includes(t) && !SELECTOR_WORDS.has(t))
+      .reverse();
+  }
+
+  /* Deterministic, local follow-up handling.  No model guessing and no
+   * per-question script: it rewrites the follow-up into a normal query using
+   * the previous turn's subject or arithmetic result. */
+  resolveFollowup(text, prev) {
+    const s = canonical(text);
+    const prevNumeric = numericResult(prev);
+
+    if (prevNumeric !== null) {
+      let m;
+      let r = null;
+      if ((m = s.match(/^divide (?:that|it|this|the result|the answer) by (.+)$/))) {
+        r = solveArithmetic(`${prevNumeric}/${m[1]}`);
+      } else if ((m = s.match(/^multiply (?:that|it|this|the result|the answer) by (.+)$/))) {
+        r = solveArithmetic(`${prevNumeric}*${m[1]}`);
+      } else if ((m = s.match(/^(?:add|plus) (.+)$/))) {
+        r = solveArithmetic(`${prevNumeric}+${m[1]}`);
+      } else if ((m = s.match(/^subtract (.+) from (?:that|it|this|the result|the answer)$/))) {
+        r = solveArithmetic(`${prevNumeric}-${m[1]}`);
+      } else if ((m = s.match(/^(?:and|then) (.+)$/))) {
+        const expr = m[1];
+        const hasOp = /[+*/%^()]|(?:plus|minus|times|divided)/.test(expr);
+        r = hasOp ? solveArithmetic(expr) : solveArithmetic(`${prevNumeric}+${expr}`);
+      }
+      if (r !== null) return { text: r, source: 'arithmetic' };
+    }
+
+    const topics = this.followupTopics(prev);
+    if (!topics.length) return null;
+
+    if (/\bexample\b/.test(s)) {
+      for (const topic of topics) {
+        const out = this.resolve(`what is an example of ${topic}`);
+        if (out && out.source === 'knowledge') return out;
+      }
+    }
+
+    const discovered = s.match(/^(?:who|when|where) (discovered|invented|created|found) (?:it|this|that)$/);
+    if (discovered) {
+      for (const topic of topics) {
+        const out = this.resolve(`${discovered[1]} ${topic}`);
+        if (out && out.source === 'knowledge') return out;
+      }
+    }
+
+    const attrs = [
+      'currency', 'capital', 'language', 'population', 'continent',
+      'area', 'diet', 'habitat', 'moons', 'symbol', 'color',
+    ];
+    for (const attr of attrs) {
+      if (!new RegExp(`\\b${attr}\\b`).test(s)) continue;
+      for (const topic of topics) {
+        const out = this.resolve(`what is the ${attr} of ${topic}`);
+        if (!out || out.source !== 'knowledge') continue;
+        if (out.text === this.definitions.get(attr)) continue;
+        if (new RegExp(`^${attr[0].toUpperCase()}${attr.slice(1)} is\\b`).test(out.text)) continue;
+        return out;
+      }
+    }
+
+    const topicOnly = s.match(/^(?:what about|how about|and)\s+(.+)$/);
+    if (topicOnly) {
+      const out = this.resolve(topicOnly[1]);
+      if (out) return out;
+    }
+    return null;
+  }
+
+  /* Entry point used by the HTTP server: resolve normally, then let a
+   * contextual follow-up override a generic or missing answer. */
+  resolveChat(messages) {
+    const users = (Array.isArray(messages) ? messages : [])
+      .filter((m) => m && m.role === 'user' && m.content);
+    if (!users.length) return null;
+    const last = users[users.length - 1].content;
+    const out = this.resolve(last);
+    if (users.length < 2 || !this.looksLikeFollowup(last)) return out;
+    const contextual = this.resolveFollowup(last, users[users.length - 2].content);
+    return contextual || out;
   }
 }
 
