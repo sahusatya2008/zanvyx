@@ -5401,7 +5401,7 @@
  },
  {
   "q": "How are you?",
-  "a": "I am functioning normally and ready to help. How can I help you?"
+  "a": "I am working well, thanks! I run entirely on this device, so I am ready to answer questions or do arithmetic."
  },
  {
   "q": "Give me a fact about Russia.",
@@ -21100,6 +21100,5486 @@
   "a": "Pi is the ratio of a circle's circumference to its diameter, about 3.14159."
  },
  {
+  "q": "What is pollen?",
+  "a": "Pollen is a fine powder made by flowers that carries male plant cells and is carried by wind or insects."
+ },
+ {
+  "q": "What's pollen?",
+  "a": "Pollen is a fine powder made by flowers that carries male plant cells and is carried by wind or insects."
+ },
+ {
+  "q": "What is the definition of pollen?",
+  "a": "Pollen is a fine powder made by flowers that carries male plant cells and is carried by wind or insects."
+ },
+ {
+  "q": "Define pollen.",
+  "a": "Pollen is a fine powder made by flowers that carries male plant cells and is carried by wind or insects."
+ },
+ {
+  "q": "Explain pollen.",
+  "a": "Pollen is a fine powder made by flowers that carries male plant cells and is carried by wind or insects."
+ },
+ {
+  "q": "Tell me about pollen.",
+  "a": "Pollen is a fine powder made by flowers that carries male plant cells and is carried by wind or insects."
+ },
+ {
+  "q": "What does pollen mean?",
+  "a": "Pollen is a fine powder made by flowers that carries male plant cells and is carried by wind or insects."
+ },
+ {
+  "q": "What is nectar?",
+  "a": "Nectar is a sweet liquid made by flowers that bees and other insects drink as food."
+ },
+ {
+  "q": "What's nectar?",
+  "a": "Nectar is a sweet liquid made by flowers that bees and other insects drink as food."
+ },
+ {
+  "q": "What is the definition of nectar?",
+  "a": "Nectar is a sweet liquid made by flowers that bees and other insects drink as food."
+ },
+ {
+  "q": "Define nectar.",
+  "a": "Nectar is a sweet liquid made by flowers that bees and other insects drink as food."
+ },
+ {
+  "q": "Explain nectar.",
+  "a": "Nectar is a sweet liquid made by flowers that bees and other insects drink as food."
+ },
+ {
+  "q": "Tell me about nectar.",
+  "a": "Nectar is a sweet liquid made by flowers that bees and other insects drink as food."
+ },
+ {
+  "q": "What does nectar mean?",
+  "a": "Nectar is a sweet liquid made by flowers that bees and other insects drink as food."
+ },
+ {
+  "q": "What is wavelength?",
+  "a": "Wavelength is the distance between one crest of a wave and the next crest."
+ },
+ {
+  "q": "What's wavelength?",
+  "a": "Wavelength is the distance between one crest of a wave and the next crest."
+ },
+ {
+  "q": "What is the definition of wavelength?",
+  "a": "Wavelength is the distance between one crest of a wave and the next crest."
+ },
+ {
+  "q": "Define wavelength.",
+  "a": "Wavelength is the distance between one crest of a wave and the next crest."
+ },
+ {
+  "q": "Explain wavelength.",
+  "a": "Wavelength is the distance between one crest of a wave and the next crest."
+ },
+ {
+  "q": "Tell me about wavelength.",
+  "a": "Wavelength is the distance between one crest of a wave and the next crest."
+ },
+ {
+  "q": "What does wavelength mean?",
+  "a": "Wavelength is the distance between one crest of a wave and the next crest."
+ },
+ {
+  "q": "What is chlorophyll?",
+  "a": "Chlorophyll is the green pigment in plants that absorbs sunlight for photosynthesis."
+ },
+ {
+  "q": "What's chlorophyll?",
+  "a": "Chlorophyll is the green pigment in plants that absorbs sunlight for photosynthesis."
+ },
+ {
+  "q": "What is the definition of chlorophyll?",
+  "a": "Chlorophyll is the green pigment in plants that absorbs sunlight for photosynthesis."
+ },
+ {
+  "q": "Define chlorophyll.",
+  "a": "Chlorophyll is the green pigment in plants that absorbs sunlight for photosynthesis."
+ },
+ {
+  "q": "Explain chlorophyll.",
+  "a": "Chlorophyll is the green pigment in plants that absorbs sunlight for photosynthesis."
+ },
+ {
+  "q": "Tell me about chlorophyll.",
+  "a": "Chlorophyll is the green pigment in plants that absorbs sunlight for photosynthesis."
+ },
+ {
+  "q": "What does chlorophyll mean?",
+  "a": "Chlorophyll is the green pigment in plants that absorbs sunlight for photosynthesis."
+ },
+ {
+  "q": "What is cell membrane?",
+  "a": "Cell membrane is the thin outer boundary of a cell that controls what enters and leaves."
+ },
+ {
+  "q": "What's cell membrane?",
+  "a": "Cell membrane is the thin outer boundary of a cell that controls what enters and leaves."
+ },
+ {
+  "q": "What is the definition of cell membrane?",
+  "a": "Cell membrane is the thin outer boundary of a cell that controls what enters and leaves."
+ },
+ {
+  "q": "Define cell membrane.",
+  "a": "Cell membrane is the thin outer boundary of a cell that controls what enters and leaves."
+ },
+ {
+  "q": "Explain cell membrane.",
+  "a": "Cell membrane is the thin outer boundary of a cell that controls what enters and leaves."
+ },
+ {
+  "q": "Tell me about cell membrane.",
+  "a": "Cell membrane is the thin outer boundary of a cell that controls what enters and leaves."
+ },
+ {
+  "q": "What does cell membrane mean?",
+  "a": "Cell membrane is the thin outer boundary of a cell that controls what enters and leaves."
+ },
+ {
+  "q": "What is cytoplasm?",
+  "a": "Cytoplasm is the jelly-like material inside a cell where most cell processes happen."
+ },
+ {
+  "q": "What's cytoplasm?",
+  "a": "Cytoplasm is the jelly-like material inside a cell where most cell processes happen."
+ },
+ {
+  "q": "What is the definition of cytoplasm?",
+  "a": "Cytoplasm is the jelly-like material inside a cell where most cell processes happen."
+ },
+ {
+  "q": "Define cytoplasm.",
+  "a": "Cytoplasm is the jelly-like material inside a cell where most cell processes happen."
+ },
+ {
+  "q": "Explain cytoplasm.",
+  "a": "Cytoplasm is the jelly-like material inside a cell where most cell processes happen."
+ },
+ {
+  "q": "Tell me about cytoplasm.",
+  "a": "Cytoplasm is the jelly-like material inside a cell where most cell processes happen."
+ },
+ {
+  "q": "What does cytoplasm mean?",
+  "a": "Cytoplasm is the jelly-like material inside a cell where most cell processes happen."
+ },
+ {
+  "q": "What is nucleus of a cell?",
+  "a": "Nucleus of a cell is the part of a cell that holds its DNA and controls its activities."
+ },
+ {
+  "q": "What's nucleus of a cell?",
+  "a": "Nucleus of a cell is the part of a cell that holds its DNA and controls its activities."
+ },
+ {
+  "q": "What is the definition of nucleus of a cell?",
+  "a": "Nucleus of a cell is the part of a cell that holds its DNA and controls its activities."
+ },
+ {
+  "q": "Define nucleus of a cell.",
+  "a": "Nucleus of a cell is the part of a cell that holds its DNA and controls its activities."
+ },
+ {
+  "q": "Explain nucleus of a cell.",
+  "a": "Nucleus of a cell is the part of a cell that holds its DNA and controls its activities."
+ },
+ {
+  "q": "Tell me about nucleus of a cell.",
+  "a": "Nucleus of a cell is the part of a cell that holds its DNA and controls its activities."
+ },
+ {
+  "q": "What does nucleus of a cell mean?",
+  "a": "Nucleus of a cell is the part of a cell that holds its DNA and controls its activities."
+ },
+ {
+  "q": "What is RNA?",
+  "a": "RNA is a molecule related to DNA that helps cells make proteins."
+ },
+ {
+  "q": "What's RNA?",
+  "a": "RNA is a molecule related to DNA that helps cells make proteins."
+ },
+ {
+  "q": "What is the definition of RNA?",
+  "a": "RNA is a molecule related to DNA that helps cells make proteins."
+ },
+ {
+  "q": "Define RNA.",
+  "a": "RNA is a molecule related to DNA that helps cells make proteins."
+ },
+ {
+  "q": "Explain RNA.",
+  "a": "RNA is a molecule related to DNA that helps cells make proteins."
+ },
+ {
+  "q": "Tell me about RNA.",
+  "a": "RNA is a molecule related to DNA that helps cells make proteins."
+ },
+ {
+  "q": "What does RNA mean?",
+  "a": "RNA is a molecule related to DNA that helps cells make proteins."
+ },
+ {
+  "q": "What is amino acid?",
+  "a": "Amino acid is a building block that cells join together to make proteins."
+ },
+ {
+  "q": "What's amino acid?",
+  "a": "Amino acid is a building block that cells join together to make proteins."
+ },
+ {
+  "q": "What is the definition of amino acid?",
+  "a": "Amino acid is a building block that cells join together to make proteins."
+ },
+ {
+  "q": "Define amino acid.",
+  "a": "Amino acid is a building block that cells join together to make proteins."
+ },
+ {
+  "q": "Explain amino acid.",
+  "a": "Amino acid is a building block that cells join together to make proteins."
+ },
+ {
+  "q": "Tell me about amino acid.",
+  "a": "Amino acid is a building block that cells join together to make proteins."
+ },
+ {
+  "q": "What does amino acid mean?",
+  "a": "Amino acid is a building block that cells join together to make proteins."
+ },
+ {
+  "q": "What is metabolism?",
+  "a": "Metabolism is all the chemical reactions that keep a living thing alive."
+ },
+ {
+  "q": "What's metabolism?",
+  "a": "Metabolism is all the chemical reactions that keep a living thing alive."
+ },
+ {
+  "q": "What is the definition of metabolism?",
+  "a": "Metabolism is all the chemical reactions that keep a living thing alive."
+ },
+ {
+  "q": "Define metabolism.",
+  "a": "Metabolism is all the chemical reactions that keep a living thing alive."
+ },
+ {
+  "q": "Explain metabolism.",
+  "a": "Metabolism is all the chemical reactions that keep a living thing alive."
+ },
+ {
+  "q": "Tell me about metabolism.",
+  "a": "Metabolism is all the chemical reactions that keep a living thing alive."
+ },
+ {
+  "q": "What does metabolism mean?",
+  "a": "Metabolism is all the chemical reactions that keep a living thing alive."
+ },
+ {
+  "q": "What is tissue?",
+  "a": "Tissue is a group of similar cells that work together to do a job."
+ },
+ {
+  "q": "What's tissue?",
+  "a": "Tissue is a group of similar cells that work together to do a job."
+ },
+ {
+  "q": "What is the definition of tissue?",
+  "a": "Tissue is a group of similar cells that work together to do a job."
+ },
+ {
+  "q": "Define tissue.",
+  "a": "Tissue is a group of similar cells that work together to do a job."
+ },
+ {
+  "q": "Explain tissue.",
+  "a": "Tissue is a group of similar cells that work together to do a job."
+ },
+ {
+  "q": "Tell me about tissue.",
+  "a": "Tissue is a group of similar cells that work together to do a job."
+ },
+ {
+  "q": "What does tissue mean?",
+  "a": "Tissue is a group of similar cells that work together to do a job."
+ },
+ {
+  "q": "What is organ?",
+  "a": "Organ is a body part made of tissues that performs a specific function."
+ },
+ {
+  "q": "What's organ?",
+  "a": "Organ is a body part made of tissues that performs a specific function."
+ },
+ {
+  "q": "What is the definition of organ?",
+  "a": "Organ is a body part made of tissues that performs a specific function."
+ },
+ {
+  "q": "Define organ.",
+  "a": "Organ is a body part made of tissues that performs a specific function."
+ },
+ {
+  "q": "Explain organ.",
+  "a": "Organ is a body part made of tissues that performs a specific function."
+ },
+ {
+  "q": "Tell me about organ.",
+  "a": "Organ is a body part made of tissues that performs a specific function."
+ },
+ {
+  "q": "What does organ mean?",
+  "a": "Organ is a body part made of tissues that performs a specific function."
+ },
+ {
+  "q": "What is organism?",
+  "a": "Organism is any living thing, such as a plant, animal, fungus, or bacterium."
+ },
+ {
+  "q": "What's organism?",
+  "a": "Organism is any living thing, such as a plant, animal, fungus, or bacterium."
+ },
+ {
+  "q": "What is the definition of organism?",
+  "a": "Organism is any living thing, such as a plant, animal, fungus, or bacterium."
+ },
+ {
+  "q": "Define organism.",
+  "a": "Organism is any living thing, such as a plant, animal, fungus, or bacterium."
+ },
+ {
+  "q": "Explain organism.",
+  "a": "Organism is any living thing, such as a plant, animal, fungus, or bacterium."
+ },
+ {
+  "q": "Tell me about organism.",
+  "a": "Organism is any living thing, such as a plant, animal, fungus, or bacterium."
+ },
+ {
+  "q": "What does organism mean?",
+  "a": "Organism is any living thing, such as a plant, animal, fungus, or bacterium."
+ },
+ {
+  "q": "What is species?",
+  "a": "Species is a group of living things that can reproduce with one another."
+ },
+ {
+  "q": "What's species?",
+  "a": "Species is a group of living things that can reproduce with one another."
+ },
+ {
+  "q": "What is the definition of species?",
+  "a": "Species is a group of living things that can reproduce with one another."
+ },
+ {
+  "q": "Define species.",
+  "a": "Species is a group of living things that can reproduce with one another."
+ },
+ {
+  "q": "Explain species.",
+  "a": "Species is a group of living things that can reproduce with one another."
+ },
+ {
+  "q": "Tell me about species.",
+  "a": "Species is a group of living things that can reproduce with one another."
+ },
+ {
+  "q": "What does species mean?",
+  "a": "Species is a group of living things that can reproduce with one another."
+ },
+ {
+  "q": "What is herbivore?",
+  "a": "Herbivore is an animal that eats mainly plants."
+ },
+ {
+  "q": "What's herbivore?",
+  "a": "Herbivore is an animal that eats mainly plants."
+ },
+ {
+  "q": "What is the definition of herbivore?",
+  "a": "Herbivore is an animal that eats mainly plants."
+ },
+ {
+  "q": "Define herbivore.",
+  "a": "Herbivore is an animal that eats mainly plants."
+ },
+ {
+  "q": "Explain herbivore.",
+  "a": "Herbivore is an animal that eats mainly plants."
+ },
+ {
+  "q": "Tell me about herbivore.",
+  "a": "Herbivore is an animal that eats mainly plants."
+ },
+ {
+  "q": "What does herbivore mean?",
+  "a": "Herbivore is an animal that eats mainly plants."
+ },
+ {
+  "q": "What is carnivore?",
+  "a": "Carnivore is an animal that eats mainly meat."
+ },
+ {
+  "q": "What's carnivore?",
+  "a": "Carnivore is an animal that eats mainly meat."
+ },
+ {
+  "q": "What is the definition of carnivore?",
+  "a": "Carnivore is an animal that eats mainly meat."
+ },
+ {
+  "q": "Define carnivore.",
+  "a": "Carnivore is an animal that eats mainly meat."
+ },
+ {
+  "q": "Explain carnivore.",
+  "a": "Carnivore is an animal that eats mainly meat."
+ },
+ {
+  "q": "Tell me about carnivore.",
+  "a": "Carnivore is an animal that eats mainly meat."
+ },
+ {
+  "q": "What does carnivore mean?",
+  "a": "Carnivore is an animal that eats mainly meat."
+ },
+ {
+  "q": "What is omnivore?",
+  "a": "Omnivore is an animal that eats both plants and meat."
+ },
+ {
+  "q": "What's omnivore?",
+  "a": "Omnivore is an animal that eats both plants and meat."
+ },
+ {
+  "q": "What is the definition of omnivore?",
+  "a": "Omnivore is an animal that eats both plants and meat."
+ },
+ {
+  "q": "Define omnivore.",
+  "a": "Omnivore is an animal that eats both plants and meat."
+ },
+ {
+  "q": "Explain omnivore.",
+  "a": "Omnivore is an animal that eats both plants and meat."
+ },
+ {
+  "q": "Tell me about omnivore.",
+  "a": "Omnivore is an animal that eats both plants and meat."
+ },
+ {
+  "q": "What does omnivore mean?",
+  "a": "Omnivore is an animal that eats both plants and meat."
+ },
+ {
+  "q": "What is decomposer?",
+  "a": "Decomposer is an organism such as a fungus or bacterium that breaks down dead matter."
+ },
+ {
+  "q": "What's decomposer?",
+  "a": "Decomposer is an organism such as a fungus or bacterium that breaks down dead matter."
+ },
+ {
+  "q": "What is the definition of decomposer?",
+  "a": "Decomposer is an organism such as a fungus or bacterium that breaks down dead matter."
+ },
+ {
+  "q": "Define decomposer.",
+  "a": "Decomposer is an organism such as a fungus or bacterium that breaks down dead matter."
+ },
+ {
+  "q": "Explain decomposer.",
+  "a": "Decomposer is an organism such as a fungus or bacterium that breaks down dead matter."
+ },
+ {
+  "q": "Tell me about decomposer.",
+  "a": "Decomposer is an organism such as a fungus or bacterium that breaks down dead matter."
+ },
+ {
+  "q": "What does decomposer mean?",
+  "a": "Decomposer is an organism such as a fungus or bacterium that breaks down dead matter."
+ },
+ {
+  "q": "What is algae?",
+  "a": "Algae is simple water-living plants that make food by photosynthesis."
+ },
+ {
+  "q": "What's algae?",
+  "a": "Algae is simple water-living plants that make food by photosynthesis."
+ },
+ {
+  "q": "What is the definition of algae?",
+  "a": "Algae is simple water-living plants that make food by photosynthesis."
+ },
+ {
+  "q": "Define algae.",
+  "a": "Algae is simple water-living plants that make food by photosynthesis."
+ },
+ {
+  "q": "Explain algae.",
+  "a": "Algae is simple water-living plants that make food by photosynthesis."
+ },
+ {
+  "q": "Tell me about algae.",
+  "a": "Algae is simple water-living plants that make food by photosynthesis."
+ },
+ {
+  "q": "What does algae mean?",
+  "a": "Algae is simple water-living plants that make food by photosynthesis."
+ },
+ {
+  "q": "What is root?",
+  "a": "Root is the part of a plant that takes in water and minerals from soil."
+ },
+ {
+  "q": "What's root?",
+  "a": "Root is the part of a plant that takes in water and minerals from soil."
+ },
+ {
+  "q": "What is the definition of root?",
+  "a": "Root is the part of a plant that takes in water and minerals from soil."
+ },
+ {
+  "q": "Define root.",
+  "a": "Root is the part of a plant that takes in water and minerals from soil."
+ },
+ {
+  "q": "Explain root.",
+  "a": "Root is the part of a plant that takes in water and minerals from soil."
+ },
+ {
+  "q": "Tell me about root.",
+  "a": "Root is the part of a plant that takes in water and minerals from soil."
+ },
+ {
+  "q": "What does root mean?",
+  "a": "Root is the part of a plant that takes in water and minerals from soil."
+ },
+ {
+  "q": "What is stem?",
+  "a": "Stem is the part of a plant that supports leaves and carries water and food."
+ },
+ {
+  "q": "What's stem?",
+  "a": "Stem is the part of a plant that supports leaves and carries water and food."
+ },
+ {
+  "q": "What is the definition of stem?",
+  "a": "Stem is the part of a plant that supports leaves and carries water and food."
+ },
+ {
+  "q": "Define stem.",
+  "a": "Stem is the part of a plant that supports leaves and carries water and food."
+ },
+ {
+  "q": "Explain stem.",
+  "a": "Stem is the part of a plant that supports leaves and carries water and food."
+ },
+ {
+  "q": "Tell me about stem.",
+  "a": "Stem is the part of a plant that supports leaves and carries water and food."
+ },
+ {
+  "q": "What does stem mean?",
+  "a": "Stem is the part of a plant that supports leaves and carries water and food."
+ },
+ {
+  "q": "What is leaf?",
+  "a": "Leaf is the flat green part of a plant where most photosynthesis happens."
+ },
+ {
+  "q": "What's leaf?",
+  "a": "Leaf is the flat green part of a plant where most photosynthesis happens."
+ },
+ {
+  "q": "What is the definition of leaf?",
+  "a": "Leaf is the flat green part of a plant where most photosynthesis happens."
+ },
+ {
+  "q": "Define leaf.",
+  "a": "Leaf is the flat green part of a plant where most photosynthesis happens."
+ },
+ {
+  "q": "Explain leaf.",
+  "a": "Leaf is the flat green part of a plant where most photosynthesis happens."
+ },
+ {
+  "q": "Tell me about leaf.",
+  "a": "Leaf is the flat green part of a plant where most photosynthesis happens."
+ },
+ {
+  "q": "What does leaf mean?",
+  "a": "Leaf is the flat green part of a plant where most photosynthesis happens."
+ },
+ {
+  "q": "What is flower?",
+  "a": "Flower is the part of a plant that produces seeds and often has bright petals."
+ },
+ {
+  "q": "What's flower?",
+  "a": "Flower is the part of a plant that produces seeds and often has bright petals."
+ },
+ {
+  "q": "What is the definition of flower?",
+  "a": "Flower is the part of a plant that produces seeds and often has bright petals."
+ },
+ {
+  "q": "Define flower.",
+  "a": "Flower is the part of a plant that produces seeds and often has bright petals."
+ },
+ {
+  "q": "Explain flower.",
+  "a": "Flower is the part of a plant that produces seeds and often has bright petals."
+ },
+ {
+  "q": "Tell me about flower.",
+  "a": "Flower is the part of a plant that produces seeds and often has bright petals."
+ },
+ {
+  "q": "What does flower mean?",
+  "a": "Flower is the part of a plant that produces seeds and often has bright petals."
+ },
+ {
+  "q": "What is petal?",
+  "a": "Petal is a often colorful part of a flower that helps attract pollinators."
+ },
+ {
+  "q": "What's petal?",
+  "a": "Petal is a often colorful part of a flower that helps attract pollinators."
+ },
+ {
+  "q": "What is the definition of petal?",
+  "a": "Petal is a often colorful part of a flower that helps attract pollinators."
+ },
+ {
+  "q": "Define petal.",
+  "a": "Petal is a often colorful part of a flower that helps attract pollinators."
+ },
+ {
+  "q": "Explain petal.",
+  "a": "Petal is a often colorful part of a flower that helps attract pollinators."
+ },
+ {
+  "q": "Tell me about petal.",
+  "a": "Petal is a often colorful part of a flower that helps attract pollinators."
+ },
+ {
+  "q": "What does petal mean?",
+  "a": "Petal is a often colorful part of a flower that helps attract pollinators."
+ },
+ {
+  "q": "What is seed?",
+  "a": "Seed is the part of a plant that can grow into a new plant."
+ },
+ {
+  "q": "What's seed?",
+  "a": "Seed is the part of a plant that can grow into a new plant."
+ },
+ {
+  "q": "What is the definition of seed?",
+  "a": "Seed is the part of a plant that can grow into a new plant."
+ },
+ {
+  "q": "Define seed.",
+  "a": "Seed is the part of a plant that can grow into a new plant."
+ },
+ {
+  "q": "Explain seed.",
+  "a": "Seed is the part of a plant that can grow into a new plant."
+ },
+ {
+  "q": "Tell me about seed.",
+  "a": "Seed is the part of a plant that can grow into a new plant."
+ },
+ {
+  "q": "What does seed mean?",
+  "a": "Seed is the part of a plant that can grow into a new plant."
+ },
+ {
+  "q": "What is fruit?",
+  "a": "Fruit is the part of a flowering plant that contains its seeds."
+ },
+ {
+  "q": "What's fruit?",
+  "a": "Fruit is the part of a flowering plant that contains its seeds."
+ },
+ {
+  "q": "What is the definition of fruit?",
+  "a": "Fruit is the part of a flowering plant that contains its seeds."
+ },
+ {
+  "q": "Define fruit.",
+  "a": "Fruit is the part of a flowering plant that contains its seeds."
+ },
+ {
+  "q": "Explain fruit.",
+  "a": "Fruit is the part of a flowering plant that contains its seeds."
+ },
+ {
+  "q": "Tell me about fruit.",
+  "a": "Fruit is the part of a flowering plant that contains its seeds."
+ },
+ {
+  "q": "What does fruit mean?",
+  "a": "Fruit is the part of a flowering plant that contains its seeds."
+ },
+ {
+  "q": "What is heart?",
+  "a": "Heart is the organ that pumps blood around the body."
+ },
+ {
+  "q": "What's heart?",
+  "a": "Heart is the organ that pumps blood around the body."
+ },
+ {
+  "q": "What is the definition of heart?",
+  "a": "Heart is the organ that pumps blood around the body."
+ },
+ {
+  "q": "Define heart.",
+  "a": "Heart is the organ that pumps blood around the body."
+ },
+ {
+  "q": "Explain heart.",
+  "a": "Heart is the organ that pumps blood around the body."
+ },
+ {
+  "q": "Tell me about heart.",
+  "a": "Heart is the organ that pumps blood around the body."
+ },
+ {
+  "q": "What does heart mean?",
+  "a": "Heart is the organ that pumps blood around the body."
+ },
+ {
+  "q": "What is lung?",
+  "a": "Lung is the organ that takes oxygen from air into the body and removes carbon dioxide."
+ },
+ {
+  "q": "What's lung?",
+  "a": "Lung is the organ that takes oxygen from air into the body and removes carbon dioxide."
+ },
+ {
+  "q": "What is the definition of lung?",
+  "a": "Lung is the organ that takes oxygen from air into the body and removes carbon dioxide."
+ },
+ {
+  "q": "Define lung.",
+  "a": "Lung is the organ that takes oxygen from air into the body and removes carbon dioxide."
+ },
+ {
+  "q": "Explain lung.",
+  "a": "Lung is the organ that takes oxygen from air into the body and removes carbon dioxide."
+ },
+ {
+  "q": "Tell me about lung.",
+  "a": "Lung is the organ that takes oxygen from air into the body and removes carbon dioxide."
+ },
+ {
+  "q": "What does lung mean?",
+  "a": "Lung is the organ that takes oxygen from air into the body and removes carbon dioxide."
+ },
+ {
+  "q": "What is liver?",
+  "a": "Liver is a large organ that filters blood and helps digest food."
+ },
+ {
+  "q": "What's liver?",
+  "a": "Liver is a large organ that filters blood and helps digest food."
+ },
+ {
+  "q": "What is the definition of liver?",
+  "a": "Liver is a large organ that filters blood and helps digest food."
+ },
+ {
+  "q": "Define liver.",
+  "a": "Liver is a large organ that filters blood and helps digest food."
+ },
+ {
+  "q": "Explain liver.",
+  "a": "Liver is a large organ that filters blood and helps digest food."
+ },
+ {
+  "q": "Tell me about liver.",
+  "a": "Liver is a large organ that filters blood and helps digest food."
+ },
+ {
+  "q": "What does liver mean?",
+  "a": "Liver is a large organ that filters blood and helps digest food."
+ },
+ {
+  "q": "What is kidney?",
+  "a": "Kidney is an organ that filters waste and extra water from the blood."
+ },
+ {
+  "q": "What's kidney?",
+  "a": "Kidney is an organ that filters waste and extra water from the blood."
+ },
+ {
+  "q": "What is the definition of kidney?",
+  "a": "Kidney is an organ that filters waste and extra water from the blood."
+ },
+ {
+  "q": "Define kidney.",
+  "a": "Kidney is an organ that filters waste and extra water from the blood."
+ },
+ {
+  "q": "Explain kidney.",
+  "a": "Kidney is an organ that filters waste and extra water from the blood."
+ },
+ {
+  "q": "Tell me about kidney.",
+  "a": "Kidney is an organ that filters waste and extra water from the blood."
+ },
+ {
+  "q": "What does kidney mean?",
+  "a": "Kidney is an organ that filters waste and extra water from the blood."
+ },
+ {
+  "q": "What is brain?",
+  "a": "Brain is the organ that controls thought, memory, movement, and the senses."
+ },
+ {
+  "q": "What's brain?",
+  "a": "Brain is the organ that controls thought, memory, movement, and the senses."
+ },
+ {
+  "q": "What is the definition of brain?",
+  "a": "Brain is the organ that controls thought, memory, movement, and the senses."
+ },
+ {
+  "q": "Define brain.",
+  "a": "Brain is the organ that controls thought, memory, movement, and the senses."
+ },
+ {
+  "q": "Explain brain.",
+  "a": "Brain is the organ that controls thought, memory, movement, and the senses."
+ },
+ {
+  "q": "Tell me about brain.",
+  "a": "Brain is the organ that controls thought, memory, movement, and the senses."
+ },
+ {
+  "q": "What does brain mean?",
+  "a": "Brain is the organ that controls thought, memory, movement, and the senses."
+ },
+ {
+  "q": "What is stomach?",
+  "a": "Stomach is the organ that churns food and starts breaking it down with acid."
+ },
+ {
+  "q": "What's stomach?",
+  "a": "Stomach is the organ that churns food and starts breaking it down with acid."
+ },
+ {
+  "q": "What is the definition of stomach?",
+  "a": "Stomach is the organ that churns food and starts breaking it down with acid."
+ },
+ {
+  "q": "Define stomach.",
+  "a": "Stomach is the organ that churns food and starts breaking it down with acid."
+ },
+ {
+  "q": "Explain stomach.",
+  "a": "Stomach is the organ that churns food and starts breaking it down with acid."
+ },
+ {
+  "q": "Tell me about stomach.",
+  "a": "Stomach is the organ that churns food and starts breaking it down with acid."
+ },
+ {
+  "q": "What does stomach mean?",
+  "a": "Stomach is the organ that churns food and starts breaking it down with acid."
+ },
+ {
+  "q": "What is blood?",
+  "a": "Blood is the fluid that carries oxygen and nutrients through the body."
+ },
+ {
+  "q": "What's blood?",
+  "a": "Blood is the fluid that carries oxygen and nutrients through the body."
+ },
+ {
+  "q": "What is the definition of blood?",
+  "a": "Blood is the fluid that carries oxygen and nutrients through the body."
+ },
+ {
+  "q": "Define blood.",
+  "a": "Blood is the fluid that carries oxygen and nutrients through the body."
+ },
+ {
+  "q": "Explain blood.",
+  "a": "Blood is the fluid that carries oxygen and nutrients through the body."
+ },
+ {
+  "q": "Tell me about blood.",
+  "a": "Blood is the fluid that carries oxygen and nutrients through the body."
+ },
+ {
+  "q": "What does blood mean?",
+  "a": "Blood is the fluid that carries oxygen and nutrients through the body."
+ },
+ {
+  "q": "What is hormone?",
+  "a": "Hormone is a chemical message made by glands that controls body processes."
+ },
+ {
+  "q": "What's hormone?",
+  "a": "Hormone is a chemical message made by glands that controls body processes."
+ },
+ {
+  "q": "What is the definition of hormone?",
+  "a": "Hormone is a chemical message made by glands that controls body processes."
+ },
+ {
+  "q": "Define hormone.",
+  "a": "Hormone is a chemical message made by glands that controls body processes."
+ },
+ {
+  "q": "Explain hormone.",
+  "a": "Hormone is a chemical message made by glands that controls body processes."
+ },
+ {
+  "q": "Tell me about hormone.",
+  "a": "Hormone is a chemical message made by glands that controls body processes."
+ },
+ {
+  "q": "What does hormone mean?",
+  "a": "Hormone is a chemical message made by glands that controls body processes."
+ },
+ {
+  "q": "What is insulin?",
+  "a": "Insulin is a hormone that helps cells take sugar from the blood."
+ },
+ {
+  "q": "What's insulin?",
+  "a": "Insulin is a hormone that helps cells take sugar from the blood."
+ },
+ {
+  "q": "What is the definition of insulin?",
+  "a": "Insulin is a hormone that helps cells take sugar from the blood."
+ },
+ {
+  "q": "Define insulin.",
+  "a": "Insulin is a hormone that helps cells take sugar from the blood."
+ },
+ {
+  "q": "Explain insulin.",
+  "a": "Insulin is a hormone that helps cells take sugar from the blood."
+ },
+ {
+  "q": "Tell me about insulin.",
+  "a": "Insulin is a hormone that helps cells take sugar from the blood."
+ },
+ {
+  "q": "What does insulin mean?",
+  "a": "Insulin is a hormone that helps cells take sugar from the blood."
+ },
+ {
+  "q": "What is ion?",
+  "a": "Ion is an atom or molecule that has gained or lost an electron and carries a charge."
+ },
+ {
+  "q": "What's ion?",
+  "a": "Ion is an atom or molecule that has gained or lost an electron and carries a charge."
+ },
+ {
+  "q": "What is the definition of ion?",
+  "a": "Ion is an atom or molecule that has gained or lost an electron and carries a charge."
+ },
+ {
+  "q": "Define ion.",
+  "a": "Ion is an atom or molecule that has gained or lost an electron and carries a charge."
+ },
+ {
+  "q": "Explain ion.",
+  "a": "Ion is an atom or molecule that has gained or lost an electron and carries a charge."
+ },
+ {
+  "q": "Tell me about ion.",
+  "a": "Ion is an atom or molecule that has gained or lost an electron and carries a charge."
+ },
+ {
+  "q": "What does ion mean?",
+  "a": "Ion is an atom or molecule that has gained or lost an electron and carries a charge."
+ },
+ {
+  "q": "What is electron?",
+  "a": "Electron is a tiny negatively charged particle that moves around an atom nucleus."
+ },
+ {
+  "q": "What's electron?",
+  "a": "Electron is a tiny negatively charged particle that moves around an atom nucleus."
+ },
+ {
+  "q": "What is the definition of electron?",
+  "a": "Electron is a tiny negatively charged particle that moves around an atom nucleus."
+ },
+ {
+  "q": "Define electron.",
+  "a": "Electron is a tiny negatively charged particle that moves around an atom nucleus."
+ },
+ {
+  "q": "Explain electron.",
+  "a": "Electron is a tiny negatively charged particle that moves around an atom nucleus."
+ },
+ {
+  "q": "Tell me about electron.",
+  "a": "Electron is a tiny negatively charged particle that moves around an atom nucleus."
+ },
+ {
+  "q": "What does electron mean?",
+  "a": "Electron is a tiny negatively charged particle that moves around an atom nucleus."
+ },
+ {
+  "q": "What is proton?",
+  "a": "Proton is a positively charged particle found in an atom nucleus."
+ },
+ {
+  "q": "What's proton?",
+  "a": "Proton is a positively charged particle found in an atom nucleus."
+ },
+ {
+  "q": "What is the definition of proton?",
+  "a": "Proton is a positively charged particle found in an atom nucleus."
+ },
+ {
+  "q": "Define proton.",
+  "a": "Proton is a positively charged particle found in an atom nucleus."
+ },
+ {
+  "q": "Explain proton.",
+  "a": "Proton is a positively charged particle found in an atom nucleus."
+ },
+ {
+  "q": "Tell me about proton.",
+  "a": "Proton is a positively charged particle found in an atom nucleus."
+ },
+ {
+  "q": "What does proton mean?",
+  "a": "Proton is a positively charged particle found in an atom nucleus."
+ },
+ {
+  "q": "What is neutron?",
+  "a": "Neutron is a particle with no electric charge found in an atom nucleus."
+ },
+ {
+  "q": "What's neutron?",
+  "a": "Neutron is a particle with no electric charge found in an atom nucleus."
+ },
+ {
+  "q": "What is the definition of neutron?",
+  "a": "Neutron is a particle with no electric charge found in an atom nucleus."
+ },
+ {
+  "q": "Define neutron.",
+  "a": "Neutron is a particle with no electric charge found in an atom nucleus."
+ },
+ {
+  "q": "Explain neutron.",
+  "a": "Neutron is a particle with no electric charge found in an atom nucleus."
+ },
+ {
+  "q": "Tell me about neutron.",
+  "a": "Neutron is a particle with no electric charge found in an atom nucleus."
+ },
+ {
+  "q": "What does neutron mean?",
+  "a": "Neutron is a particle with no electric charge found in an atom nucleus."
+ },
+ {
+  "q": "What is element?",
+  "a": "Element is a pure substance made of atoms that all have the same number of protons."
+ },
+ {
+  "q": "What's element?",
+  "a": "Element is a pure substance made of atoms that all have the same number of protons."
+ },
+ {
+  "q": "What is the definition of element?",
+  "a": "Element is a pure substance made of atoms that all have the same number of protons."
+ },
+ {
+  "q": "Define element.",
+  "a": "Element is a pure substance made of atoms that all have the same number of protons."
+ },
+ {
+  "q": "Explain element.",
+  "a": "Element is a pure substance made of atoms that all have the same number of protons."
+ },
+ {
+  "q": "Tell me about element.",
+  "a": "Element is a pure substance made of atoms that all have the same number of protons."
+ },
+ {
+  "q": "What does element mean?",
+  "a": "Element is a pure substance made of atoms that all have the same number of protons."
+ },
+ {
+  "q": "What is compound?",
+  "a": "Compound is a substance made of two or more elements chemically joined together."
+ },
+ {
+  "q": "What's compound?",
+  "a": "Compound is a substance made of two or more elements chemically joined together."
+ },
+ {
+  "q": "What is the definition of compound?",
+  "a": "Compound is a substance made of two or more elements chemically joined together."
+ },
+ {
+  "q": "Define compound.",
+  "a": "Compound is a substance made of two or more elements chemically joined together."
+ },
+ {
+  "q": "Explain compound.",
+  "a": "Compound is a substance made of two or more elements chemically joined together."
+ },
+ {
+  "q": "Tell me about compound.",
+  "a": "Compound is a substance made of two or more elements chemically joined together."
+ },
+ {
+  "q": "What does compound mean?",
+  "a": "Compound is a substance made of two or more elements chemically joined together."
+ },
+ {
+  "q": "What is mixture?",
+  "a": "Mixture is two or more substances mixed together without being chemically joined."
+ },
+ {
+  "q": "What's mixture?",
+  "a": "Mixture is two or more substances mixed together without being chemically joined."
+ },
+ {
+  "q": "What is the definition of mixture?",
+  "a": "Mixture is two or more substances mixed together without being chemically joined."
+ },
+ {
+  "q": "Define mixture.",
+  "a": "Mixture is two or more substances mixed together without being chemically joined."
+ },
+ {
+  "q": "Explain mixture.",
+  "a": "Mixture is two or more substances mixed together without being chemically joined."
+ },
+ {
+  "q": "Tell me about mixture.",
+  "a": "Mixture is two or more substances mixed together without being chemically joined."
+ },
+ {
+  "q": "What does mixture mean?",
+  "a": "Mixture is two or more substances mixed together without being chemically joined."
+ },
+ {
+  "q": "What is solution?",
+  "a": "Solution is a mixture in which one substance is dissolved evenly in another."
+ },
+ {
+  "q": "What's solution?",
+  "a": "Solution is a mixture in which one substance is dissolved evenly in another."
+ },
+ {
+  "q": "What is the definition of solution?",
+  "a": "Solution is a mixture in which one substance is dissolved evenly in another."
+ },
+ {
+  "q": "Define solution.",
+  "a": "Solution is a mixture in which one substance is dissolved evenly in another."
+ },
+ {
+  "q": "Explain solution.",
+  "a": "Solution is a mixture in which one substance is dissolved evenly in another."
+ },
+ {
+  "q": "Tell me about solution.",
+  "a": "Solution is a mixture in which one substance is dissolved evenly in another."
+ },
+ {
+  "q": "What does solution mean?",
+  "a": "Solution is a mixture in which one substance is dissolved evenly in another."
+ },
+ {
+  "q": "What is solvent?",
+  "a": "Solvent is the substance that dissolves another substance to make a solution."
+ },
+ {
+  "q": "What's solvent?",
+  "a": "Solvent is the substance that dissolves another substance to make a solution."
+ },
+ {
+  "q": "What is the definition of solvent?",
+  "a": "Solvent is the substance that dissolves another substance to make a solution."
+ },
+ {
+  "q": "Define solvent.",
+  "a": "Solvent is the substance that dissolves another substance to make a solution."
+ },
+ {
+  "q": "Explain solvent.",
+  "a": "Solvent is the substance that dissolves another substance to make a solution."
+ },
+ {
+  "q": "Tell me about solvent.",
+  "a": "Solvent is the substance that dissolves another substance to make a solution."
+ },
+ {
+  "q": "What does solvent mean?",
+  "a": "Solvent is the substance that dissolves another substance to make a solution."
+ },
+ {
+  "q": "What is solute?",
+  "a": "Solute is the substance that is dissolved in a solvent."
+ },
+ {
+  "q": "What's solute?",
+  "a": "Solute is the substance that is dissolved in a solvent."
+ },
+ {
+  "q": "What is the definition of solute?",
+  "a": "Solute is the substance that is dissolved in a solvent."
+ },
+ {
+  "q": "Define solute.",
+  "a": "Solute is the substance that is dissolved in a solvent."
+ },
+ {
+  "q": "Explain solute.",
+  "a": "Solute is the substance that is dissolved in a solvent."
+ },
+ {
+  "q": "Tell me about solute.",
+  "a": "Solute is the substance that is dissolved in a solvent."
+ },
+ {
+  "q": "What does solute mean?",
+  "a": "Solute is the substance that is dissolved in a solvent."
+ },
+ {
+  "q": "What is salt?",
+  "a": "Salt is a compound formed when an acid reacts with a base."
+ },
+ {
+  "q": "What's salt?",
+  "a": "Salt is a compound formed when an acid reacts with a base."
+ },
+ {
+  "q": "What is the definition of salt?",
+  "a": "Salt is a compound formed when an acid reacts with a base."
+ },
+ {
+  "q": "Define salt.",
+  "a": "Salt is a compound formed when an acid reacts with a base."
+ },
+ {
+  "q": "Explain salt.",
+  "a": "Salt is a compound formed when an acid reacts with a base."
+ },
+ {
+  "q": "Tell me about salt.",
+  "a": "Salt is a compound formed when an acid reacts with a base."
+ },
+ {
+  "q": "What does salt mean?",
+  "a": "Salt is a compound formed when an acid reacts with a base."
+ },
+ {
+  "q": "What is catalyst?",
+  "a": "Catalyst is a substance that speeds up a chemical reaction without being used up."
+ },
+ {
+  "q": "What's catalyst?",
+  "a": "Catalyst is a substance that speeds up a chemical reaction without being used up."
+ },
+ {
+  "q": "What is the definition of catalyst?",
+  "a": "Catalyst is a substance that speeds up a chemical reaction without being used up."
+ },
+ {
+  "q": "Define catalyst.",
+  "a": "Catalyst is a substance that speeds up a chemical reaction without being used up."
+ },
+ {
+  "q": "Explain catalyst.",
+  "a": "Catalyst is a substance that speeds up a chemical reaction without being used up."
+ },
+ {
+  "q": "Tell me about catalyst.",
+  "a": "Catalyst is a substance that speeds up a chemical reaction without being used up."
+ },
+ {
+  "q": "What does catalyst mean?",
+  "a": "Catalyst is a substance that speeds up a chemical reaction without being used up."
+ },
+ {
+  "q": "What is oxidation?",
+  "a": "Oxidation is a reaction in which a substance loses electrons, often by combining with oxygen."
+ },
+ {
+  "q": "What's oxidation?",
+  "a": "Oxidation is a reaction in which a substance loses electrons, often by combining with oxygen."
+ },
+ {
+  "q": "What is the definition of oxidation?",
+  "a": "Oxidation is a reaction in which a substance loses electrons, often by combining with oxygen."
+ },
+ {
+  "q": "Define oxidation.",
+  "a": "Oxidation is a reaction in which a substance loses electrons, often by combining with oxygen."
+ },
+ {
+  "q": "Explain oxidation.",
+  "a": "Oxidation is a reaction in which a substance loses electrons, often by combining with oxygen."
+ },
+ {
+  "q": "Tell me about oxidation.",
+  "a": "Oxidation is a reaction in which a substance loses electrons, often by combining with oxygen."
+ },
+ {
+  "q": "What does oxidation mean?",
+  "a": "Oxidation is a reaction in which a substance loses electrons, often by combining with oxygen."
+ },
+ {
+  "q": "What is polymer?",
+  "a": "Polymer is a large molecule made by joining many small molecules into a chain."
+ },
+ {
+  "q": "What's polymer?",
+  "a": "Polymer is a large molecule made by joining many small molecules into a chain."
+ },
+ {
+  "q": "What is the definition of polymer?",
+  "a": "Polymer is a large molecule made by joining many small molecules into a chain."
+ },
+ {
+  "q": "Define polymer.",
+  "a": "Polymer is a large molecule made by joining many small molecules into a chain."
+ },
+ {
+  "q": "Explain polymer.",
+  "a": "Polymer is a large molecule made by joining many small molecules into a chain."
+ },
+ {
+  "q": "Tell me about polymer.",
+  "a": "Polymer is a large molecule made by joining many small molecules into a chain."
+ },
+ {
+  "q": "What does polymer mean?",
+  "a": "Polymer is a large molecule made by joining many small molecules into a chain."
+ },
+ {
+  "q": "What is alloy?",
+  "a": "Alloy is a mixture of metals, or a metal mixed with another element, made to be stronger."
+ },
+ {
+  "q": "What's alloy?",
+  "a": "Alloy is a mixture of metals, or a metal mixed with another element, made to be stronger."
+ },
+ {
+  "q": "What is the definition of alloy?",
+  "a": "Alloy is a mixture of metals, or a metal mixed with another element, made to be stronger."
+ },
+ {
+  "q": "Define alloy.",
+  "a": "Alloy is a mixture of metals, or a metal mixed with another element, made to be stronger."
+ },
+ {
+  "q": "Explain alloy.",
+  "a": "Alloy is a mixture of metals, or a metal mixed with another element, made to be stronger."
+ },
+ {
+  "q": "Tell me about alloy.",
+  "a": "Alloy is a mixture of metals, or a metal mixed with another element, made to be stronger."
+ },
+ {
+  "q": "What does alloy mean?",
+  "a": "Alloy is a mixture of metals, or a metal mixed with another element, made to be stronger."
+ },
+ {
+  "q": "What is gas?",
+  "a": "Gas is a state of matter with no fixed shape or volume whose particles spread out."
+ },
+ {
+  "q": "What's gas?",
+  "a": "Gas is a state of matter with no fixed shape or volume whose particles spread out."
+ },
+ {
+  "q": "What is the definition of gas?",
+  "a": "Gas is a state of matter with no fixed shape or volume whose particles spread out."
+ },
+ {
+  "q": "Define gas.",
+  "a": "Gas is a state of matter with no fixed shape or volume whose particles spread out."
+ },
+ {
+  "q": "Explain gas.",
+  "a": "Gas is a state of matter with no fixed shape or volume whose particles spread out."
+ },
+ {
+  "q": "Tell me about gas.",
+  "a": "Gas is a state of matter with no fixed shape or volume whose particles spread out."
+ },
+ {
+  "q": "What does gas mean?",
+  "a": "Gas is a state of matter with no fixed shape or volume whose particles spread out."
+ },
+ {
+  "q": "What is liquid?",
+  "a": "Liquid is a state of matter with a fixed volume but no fixed shape."
+ },
+ {
+  "q": "What's liquid?",
+  "a": "Liquid is a state of matter with a fixed volume but no fixed shape."
+ },
+ {
+  "q": "What is the definition of liquid?",
+  "a": "Liquid is a state of matter with a fixed volume but no fixed shape."
+ },
+ {
+  "q": "Define liquid.",
+  "a": "Liquid is a state of matter with a fixed volume but no fixed shape."
+ },
+ {
+  "q": "Explain liquid.",
+  "a": "Liquid is a state of matter with a fixed volume but no fixed shape."
+ },
+ {
+  "q": "Tell me about liquid.",
+  "a": "Liquid is a state of matter with a fixed volume but no fixed shape."
+ },
+ {
+  "q": "What does liquid mean?",
+  "a": "Liquid is a state of matter with a fixed volume but no fixed shape."
+ },
+ {
+  "q": "What is solid?",
+  "a": "Solid is a state of matter with a fixed shape and volume."
+ },
+ {
+  "q": "What's solid?",
+  "a": "Solid is a state of matter with a fixed shape and volume."
+ },
+ {
+  "q": "What is the definition of solid?",
+  "a": "Solid is a state of matter with a fixed shape and volume."
+ },
+ {
+  "q": "Define solid.",
+  "a": "Solid is a state of matter with a fixed shape and volume."
+ },
+ {
+  "q": "Explain solid.",
+  "a": "Solid is a state of matter with a fixed shape and volume."
+ },
+ {
+  "q": "Tell me about solid.",
+  "a": "Solid is a state of matter with a fixed shape and volume."
+ },
+ {
+  "q": "What does solid mean?",
+  "a": "Solid is a state of matter with a fixed shape and volume."
+ },
+ {
+  "q": "What is plasma state?",
+  "a": "Plasma state is a hot state of matter made of charged particles, like the Sun."
+ },
+ {
+  "q": "What's plasma state?",
+  "a": "Plasma state is a hot state of matter made of charged particles, like the Sun."
+ },
+ {
+  "q": "What is the definition of plasma state?",
+  "a": "Plasma state is a hot state of matter made of charged particles, like the Sun."
+ },
+ {
+  "q": "Define plasma state.",
+  "a": "Plasma state is a hot state of matter made of charged particles, like the Sun."
+ },
+ {
+  "q": "Explain plasma state.",
+  "a": "Plasma state is a hot state of matter made of charged particles, like the Sun."
+ },
+ {
+  "q": "Tell me about plasma state.",
+  "a": "Plasma state is a hot state of matter made of charged particles, like the Sun."
+ },
+ {
+  "q": "What does plasma state mean?",
+  "a": "Plasma state is a hot state of matter made of charged particles, like the Sun."
+ },
+ {
+  "q": "What is melting?",
+  "a": "Melting is the change from a solid into a liquid when heat is added."
+ },
+ {
+  "q": "What's melting?",
+  "a": "Melting is the change from a solid into a liquid when heat is added."
+ },
+ {
+  "q": "What is the definition of melting?",
+  "a": "Melting is the change from a solid into a liquid when heat is added."
+ },
+ {
+  "q": "Define melting.",
+  "a": "Melting is the change from a solid into a liquid when heat is added."
+ },
+ {
+  "q": "Explain melting.",
+  "a": "Melting is the change from a solid into a liquid when heat is added."
+ },
+ {
+  "q": "Tell me about melting.",
+  "a": "Melting is the change from a solid into a liquid when heat is added."
+ },
+ {
+  "q": "What does melting mean?",
+  "a": "Melting is the change from a solid into a liquid when heat is added."
+ },
+ {
+  "q": "What is distillation?",
+  "a": "Distillation is a way to separate liquids by boiling them and condensing their vapors."
+ },
+ {
+  "q": "What's distillation?",
+  "a": "Distillation is a way to separate liquids by boiling them and condensing their vapors."
+ },
+ {
+  "q": "What is the definition of distillation?",
+  "a": "Distillation is a way to separate liquids by boiling them and condensing their vapors."
+ },
+ {
+  "q": "Define distillation.",
+  "a": "Distillation is a way to separate liquids by boiling them and condensing their vapors."
+ },
+ {
+  "q": "Explain distillation.",
+  "a": "Distillation is a way to separate liquids by boiling them and condensing their vapors."
+ },
+ {
+  "q": "Tell me about distillation.",
+  "a": "Distillation is a way to separate liquids by boiling them and condensing their vapors."
+ },
+ {
+  "q": "What does distillation mean?",
+  "a": "Distillation is a way to separate liquids by boiling them and condensing their vapors."
+ },
+ {
+  "q": "What is work?",
+  "a": "Work is the energy transferred when a force moves an object."
+ },
+ {
+  "q": "What's work?",
+  "a": "Work is the energy transferred when a force moves an object."
+ },
+ {
+  "q": "What is the definition of work?",
+  "a": "Work is the energy transferred when a force moves an object."
+ },
+ {
+  "q": "Define work.",
+  "a": "Work is the energy transferred when a force moves an object."
+ },
+ {
+  "q": "Explain work.",
+  "a": "Work is the energy transferred when a force moves an object."
+ },
+ {
+  "q": "Tell me about work.",
+  "a": "Work is the energy transferred when a force moves an object."
+ },
+ {
+  "q": "What does work mean?",
+  "a": "Work is the energy transferred when a force moves an object."
+ },
+ {
+  "q": "What is power?",
+  "a": "Power is the rate at which work is done or energy is transferred."
+ },
+ {
+  "q": "What's power?",
+  "a": "Power is the rate at which work is done or energy is transferred."
+ },
+ {
+  "q": "What is the definition of power?",
+  "a": "Power is the rate at which work is done or energy is transferred."
+ },
+ {
+  "q": "Define power.",
+  "a": "Power is the rate at which work is done or energy is transferred."
+ },
+ {
+  "q": "Explain power.",
+  "a": "Power is the rate at which work is done or energy is transferred."
+ },
+ {
+  "q": "Tell me about power.",
+  "a": "Power is the rate at which work is done or energy is transferred."
+ },
+ {
+  "q": "What does power mean?",
+  "a": "Power is the rate at which work is done or energy is transferred."
+ },
+ {
+  "q": "What is momentum?",
+  "a": "Momentum is the product of an object's mass and velocity."
+ },
+ {
+  "q": "What's momentum?",
+  "a": "Momentum is the product of an object's mass and velocity."
+ },
+ {
+  "q": "What is the definition of momentum?",
+  "a": "Momentum is the product of an object's mass and velocity."
+ },
+ {
+  "q": "Define momentum.",
+  "a": "Momentum is the product of an object's mass and velocity."
+ },
+ {
+  "q": "Explain momentum.",
+  "a": "Momentum is the product of an object's mass and velocity."
+ },
+ {
+  "q": "Tell me about momentum.",
+  "a": "Momentum is the product of an object's mass and velocity."
+ },
+ {
+  "q": "What does momentum mean?",
+  "a": "Momentum is the product of an object's mass and velocity."
+ },
+ {
+  "q": "What is velocity?",
+  "a": "Velocity is the speed of something in a particular direction."
+ },
+ {
+  "q": "What's velocity?",
+  "a": "Velocity is the speed of something in a particular direction."
+ },
+ {
+  "q": "What is the definition of velocity?",
+  "a": "Velocity is the speed of something in a particular direction."
+ },
+ {
+  "q": "Define velocity.",
+  "a": "Velocity is the speed of something in a particular direction."
+ },
+ {
+  "q": "Explain velocity.",
+  "a": "Velocity is the speed of something in a particular direction."
+ },
+ {
+  "q": "Tell me about velocity.",
+  "a": "Velocity is the speed of something in a particular direction."
+ },
+ {
+  "q": "What does velocity mean?",
+  "a": "Velocity is the speed of something in a particular direction."
+ },
+ {
+  "q": "What is speed?",
+  "a": "Speed is how fast something moves, without regard to direction."
+ },
+ {
+  "q": "What's speed?",
+  "a": "Speed is how fast something moves, without regard to direction."
+ },
+ {
+  "q": "What is the definition of speed?",
+  "a": "Speed is how fast something moves, without regard to direction."
+ },
+ {
+  "q": "Define speed.",
+  "a": "Speed is how fast something moves, without regard to direction."
+ },
+ {
+  "q": "Explain speed.",
+  "a": "Speed is how fast something moves, without regard to direction."
+ },
+ {
+  "q": "Tell me about speed.",
+  "a": "Speed is how fast something moves, without regard to direction."
+ },
+ {
+  "q": "What does speed mean?",
+  "a": "Speed is how fast something moves, without regard to direction."
+ },
+ {
+  "q": "What is acceleration?",
+  "a": "Acceleration is the rate at which an object's velocity changes."
+ },
+ {
+  "q": "What's acceleration?",
+  "a": "Acceleration is the rate at which an object's velocity changes."
+ },
+ {
+  "q": "What is the definition of acceleration?",
+  "a": "Acceleration is the rate at which an object's velocity changes."
+ },
+ {
+  "q": "Define acceleration.",
+  "a": "Acceleration is the rate at which an object's velocity changes."
+ },
+ {
+  "q": "Explain acceleration.",
+  "a": "Acceleration is the rate at which an object's velocity changes."
+ },
+ {
+  "q": "Tell me about acceleration.",
+  "a": "Acceleration is the rate at which an object's velocity changes."
+ },
+ {
+  "q": "What does acceleration mean?",
+  "a": "Acceleration is the rate at which an object's velocity changes."
+ },
+ {
+  "q": "What is inertia?",
+  "a": "Inertia is the tendency of an object to keep doing what it is already doing."
+ },
+ {
+  "q": "What's inertia?",
+  "a": "Inertia is the tendency of an object to keep doing what it is already doing."
+ },
+ {
+  "q": "What is the definition of inertia?",
+  "a": "Inertia is the tendency of an object to keep doing what it is already doing."
+ },
+ {
+  "q": "Define inertia.",
+  "a": "Inertia is the tendency of an object to keep doing what it is already doing."
+ },
+ {
+  "q": "Explain inertia.",
+  "a": "Inertia is the tendency of an object to keep doing what it is already doing."
+ },
+ {
+  "q": "Tell me about inertia.",
+  "a": "Inertia is the tendency of an object to keep doing what it is already doing."
+ },
+ {
+  "q": "What does inertia mean?",
+  "a": "Inertia is the tendency of an object to keep doing what it is already doing."
+ },
+ {
+  "q": "What is vacuum?",
+  "a": "Vacuum is a space with almost no matter in it."
+ },
+ {
+  "q": "What's vacuum?",
+  "a": "Vacuum is a space with almost no matter in it."
+ },
+ {
+  "q": "What is the definition of vacuum?",
+  "a": "Vacuum is a space with almost no matter in it."
+ },
+ {
+  "q": "Define vacuum.",
+  "a": "Vacuum is a space with almost no matter in it."
+ },
+ {
+  "q": "Explain vacuum.",
+  "a": "Vacuum is a space with almost no matter in it."
+ },
+ {
+  "q": "Tell me about vacuum.",
+  "a": "Vacuum is a space with almost no matter in it."
+ },
+ {
+  "q": "What does vacuum mean?",
+  "a": "Vacuum is a space with almost no matter in it."
+ },
+ {
+  "q": "What is wave?",
+  "a": "Wave is a disturbance that travels and carries energy without carrying matter with it."
+ },
+ {
+  "q": "What's wave?",
+  "a": "Wave is a disturbance that travels and carries energy without carrying matter with it."
+ },
+ {
+  "q": "What is the definition of wave?",
+  "a": "Wave is a disturbance that travels and carries energy without carrying matter with it."
+ },
+ {
+  "q": "Define wave.",
+  "a": "Wave is a disturbance that travels and carries energy without carrying matter with it."
+ },
+ {
+  "q": "Explain wave.",
+  "a": "Wave is a disturbance that travels and carries energy without carrying matter with it."
+ },
+ {
+  "q": "Tell me about wave.",
+  "a": "Wave is a disturbance that travels and carries energy without carrying matter with it."
+ },
+ {
+  "q": "What does wave mean?",
+  "a": "Wave is a disturbance that travels and carries energy without carrying matter with it."
+ },
+ {
+  "q": "What is frequency?",
+  "a": "Frequency is the number of wave cycles that pass a point in one second."
+ },
+ {
+  "q": "What's frequency?",
+  "a": "Frequency is the number of wave cycles that pass a point in one second."
+ },
+ {
+  "q": "What is the definition of frequency?",
+  "a": "Frequency is the number of wave cycles that pass a point in one second."
+ },
+ {
+  "q": "Define frequency.",
+  "a": "Frequency is the number of wave cycles that pass a point in one second."
+ },
+ {
+  "q": "Explain frequency.",
+  "a": "Frequency is the number of wave cycles that pass a point in one second."
+ },
+ {
+  "q": "Tell me about frequency.",
+  "a": "Frequency is the number of wave cycles that pass a point in one second."
+ },
+ {
+  "q": "What does frequency mean?",
+  "a": "Frequency is the number of wave cycles that pass a point in one second."
+ },
+ {
+  "q": "What is amplitude?",
+  "a": "Amplitude is the maximum height of a wave from its resting position."
+ },
+ {
+  "q": "What's amplitude?",
+  "a": "Amplitude is the maximum height of a wave from its resting position."
+ },
+ {
+  "q": "What is the definition of amplitude?",
+  "a": "Amplitude is the maximum height of a wave from its resting position."
+ },
+ {
+  "q": "Define amplitude.",
+  "a": "Amplitude is the maximum height of a wave from its resting position."
+ },
+ {
+  "q": "Explain amplitude.",
+  "a": "Amplitude is the maximum height of a wave from its resting position."
+ },
+ {
+  "q": "Tell me about amplitude.",
+  "a": "Amplitude is the maximum height of a wave from its resting position."
+ },
+ {
+  "q": "What does amplitude mean?",
+  "a": "Amplitude is the maximum height of a wave from its resting position."
+ },
+ {
+  "q": "What is spectrum?",
+  "a": "Spectrum is the range of wavelengths or frequencies of light or sound."
+ },
+ {
+  "q": "What's spectrum?",
+  "a": "Spectrum is the range of wavelengths or frequencies of light or sound."
+ },
+ {
+  "q": "What is the definition of spectrum?",
+  "a": "Spectrum is the range of wavelengths or frequencies of light or sound."
+ },
+ {
+  "q": "Define spectrum.",
+  "a": "Spectrum is the range of wavelengths or frequencies of light or sound."
+ },
+ {
+  "q": "Explain spectrum.",
+  "a": "Spectrum is the range of wavelengths or frequencies of light or sound."
+ },
+ {
+  "q": "Tell me about spectrum.",
+  "a": "Spectrum is the range of wavelengths or frequencies of light or sound."
+ },
+ {
+  "q": "What does spectrum mean?",
+  "a": "Spectrum is the range of wavelengths or frequencies of light or sound."
+ },
+ {
+  "q": "What is visible light?",
+  "a": "Visible light is the small range of electromagnetic waves that human eyes can see."
+ },
+ {
+  "q": "What's visible light?",
+  "a": "Visible light is the small range of electromagnetic waves that human eyes can see."
+ },
+ {
+  "q": "What is the definition of visible light?",
+  "a": "Visible light is the small range of electromagnetic waves that human eyes can see."
+ },
+ {
+  "q": "Define visible light.",
+  "a": "Visible light is the small range of electromagnetic waves that human eyes can see."
+ },
+ {
+  "q": "Explain visible light.",
+  "a": "Visible light is the small range of electromagnetic waves that human eyes can see."
+ },
+ {
+  "q": "Tell me about visible light.",
+  "a": "Visible light is the small range of electromagnetic waves that human eyes can see."
+ },
+ {
+  "q": "What does visible light mean?",
+  "a": "Visible light is the small range of electromagnetic waves that human eyes can see."
+ },
+ {
+  "q": "What is ultraviolet light?",
+  "a": "Ultraviolet light is electromagnetic waves with wavelengths shorter than visible violet light."
+ },
+ {
+  "q": "What's ultraviolet light?",
+  "a": "Ultraviolet light is electromagnetic waves with wavelengths shorter than visible violet light."
+ },
+ {
+  "q": "What is the definition of ultraviolet light?",
+  "a": "Ultraviolet light is electromagnetic waves with wavelengths shorter than visible violet light."
+ },
+ {
+  "q": "Define ultraviolet light.",
+  "a": "Ultraviolet light is electromagnetic waves with wavelengths shorter than visible violet light."
+ },
+ {
+  "q": "Explain ultraviolet light.",
+  "a": "Ultraviolet light is electromagnetic waves with wavelengths shorter than visible violet light."
+ },
+ {
+  "q": "Tell me about ultraviolet light.",
+  "a": "Ultraviolet light is electromagnetic waves with wavelengths shorter than visible violet light."
+ },
+ {
+  "q": "What does ultraviolet light mean?",
+  "a": "Ultraviolet light is electromagnetic waves with wavelengths shorter than visible violet light."
+ },
+ {
+  "q": "What is infrared light?",
+  "a": "Infrared light is electromagnetic waves with wavelengths longer than visible red light."
+ },
+ {
+  "q": "What's infrared light?",
+  "a": "Infrared light is electromagnetic waves with wavelengths longer than visible red light."
+ },
+ {
+  "q": "What is the definition of infrared light?",
+  "a": "Infrared light is electromagnetic waves with wavelengths longer than visible red light."
+ },
+ {
+  "q": "Define infrared light.",
+  "a": "Infrared light is electromagnetic waves with wavelengths longer than visible red light."
+ },
+ {
+  "q": "Explain infrared light.",
+  "a": "Infrared light is electromagnetic waves with wavelengths longer than visible red light."
+ },
+ {
+  "q": "Tell me about infrared light.",
+  "a": "Infrared light is electromagnetic waves with wavelengths longer than visible red light."
+ },
+ {
+  "q": "What does infrared light mean?",
+  "a": "Infrared light is electromagnetic waves with wavelengths longer than visible red light."
+ },
+ {
+  "q": "What is photon?",
+  "a": "Photon is a tiny packet of electromagnetic energy, such as a particle of light."
+ },
+ {
+  "q": "What's photon?",
+  "a": "Photon is a tiny packet of electromagnetic energy, such as a particle of light."
+ },
+ {
+  "q": "What is the definition of photon?",
+  "a": "Photon is a tiny packet of electromagnetic energy, such as a particle of light."
+ },
+ {
+  "q": "Define photon.",
+  "a": "Photon is a tiny packet of electromagnetic energy, such as a particle of light."
+ },
+ {
+  "q": "Explain photon.",
+  "a": "Photon is a tiny packet of electromagnetic energy, such as a particle of light."
+ },
+ {
+  "q": "Tell me about photon.",
+  "a": "Photon is a tiny packet of electromagnetic energy, such as a particle of light."
+ },
+ {
+  "q": "What does photon mean?",
+  "a": "Photon is a tiny packet of electromagnetic energy, such as a particle of light."
+ },
+ {
+  "q": "What is reflection?",
+  "a": "Reflection is the bouncing of a wave, such as light, off a surface."
+ },
+ {
+  "q": "What's reflection?",
+  "a": "Reflection is the bouncing of a wave, such as light, off a surface."
+ },
+ {
+  "q": "What is the definition of reflection?",
+  "a": "Reflection is the bouncing of a wave, such as light, off a surface."
+ },
+ {
+  "q": "Define reflection.",
+  "a": "Reflection is the bouncing of a wave, such as light, off a surface."
+ },
+ {
+  "q": "Explain reflection.",
+  "a": "Reflection is the bouncing of a wave, such as light, off a surface."
+ },
+ {
+  "q": "Tell me about reflection.",
+  "a": "Reflection is the bouncing of a wave, such as light, off a surface."
+ },
+ {
+  "q": "What does reflection mean?",
+  "a": "Reflection is the bouncing of a wave, such as light, off a surface."
+ },
+ {
+  "q": "What is refraction?",
+  "a": "Refraction is the bending of a wave as it passes from one material into another."
+ },
+ {
+  "q": "What's refraction?",
+  "a": "Refraction is the bending of a wave as it passes from one material into another."
+ },
+ {
+  "q": "What is the definition of refraction?",
+  "a": "Refraction is the bending of a wave as it passes from one material into another."
+ },
+ {
+  "q": "Define refraction.",
+  "a": "Refraction is the bending of a wave as it passes from one material into another."
+ },
+ {
+  "q": "Explain refraction.",
+  "a": "Refraction is the bending of a wave as it passes from one material into another."
+ },
+ {
+  "q": "Tell me about refraction.",
+  "a": "Refraction is the bending of a wave as it passes from one material into another."
+ },
+ {
+  "q": "What does refraction mean?",
+  "a": "Refraction is the bending of a wave as it passes from one material into another."
+ },
+ {
+  "q": "What is diffraction?",
+  "a": "Diffraction is the spreading of a wave as it passes through a narrow opening."
+ },
+ {
+  "q": "What's diffraction?",
+  "a": "Diffraction is the spreading of a wave as it passes through a narrow opening."
+ },
+ {
+  "q": "What is the definition of diffraction?",
+  "a": "Diffraction is the spreading of a wave as it passes through a narrow opening."
+ },
+ {
+  "q": "Define diffraction.",
+  "a": "Diffraction is the spreading of a wave as it passes through a narrow opening."
+ },
+ {
+  "q": "Explain diffraction.",
+  "a": "Diffraction is the spreading of a wave as it passes through a narrow opening."
+ },
+ {
+  "q": "Tell me about diffraction.",
+  "a": "Diffraction is the spreading of a wave as it passes through a narrow opening."
+ },
+ {
+  "q": "What does diffraction mean?",
+  "a": "Diffraction is the spreading of a wave as it passes through a narrow opening."
+ },
+ {
+  "q": "What is scattering?",
+  "a": "Scattering is the spreading of light or other waves in many directions after hitting small particles."
+ },
+ {
+  "q": "What's scattering?",
+  "a": "Scattering is the spreading of light or other waves in many directions after hitting small particles."
+ },
+ {
+  "q": "What is the definition of scattering?",
+  "a": "Scattering is the spreading of light or other waves in many directions after hitting small particles."
+ },
+ {
+  "q": "Define scattering.",
+  "a": "Scattering is the spreading of light or other waves in many directions after hitting small particles."
+ },
+ {
+  "q": "Explain scattering.",
+  "a": "Scattering is the spreading of light or other waves in many directions after hitting small particles."
+ },
+ {
+  "q": "Tell me about scattering.",
+  "a": "Scattering is the spreading of light or other waves in many directions after hitting small particles."
+ },
+ {
+  "q": "What does scattering mean?",
+  "a": "Scattering is the spreading of light or other waves in many directions after hitting small particles."
+ },
+ {
+  "q": "What is absorption?",
+  "a": "Absorption is the taking in of light, heat, or a substance by another material."
+ },
+ {
+  "q": "What's absorption?",
+  "a": "Absorption is the taking in of light, heat, or a substance by another material."
+ },
+ {
+  "q": "What is the definition of absorption?",
+  "a": "Absorption is the taking in of light, heat, or a substance by another material."
+ },
+ {
+  "q": "Define absorption.",
+  "a": "Absorption is the taking in of light, heat, or a substance by another material."
+ },
+ {
+  "q": "Explain absorption.",
+  "a": "Absorption is the taking in of light, heat, or a substance by another material."
+ },
+ {
+  "q": "Tell me about absorption.",
+  "a": "Absorption is the taking in of light, heat, or a substance by another material."
+ },
+ {
+  "q": "What does absorption mean?",
+  "a": "Absorption is the taking in of light, heat, or a substance by another material."
+ },
+ {
+  "q": "What is sound?",
+  "a": "Sound is a wave of vibrating air or other material that can be heard."
+ },
+ {
+  "q": "What's sound?",
+  "a": "Sound is a wave of vibrating air or other material that can be heard."
+ },
+ {
+  "q": "What is the definition of sound?",
+  "a": "Sound is a wave of vibrating air or other material that can be heard."
+ },
+ {
+  "q": "Define sound.",
+  "a": "Sound is a wave of vibrating air or other material that can be heard."
+ },
+ {
+  "q": "Explain sound.",
+  "a": "Sound is a wave of vibrating air or other material that can be heard."
+ },
+ {
+  "q": "Tell me about sound.",
+  "a": "Sound is a wave of vibrating air or other material that can be heard."
+ },
+ {
+  "q": "What does sound mean?",
+  "a": "Sound is a wave of vibrating air or other material that can be heard."
+ },
+ {
+  "q": "What is echo?",
+  "a": "Echo is a sound that is heard again after reflecting from a surface."
+ },
+ {
+  "q": "What's echo?",
+  "a": "Echo is a sound that is heard again after reflecting from a surface."
+ },
+ {
+  "q": "What is the definition of echo?",
+  "a": "Echo is a sound that is heard again after reflecting from a surface."
+ },
+ {
+  "q": "Define echo.",
+  "a": "Echo is a sound that is heard again after reflecting from a surface."
+ },
+ {
+  "q": "Explain echo.",
+  "a": "Echo is a sound that is heard again after reflecting from a surface."
+ },
+ {
+  "q": "Tell me about echo.",
+  "a": "Echo is a sound that is heard again after reflecting from a surface."
+ },
+ {
+  "q": "What does echo mean?",
+  "a": "Echo is a sound that is heard again after reflecting from a surface."
+ },
+ {
+  "q": "What is conduction?",
+  "a": "Conduction is heat transfer through direct contact between materials."
+ },
+ {
+  "q": "What's conduction?",
+  "a": "Conduction is heat transfer through direct contact between materials."
+ },
+ {
+  "q": "What is the definition of conduction?",
+  "a": "Conduction is heat transfer through direct contact between materials."
+ },
+ {
+  "q": "Define conduction.",
+  "a": "Conduction is heat transfer through direct contact between materials."
+ },
+ {
+  "q": "Explain conduction.",
+  "a": "Conduction is heat transfer through direct contact between materials."
+ },
+ {
+  "q": "Tell me about conduction.",
+  "a": "Conduction is heat transfer through direct contact between materials."
+ },
+ {
+  "q": "What does conduction mean?",
+  "a": "Conduction is heat transfer through direct contact between materials."
+ },
+ {
+  "q": "What is convection?",
+  "a": "Convection is heat transfer by the movement of a fluid such as air or water."
+ },
+ {
+  "q": "What's convection?",
+  "a": "Convection is heat transfer by the movement of a fluid such as air or water."
+ },
+ {
+  "q": "What is the definition of convection?",
+  "a": "Convection is heat transfer by the movement of a fluid such as air or water."
+ },
+ {
+  "q": "Define convection.",
+  "a": "Convection is heat transfer by the movement of a fluid such as air or water."
+ },
+ {
+  "q": "Explain convection.",
+  "a": "Convection is heat transfer by the movement of a fluid such as air or water."
+ },
+ {
+  "q": "Tell me about convection.",
+  "a": "Convection is heat transfer by the movement of a fluid such as air or water."
+ },
+ {
+  "q": "What does convection mean?",
+  "a": "Convection is heat transfer by the movement of a fluid such as air or water."
+ },
+ {
+  "q": "What is thermal radiation?",
+  "a": "Thermal radiation is heat transfer through electromagnetic waves."
+ },
+ {
+  "q": "What's thermal radiation?",
+  "a": "Thermal radiation is heat transfer through electromagnetic waves."
+ },
+ {
+  "q": "What is the definition of thermal radiation?",
+  "a": "Thermal radiation is heat transfer through electromagnetic waves."
+ },
+ {
+  "q": "Define thermal radiation.",
+  "a": "Thermal radiation is heat transfer through electromagnetic waves."
+ },
+ {
+  "q": "Explain thermal radiation.",
+  "a": "Thermal radiation is heat transfer through electromagnetic waves."
+ },
+ {
+  "q": "Tell me about thermal radiation.",
+  "a": "Thermal radiation is heat transfer through electromagnetic waves."
+ },
+ {
+  "q": "What does thermal radiation mean?",
+  "a": "Thermal radiation is heat transfer through electromagnetic waves."
+ },
+ {
+  "q": "What is electric current?",
+  "a": "Electric current is the rate at which electric charge flows through a circuit."
+ },
+ {
+  "q": "What's electric current?",
+  "a": "Electric current is the rate at which electric charge flows through a circuit."
+ },
+ {
+  "q": "What is the definition of electric current?",
+  "a": "Electric current is the rate at which electric charge flows through a circuit."
+ },
+ {
+  "q": "Define electric current.",
+  "a": "Electric current is the rate at which electric charge flows through a circuit."
+ },
+ {
+  "q": "Explain electric current.",
+  "a": "Electric current is the rate at which electric charge flows through a circuit."
+ },
+ {
+  "q": "Tell me about electric current.",
+  "a": "Electric current is the rate at which electric charge flows through a circuit."
+ },
+ {
+  "q": "What does electric current mean?",
+  "a": "Electric current is the rate at which electric charge flows through a circuit."
+ },
+ {
+  "q": "What is voltage?",
+  "a": "Voltage is the electrical pressure that pushes charge through a circuit."
+ },
+ {
+  "q": "What's voltage?",
+  "a": "Voltage is the electrical pressure that pushes charge through a circuit."
+ },
+ {
+  "q": "What is the definition of voltage?",
+  "a": "Voltage is the electrical pressure that pushes charge through a circuit."
+ },
+ {
+  "q": "Define voltage.",
+  "a": "Voltage is the electrical pressure that pushes charge through a circuit."
+ },
+ {
+  "q": "Explain voltage.",
+  "a": "Voltage is the electrical pressure that pushes charge through a circuit."
+ },
+ {
+  "q": "Tell me about voltage.",
+  "a": "Voltage is the electrical pressure that pushes charge through a circuit."
+ },
+ {
+  "q": "What does voltage mean?",
+  "a": "Voltage is the electrical pressure that pushes charge through a circuit."
+ },
+ {
+  "q": "What is resistance?",
+  "a": "Resistance is the opposition of a material to the flow of electric current."
+ },
+ {
+  "q": "What's resistance?",
+  "a": "Resistance is the opposition of a material to the flow of electric current."
+ },
+ {
+  "q": "What is the definition of resistance?",
+  "a": "Resistance is the opposition of a material to the flow of electric current."
+ },
+ {
+  "q": "Define resistance.",
+  "a": "Resistance is the opposition of a material to the flow of electric current."
+ },
+ {
+  "q": "Explain resistance.",
+  "a": "Resistance is the opposition of a material to the flow of electric current."
+ },
+ {
+  "q": "Tell me about resistance.",
+  "a": "Resistance is the opposition of a material to the flow of electric current."
+ },
+ {
+  "q": "What does resistance mean?",
+  "a": "Resistance is the opposition of a material to the flow of electric current."
+ },
+ {
+  "q": "What is conductor?",
+  "a": "Conductor is a material that allows electric charge or heat to pass through easily."
+ },
+ {
+  "q": "What's conductor?",
+  "a": "Conductor is a material that allows electric charge or heat to pass through easily."
+ },
+ {
+  "q": "What is the definition of conductor?",
+  "a": "Conductor is a material that allows electric charge or heat to pass through easily."
+ },
+ {
+  "q": "Define conductor.",
+  "a": "Conductor is a material that allows electric charge or heat to pass through easily."
+ },
+ {
+  "q": "Explain conductor.",
+  "a": "Conductor is a material that allows electric charge or heat to pass through easily."
+ },
+ {
+  "q": "Tell me about conductor.",
+  "a": "Conductor is a material that allows electric charge or heat to pass through easily."
+ },
+ {
+  "q": "What does conductor mean?",
+  "a": "Conductor is a material that allows electric charge or heat to pass through easily."
+ },
+ {
+  "q": "What is insulator?",
+  "a": "Insulator is a material that does not allow electric charge or heat to pass through easily."
+ },
+ {
+  "q": "What's insulator?",
+  "a": "Insulator is a material that does not allow electric charge or heat to pass through easily."
+ },
+ {
+  "q": "What is the definition of insulator?",
+  "a": "Insulator is a material that does not allow electric charge or heat to pass through easily."
+ },
+ {
+  "q": "Define insulator.",
+  "a": "Insulator is a material that does not allow electric charge or heat to pass through easily."
+ },
+ {
+  "q": "Explain insulator.",
+  "a": "Insulator is a material that does not allow electric charge or heat to pass through easily."
+ },
+ {
+  "q": "Tell me about insulator.",
+  "a": "Insulator is a material that does not allow electric charge or heat to pass through easily."
+ },
+ {
+  "q": "What does insulator mean?",
+  "a": "Insulator is a material that does not allow electric charge or heat to pass through easily."
+ },
+ {
+  "q": "What is circuit?",
+  "a": "Circuit is a closed path through which electric current can flow."
+ },
+ {
+  "q": "What's circuit?",
+  "a": "Circuit is a closed path through which electric current can flow."
+ },
+ {
+  "q": "What is the definition of circuit?",
+  "a": "Circuit is a closed path through which electric current can flow."
+ },
+ {
+  "q": "Define circuit.",
+  "a": "Circuit is a closed path through which electric current can flow."
+ },
+ {
+  "q": "Explain circuit.",
+  "a": "Circuit is a closed path through which electric current can flow."
+ },
+ {
+  "q": "Tell me about circuit.",
+  "a": "Circuit is a closed path through which electric current can flow."
+ },
+ {
+  "q": "What does circuit mean?",
+  "a": "Circuit is a closed path through which electric current can flow."
+ },
+ {
+  "q": "What is battery?",
+  "a": "Battery is a device that stores chemical energy and turns it into electrical energy."
+ },
+ {
+  "q": "What's battery?",
+  "a": "Battery is a device that stores chemical energy and turns it into electrical energy."
+ },
+ {
+  "q": "What is the definition of battery?",
+  "a": "Battery is a device that stores chemical energy and turns it into electrical energy."
+ },
+ {
+  "q": "Define battery.",
+  "a": "Battery is a device that stores chemical energy and turns it into electrical energy."
+ },
+ {
+  "q": "Explain battery.",
+  "a": "Battery is a device that stores chemical energy and turns it into electrical energy."
+ },
+ {
+  "q": "Tell me about battery.",
+  "a": "Battery is a device that stores chemical energy and turns it into electrical energy."
+ },
+ {
+  "q": "What does battery mean?",
+  "a": "Battery is a device that stores chemical energy and turns it into electrical energy."
+ },
+ {
+  "q": "What is magnet?",
+  "a": "Magnet is an object that produces a magnetic field and attracts certain metals."
+ },
+ {
+  "q": "What's magnet?",
+  "a": "Magnet is an object that produces a magnetic field and attracts certain metals."
+ },
+ {
+  "q": "What is the definition of magnet?",
+  "a": "Magnet is an object that produces a magnetic field and attracts certain metals."
+ },
+ {
+  "q": "Define magnet.",
+  "a": "Magnet is an object that produces a magnetic field and attracts certain metals."
+ },
+ {
+  "q": "Explain magnet.",
+  "a": "Magnet is an object that produces a magnetic field and attracts certain metals."
+ },
+ {
+  "q": "Tell me about magnet.",
+  "a": "Magnet is an object that produces a magnetic field and attracts certain metals."
+ },
+ {
+  "q": "What does magnet mean?",
+  "a": "Magnet is an object that produces a magnetic field and attracts certain metals."
+ },
+ {
+  "q": "What is magnetic field?",
+  "a": "Magnetic field is the region around a magnet or electric current where magnetic forces act."
+ },
+ {
+  "q": "What's magnetic field?",
+  "a": "Magnetic field is the region around a magnet or electric current where magnetic forces act."
+ },
+ {
+  "q": "What is the definition of magnetic field?",
+  "a": "Magnetic field is the region around a magnet or electric current where magnetic forces act."
+ },
+ {
+  "q": "Define magnetic field.",
+  "a": "Magnetic field is the region around a magnet or electric current where magnetic forces act."
+ },
+ {
+  "q": "Explain magnetic field.",
+  "a": "Magnetic field is the region around a magnet or electric current where magnetic forces act."
+ },
+ {
+  "q": "Tell me about magnetic field.",
+  "a": "Magnetic field is the region around a magnet or electric current where magnetic forces act."
+ },
+ {
+  "q": "What does magnetic field mean?",
+  "a": "Magnetic field is the region around a magnet or electric current where magnetic forces act."
+ },
+ {
+  "q": "What is relativity?",
+  "a": "Relativity is einstein's theory that space, time, and gravity are linked for moving observers."
+ },
+ {
+  "q": "What's relativity?",
+  "a": "Relativity is einstein's theory that space, time, and gravity are linked for moving observers."
+ },
+ {
+  "q": "What is the definition of relativity?",
+  "a": "Relativity is einstein's theory that space, time, and gravity are linked for moving observers."
+ },
+ {
+  "q": "Define relativity.",
+  "a": "Relativity is einstein's theory that space, time, and gravity are linked for moving observers."
+ },
+ {
+  "q": "Explain relativity.",
+  "a": "Relativity is einstein's theory that space, time, and gravity are linked for moving observers."
+ },
+ {
+  "q": "Tell me about relativity.",
+  "a": "Relativity is einstein's theory that space, time, and gravity are linked for moving observers."
+ },
+ {
+  "q": "What does relativity mean?",
+  "a": "Relativity is einstein's theory that space, time, and gravity are linked for moving observers."
+ },
+ {
+  "q": "What is quantum mechanics?",
+  "a": "Quantum mechanics is the branch of physics describing nature at atomic and subatomic scales."
+ },
+ {
+  "q": "What's quantum mechanics?",
+  "a": "Quantum mechanics is the branch of physics describing nature at atomic and subatomic scales."
+ },
+ {
+  "q": "What is the definition of quantum mechanics?",
+  "a": "Quantum mechanics is the branch of physics describing nature at atomic and subatomic scales."
+ },
+ {
+  "q": "Define quantum mechanics.",
+  "a": "Quantum mechanics is the branch of physics describing nature at atomic and subatomic scales."
+ },
+ {
+  "q": "Explain quantum mechanics.",
+  "a": "Quantum mechanics is the branch of physics describing nature at atomic and subatomic scales."
+ },
+ {
+  "q": "Tell me about quantum mechanics.",
+  "a": "Quantum mechanics is the branch of physics describing nature at atomic and subatomic scales."
+ },
+ {
+  "q": "What does quantum mechanics mean?",
+  "a": "Quantum mechanics is the branch of physics describing nature at atomic and subatomic scales."
+ },
+ {
+  "q": "What is atmosphere?",
+  "a": "Atmosphere is the layer of gases surrounding a planet."
+ },
+ {
+  "q": "What's atmosphere?",
+  "a": "Atmosphere is the layer of gases surrounding a planet."
+ },
+ {
+  "q": "What is the definition of atmosphere?",
+  "a": "Atmosphere is the layer of gases surrounding a planet."
+ },
+ {
+  "q": "Define atmosphere.",
+  "a": "Atmosphere is the layer of gases surrounding a planet."
+ },
+ {
+  "q": "Explain atmosphere.",
+  "a": "Atmosphere is the layer of gases surrounding a planet."
+ },
+ {
+  "q": "Tell me about atmosphere.",
+  "a": "Atmosphere is the layer of gases surrounding a planet."
+ },
+ {
+  "q": "What does atmosphere mean?",
+  "a": "Atmosphere is the layer of gases surrounding a planet."
+ },
+ {
+  "q": "What is ozone layer?",
+  "a": "Ozone layer is a layer of the atmosphere that absorbs much of the Sun's harmful ultraviolet light."
+ },
+ {
+  "q": "What's ozone layer?",
+  "a": "Ozone layer is a layer of the atmosphere that absorbs much of the Sun's harmful ultraviolet light."
+ },
+ {
+  "q": "What is the definition of ozone layer?",
+  "a": "Ozone layer is a layer of the atmosphere that absorbs much of the Sun's harmful ultraviolet light."
+ },
+ {
+  "q": "Define ozone layer.",
+  "a": "Ozone layer is a layer of the atmosphere that absorbs much of the Sun's harmful ultraviolet light."
+ },
+ {
+  "q": "Explain ozone layer.",
+  "a": "Ozone layer is a layer of the atmosphere that absorbs much of the Sun's harmful ultraviolet light."
+ },
+ {
+  "q": "Tell me about ozone layer.",
+  "a": "Ozone layer is a layer of the atmosphere that absorbs much of the Sun's harmful ultraviolet light."
+ },
+ {
+  "q": "What does ozone layer mean?",
+  "a": "Ozone layer is a layer of the atmosphere that absorbs much of the Sun's harmful ultraviolet light."
+ },
+ {
+  "q": "What is humidity?",
+  "a": "Humidity is the amount of water vapor in the air."
+ },
+ {
+  "q": "What's humidity?",
+  "a": "Humidity is the amount of water vapor in the air."
+ },
+ {
+  "q": "What is the definition of humidity?",
+  "a": "Humidity is the amount of water vapor in the air."
+ },
+ {
+  "q": "Define humidity.",
+  "a": "Humidity is the amount of water vapor in the air."
+ },
+ {
+  "q": "Explain humidity.",
+  "a": "Humidity is the amount of water vapor in the air."
+ },
+ {
+  "q": "Tell me about humidity.",
+  "a": "Humidity is the amount of water vapor in the air."
+ },
+ {
+  "q": "What does humidity mean?",
+  "a": "Humidity is the amount of water vapor in the air."
+ },
+ {
+  "q": "What is precipitation?",
+  "a": "Precipitation is water falling from clouds as rain, snow, sleet, or hail."
+ },
+ {
+  "q": "What's precipitation?",
+  "a": "Precipitation is water falling from clouds as rain, snow, sleet, or hail."
+ },
+ {
+  "q": "What is the definition of precipitation?",
+  "a": "Precipitation is water falling from clouds as rain, snow, sleet, or hail."
+ },
+ {
+  "q": "Define precipitation.",
+  "a": "Precipitation is water falling from clouds as rain, snow, sleet, or hail."
+ },
+ {
+  "q": "Explain precipitation.",
+  "a": "Precipitation is water falling from clouds as rain, snow, sleet, or hail."
+ },
+ {
+  "q": "Tell me about precipitation.",
+  "a": "Precipitation is water falling from clouds as rain, snow, sleet, or hail."
+ },
+ {
+  "q": "What does precipitation mean?",
+  "a": "Precipitation is water falling from clouds as rain, snow, sleet, or hail."
+ },
+ {
+  "q": "What is cloud?",
+  "a": "Cloud is a visible mass of tiny water droplets or ice crystals in the air."
+ },
+ {
+  "q": "What's cloud?",
+  "a": "Cloud is a visible mass of tiny water droplets or ice crystals in the air."
+ },
+ {
+  "q": "What is the definition of cloud?",
+  "a": "Cloud is a visible mass of tiny water droplets or ice crystals in the air."
+ },
+ {
+  "q": "Define cloud.",
+  "a": "Cloud is a visible mass of tiny water droplets or ice crystals in the air."
+ },
+ {
+  "q": "Explain cloud.",
+  "a": "Cloud is a visible mass of tiny water droplets or ice crystals in the air."
+ },
+ {
+  "q": "Tell me about cloud.",
+  "a": "Cloud is a visible mass of tiny water droplets or ice crystals in the air."
+ },
+ {
+  "q": "What does cloud mean?",
+  "a": "Cloud is a visible mass of tiny water droplets or ice crystals in the air."
+ },
+ {
+  "q": "What is fog?",
+  "a": "Fog is a cloud that forms close to the ground."
+ },
+ {
+  "q": "What's fog?",
+  "a": "Fog is a cloud that forms close to the ground."
+ },
+ {
+  "q": "What is the definition of fog?",
+  "a": "Fog is a cloud that forms close to the ground."
+ },
+ {
+  "q": "Define fog.",
+  "a": "Fog is a cloud that forms close to the ground."
+ },
+ {
+  "q": "Explain fog.",
+  "a": "Fog is a cloud that forms close to the ground."
+ },
+ {
+  "q": "Tell me about fog.",
+  "a": "Fog is a cloud that forms close to the ground."
+ },
+ {
+  "q": "What does fog mean?",
+  "a": "Fog is a cloud that forms close to the ground."
+ },
+ {
+  "q": "What is lightning?",
+  "a": "Lightning is a sudden electric discharge during a storm."
+ },
+ {
+  "q": "What's lightning?",
+  "a": "Lightning is a sudden electric discharge during a storm."
+ },
+ {
+  "q": "What is the definition of lightning?",
+  "a": "Lightning is a sudden electric discharge during a storm."
+ },
+ {
+  "q": "Define lightning.",
+  "a": "Lightning is a sudden electric discharge during a storm."
+ },
+ {
+  "q": "Explain lightning.",
+  "a": "Lightning is a sudden electric discharge during a storm."
+ },
+ {
+  "q": "Tell me about lightning.",
+  "a": "Lightning is a sudden electric discharge during a storm."
+ },
+ {
+  "q": "What does lightning mean?",
+  "a": "Lightning is a sudden electric discharge during a storm."
+ },
+ {
+  "q": "What is thunder?",
+  "a": "Thunder is the sound caused by the rapid heating and expansion of air near lightning."
+ },
+ {
+  "q": "What's thunder?",
+  "a": "Thunder is the sound caused by the rapid heating and expansion of air near lightning."
+ },
+ {
+  "q": "What is the definition of thunder?",
+  "a": "Thunder is the sound caused by the rapid heating and expansion of air near lightning."
+ },
+ {
+  "q": "Define thunder.",
+  "a": "Thunder is the sound caused by the rapid heating and expansion of air near lightning."
+ },
+ {
+  "q": "Explain thunder.",
+  "a": "Thunder is the sound caused by the rapid heating and expansion of air near lightning."
+ },
+ {
+  "q": "Tell me about thunder.",
+  "a": "Thunder is the sound caused by the rapid heating and expansion of air near lightning."
+ },
+ {
+  "q": "What does thunder mean?",
+  "a": "Thunder is the sound caused by the rapid heating and expansion of air near lightning."
+ },
+ {
+  "q": "What is tornado?",
+  "a": "Tornado is a violently rotating column of air reaching from a storm to the ground."
+ },
+ {
+  "q": "What's tornado?",
+  "a": "Tornado is a violently rotating column of air reaching from a storm to the ground."
+ },
+ {
+  "q": "What is the definition of tornado?",
+  "a": "Tornado is a violently rotating column of air reaching from a storm to the ground."
+ },
+ {
+  "q": "Define tornado.",
+  "a": "Tornado is a violently rotating column of air reaching from a storm to the ground."
+ },
+ {
+  "q": "Explain tornado.",
+  "a": "Tornado is a violently rotating column of air reaching from a storm to the ground."
+ },
+ {
+  "q": "Tell me about tornado.",
+  "a": "Tornado is a violently rotating column of air reaching from a storm to the ground."
+ },
+ {
+  "q": "What does tornado mean?",
+  "a": "Tornado is a violently rotating column of air reaching from a storm to the ground."
+ },
+ {
+  "q": "What is hurricane?",
+  "a": "Hurricane is a large, powerful tropical storm with strong rotating winds."
+ },
+ {
+  "q": "What's hurricane?",
+  "a": "Hurricane is a large, powerful tropical storm with strong rotating winds."
+ },
+ {
+  "q": "What is the definition of hurricane?",
+  "a": "Hurricane is a large, powerful tropical storm with strong rotating winds."
+ },
+ {
+  "q": "Define hurricane.",
+  "a": "Hurricane is a large, powerful tropical storm with strong rotating winds."
+ },
+ {
+  "q": "Explain hurricane.",
+  "a": "Hurricane is a large, powerful tropical storm with strong rotating winds."
+ },
+ {
+  "q": "Tell me about hurricane.",
+  "a": "Hurricane is a large, powerful tropical storm with strong rotating winds."
+ },
+ {
+  "q": "What does hurricane mean?",
+  "a": "Hurricane is a large, powerful tropical storm with strong rotating winds."
+ },
+ {
+  "q": "What is rainbow?",
+  "a": "Rainbow is an arc of colored light made when sunlight is refracted and reflected in water droplets."
+ },
+ {
+  "q": "What's rainbow?",
+  "a": "Rainbow is an arc of colored light made when sunlight is refracted and reflected in water droplets."
+ },
+ {
+  "q": "What is the definition of rainbow?",
+  "a": "Rainbow is an arc of colored light made when sunlight is refracted and reflected in water droplets."
+ },
+ {
+  "q": "Define rainbow.",
+  "a": "Rainbow is an arc of colored light made when sunlight is refracted and reflected in water droplets."
+ },
+ {
+  "q": "Explain rainbow.",
+  "a": "Rainbow is an arc of colored light made when sunlight is refracted and reflected in water droplets."
+ },
+ {
+  "q": "Tell me about rainbow.",
+  "a": "Rainbow is an arc of colored light made when sunlight is refracted and reflected in water droplets."
+ },
+ {
+  "q": "What does rainbow mean?",
+  "a": "Rainbow is an arc of colored light made when sunlight is refracted and reflected in water droplets."
+ },
+ {
+  "q": "What is crust?",
+  "a": "Crust is the thin, solid outer layer of a planet."
+ },
+ {
+  "q": "What's crust?",
+  "a": "Crust is the thin, solid outer layer of a planet."
+ },
+ {
+  "q": "What is the definition of crust?",
+  "a": "Crust is the thin, solid outer layer of a planet."
+ },
+ {
+  "q": "Define crust.",
+  "a": "Crust is the thin, solid outer layer of a planet."
+ },
+ {
+  "q": "Explain crust.",
+  "a": "Crust is the thin, solid outer layer of a planet."
+ },
+ {
+  "q": "Tell me about crust.",
+  "a": "Crust is the thin, solid outer layer of a planet."
+ },
+ {
+  "q": "What does crust mean?",
+  "a": "Crust is the thin, solid outer layer of a planet."
+ },
+ {
+  "q": "What is mantle?",
+  "a": "Mantle is the thick, hot layer of rock beneath a planet's crust."
+ },
+ {
+  "q": "What's mantle?",
+  "a": "Mantle is the thick, hot layer of rock beneath a planet's crust."
+ },
+ {
+  "q": "What is the definition of mantle?",
+  "a": "Mantle is the thick, hot layer of rock beneath a planet's crust."
+ },
+ {
+  "q": "Define mantle.",
+  "a": "Mantle is the thick, hot layer of rock beneath a planet's crust."
+ },
+ {
+  "q": "Explain mantle.",
+  "a": "Mantle is the thick, hot layer of rock beneath a planet's crust."
+ },
+ {
+  "q": "Tell me about mantle.",
+  "a": "Mantle is the thick, hot layer of rock beneath a planet's crust."
+ },
+ {
+  "q": "What does mantle mean?",
+  "a": "Mantle is the thick, hot layer of rock beneath a planet's crust."
+ },
+ {
+  "q": "What is inner core?",
+  "a": "Inner core is the solid, very hot center of Earth made mostly of iron and nickel."
+ },
+ {
+  "q": "What's inner core?",
+  "a": "Inner core is the solid, very hot center of Earth made mostly of iron and nickel."
+ },
+ {
+  "q": "What is the definition of inner core?",
+  "a": "Inner core is the solid, very hot center of Earth made mostly of iron and nickel."
+ },
+ {
+  "q": "Define inner core.",
+  "a": "Inner core is the solid, very hot center of Earth made mostly of iron and nickel."
+ },
+ {
+  "q": "Explain inner core.",
+  "a": "Inner core is the solid, very hot center of Earth made mostly of iron and nickel."
+ },
+ {
+  "q": "Tell me about inner core.",
+  "a": "Inner core is the solid, very hot center of Earth made mostly of iron and nickel."
+ },
+ {
+  "q": "What does inner core mean?",
+  "a": "Inner core is the solid, very hot center of Earth made mostly of iron and nickel."
+ },
+ {
+  "q": "What is erosion?",
+  "a": "Erosion is the wearing away and movement of rock and soil by wind, water, or ice."
+ },
+ {
+  "q": "What's erosion?",
+  "a": "Erosion is the wearing away and movement of rock and soil by wind, water, or ice."
+ },
+ {
+  "q": "What is the definition of erosion?",
+  "a": "Erosion is the wearing away and movement of rock and soil by wind, water, or ice."
+ },
+ {
+  "q": "Define erosion.",
+  "a": "Erosion is the wearing away and movement of rock and soil by wind, water, or ice."
+ },
+ {
+  "q": "Explain erosion.",
+  "a": "Erosion is the wearing away and movement of rock and soil by wind, water, or ice."
+ },
+ {
+  "q": "Tell me about erosion.",
+  "a": "Erosion is the wearing away and movement of rock and soil by wind, water, or ice."
+ },
+ {
+  "q": "What does erosion mean?",
+  "a": "Erosion is the wearing away and movement of rock and soil by wind, water, or ice."
+ },
+ {
+  "q": "What is sediment?",
+  "a": "Sediment is small pieces of rock or soil carried and deposited by water or wind."
+ },
+ {
+  "q": "What's sediment?",
+  "a": "Sediment is small pieces of rock or soil carried and deposited by water or wind."
+ },
+ {
+  "q": "What is the definition of sediment?",
+  "a": "Sediment is small pieces of rock or soil carried and deposited by water or wind."
+ },
+ {
+  "q": "Define sediment.",
+  "a": "Sediment is small pieces of rock or soil carried and deposited by water or wind."
+ },
+ {
+  "q": "Explain sediment.",
+  "a": "Sediment is small pieces of rock or soil carried and deposited by water or wind."
+ },
+ {
+  "q": "Tell me about sediment.",
+  "a": "Sediment is small pieces of rock or soil carried and deposited by water or wind."
+ },
+ {
+  "q": "What does sediment mean?",
+  "a": "Sediment is small pieces of rock or soil carried and deposited by water or wind."
+ },
+ {
+  "q": "What is soil?",
+  "a": "Soil is the loose top layer of Earth made of minerals, water, air, and decaying matter."
+ },
+ {
+  "q": "What's soil?",
+  "a": "Soil is the loose top layer of Earth made of minerals, water, air, and decaying matter."
+ },
+ {
+  "q": "What is the definition of soil?",
+  "a": "Soil is the loose top layer of Earth made of minerals, water, air, and decaying matter."
+ },
+ {
+  "q": "Define soil.",
+  "a": "Soil is the loose top layer of Earth made of minerals, water, air, and decaying matter."
+ },
+ {
+  "q": "Explain soil.",
+  "a": "Soil is the loose top layer of Earth made of minerals, water, air, and decaying matter."
+ },
+ {
+  "q": "Tell me about soil.",
+  "a": "Soil is the loose top layer of Earth made of minerals, water, air, and decaying matter."
+ },
+ {
+  "q": "What does soil mean?",
+  "a": "Soil is the loose top layer of Earth made of minerals, water, air, and decaying matter."
+ },
+ {
+  "q": "What is rock?",
+  "a": "Rock is a natural solid made of one or more minerals."
+ },
+ {
+  "q": "What's rock?",
+  "a": "Rock is a natural solid made of one or more minerals."
+ },
+ {
+  "q": "What is the definition of rock?",
+  "a": "Rock is a natural solid made of one or more minerals."
+ },
+ {
+  "q": "Define rock.",
+  "a": "Rock is a natural solid made of one or more minerals."
+ },
+ {
+  "q": "Explain rock.",
+  "a": "Rock is a natural solid made of one or more minerals."
+ },
+ {
+  "q": "Tell me about rock.",
+  "a": "Rock is a natural solid made of one or more minerals."
+ },
+ {
+  "q": "What does rock mean?",
+  "a": "Rock is a natural solid made of one or more minerals."
+ },
+ {
+  "q": "What is igneous rock?",
+  "a": "Igneous rock is rock formed when magma or lava cools and hardens."
+ },
+ {
+  "q": "What's igneous rock?",
+  "a": "Igneous rock is rock formed when magma or lava cools and hardens."
+ },
+ {
+  "q": "What is the definition of igneous rock?",
+  "a": "Igneous rock is rock formed when magma or lava cools and hardens."
+ },
+ {
+  "q": "Define igneous rock.",
+  "a": "Igneous rock is rock formed when magma or lava cools and hardens."
+ },
+ {
+  "q": "Explain igneous rock.",
+  "a": "Igneous rock is rock formed when magma or lava cools and hardens."
+ },
+ {
+  "q": "Tell me about igneous rock.",
+  "a": "Igneous rock is rock formed when magma or lava cools and hardens."
+ },
+ {
+  "q": "What does igneous rock mean?",
+  "a": "Igneous rock is rock formed when magma or lava cools and hardens."
+ },
+ {
+  "q": "What is sedimentary rock?",
+  "a": "Sedimentary rock is rock formed when layers of sediment harden over time."
+ },
+ {
+  "q": "What's sedimentary rock?",
+  "a": "Sedimentary rock is rock formed when layers of sediment harden over time."
+ },
+ {
+  "q": "What is the definition of sedimentary rock?",
+  "a": "Sedimentary rock is rock formed when layers of sediment harden over time."
+ },
+ {
+  "q": "Define sedimentary rock.",
+  "a": "Sedimentary rock is rock formed when layers of sediment harden over time."
+ },
+ {
+  "q": "Explain sedimentary rock.",
+  "a": "Sedimentary rock is rock formed when layers of sediment harden over time."
+ },
+ {
+  "q": "Tell me about sedimentary rock.",
+  "a": "Sedimentary rock is rock formed when layers of sediment harden over time."
+ },
+ {
+  "q": "What does sedimentary rock mean?",
+  "a": "Sedimentary rock is rock formed when layers of sediment harden over time."
+ },
+ {
+  "q": "What is metamorphic rock?",
+  "a": "Metamorphic rock is rock changed by heat and pressure deep underground."
+ },
+ {
+  "q": "What's metamorphic rock?",
+  "a": "Metamorphic rock is rock changed by heat and pressure deep underground."
+ },
+ {
+  "q": "What is the definition of metamorphic rock?",
+  "a": "Metamorphic rock is rock changed by heat and pressure deep underground."
+ },
+ {
+  "q": "Define metamorphic rock.",
+  "a": "Metamorphic rock is rock changed by heat and pressure deep underground."
+ },
+ {
+  "q": "Explain metamorphic rock.",
+  "a": "Metamorphic rock is rock changed by heat and pressure deep underground."
+ },
+ {
+  "q": "Tell me about metamorphic rock.",
+  "a": "Metamorphic rock is rock changed by heat and pressure deep underground."
+ },
+ {
+  "q": "What does metamorphic rock mean?",
+  "a": "Metamorphic rock is rock changed by heat and pressure deep underground."
+ },
+ {
+  "q": "What is glacier?",
+  "a": "Glacier is a large slowly moving mass of ice on land."
+ },
+ {
+  "q": "What's glacier?",
+  "a": "Glacier is a large slowly moving mass of ice on land."
+ },
+ {
+  "q": "What is the definition of glacier?",
+  "a": "Glacier is a large slowly moving mass of ice on land."
+ },
+ {
+  "q": "Define glacier.",
+  "a": "Glacier is a large slowly moving mass of ice on land."
+ },
+ {
+  "q": "Explain glacier.",
+  "a": "Glacier is a large slowly moving mass of ice on land."
+ },
+ {
+  "q": "Tell me about glacier.",
+  "a": "Glacier is a large slowly moving mass of ice on land."
+ },
+ {
+  "q": "What does glacier mean?",
+  "a": "Glacier is a large slowly moving mass of ice on land."
+ },
+ {
+  "q": "What is iceberg?",
+  "a": "Iceberg is a large piece of ice floating in the ocean."
+ },
+ {
+  "q": "What's iceberg?",
+  "a": "Iceberg is a large piece of ice floating in the ocean."
+ },
+ {
+  "q": "What is the definition of iceberg?",
+  "a": "Iceberg is a large piece of ice floating in the ocean."
+ },
+ {
+  "q": "Define iceberg.",
+  "a": "Iceberg is a large piece of ice floating in the ocean."
+ },
+ {
+  "q": "Explain iceberg.",
+  "a": "Iceberg is a large piece of ice floating in the ocean."
+ },
+ {
+  "q": "Tell me about iceberg.",
+  "a": "Iceberg is a large piece of ice floating in the ocean."
+ },
+ {
+  "q": "What does iceberg mean?",
+  "a": "Iceberg is a large piece of ice floating in the ocean."
+ },
+ {
+  "q": "What is delta?",
+  "a": "Delta is the fan-shaped area of sediment where a river meets a sea or lake."
+ },
+ {
+  "q": "What's delta?",
+  "a": "Delta is the fan-shaped area of sediment where a river meets a sea or lake."
+ },
+ {
+  "q": "What is the definition of delta?",
+  "a": "Delta is the fan-shaped area of sediment where a river meets a sea or lake."
+ },
+ {
+  "q": "Define delta.",
+  "a": "Delta is the fan-shaped area of sediment where a river meets a sea or lake."
+ },
+ {
+  "q": "Explain delta.",
+  "a": "Delta is the fan-shaped area of sediment where a river meets a sea or lake."
+ },
+ {
+  "q": "Tell me about delta.",
+  "a": "Delta is the fan-shaped area of sediment where a river meets a sea or lake."
+ },
+ {
+  "q": "What does delta mean?",
+  "a": "Delta is the fan-shaped area of sediment where a river meets a sea or lake."
+ },
+ {
+  "q": "What is estuary?",
+  "a": "Estuary is the area where a river meets the sea and fresh water mixes with salt water."
+ },
+ {
+  "q": "What's estuary?",
+  "a": "Estuary is the area where a river meets the sea and fresh water mixes with salt water."
+ },
+ {
+  "q": "What is the definition of estuary?",
+  "a": "Estuary is the area where a river meets the sea and fresh water mixes with salt water."
+ },
+ {
+  "q": "Define estuary.",
+  "a": "Estuary is the area where a river meets the sea and fresh water mixes with salt water."
+ },
+ {
+  "q": "Explain estuary.",
+  "a": "Estuary is the area where a river meets the sea and fresh water mixes with salt water."
+ },
+ {
+  "q": "Tell me about estuary.",
+  "a": "Estuary is the area where a river meets the sea and fresh water mixes with salt water."
+ },
+ {
+  "q": "What does estuary mean?",
+  "a": "Estuary is the area where a river meets the sea and fresh water mixes with salt water."
+ },
+ {
+  "q": "What is Milky Way?",
+  "a": "Milky Way is the galaxy that contains our solar system."
+ },
+ {
+  "q": "What's Milky Way?",
+  "a": "Milky Way is the galaxy that contains our solar system."
+ },
+ {
+  "q": "What is the definition of Milky Way?",
+  "a": "Milky Way is the galaxy that contains our solar system."
+ },
+ {
+  "q": "Define Milky Way.",
+  "a": "Milky Way is the galaxy that contains our solar system."
+ },
+ {
+  "q": "Explain Milky Way.",
+  "a": "Milky Way is the galaxy that contains our solar system."
+ },
+ {
+  "q": "Tell me about Milky Way.",
+  "a": "Milky Way is the galaxy that contains our solar system."
+ },
+ {
+  "q": "What does Milky Way mean?",
+  "a": "Milky Way is the galaxy that contains our solar system."
+ },
+ {
+  "q": "What is universe?",
+  "a": "Universe is all of space, time, matter, and energy that exists."
+ },
+ {
+  "q": "What's universe?",
+  "a": "Universe is all of space, time, matter, and energy that exists."
+ },
+ {
+  "q": "What is the definition of universe?",
+  "a": "Universe is all of space, time, matter, and energy that exists."
+ },
+ {
+  "q": "Define universe.",
+  "a": "Universe is all of space, time, matter, and energy that exists."
+ },
+ {
+  "q": "Explain universe.",
+  "a": "Universe is all of space, time, matter, and energy that exists."
+ },
+ {
+  "q": "Tell me about universe.",
+  "a": "Universe is all of space, time, matter, and energy that exists."
+ },
+ {
+  "q": "What does universe mean?",
+  "a": "Universe is all of space, time, matter, and energy that exists."
+ },
+ {
+  "q": "What is meteor?",
+  "a": "Meteor is the streak of light made when a small space rock burns up in the atmosphere."
+ },
+ {
+  "q": "What's meteor?",
+  "a": "Meteor is the streak of light made when a small space rock burns up in the atmosphere."
+ },
+ {
+  "q": "What is the definition of meteor?",
+  "a": "Meteor is the streak of light made when a small space rock burns up in the atmosphere."
+ },
+ {
+  "q": "Define meteor.",
+  "a": "Meteor is the streak of light made when a small space rock burns up in the atmosphere."
+ },
+ {
+  "q": "Explain meteor.",
+  "a": "Meteor is the streak of light made when a small space rock burns up in the atmosphere."
+ },
+ {
+  "q": "Tell me about meteor.",
+  "a": "Meteor is the streak of light made when a small space rock burns up in the atmosphere."
+ },
+ {
+  "q": "What does meteor mean?",
+  "a": "Meteor is the streak of light made when a small space rock burns up in the atmosphere."
+ },
+ {
+  "q": "What is orbit?",
+  "a": "Orbit is the curved path one object takes around another because of gravity."
+ },
+ {
+  "q": "What's orbit?",
+  "a": "Orbit is the curved path one object takes around another because of gravity."
+ },
+ {
+  "q": "What is the definition of orbit?",
+  "a": "Orbit is the curved path one object takes around another because of gravity."
+ },
+ {
+  "q": "Define orbit.",
+  "a": "Orbit is the curved path one object takes around another because of gravity."
+ },
+ {
+  "q": "Explain orbit.",
+  "a": "Orbit is the curved path one object takes around another because of gravity."
+ },
+ {
+  "q": "Tell me about orbit.",
+  "a": "Orbit is the curved path one object takes around another because of gravity."
+ },
+ {
+  "q": "What does orbit mean?",
+  "a": "Orbit is the curved path one object takes around another because of gravity."
+ },
+ {
+  "q": "What is rotation?",
+  "a": "Rotation is the spinning of an object around its own axis."
+ },
+ {
+  "q": "What's rotation?",
+  "a": "Rotation is the spinning of an object around its own axis."
+ },
+ {
+  "q": "What is the definition of rotation?",
+  "a": "Rotation is the spinning of an object around its own axis."
+ },
+ {
+  "q": "Define rotation.",
+  "a": "Rotation is the spinning of an object around its own axis."
+ },
+ {
+  "q": "Explain rotation.",
+  "a": "Rotation is the spinning of an object around its own axis."
+ },
+ {
+  "q": "Tell me about rotation.",
+  "a": "Rotation is the spinning of an object around its own axis."
+ },
+ {
+  "q": "What does rotation mean?",
+  "a": "Rotation is the spinning of an object around its own axis."
+ },
+ {
+  "q": "What is eclipse?",
+  "a": "Eclipse is an event where one object in space passes in front of another and blocks its light."
+ },
+ {
+  "q": "What's eclipse?",
+  "a": "Eclipse is an event where one object in space passes in front of another and blocks its light."
+ },
+ {
+  "q": "What is the definition of eclipse?",
+  "a": "Eclipse is an event where one object in space passes in front of another and blocks its light."
+ },
+ {
+  "q": "Define eclipse.",
+  "a": "Eclipse is an event where one object in space passes in front of another and blocks its light."
+ },
+ {
+  "q": "Explain eclipse.",
+  "a": "Eclipse is an event where one object in space passes in front of another and blocks its light."
+ },
+ {
+  "q": "Tell me about eclipse.",
+  "a": "Eclipse is an event where one object in space passes in front of another and blocks its light."
+ },
+ {
+  "q": "What does eclipse mean?",
+  "a": "Eclipse is an event where one object in space passes in front of another and blocks its light."
+ },
+ {
+  "q": "What is equinox?",
+  "a": "Equinox is a time of year when day and night are about equal length."
+ },
+ {
+  "q": "What's equinox?",
+  "a": "Equinox is a time of year when day and night are about equal length."
+ },
+ {
+  "q": "What is the definition of equinox?",
+  "a": "Equinox is a time of year when day and night are about equal length."
+ },
+ {
+  "q": "Define equinox.",
+  "a": "Equinox is a time of year when day and night are about equal length."
+ },
+ {
+  "q": "Explain equinox.",
+  "a": "Equinox is a time of year when day and night are about equal length."
+ },
+ {
+  "q": "Tell me about equinox.",
+  "a": "Equinox is a time of year when day and night are about equal length."
+ },
+ {
+  "q": "What does equinox mean?",
+  "a": "Equinox is a time of year when day and night are about equal length."
+ },
+ {
+  "q": "What is solstice?",
+  "a": "Solstice is a time of year when the Sun is highest or lowest in the sky at noon."
+ },
+ {
+  "q": "What's solstice?",
+  "a": "Solstice is a time of year when the Sun is highest or lowest in the sky at noon."
+ },
+ {
+  "q": "What is the definition of solstice?",
+  "a": "Solstice is a time of year when the Sun is highest or lowest in the sky at noon."
+ },
+ {
+  "q": "Define solstice.",
+  "a": "Solstice is a time of year when the Sun is highest or lowest in the sky at noon."
+ },
+ {
+  "q": "Explain solstice.",
+  "a": "Solstice is a time of year when the Sun is highest or lowest in the sky at noon."
+ },
+ {
+  "q": "Tell me about solstice.",
+  "a": "Solstice is a time of year when the Sun is highest or lowest in the sky at noon."
+ },
+ {
+  "q": "What does solstice mean?",
+  "a": "Solstice is a time of year when the Sun is highest or lowest in the sky at noon."
+ },
+ {
+  "q": "What is tide?",
+  "a": "Tide is the regular rise and fall of ocean levels caused mainly by the Moon's gravity."
+ },
+ {
+  "q": "What's tide?",
+  "a": "Tide is the regular rise and fall of ocean levels caused mainly by the Moon's gravity."
+ },
+ {
+  "q": "What is the definition of tide?",
+  "a": "Tide is the regular rise and fall of ocean levels caused mainly by the Moon's gravity."
+ },
+ {
+  "q": "Define tide.",
+  "a": "Tide is the regular rise and fall of ocean levels caused mainly by the Moon's gravity."
+ },
+ {
+  "q": "Explain tide.",
+  "a": "Tide is the regular rise and fall of ocean levels caused mainly by the Moon's gravity."
+ },
+ {
+  "q": "Tell me about tide.",
+  "a": "Tide is the regular rise and fall of ocean levels caused mainly by the Moon's gravity."
+ },
+ {
+  "q": "What does tide mean?",
+  "a": "Tide is the regular rise and fall of ocean levels caused mainly by the Moon's gravity."
+ },
+ {
+  "q": "What is phase of the moon?",
+  "a": "Phase of the moon is the changing visible shape of the Moon as it orbits Earth."
+ },
+ {
+  "q": "What's phase of the moon?",
+  "a": "Phase of the moon is the changing visible shape of the Moon as it orbits Earth."
+ },
+ {
+  "q": "What is the definition of phase of the moon?",
+  "a": "Phase of the moon is the changing visible shape of the Moon as it orbits Earth."
+ },
+ {
+  "q": "Define phase of the moon.",
+  "a": "Phase of the moon is the changing visible shape of the Moon as it orbits Earth."
+ },
+ {
+  "q": "Explain phase of the moon.",
+  "a": "Phase of the moon is the changing visible shape of the Moon as it orbits Earth."
+ },
+ {
+  "q": "Tell me about phase of the moon.",
+  "a": "Phase of the moon is the changing visible shape of the Moon as it orbits Earth."
+ },
+ {
+  "q": "What does phase of the moon mean?",
+  "a": "Phase of the moon is the changing visible shape of the Moon as it orbits Earth."
+ },
+ {
+  "q": "What is neutron star?",
+  "a": "Neutron star is a tiny, extremely dense star left after a massive star explodes."
+ },
+ {
+  "q": "What's neutron star?",
+  "a": "Neutron star is a tiny, extremely dense star left after a massive star explodes."
+ },
+ {
+  "q": "What is the definition of neutron star?",
+  "a": "Neutron star is a tiny, extremely dense star left after a massive star explodes."
+ },
+ {
+  "q": "Define neutron star.",
+  "a": "Neutron star is a tiny, extremely dense star left after a massive star explodes."
+ },
+ {
+  "q": "Explain neutron star.",
+  "a": "Neutron star is a tiny, extremely dense star left after a massive star explodes."
+ },
+ {
+  "q": "Tell me about neutron star.",
+  "a": "Neutron star is a tiny, extremely dense star left after a massive star explodes."
+ },
+ {
+  "q": "What does neutron star mean?",
+  "a": "Neutron star is a tiny, extremely dense star left after a massive star explodes."
+ },
+ {
+  "q": "What is infinity?",
+  "a": "Infinity is the idea of a value without any end or limit, larger than any finite number."
+ },
+ {
+  "q": "What's infinity?",
+  "a": "Infinity is the idea of a value without any end or limit, larger than any finite number."
+ },
+ {
+  "q": "What is the definition of infinity?",
+  "a": "Infinity is the idea of a value without any end or limit, larger than any finite number."
+ },
+ {
+  "q": "Define infinity.",
+  "a": "Infinity is the idea of a value without any end or limit, larger than any finite number."
+ },
+ {
+  "q": "Explain infinity.",
+  "a": "Infinity is the idea of a value without any end or limit, larger than any finite number."
+ },
+ {
+  "q": "Tell me about infinity.",
+  "a": "Infinity is the idea of a value without any end or limit, larger than any finite number."
+ },
+ {
+  "q": "What does infinity mean?",
+  "a": "Infinity is the idea of a value without any end or limit, larger than any finite number."
+ },
+ {
+  "q": "What is calculus?",
+  "a": "Calculus is the branch of mathematics dealing with change and accumulation."
+ },
+ {
+  "q": "What's calculus?",
+  "a": "Calculus is the branch of mathematics dealing with change and accumulation."
+ },
+ {
+  "q": "What is the definition of calculus?",
+  "a": "Calculus is the branch of mathematics dealing with change and accumulation."
+ },
+ {
+  "q": "Define calculus.",
+  "a": "Calculus is the branch of mathematics dealing with change and accumulation."
+ },
+ {
+  "q": "Explain calculus.",
+  "a": "Calculus is the branch of mathematics dealing with change and accumulation."
+ },
+ {
+  "q": "Tell me about calculus.",
+  "a": "Calculus is the branch of mathematics dealing with change and accumulation."
+ },
+ {
+  "q": "What does calculus mean?",
+  "a": "Calculus is the branch of mathematics dealing with change and accumulation."
+ },
+ {
+  "q": "What is derivative?",
+  "a": "Derivative is the rate at which a function changes at a particular point."
+ },
+ {
+  "q": "What's derivative?",
+  "a": "Derivative is the rate at which a function changes at a particular point."
+ },
+ {
+  "q": "What is the definition of derivative?",
+  "a": "Derivative is the rate at which a function changes at a particular point."
+ },
+ {
+  "q": "Define derivative.",
+  "a": "Derivative is the rate at which a function changes at a particular point."
+ },
+ {
+  "q": "Explain derivative.",
+  "a": "Derivative is the rate at which a function changes at a particular point."
+ },
+ {
+  "q": "Tell me about derivative.",
+  "a": "Derivative is the rate at which a function changes at a particular point."
+ },
+ {
+  "q": "What does derivative mean?",
+  "a": "Derivative is the rate at which a function changes at a particular point."
+ },
+ {
+  "q": "What is integral?",
+  "a": "Integral is the area under a curve, or the result of reversing a derivative."
+ },
+ {
+  "q": "What's integral?",
+  "a": "Integral is the area under a curve, or the result of reversing a derivative."
+ },
+ {
+  "q": "What is the definition of integral?",
+  "a": "Integral is the area under a curve, or the result of reversing a derivative."
+ },
+ {
+  "q": "Define integral.",
+  "a": "Integral is the area under a curve, or the result of reversing a derivative."
+ },
+ {
+  "q": "Explain integral.",
+  "a": "Integral is the area under a curve, or the result of reversing a derivative."
+ },
+ {
+  "q": "Tell me about integral.",
+  "a": "Integral is the area under a curve, or the result of reversing a derivative."
+ },
+ {
+  "q": "What does integral mean?",
+  "a": "Integral is the area under a curve, or the result of reversing a derivative."
+ },
+ {
+  "q": "What is integration?",
+  "a": "Integration is the process of finding an integral, often used to find areas and totals."
+ },
+ {
+  "q": "What's integration?",
+  "a": "Integration is the process of finding an integral, often used to find areas and totals."
+ },
+ {
+  "q": "What is the definition of integration?",
+  "a": "Integration is the process of finding an integral, often used to find areas and totals."
+ },
+ {
+  "q": "Define integration.",
+  "a": "Integration is the process of finding an integral, often used to find areas and totals."
+ },
+ {
+  "q": "Explain integration.",
+  "a": "Integration is the process of finding an integral, often used to find areas and totals."
+ },
+ {
+  "q": "Tell me about integration.",
+  "a": "Integration is the process of finding an integral, often used to find areas and totals."
+ },
+ {
+  "q": "What does integration mean?",
+  "a": "Integration is the process of finding an integral, often used to find areas and totals."
+ },
+ {
+  "q": "What is limit?",
+  "a": "Limit is the value a function approaches as its input approaches some value."
+ },
+ {
+  "q": "What's limit?",
+  "a": "Limit is the value a function approaches as its input approaches some value."
+ },
+ {
+  "q": "What is the definition of limit?",
+  "a": "Limit is the value a function approaches as its input approaches some value."
+ },
+ {
+  "q": "Define limit.",
+  "a": "Limit is the value a function approaches as its input approaches some value."
+ },
+ {
+  "q": "Explain limit.",
+  "a": "Limit is the value a function approaches as its input approaches some value."
+ },
+ {
+  "q": "Tell me about limit.",
+  "a": "Limit is the value a function approaches as its input approaches some value."
+ },
+ {
+  "q": "What does limit mean?",
+  "a": "Limit is the value a function approaches as its input approaches some value."
+ },
+ {
+  "q": "What's function?",
+  "a": "Function is a rule that assigns exactly one output to each input."
+ },
+ {
+  "q": "What is the definition of function?",
+  "a": "Function is a rule that assigns exactly one output to each input."
+ },
+ {
+  "q": "Explain function.",
+  "a": "Function is a rule that assigns exactly one output to each input."
+ },
+ {
+  "q": "Tell me about function.",
+  "a": "Function is a rule that assigns exactly one output to each input."
+ },
+ {
+  "q": "What does function mean?",
+  "a": "Function is a rule that assigns exactly one output to each input."
+ },
+ {
+  "q": "What's variable?",
+  "a": "Variable is a symbol that stands for a value that can change."
+ },
+ {
+  "q": "What is the definition of variable?",
+  "a": "Variable is a symbol that stands for a value that can change."
+ },
+ {
+  "q": "Explain variable.",
+  "a": "Variable is a symbol that stands for a value that can change."
+ },
+ {
+  "q": "Tell me about variable.",
+  "a": "Variable is a symbol that stands for a value that can change."
+ },
+ {
+  "q": "What does variable mean?",
+  "a": "Variable is a symbol that stands for a value that can change."
+ },
+ {
+  "q": "What is constant?",
+  "a": "Constant is a value that does not change."
+ },
+ {
+  "q": "What's constant?",
+  "a": "Constant is a value that does not change."
+ },
+ {
+  "q": "What is the definition of constant?",
+  "a": "Constant is a value that does not change."
+ },
+ {
+  "q": "Define constant.",
+  "a": "Constant is a value that does not change."
+ },
+ {
+  "q": "Explain constant.",
+  "a": "Constant is a value that does not change."
+ },
+ {
+  "q": "Tell me about constant.",
+  "a": "Constant is a value that does not change."
+ },
+ {
+  "q": "What does constant mean?",
+  "a": "Constant is a value that does not change."
+ },
+ {
+  "q": "What is exponent?",
+  "a": "Exponent is the small number that says how many times a base is multiplied by itself."
+ },
+ {
+  "q": "What's exponent?",
+  "a": "Exponent is the small number that says how many times a base is multiplied by itself."
+ },
+ {
+  "q": "What is the definition of exponent?",
+  "a": "Exponent is the small number that says how many times a base is multiplied by itself."
+ },
+ {
+  "q": "Define exponent.",
+  "a": "Exponent is the small number that says how many times a base is multiplied by itself."
+ },
+ {
+  "q": "Explain exponent.",
+  "a": "Exponent is the small number that says how many times a base is multiplied by itself."
+ },
+ {
+  "q": "Tell me about exponent.",
+  "a": "Exponent is the small number that says how many times a base is multiplied by itself."
+ },
+ {
+  "q": "What does exponent mean?",
+  "a": "Exponent is the small number that says how many times a base is multiplied by itself."
+ },
+ {
+  "q": "What is logarithm?",
+  "a": "Logarithm is the power you must raise a base to in order to get a given number."
+ },
+ {
+  "q": "What's logarithm?",
+  "a": "Logarithm is the power you must raise a base to in order to get a given number."
+ },
+ {
+  "q": "What is the definition of logarithm?",
+  "a": "Logarithm is the power you must raise a base to in order to get a given number."
+ },
+ {
+  "q": "Define logarithm.",
+  "a": "Logarithm is the power you must raise a base to in order to get a given number."
+ },
+ {
+  "q": "Explain logarithm.",
+  "a": "Logarithm is the power you must raise a base to in order to get a given number."
+ },
+ {
+  "q": "Tell me about logarithm.",
+  "a": "Logarithm is the power you must raise a base to in order to get a given number."
+ },
+ {
+  "q": "What does logarithm mean?",
+  "a": "Logarithm is the power you must raise a base to in order to get a given number."
+ },
+ {
+  "q": "What is polynomial?",
+  "a": "Polynomial is an expression made of variables and numbers using addition, subtraction, and multiplication."
+ },
+ {
+  "q": "What's polynomial?",
+  "a": "Polynomial is an expression made of variables and numbers using addition, subtraction, and multiplication."
+ },
+ {
+  "q": "What is the definition of polynomial?",
+  "a": "Polynomial is an expression made of variables and numbers using addition, subtraction, and multiplication."
+ },
+ {
+  "q": "Define polynomial.",
+  "a": "Polynomial is an expression made of variables and numbers using addition, subtraction, and multiplication."
+ },
+ {
+  "q": "Explain polynomial.",
+  "a": "Polynomial is an expression made of variables and numbers using addition, subtraction, and multiplication."
+ },
+ {
+  "q": "Tell me about polynomial.",
+  "a": "Polynomial is an expression made of variables and numbers using addition, subtraction, and multiplication."
+ },
+ {
+  "q": "What does polynomial mean?",
+  "a": "Polynomial is an expression made of variables and numbers using addition, subtraction, and multiplication."
+ },
+ {
+  "q": "What is equation?",
+  "a": "Equation is a statement that two expressions are equal."
+ },
+ {
+  "q": "What's equation?",
+  "a": "Equation is a statement that two expressions are equal."
+ },
+ {
+  "q": "What is the definition of equation?",
+  "a": "Equation is a statement that two expressions are equal."
+ },
+ {
+  "q": "Define equation.",
+  "a": "Equation is a statement that two expressions are equal."
+ },
+ {
+  "q": "Explain equation.",
+  "a": "Equation is a statement that two expressions are equal."
+ },
+ {
+  "q": "Tell me about equation.",
+  "a": "Equation is a statement that two expressions are equal."
+ },
+ {
+  "q": "What does equation mean?",
+  "a": "Equation is a statement that two expressions are equal."
+ },
+ {
+  "q": "What is inequality?",
+  "a": "Inequality is a statement that one expression is greater than or less than another."
+ },
+ {
+  "q": "What's inequality?",
+  "a": "Inequality is a statement that one expression is greater than or less than another."
+ },
+ {
+  "q": "What is the definition of inequality?",
+  "a": "Inequality is a statement that one expression is greater than or less than another."
+ },
+ {
+  "q": "Define inequality.",
+  "a": "Inequality is a statement that one expression is greater than or less than another."
+ },
+ {
+  "q": "Explain inequality.",
+  "a": "Inequality is a statement that one expression is greater than or less than another."
+ },
+ {
+  "q": "Tell me about inequality.",
+  "a": "Inequality is a statement that one expression is greater than or less than another."
+ },
+ {
+  "q": "What does inequality mean?",
+  "a": "Inequality is a statement that one expression is greater than or less than another."
+ },
+ {
+  "q": "What is matrix?",
+  "a": "Matrix is a rectangular arrangement of numbers in rows and columns."
+ },
+ {
+  "q": "What's matrix?",
+  "a": "Matrix is a rectangular arrangement of numbers in rows and columns."
+ },
+ {
+  "q": "What is the definition of matrix?",
+  "a": "Matrix is a rectangular arrangement of numbers in rows and columns."
+ },
+ {
+  "q": "Define matrix.",
+  "a": "Matrix is a rectangular arrangement of numbers in rows and columns."
+ },
+ {
+  "q": "Explain matrix.",
+  "a": "Matrix is a rectangular arrangement of numbers in rows and columns."
+ },
+ {
+  "q": "Tell me about matrix.",
+  "a": "Matrix is a rectangular arrangement of numbers in rows and columns."
+ },
+ {
+  "q": "What does matrix mean?",
+  "a": "Matrix is a rectangular arrangement of numbers in rows and columns."
+ },
+ {
+  "q": "What is vector?",
+  "a": "Vector is a quantity that has both size and direction."
+ },
+ {
+  "q": "What's vector?",
+  "a": "Vector is a quantity that has both size and direction."
+ },
+ {
+  "q": "What is the definition of vector?",
+  "a": "Vector is a quantity that has both size and direction."
+ },
+ {
+  "q": "Define vector.",
+  "a": "Vector is a quantity that has both size and direction."
+ },
+ {
+  "q": "Explain vector.",
+  "a": "Vector is a quantity that has both size and direction."
+ },
+ {
+  "q": "Tell me about vector.",
+  "a": "Vector is a quantity that has both size and direction."
+ },
+ {
+  "q": "What does vector mean?",
+  "a": "Vector is a quantity that has both size and direction."
+ },
+ {
+  "q": "What is geometry?",
+  "a": "Geometry is the branch of mathematics about shapes, sizes, and space."
+ },
+ {
+  "q": "What's geometry?",
+  "a": "Geometry is the branch of mathematics about shapes, sizes, and space."
+ },
+ {
+  "q": "What is the definition of geometry?",
+  "a": "Geometry is the branch of mathematics about shapes, sizes, and space."
+ },
+ {
+  "q": "Define geometry.",
+  "a": "Geometry is the branch of mathematics about shapes, sizes, and space."
+ },
+ {
+  "q": "Explain geometry.",
+  "a": "Geometry is the branch of mathematics about shapes, sizes, and space."
+ },
+ {
+  "q": "Tell me about geometry.",
+  "a": "Geometry is the branch of mathematics about shapes, sizes, and space."
+ },
+ {
+  "q": "What does geometry mean?",
+  "a": "Geometry is the branch of mathematics about shapes, sizes, and space."
+ },
+ {
+  "q": "What is algebra?",
+  "a": "Algebra is the branch of mathematics using symbols and letters to represent numbers."
+ },
+ {
+  "q": "What's algebra?",
+  "a": "Algebra is the branch of mathematics using symbols and letters to represent numbers."
+ },
+ {
+  "q": "What is the definition of algebra?",
+  "a": "Algebra is the branch of mathematics using symbols and letters to represent numbers."
+ },
+ {
+  "q": "Define algebra.",
+  "a": "Algebra is the branch of mathematics using symbols and letters to represent numbers."
+ },
+ {
+  "q": "Explain algebra.",
+  "a": "Algebra is the branch of mathematics using symbols and letters to represent numbers."
+ },
+ {
+  "q": "Tell me about algebra.",
+  "a": "Algebra is the branch of mathematics using symbols and letters to represent numbers."
+ },
+ {
+  "q": "What does algebra mean?",
+  "a": "Algebra is the branch of mathematics using symbols and letters to represent numbers."
+ },
+ {
+  "q": "What is trigonometry?",
+  "a": "Trigonometry is the branch of mathematics about the relationships between triangle sides and angles."
+ },
+ {
+  "q": "What's trigonometry?",
+  "a": "Trigonometry is the branch of mathematics about the relationships between triangle sides and angles."
+ },
+ {
+  "q": "What is the definition of trigonometry?",
+  "a": "Trigonometry is the branch of mathematics about the relationships between triangle sides and angles."
+ },
+ {
+  "q": "Define trigonometry.",
+  "a": "Trigonometry is the branch of mathematics about the relationships between triangle sides and angles."
+ },
+ {
+  "q": "Explain trigonometry.",
+  "a": "Trigonometry is the branch of mathematics about the relationships between triangle sides and angles."
+ },
+ {
+  "q": "Tell me about trigonometry.",
+  "a": "Trigonometry is the branch of mathematics about the relationships between triangle sides and angles."
+ },
+ {
+  "q": "What does trigonometry mean?",
+  "a": "Trigonometry is the branch of mathematics about the relationships between triangle sides and angles."
+ },
+ {
+  "q": "What is sine?",
+  "a": "Sine is a trigonometric function that compares the opposite side of a right triangle to its hypotenuse."
+ },
+ {
+  "q": "What's sine?",
+  "a": "Sine is a trigonometric function that compares the opposite side of a right triangle to its hypotenuse."
+ },
+ {
+  "q": "What is the definition of sine?",
+  "a": "Sine is a trigonometric function that compares the opposite side of a right triangle to its hypotenuse."
+ },
+ {
+  "q": "Define sine.",
+  "a": "Sine is a trigonometric function that compares the opposite side of a right triangle to its hypotenuse."
+ },
+ {
+  "q": "Explain sine.",
+  "a": "Sine is a trigonometric function that compares the opposite side of a right triangle to its hypotenuse."
+ },
+ {
+  "q": "Tell me about sine.",
+  "a": "Sine is a trigonometric function that compares the opposite side of a right triangle to its hypotenuse."
+ },
+ {
+  "q": "What does sine mean?",
+  "a": "Sine is a trigonometric function that compares the opposite side of a right triangle to its hypotenuse."
+ },
+ {
+  "q": "What is cosine?",
+  "a": "Cosine is a trigonometric function that compares the adjacent side of a right triangle to its hypotenuse."
+ },
+ {
+  "q": "What's cosine?",
+  "a": "Cosine is a trigonometric function that compares the adjacent side of a right triangle to its hypotenuse."
+ },
+ {
+  "q": "What is the definition of cosine?",
+  "a": "Cosine is a trigonometric function that compares the adjacent side of a right triangle to its hypotenuse."
+ },
+ {
+  "q": "Define cosine.",
+  "a": "Cosine is a trigonometric function that compares the adjacent side of a right triangle to its hypotenuse."
+ },
+ {
+  "q": "Explain cosine.",
+  "a": "Cosine is a trigonometric function that compares the adjacent side of a right triangle to its hypotenuse."
+ },
+ {
+  "q": "Tell me about cosine.",
+  "a": "Cosine is a trigonometric function that compares the adjacent side of a right triangle to its hypotenuse."
+ },
+ {
+  "q": "What does cosine mean?",
+  "a": "Cosine is a trigonometric function that compares the adjacent side of a right triangle to its hypotenuse."
+ },
+ {
+  "q": "What is tangent?",
+  "a": "Tangent is a trigonometric function that compares the opposite side of a right triangle to its adjacent side."
+ },
+ {
+  "q": "What's tangent?",
+  "a": "Tangent is a trigonometric function that compares the opposite side of a right triangle to its adjacent side."
+ },
+ {
+  "q": "What is the definition of tangent?",
+  "a": "Tangent is a trigonometric function that compares the opposite side of a right triangle to its adjacent side."
+ },
+ {
+  "q": "Define tangent.",
+  "a": "Tangent is a trigonometric function that compares the opposite side of a right triangle to its adjacent side."
+ },
+ {
+  "q": "Explain tangent.",
+  "a": "Tangent is a trigonometric function that compares the opposite side of a right triangle to its adjacent side."
+ },
+ {
+  "q": "Tell me about tangent.",
+  "a": "Tangent is a trigonometric function that compares the opposite side of a right triangle to its adjacent side."
+ },
+ {
+  "q": "What does tangent mean?",
+  "a": "Tangent is a trigonometric function that compares the opposite side of a right triangle to its adjacent side."
+ },
+ {
+  "q": "What is arcsin?",
+  "a": "Arcsin is the inverse of sine: the angle whose sine is a given number."
+ },
+ {
+  "q": "What's arcsin?",
+  "a": "Arcsin is the inverse of sine: the angle whose sine is a given number."
+ },
+ {
+  "q": "What is the definition of arcsin?",
+  "a": "Arcsin is the inverse of sine: the angle whose sine is a given number."
+ },
+ {
+  "q": "Define arcsin.",
+  "a": "Arcsin is the inverse of sine: the angle whose sine is a given number."
+ },
+ {
+  "q": "Explain arcsin.",
+  "a": "Arcsin is the inverse of sine: the angle whose sine is a given number."
+ },
+ {
+  "q": "Tell me about arcsin.",
+  "a": "Arcsin is the inverse of sine: the angle whose sine is a given number."
+ },
+ {
+  "q": "What does arcsin mean?",
+  "a": "Arcsin is the inverse of sine: the angle whose sine is a given number."
+ },
+ {
+  "q": "What is arccosine?",
+  "a": "Arccosine is the inverse of cosine: the angle whose cosine is a given number."
+ },
+ {
+  "q": "What's arccosine?",
+  "a": "Arccosine is the inverse of cosine: the angle whose cosine is a given number."
+ },
+ {
+  "q": "What is the definition of arccosine?",
+  "a": "Arccosine is the inverse of cosine: the angle whose cosine is a given number."
+ },
+ {
+  "q": "Define arccosine.",
+  "a": "Arccosine is the inverse of cosine: the angle whose cosine is a given number."
+ },
+ {
+  "q": "Explain arccosine.",
+  "a": "Arccosine is the inverse of cosine: the angle whose cosine is a given number."
+ },
+ {
+  "q": "Tell me about arccosine.",
+  "a": "Arccosine is the inverse of cosine: the angle whose cosine is a given number."
+ },
+ {
+  "q": "What does arccosine mean?",
+  "a": "Arccosine is the inverse of cosine: the angle whose cosine is a given number."
+ },
+ {
+  "q": "What is arctangent?",
+  "a": "Arctangent is the inverse of tangent: the angle whose tangent is a given number."
+ },
+ {
+  "q": "What's arctangent?",
+  "a": "Arctangent is the inverse of tangent: the angle whose tangent is a given number."
+ },
+ {
+  "q": "What is the definition of arctangent?",
+  "a": "Arctangent is the inverse of tangent: the angle whose tangent is a given number."
+ },
+ {
+  "q": "Define arctangent.",
+  "a": "Arctangent is the inverse of tangent: the angle whose tangent is a given number."
+ },
+ {
+  "q": "Explain arctangent.",
+  "a": "Arctangent is the inverse of tangent: the angle whose tangent is a given number."
+ },
+ {
+  "q": "Tell me about arctangent.",
+  "a": "Arctangent is the inverse of tangent: the angle whose tangent is a given number."
+ },
+ {
+  "q": "What does arctangent mean?",
+  "a": "Arctangent is the inverse of tangent: the angle whose tangent is a given number."
+ },
+ {
+  "q": "What is standard deviation?",
+  "a": "Standard deviation is a measure of how spread out a set of numbers is around their average."
+ },
+ {
+  "q": "What's standard deviation?",
+  "a": "Standard deviation is a measure of how spread out a set of numbers is around their average."
+ },
+ {
+  "q": "What is the definition of standard deviation?",
+  "a": "Standard deviation is a measure of how spread out a set of numbers is around their average."
+ },
+ {
+  "q": "Define standard deviation.",
+  "a": "Standard deviation is a measure of how spread out a set of numbers is around their average."
+ },
+ {
+  "q": "Explain standard deviation.",
+  "a": "Standard deviation is a measure of how spread out a set of numbers is around their average."
+ },
+ {
+  "q": "Tell me about standard deviation.",
+  "a": "Standard deviation is a measure of how spread out a set of numbers is around their average."
+ },
+ {
+  "q": "What does standard deviation mean?",
+  "a": "Standard deviation is a measure of how spread out a set of numbers is around their average."
+ },
+ {
+  "q": "What is variance?",
+  "a": "Variance is the average of the squared differences from the mean."
+ },
+ {
+  "q": "What's variance?",
+  "a": "Variance is the average of the squared differences from the mean."
+ },
+ {
+  "q": "What is the definition of variance?",
+  "a": "Variance is the average of the squared differences from the mean."
+ },
+ {
+  "q": "Define variance.",
+  "a": "Variance is the average of the squared differences from the mean."
+ },
+ {
+  "q": "Explain variance.",
+  "a": "Variance is the average of the squared differences from the mean."
+ },
+ {
+  "q": "Tell me about variance.",
+  "a": "Variance is the average of the squared differences from the mean."
+ },
+ {
+  "q": "What does variance mean?",
+  "a": "Variance is the average of the squared differences from the mean."
+ },
+ {
+  "q": "What is graph?",
+  "a": "Graph is a drawing that shows how quantities relate, often using axes."
+ },
+ {
+  "q": "What's graph?",
+  "a": "Graph is a drawing that shows how quantities relate, often using axes."
+ },
+ {
+  "q": "What is the definition of graph?",
+  "a": "Graph is a drawing that shows how quantities relate, often using axes."
+ },
+ {
+  "q": "Define graph.",
+  "a": "Graph is a drawing that shows how quantities relate, often using axes."
+ },
+ {
+  "q": "Explain graph.",
+  "a": "Graph is a drawing that shows how quantities relate, often using axes."
+ },
+ {
+  "q": "Tell me about graph.",
+  "a": "Graph is a drawing that shows how quantities relate, often using axes."
+ },
+ {
+  "q": "What does graph mean?",
+  "a": "Graph is a drawing that shows how quantities relate, often using axes."
+ },
+ {
+  "q": "What is slope?",
+  "a": "Slope is the steepness of a line, found from the change in height divided by the change across."
+ },
+ {
+  "q": "What's slope?",
+  "a": "Slope is the steepness of a line, found from the change in height divided by the change across."
+ },
+ {
+  "q": "What is the definition of slope?",
+  "a": "Slope is the steepness of a line, found from the change in height divided by the change across."
+ },
+ {
+  "q": "Define slope.",
+  "a": "Slope is the steepness of a line, found from the change in height divided by the change across."
+ },
+ {
+  "q": "Explain slope.",
+  "a": "Slope is the steepness of a line, found from the change in height divided by the change across."
+ },
+ {
+  "q": "Tell me about slope.",
+  "a": "Slope is the steepness of a line, found from the change in height divided by the change across."
+ },
+ {
+  "q": "What does slope mean?",
+  "a": "Slope is the steepness of a line, found from the change in height divided by the change across."
+ },
+ {
+  "q": "What is parabola?",
+  "a": "Parabola is the U-shaped curve described by a quadratic function."
+ },
+ {
+  "q": "What's parabola?",
+  "a": "Parabola is the U-shaped curve described by a quadratic function."
+ },
+ {
+  "q": "What is the definition of parabola?",
+  "a": "Parabola is the U-shaped curve described by a quadratic function."
+ },
+ {
+  "q": "Define parabola.",
+  "a": "Parabola is the U-shaped curve described by a quadratic function."
+ },
+ {
+  "q": "Explain parabola.",
+  "a": "Parabola is the U-shaped curve described by a quadratic function."
+ },
+ {
+  "q": "Tell me about parabola.",
+  "a": "Parabola is the U-shaped curve described by a quadratic function."
+ },
+ {
+  "q": "What does parabola mean?",
+  "a": "Parabola is the U-shaped curve described by a quadratic function."
+ },
+ {
+  "q": "What is surface area?",
+  "a": "Surface area is the total area of all the outside surfaces of a three-dimensional object."
+ },
+ {
+  "q": "What's surface area?",
+  "a": "Surface area is the total area of all the outside surfaces of a three-dimensional object."
+ },
+ {
+  "q": "What is the definition of surface area?",
+  "a": "Surface area is the total area of all the outside surfaces of a three-dimensional object."
+ },
+ {
+  "q": "Define surface area.",
+  "a": "Surface area is the total area of all the outside surfaces of a three-dimensional object."
+ },
+ {
+  "q": "Explain surface area.",
+  "a": "Surface area is the total area of all the outside surfaces of a three-dimensional object."
+ },
+ {
+  "q": "Tell me about surface area.",
+  "a": "Surface area is the total area of all the outside surfaces of a three-dimensional object."
+ },
+ {
+  "q": "What does surface area mean?",
+  "a": "Surface area is the total area of all the outside surfaces of a three-dimensional object."
+ },
+ {
+  "q": "What is ratio?",
+  "a": "Ratio is a comparison of two quantities by division."
+ },
+ {
+  "q": "What's ratio?",
+  "a": "Ratio is a comparison of two quantities by division."
+ },
+ {
+  "q": "What is the definition of ratio?",
+  "a": "Ratio is a comparison of two quantities by division."
+ },
+ {
+  "q": "Define ratio.",
+  "a": "Ratio is a comparison of two quantities by division."
+ },
+ {
+  "q": "Explain ratio.",
+  "a": "Ratio is a comparison of two quantities by division."
+ },
+ {
+  "q": "Tell me about ratio.",
+  "a": "Ratio is a comparison of two quantities by division."
+ },
+ {
+  "q": "What does ratio mean?",
+  "a": "Ratio is a comparison of two quantities by division."
+ },
+ {
+  "q": "What is proportion?",
+  "a": "Proportion is an equation saying that two ratios are equal."
+ },
+ {
+  "q": "What's proportion?",
+  "a": "Proportion is an equation saying that two ratios are equal."
+ },
+ {
+  "q": "What is the definition of proportion?",
+  "a": "Proportion is an equation saying that two ratios are equal."
+ },
+ {
+  "q": "Define proportion.",
+  "a": "Proportion is an equation saying that two ratios are equal."
+ },
+ {
+  "q": "Explain proportion.",
+  "a": "Proportion is an equation saying that two ratios are equal."
+ },
+ {
+  "q": "Tell me about proportion.",
+  "a": "Proportion is an equation saying that two ratios are equal."
+ },
+ {
+  "q": "What does proportion mean?",
+  "a": "Proportion is an equation saying that two ratios are equal."
+ },
+ {
+  "q": "What is integer?",
+  "a": "Integer is a whole number, either positive, negative, or zero."
+ },
+ {
+  "q": "What's integer?",
+  "a": "Integer is a whole number, either positive, negative, or zero."
+ },
+ {
+  "q": "What is the definition of integer?",
+  "a": "Integer is a whole number, either positive, negative, or zero."
+ },
+ {
+  "q": "Define integer.",
+  "a": "Integer is a whole number, either positive, negative, or zero."
+ },
+ {
+  "q": "Explain integer.",
+  "a": "Integer is a whole number, either positive, negative, or zero."
+ },
+ {
+  "q": "Tell me about integer.",
+  "a": "Integer is a whole number, either positive, negative, or zero."
+ },
+ {
+  "q": "What does integer mean?",
+  "a": "Integer is a whole number, either positive, negative, or zero."
+ },
+ {
+  "q": "What is rational number?",
+  "a": "Rational number is a number that can be written as a fraction of two integers."
+ },
+ {
+  "q": "What's rational number?",
+  "a": "Rational number is a number that can be written as a fraction of two integers."
+ },
+ {
+  "q": "What is the definition of rational number?",
+  "a": "Rational number is a number that can be written as a fraction of two integers."
+ },
+ {
+  "q": "Define rational number.",
+  "a": "Rational number is a number that can be written as a fraction of two integers."
+ },
+ {
+  "q": "Explain rational number.",
+  "a": "Rational number is a number that can be written as a fraction of two integers."
+ },
+ {
+  "q": "Tell me about rational number.",
+  "a": "Rational number is a number that can be written as a fraction of two integers."
+ },
+ {
+  "q": "What does rational number mean?",
+  "a": "Rational number is a number that can be written as a fraction of two integers."
+ },
+ {
+  "q": "What is irrational number?",
+  "a": "Irrational number is a number that cannot be written as a simple fraction, such as pi."
+ },
+ {
+  "q": "What's irrational number?",
+  "a": "Irrational number is a number that cannot be written as a simple fraction, such as pi."
+ },
+ {
+  "q": "What is the definition of irrational number?",
+  "a": "Irrational number is a number that cannot be written as a simple fraction, such as pi."
+ },
+ {
+  "q": "Define irrational number.",
+  "a": "Irrational number is a number that cannot be written as a simple fraction, such as pi."
+ },
+ {
+  "q": "Explain irrational number.",
+  "a": "Irrational number is a number that cannot be written as a simple fraction, such as pi."
+ },
+ {
+  "q": "Tell me about irrational number.",
+  "a": "Irrational number is a number that cannot be written as a simple fraction, such as pi."
+ },
+ {
+  "q": "What does irrational number mean?",
+  "a": "Irrational number is a number that cannot be written as a simple fraction, such as pi."
+ },
+ {
+  "q": "What is real number?",
+  "a": "Real number is any number on the number line, including rational and irrational numbers."
+ },
+ {
+  "q": "What's real number?",
+  "a": "Real number is any number on the number line, including rational and irrational numbers."
+ },
+ {
+  "q": "What is the definition of real number?",
+  "a": "Real number is any number on the number line, including rational and irrational numbers."
+ },
+ {
+  "q": "Define real number.",
+  "a": "Real number is any number on the number line, including rational and irrational numbers."
+ },
+ {
+  "q": "Explain real number.",
+  "a": "Real number is any number on the number line, including rational and irrational numbers."
+ },
+ {
+  "q": "Tell me about real number.",
+  "a": "Real number is any number on the number line, including rational and irrational numbers."
+ },
+ {
+  "q": "What does real number mean?",
+  "a": "Real number is any number on the number line, including rational and irrational numbers."
+ },
+ {
+  "q": "What is complex number?",
+  "a": "Complex number is a number with a real part and an imaginary part."
+ },
+ {
+  "q": "What's complex number?",
+  "a": "Complex number is a number with a real part and an imaginary part."
+ },
+ {
+  "q": "What is the definition of complex number?",
+  "a": "Complex number is a number with a real part and an imaginary part."
+ },
+ {
+  "q": "Define complex number.",
+  "a": "Complex number is a number with a real part and an imaginary part."
+ },
+ {
+  "q": "Explain complex number.",
+  "a": "Complex number is a number with a real part and an imaginary part."
+ },
+ {
+  "q": "Tell me about complex number.",
+  "a": "Complex number is a number with a real part and an imaginary part."
+ },
+ {
+  "q": "What does complex number mean?",
+  "a": "Complex number is a number with a real part and an imaginary part."
+ },
+ {
+  "q": "What is factorial?",
+  "a": "Factorial is the product of all positive integers up to a given number, written with an exclamation mark."
+ },
+ {
+  "q": "What's factorial?",
+  "a": "Factorial is the product of all positive integers up to a given number, written with an exclamation mark."
+ },
+ {
+  "q": "What is the definition of factorial?",
+  "a": "Factorial is the product of all positive integers up to a given number, written with an exclamation mark."
+ },
+ {
+  "q": "Define factorial.",
+  "a": "Factorial is the product of all positive integers up to a given number, written with an exclamation mark."
+ },
+ {
+  "q": "Explain factorial.",
+  "a": "Factorial is the product of all positive integers up to a given number, written with an exclamation mark."
+ },
+ {
+  "q": "Tell me about factorial.",
+  "a": "Factorial is the product of all positive integers up to a given number, written with an exclamation mark."
+ },
+ {
+  "q": "What does factorial mean?",
+  "a": "Factorial is the product of all positive integers up to a given number, written with an exclamation mark."
+ },
+ {
+  "q": "What is permutation?",
+  "a": "Permutation is an arrangement of items where order matters."
+ },
+ {
+  "q": "What's permutation?",
+  "a": "Permutation is an arrangement of items where order matters."
+ },
+ {
+  "q": "What is the definition of permutation?",
+  "a": "Permutation is an arrangement of items where order matters."
+ },
+ {
+  "q": "Define permutation.",
+  "a": "Permutation is an arrangement of items where order matters."
+ },
+ {
+  "q": "Explain permutation.",
+  "a": "Permutation is an arrangement of items where order matters."
+ },
+ {
+  "q": "Tell me about permutation.",
+  "a": "Permutation is an arrangement of items where order matters."
+ },
+ {
+  "q": "What does permutation mean?",
+  "a": "Permutation is an arrangement of items where order matters."
+ },
+ {
+  "q": "What is combination?",
+  "a": "Combination is a selection of items where order does not matter."
+ },
+ {
+  "q": "What's combination?",
+  "a": "Combination is a selection of items where order does not matter."
+ },
+ {
+  "q": "What is the definition of combination?",
+  "a": "Combination is a selection of items where order does not matter."
+ },
+ {
+  "q": "Define combination.",
+  "a": "Combination is a selection of items where order does not matter."
+ },
+ {
+  "q": "Explain combination.",
+  "a": "Combination is a selection of items where order does not matter."
+ },
+ {
+  "q": "Tell me about combination.",
+  "a": "Combination is a selection of items where order does not matter."
+ },
+ {
+  "q": "What does combination mean?",
+  "a": "Combination is a selection of items where order does not matter."
+ },
+ {
+  "q": "What is artificial intelligence?",
+  "a": "Artificial intelligence is the field of making machines perform tasks that normally need human intelligence."
+ },
+ {
+  "q": "What's artificial intelligence?",
+  "a": "Artificial intelligence is the field of making machines perform tasks that normally need human intelligence."
+ },
+ {
+  "q": "What is the definition of artificial intelligence?",
+  "a": "Artificial intelligence is the field of making machines perform tasks that normally need human intelligence."
+ },
+ {
+  "q": "Define artificial intelligence.",
+  "a": "Artificial intelligence is the field of making machines perform tasks that normally need human intelligence."
+ },
+ {
+  "q": "Explain artificial intelligence.",
+  "a": "Artificial intelligence is the field of making machines perform tasks that normally need human intelligence."
+ },
+ {
+  "q": "Tell me about artificial intelligence.",
+  "a": "Artificial intelligence is the field of making machines perform tasks that normally need human intelligence."
+ },
+ {
+  "q": "What does artificial intelligence mean?",
+  "a": "Artificial intelligence is the field of making machines perform tasks that normally need human intelligence."
+ },
+ {
+  "q": "What is machine learning?",
+  "a": "Machine learning is a way for computers to learn patterns from examples instead of being explicitly programmed for each case."
+ },
+ {
+  "q": "What's machine learning?",
+  "a": "Machine learning is a way for computers to learn patterns from examples instead of being explicitly programmed for each case."
+ },
+ {
+  "q": "What is the definition of machine learning?",
+  "a": "Machine learning is a way for computers to learn patterns from examples instead of being explicitly programmed for each case."
+ },
+ {
+  "q": "Define machine learning.",
+  "a": "Machine learning is a way for computers to learn patterns from examples instead of being explicitly programmed for each case."
+ },
+ {
+  "q": "Explain machine learning.",
+  "a": "Machine learning is a way for computers to learn patterns from examples instead of being explicitly programmed for each case."
+ },
+ {
+  "q": "Tell me about machine learning.",
+  "a": "Machine learning is a way for computers to learn patterns from examples instead of being explicitly programmed for each case."
+ },
+ {
+  "q": "What does machine learning mean?",
+  "a": "Machine learning is a way for computers to learn patterns from examples instead of being explicitly programmed for each case."
+ },
+ {
+  "q": "What is deep learning?",
+  "a": "Deep learning is machine learning using many layers of artificial neural networks."
+ },
+ {
+  "q": "What's deep learning?",
+  "a": "Deep learning is machine learning using many layers of artificial neural networks."
+ },
+ {
+  "q": "What is the definition of deep learning?",
+  "a": "Deep learning is machine learning using many layers of artificial neural networks."
+ },
+ {
+  "q": "Define deep learning.",
+  "a": "Deep learning is machine learning using many layers of artificial neural networks."
+ },
+ {
+  "q": "Explain deep learning.",
+  "a": "Deep learning is machine learning using many layers of artificial neural networks."
+ },
+ {
+  "q": "Tell me about deep learning.",
+  "a": "Deep learning is machine learning using many layers of artificial neural networks."
+ },
+ {
+  "q": "What does deep learning mean?",
+  "a": "Deep learning is machine learning using many layers of artificial neural networks."
+ },
+ {
+  "q": "What is neural network?",
+  "a": "Neural network is a computing system inspired by the brain, made of connected layers of simple units."
+ },
+ {
+  "q": "What's neural network?",
+  "a": "Neural network is a computing system inspired by the brain, made of connected layers of simple units."
+ },
+ {
+  "q": "What is the definition of neural network?",
+  "a": "Neural network is a computing system inspired by the brain, made of connected layers of simple units."
+ },
+ {
+  "q": "Define neural network.",
+  "a": "Neural network is a computing system inspired by the brain, made of connected layers of simple units."
+ },
+ {
+  "q": "Explain neural network.",
+  "a": "Neural network is a computing system inspired by the brain, made of connected layers of simple units."
+ },
+ {
+  "q": "Tell me about neural network.",
+  "a": "Neural network is a computing system inspired by the brain, made of connected layers of simple units."
+ },
+ {
+  "q": "What does neural network mean?",
+  "a": "Neural network is a computing system inspired by the brain, made of connected layers of simple units."
+ },
+ {
+  "q": "What's algorithm?",
+  "a": "Algorithm is a clear set of steps for solving a problem or completing a task."
+ },
+ {
+  "q": "What is the definition of algorithm?",
+  "a": "Algorithm is a clear set of steps for solving a problem or completing a task."
+ },
+ {
+  "q": "Explain algorithm.",
+  "a": "Algorithm is a clear set of steps for solving a problem or completing a task."
+ },
+ {
+  "q": "Tell me about algorithm.",
+  "a": "Algorithm is a clear set of steps for solving a problem or completing a task."
+ },
+ {
+  "q": "What does algorithm mean?",
+  "a": "Algorithm is a clear set of steps for solving a problem or completing a task."
+ },
+ {
+  "q": "What is data?",
+  "a": "Data is facts, numbers, or symbols that can be stored and processed."
+ },
+ {
+  "q": "What's data?",
+  "a": "Data is facts, numbers, or symbols that can be stored and processed."
+ },
+ {
+  "q": "What is the definition of data?",
+  "a": "Data is facts, numbers, or symbols that can be stored and processed."
+ },
+ {
+  "q": "Define data.",
+  "a": "Data is facts, numbers, or symbols that can be stored and processed."
+ },
+ {
+  "q": "Explain data.",
+  "a": "Data is facts, numbers, or symbols that can be stored and processed."
+ },
+ {
+  "q": "Tell me about data.",
+  "a": "Data is facts, numbers, or symbols that can be stored and processed."
+ },
+ {
+  "q": "What does data mean?",
+  "a": "Data is facts, numbers, or symbols that can be stored and processed."
+ },
+ {
+  "q": "What's database?",
+  "a": "Database is an organized collection of data that can be searched and updated."
+ },
+ {
+  "q": "What is the definition of database?",
+  "a": "Database is an organized collection of data that can be searched and updated."
+ },
+ {
+  "q": "Explain database.",
+  "a": "Database is an organized collection of data that can be searched and updated."
+ },
+ {
+  "q": "Tell me about database.",
+  "a": "Database is an organized collection of data that can be searched and updated."
+ },
+ {
+  "q": "What does database mean?",
+  "a": "Database is an organized collection of data that can be searched and updated."
+ },
+ {
+  "q": "What's binary?",
+  "a": "Binary is a number system using only the digits 0 and 1."
+ },
+ {
+  "q": "What is the definition of binary?",
+  "a": "Binary is a number system using only the digits 0 and 1."
+ },
+ {
+  "q": "Explain binary.",
+  "a": "Binary is a number system using only the digits 0 and 1."
+ },
+ {
+  "q": "Tell me about binary.",
+  "a": "Binary is a number system using only the digits 0 and 1."
+ },
+ {
+  "q": "What does binary mean?",
+  "a": "Binary is a number system using only the digits 0 and 1."
+ },
+ {
+  "q": "What is bit?",
+  "a": "Bit is the smallest unit of data in computing, a single 0 or 1."
+ },
+ {
+  "q": "What's bit?",
+  "a": "Bit is the smallest unit of data in computing, a single 0 or 1."
+ },
+ {
+  "q": "What is the definition of bit?",
+  "a": "Bit is the smallest unit of data in computing, a single 0 or 1."
+ },
+ {
+  "q": "Define bit.",
+  "a": "Bit is the smallest unit of data in computing, a single 0 or 1."
+ },
+ {
+  "q": "Explain bit.",
+  "a": "Bit is the smallest unit of data in computing, a single 0 or 1."
+ },
+ {
+  "q": "Tell me about bit.",
+  "a": "Bit is the smallest unit of data in computing, a single 0 or 1."
+ },
+ {
+  "q": "What does bit mean?",
+  "a": "Bit is the smallest unit of data in computing, a single 0 or 1."
+ },
+ {
+  "q": "What is byte?",
+  "a": "Byte is a group of eight bits, often used to measure file sizes."
+ },
+ {
+  "q": "What's byte?",
+  "a": "Byte is a group of eight bits, often used to measure file sizes."
+ },
+ {
+  "q": "What is the definition of byte?",
+  "a": "Byte is a group of eight bits, often used to measure file sizes."
+ },
+ {
+  "q": "Define byte.",
+  "a": "Byte is a group of eight bits, often used to measure file sizes."
+ },
+ {
+  "q": "Explain byte.",
+  "a": "Byte is a group of eight bits, often used to measure file sizes."
+ },
+ {
+  "q": "Tell me about byte.",
+  "a": "Byte is a group of eight bits, often used to measure file sizes."
+ },
+ {
+  "q": "What does byte mean?",
+  "a": "Byte is a group of eight bits, often used to measure file sizes."
+ },
+ {
+  "q": "What is CPU?",
+  "a": "CPU is the central processing unit, the main chip that carries out computer instructions."
+ },
+ {
+  "q": "What's CPU?",
+  "a": "CPU is the central processing unit, the main chip that carries out computer instructions."
+ },
+ {
+  "q": "What is the definition of CPU?",
+  "a": "CPU is the central processing unit, the main chip that carries out computer instructions."
+ },
+ {
+  "q": "Define CPU.",
+  "a": "CPU is the central processing unit, the main chip that carries out computer instructions."
+ },
+ {
+  "q": "Explain CPU.",
+  "a": "CPU is the central processing unit, the main chip that carries out computer instructions."
+ },
+ {
+  "q": "Tell me about CPU.",
+  "a": "CPU is the central processing unit, the main chip that carries out computer instructions."
+ },
+ {
+  "q": "What does CPU mean?",
+  "a": "CPU is the central processing unit, the main chip that carries out computer instructions."
+ },
+ {
+  "q": "What is GPU?",
+  "a": "GPU is a processor designed to do many calculations at once, often used for graphics and AI."
+ },
+ {
+  "q": "What's GPU?",
+  "a": "GPU is a processor designed to do many calculations at once, often used for graphics and AI."
+ },
+ {
+  "q": "What is the definition of GPU?",
+  "a": "GPU is a processor designed to do many calculations at once, often used for graphics and AI."
+ },
+ {
+  "q": "Define GPU.",
+  "a": "GPU is a processor designed to do many calculations at once, often used for graphics and AI."
+ },
+ {
+  "q": "Explain GPU.",
+  "a": "GPU is a processor designed to do many calculations at once, often used for graphics and AI."
+ },
+ {
+  "q": "Tell me about GPU.",
+  "a": "GPU is a processor designed to do many calculations at once, often used for graphics and AI."
+ },
+ {
+  "q": "What does GPU mean?",
+  "a": "GPU is a processor designed to do many calculations at once, often used for graphics and AI."
+ },
+ {
+  "q": "What is RAM?",
+  "a": "RAM is short-term memory a computer uses for data it is working on right now."
+ },
+ {
+  "q": "What's RAM?",
+  "a": "RAM is short-term memory a computer uses for data it is working on right now."
+ },
+ {
+  "q": "What is the definition of RAM?",
+  "a": "RAM is short-term memory a computer uses for data it is working on right now."
+ },
+ {
+  "q": "Define RAM.",
+  "a": "RAM is short-term memory a computer uses for data it is working on right now."
+ },
+ {
+  "q": "Explain RAM.",
+  "a": "RAM is short-term memory a computer uses for data it is working on right now."
+ },
+ {
+  "q": "Tell me about RAM.",
+  "a": "RAM is short-term memory a computer uses for data it is working on right now."
+ },
+ {
+  "q": "What does RAM mean?",
+  "a": "RAM is short-term memory a computer uses for data it is working on right now."
+ },
+ {
+  "q": "What is operating system?",
+  "a": "Operating system is the software that manages a computer's hardware and runs other programs."
+ },
+ {
+  "q": "What's operating system?",
+  "a": "Operating system is the software that manages a computer's hardware and runs other programs."
+ },
+ {
+  "q": "What is the definition of operating system?",
+  "a": "Operating system is the software that manages a computer's hardware and runs other programs."
+ },
+ {
+  "q": "Define operating system.",
+  "a": "Operating system is the software that manages a computer's hardware and runs other programs."
+ },
+ {
+  "q": "Explain operating system.",
+  "a": "Operating system is the software that manages a computer's hardware and runs other programs."
+ },
+ {
+  "q": "Tell me about operating system.",
+  "a": "Operating system is the software that manages a computer's hardware and runs other programs."
+ },
+ {
+  "q": "What does operating system mean?",
+  "a": "Operating system is the software that manages a computer's hardware and runs other programs."
+ },
+ {
+  "q": "What is software?",
+  "a": "Software is the programs and instructions that tell a computer what to do."
+ },
+ {
+  "q": "What's software?",
+  "a": "Software is the programs and instructions that tell a computer what to do."
+ },
+ {
+  "q": "What is the definition of software?",
+  "a": "Software is the programs and instructions that tell a computer what to do."
+ },
+ {
+  "q": "Define software.",
+  "a": "Software is the programs and instructions that tell a computer what to do."
+ },
+ {
+  "q": "Explain software.",
+  "a": "Software is the programs and instructions that tell a computer what to do."
+ },
+ {
+  "q": "Tell me about software.",
+  "a": "Software is the programs and instructions that tell a computer what to do."
+ },
+ {
+  "q": "What does software mean?",
+  "a": "Software is the programs and instructions that tell a computer what to do."
+ },
+ {
+  "q": "What is hardware?",
+  "a": "Hardware is the physical parts of a computer."
+ },
+ {
+  "q": "What's hardware?",
+  "a": "Hardware is the physical parts of a computer."
+ },
+ {
+  "q": "What is the definition of hardware?",
+  "a": "Hardware is the physical parts of a computer."
+ },
+ {
+  "q": "Define hardware.",
+  "a": "Hardware is the physical parts of a computer."
+ },
+ {
+  "q": "Explain hardware.",
+  "a": "Hardware is the physical parts of a computer."
+ },
+ {
+  "q": "Tell me about hardware.",
+  "a": "Hardware is the physical parts of a computer."
+ },
+ {
+  "q": "What does hardware mean?",
+  "a": "Hardware is the physical parts of a computer."
+ },
+ {
+  "q": "What is programming language?",
+  "a": "Programming language is a formal language used to write instructions for a computer."
+ },
+ {
+  "q": "What's programming language?",
+  "a": "Programming language is a formal language used to write instructions for a computer."
+ },
+ {
+  "q": "What is the definition of programming language?",
+  "a": "Programming language is a formal language used to write instructions for a computer."
+ },
+ {
+  "q": "Define programming language.",
+  "a": "Programming language is a formal language used to write instructions for a computer."
+ },
+ {
+  "q": "Explain programming language.",
+  "a": "Programming language is a formal language used to write instructions for a computer."
+ },
+ {
+  "q": "Tell me about programming language.",
+  "a": "Programming language is a formal language used to write instructions for a computer."
+ },
+ {
+  "q": "What does programming language mean?",
+  "a": "Programming language is a formal language used to write instructions for a computer."
+ },
+ {
+  "q": "What's compiler?",
+  "a": "Compiler is a program that translates source code into machine code before it runs."
+ },
+ {
+  "q": "What is the definition of compiler?",
+  "a": "Compiler is a program that translates source code into machine code before it runs."
+ },
+ {
+  "q": "Explain compiler.",
+  "a": "Compiler is a program that translates source code into machine code before it runs."
+ },
+ {
+  "q": "Tell me about compiler.",
+  "a": "Compiler is a program that translates source code into machine code before it runs."
+ },
+ {
+  "q": "What does compiler mean?",
+  "a": "Compiler is a program that translates source code into machine code before it runs."
+ },
+ {
+  "q": "What is bug?",
+  "a": "Bug is a mistake in software that makes it behave incorrectly."
+ },
+ {
+  "q": "What's bug?",
+  "a": "Bug is a mistake in software that makes it behave incorrectly."
+ },
+ {
+  "q": "What is the definition of bug?",
+  "a": "Bug is a mistake in software that makes it behave incorrectly."
+ },
+ {
+  "q": "Define bug.",
+  "a": "Bug is a mistake in software that makes it behave incorrectly."
+ },
+ {
+  "q": "Explain bug.",
+  "a": "Bug is a mistake in software that makes it behave incorrectly."
+ },
+ {
+  "q": "Tell me about bug.",
+  "a": "Bug is a mistake in software that makes it behave incorrectly."
+ },
+ {
+  "q": "What does bug mean?",
+  "a": "Bug is a mistake in software that makes it behave incorrectly."
+ },
+ {
+  "q": "What's debugging?",
+  "a": "Debugging is the process of finding and fixing mistakes in software."
+ },
+ {
+  "q": "What is the definition of debugging?",
+  "a": "Debugging is the process of finding and fixing mistakes in software."
+ },
+ {
+  "q": "Explain debugging.",
+  "a": "Debugging is the process of finding and fixing mistakes in software."
+ },
+ {
+  "q": "Tell me about debugging.",
+  "a": "Debugging is the process of finding and fixing mistakes in software."
+ },
+ {
+  "q": "What does debugging mean?",
+  "a": "Debugging is the process of finding and fixing mistakes in software."
+ },
+ {
+  "q": "What's API?",
+  "a": "API is a defined way for one program to talk to another program."
+ },
+ {
+  "q": "What is the definition of API?",
+  "a": "API is a defined way for one program to talk to another program."
+ },
+ {
+  "q": "Explain API.",
+  "a": "API is a defined way for one program to talk to another program."
+ },
+ {
+  "q": "Tell me about API.",
+  "a": "API is a defined way for one program to talk to another program."
+ },
+ {
+  "q": "What does API mean?",
+  "a": "API is a defined way for one program to talk to another program."
+ },
+ {
+  "q": "What is internet?",
+  "a": "Internet is the worldwide network of computers that lets people share information."
+ },
+ {
+  "q": "What's internet?",
+  "a": "Internet is the worldwide network of computers that lets people share information."
+ },
+ {
+  "q": "What is the definition of internet?",
+  "a": "Internet is the worldwide network of computers that lets people share information."
+ },
+ {
+  "q": "Define internet.",
+  "a": "Internet is the worldwide network of computers that lets people share information."
+ },
+ {
+  "q": "Explain internet.",
+  "a": "Internet is the worldwide network of computers that lets people share information."
+ },
+ {
+  "q": "Tell me about internet.",
+  "a": "Internet is the worldwide network of computers that lets people share information."
+ },
+ {
+  "q": "What does internet mean?",
+  "a": "Internet is the worldwide network of computers that lets people share information."
+ },
+ {
+  "q": "What is web browser?",
+  "a": "Web browser is a program used to visit and display pages on the internet."
+ },
+ {
+  "q": "What's web browser?",
+  "a": "Web browser is a program used to visit and display pages on the internet."
+ },
+ {
+  "q": "What is the definition of web browser?",
+  "a": "Web browser is a program used to visit and display pages on the internet."
+ },
+ {
+  "q": "Define web browser.",
+  "a": "Web browser is a program used to visit and display pages on the internet."
+ },
+ {
+  "q": "Explain web browser.",
+  "a": "Web browser is a program used to visit and display pages on the internet."
+ },
+ {
+  "q": "Tell me about web browser.",
+  "a": "Web browser is a program used to visit and display pages on the internet."
+ },
+ {
+  "q": "What does web browser mean?",
+  "a": "Web browser is a program used to visit and display pages on the internet."
+ },
+ {
+  "q": "What is server?",
+  "a": "Server is a computer or program that provides data or services to other programs called clients."
+ },
+ {
+  "q": "What's server?",
+  "a": "Server is a computer or program that provides data or services to other programs called clients."
+ },
+ {
+  "q": "What is the definition of server?",
+  "a": "Server is a computer or program that provides data or services to other programs called clients."
+ },
+ {
+  "q": "Define server.",
+  "a": "Server is a computer or program that provides data or services to other programs called clients."
+ },
+ {
+  "q": "Explain server.",
+  "a": "Server is a computer or program that provides data or services to other programs called clients."
+ },
+ {
+  "q": "Tell me about server.",
+  "a": "Server is a computer or program that provides data or services to other programs called clients."
+ },
+ {
+  "q": "What does server mean?",
+  "a": "Server is a computer or program that provides data or services to other programs called clients."
+ },
+ {
+  "q": "What is encryption?",
+  "a": "Encryption is the process of scrambling data so only someone with the right key can read it."
+ },
+ {
+  "q": "What's encryption?",
+  "a": "Encryption is the process of scrambling data so only someone with the right key can read it."
+ },
+ {
+  "q": "What is the definition of encryption?",
+  "a": "Encryption is the process of scrambling data so only someone with the right key can read it."
+ },
+ {
+  "q": "Define encryption.",
+  "a": "Encryption is the process of scrambling data so only someone with the right key can read it."
+ },
+ {
+  "q": "Explain encryption.",
+  "a": "Encryption is the process of scrambling data so only someone with the right key can read it."
+ },
+ {
+  "q": "Tell me about encryption.",
+  "a": "Encryption is the process of scrambling data so only someone with the right key can read it."
+ },
+ {
+  "q": "What does encryption mean?",
+  "a": "Encryption is the process of scrambling data so only someone with the right key can read it."
+ },
+ {
+  "q": "What is tokenizer?",
+  "a": "Tokenizer is a tool that splits text into smaller units called tokens before a model processes it."
+ },
+ {
+  "q": "What's tokenizer?",
+  "a": "Tokenizer is a tool that splits text into smaller units called tokens before a model processes it."
+ },
+ {
+  "q": "What is the definition of tokenizer?",
+  "a": "Tokenizer is a tool that splits text into smaller units called tokens before a model processes it."
+ },
+ {
+  "q": "Define tokenizer.",
+  "a": "Tokenizer is a tool that splits text into smaller units called tokens before a model processes it."
+ },
+ {
+  "q": "Explain tokenizer.",
+  "a": "Tokenizer is a tool that splits text into smaller units called tokens before a model processes it."
+ },
+ {
+  "q": "Tell me about tokenizer.",
+  "a": "Tokenizer is a tool that splits text into smaller units called tokens before a model processes it."
+ },
+ {
+  "q": "What does tokenizer mean?",
+  "a": "Tokenizer is a tool that splits text into smaller units called tokens before a model processes it."
+ },
+ {
+  "q": "What is transformer?",
+  "a": "Transformer is a neural network architecture that uses attention to weigh the importance of different tokens."
+ },
+ {
+  "q": "What's transformer?",
+  "a": "Transformer is a neural network architecture that uses attention to weigh the importance of different tokens."
+ },
+ {
+  "q": "What is the definition of transformer?",
+  "a": "Transformer is a neural network architecture that uses attention to weigh the importance of different tokens."
+ },
+ {
+  "q": "Define transformer.",
+  "a": "Transformer is a neural network architecture that uses attention to weigh the importance of different tokens."
+ },
+ {
+  "q": "Explain transformer.",
+  "a": "Transformer is a neural network architecture that uses attention to weigh the importance of different tokens."
+ },
+ {
+  "q": "Tell me about transformer.",
+  "a": "Transformer is a neural network architecture that uses attention to weigh the importance of different tokens."
+ },
+ {
+  "q": "What does transformer mean?",
+  "a": "Transformer is a neural network architecture that uses attention to weigh the importance of different tokens."
+ },
+ {
+  "q": "What is attention?",
+  "a": "Attention is a mechanism that lets a model focus on the most relevant parts of its input."
+ },
+ {
+  "q": "What's attention?",
+  "a": "Attention is a mechanism that lets a model focus on the most relevant parts of its input."
+ },
+ {
+  "q": "What is the definition of attention?",
+  "a": "Attention is a mechanism that lets a model focus on the most relevant parts of its input."
+ },
+ {
+  "q": "Define attention.",
+  "a": "Attention is a mechanism that lets a model focus on the most relevant parts of its input."
+ },
+ {
+  "q": "Explain attention.",
+  "a": "Attention is a mechanism that lets a model focus on the most relevant parts of its input."
+ },
+ {
+  "q": "Tell me about attention.",
+  "a": "Attention is a mechanism that lets a model focus on the most relevant parts of its input."
+ },
+ {
+  "q": "What does attention mean?",
+  "a": "Attention is a mechanism that lets a model focus on the most relevant parts of its input."
+ },
+ {
   "q": "What is noun?",
   "a": "Noun is a word that names a person, place, thing, or idea."
  },
@@ -21760,46 +27240,6 @@
   "a": "SQL is a language for querying and managing relational databases."
  },
  {
-  "q": "What's variable?",
-  "a": "Variable is a named storage location for a value."
- },
- {
-  "q": "What is the definition of variable?",
-  "a": "Variable is a named storage location for a value."
- },
- {
-  "q": "Explain variable.",
-  "a": "Variable is a named storage location for a value."
- },
- {
-  "q": "Tell me about variable.",
-  "a": "Variable is a named storage location for a value."
- },
- {
-  "q": "What does variable mean?",
-  "a": "Variable is a named storage location for a value."
- },
- {
-  "q": "What's function?",
-  "a": "Function is a reusable block of code that performs a task."
- },
- {
-  "q": "What is the definition of function?",
-  "a": "Function is a reusable block of code that performs a task."
- },
- {
-  "q": "Explain function.",
-  "a": "Function is a reusable block of code that performs a task."
- },
- {
-  "q": "Tell me about function.",
-  "a": "Function is a reusable block of code that performs a task."
- },
- {
-  "q": "What does function mean?",
-  "a": "Function is a reusable block of code that performs a task."
- },
- {
   "q": "What's loop?",
   "a": "Loop is a structure that repeats code while a condition holds."
  },
@@ -21940,46 +27380,6 @@
   "a": "Recursion is a technique in which a function calls itself."
  },
  {
-  "q": "What's algorithm?",
-  "a": "Algorithm is a step-by-step procedure for solving a problem."
- },
- {
-  "q": "What is the definition of algorithm?",
-  "a": "Algorithm is a step-by-step procedure for solving a problem."
- },
- {
-  "q": "Explain algorithm.",
-  "a": "Algorithm is a step-by-step procedure for solving a problem."
- },
- {
-  "q": "Tell me about algorithm.",
-  "a": "Algorithm is a step-by-step procedure for solving a problem."
- },
- {
-  "q": "What does algorithm mean?",
-  "a": "Algorithm is a step-by-step procedure for solving a problem."
- },
- {
-  "q": "What's compiler?",
-  "a": "Compiler is a program that translates code into machine code."
- },
- {
-  "q": "What is the definition of compiler?",
-  "a": "Compiler is a program that translates code into machine code."
- },
- {
-  "q": "Explain compiler.",
-  "a": "Compiler is a program that translates code into machine code."
- },
- {
-  "q": "Tell me about compiler.",
-  "a": "Compiler is a program that translates code into machine code."
- },
- {
-  "q": "What does compiler mean?",
-  "a": "Compiler is a program that translates code into machine code."
- },
- {
   "q": "What's interpreter?",
   "a": "Interpreter is a program that executes code directly."
  },
@@ -22000,46 +27400,6 @@
   "a": "Interpreter is a program that executes code directly."
  },
  {
-  "q": "What's API?",
-  "a": "API is an interface that lets different programs communicate."
- },
- {
-  "q": "What is the definition of API?",
-  "a": "API is an interface that lets different programs communicate."
- },
- {
-  "q": "Explain API.",
-  "a": "API is an interface that lets different programs communicate."
- },
- {
-  "q": "Tell me about API.",
-  "a": "API is an interface that lets different programs communicate."
- },
- {
-  "q": "What does API mean?",
-  "a": "API is an interface that lets different programs communicate."
- },
- {
-  "q": "What's database?",
-  "a": "Database is an organized collection of data."
- },
- {
-  "q": "What is the definition of database?",
-  "a": "Database is an organized collection of data."
- },
- {
-  "q": "Explain database.",
-  "a": "Database is an organized collection of data."
- },
- {
-  "q": "Tell me about database.",
-  "a": "Database is an organized collection of data."
- },
- {
-  "q": "What does database mean?",
-  "a": "Database is an organized collection of data."
- },
- {
   "q": "What's source code?",
   "a": "Source code is the human-readable instructions written by a programmer."
  },
@@ -22058,46 +27418,6 @@
  {
   "q": "What does source code mean?",
   "a": "Source code is the human-readable instructions written by a programmer."
- },
- {
-  "q": "What's debugging?",
-  "a": "Debugging is the process of finding and fixing errors in code."
- },
- {
-  "q": "What is the definition of debugging?",
-  "a": "Debugging is the process of finding and fixing errors in code."
- },
- {
-  "q": "Explain debugging.",
-  "a": "Debugging is the process of finding and fixing errors in code."
- },
- {
-  "q": "Tell me about debugging.",
-  "a": "Debugging is the process of finding and fixing errors in code."
- },
- {
-  "q": "What does debugging mean?",
-  "a": "Debugging is the process of finding and fixing errors in code."
- },
- {
-  "q": "What's binary?",
-  "a": "Binary is a base-2 number system using only 0 and 1."
- },
- {
-  "q": "What is the definition of binary?",
-  "a": "Binary is a base-2 number system using only 0 and 1."
- },
- {
-  "q": "Explain binary.",
-  "a": "Binary is a base-2 number system using only 0 and 1."
- },
- {
-  "q": "Tell me about binary.",
-  "a": "Binary is a base-2 number system using only 0 and 1."
- },
- {
-  "q": "What does binary mean?",
-  "a": "Binary is a base-2 number system using only 0 and 1."
  },
  {
   "q": "What's The Pacific Ocean?",
@@ -23518,5 +28838,61 @@
  {
   "q": "What gas do we exhale?",
   "a": "Humans breathe out carbon dioxide."
+ },
+ {
+  "q": "What is inside Saturn?",
+  "a": "Saturn is mostly hydrogen and helium surrounding a dense core of rock, ice, and heavier elements. Its outer layers are gas, so Saturn has no solid surface to stand on."
+ },
+ {
+  "q": "What is Saturn made of?",
+  "a": "Saturn is mostly hydrogen and helium surrounding a dense core of rock, ice, and heavier elements. Its outer layers are gas, so Saturn has no solid surface to stand on."
+ },
+ {
+  "q": "What is the inside of Saturn like?",
+  "a": "Saturn is mostly hydrogen and helium surrounding a dense core of rock, ice, and heavier elements. Its outer layers are gas, so Saturn has no solid surface to stand on."
+ },
+ {
+  "q": "Who am I?",
+  "a": "I do not know your name because everything runs locally in this chat. You are the person talking to me right now, and I am SatyaAI, an assistant built from scratch."
+ },
+ {
+  "q": "Who are you talking to?",
+  "a": "I do not know your name because everything runs locally in this chat. You are the person talking to me right now, and I am SatyaAI, an assistant built from scratch."
+ },
+ {
+  "q": "Do you know who I am?",
+  "a": "I do not know your name because everything runs locally in this chat. You are the person talking to me right now, and I am SatyaAI, an assistant built from scratch."
+ },
+ {
+  "q": "How are you doing?",
+  "a": "I am working well, thanks! I run entirely on this device, so I am ready to answer questions or do arithmetic."
+ },
+ {
+  "q": "How do you feel?",
+  "a": "I am working well, thanks! I run entirely on this device, so I am ready to answer questions or do arithmetic."
+ },
+ {
+  "q": "What is the integral of arcsin?",
+  "a": "The integral of arcsin(x) is x·arcsin(x) + sqrt(1 − x²) + C."
+ },
+ {
+  "q": "What is the integral of sin inverse?",
+  "a": "The integral of arcsin(x) is x·arcsin(x) + sqrt(1 − x²) + C."
+ },
+ {
+  "q": "Integrate sin inverse.",
+  "a": "The integral of arcsin(x) is x·arcsin(x) + sqrt(1 − x²) + C."
+ },
+ {
+  "q": "What is the integration of sin inverse?",
+  "a": "The integral of arcsin(x) is x·arcsin(x) + sqrt(1 − x²) + C."
+ },
+ {
+  "q": "Integrate arcsin x.",
+  "a": "The integral of arcsin(x) is x·arcsin(x) + sqrt(1 − x²) + C."
+ },
+ {
+  "q": "What is integral of sin^-1 x?",
+  "a": "The integral of arcsin(x) is x·arcsin(x) + sqrt(1 − x²) + C."
  }
 ]

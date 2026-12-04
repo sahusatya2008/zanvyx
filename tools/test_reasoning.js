@@ -17,9 +17,15 @@ const cases = [
   // Greetings / identity
   ['hi', 'Hi'],
   ['heyy', 'Hey'],
+  ['hii', 'Hi'],
+  ['hui', 'Hi'],
+  ['hieee', 'Hi'],
+  ['heeyyyy', 'Hey'],
   ['hello', 'Hello'],
   ['Who are you?', 'SatyaAI'],
   ['What is your name?', 'SatyaAI'],
+  ['Who am I?', 'person talking to me'],
+  ['How are you?', 'working well'],
   ['What can you do?', 'answer'],
   ['Do you use the internet?', 'No'],
 
@@ -43,6 +49,7 @@ const cases = [
   ['What currency does the UK use?', 'pound'],
   ['What language is spoken in France?', 'French'],
   ['Tell me about Saturn.', 'Saturn'],
+  ['what is inside saturn', 'hydrogen'],
   ['What is the capital of the United States?', 'Washington'],
 
   // Planets
@@ -55,6 +62,9 @@ const cases = [
   // Animals
   ['What does a honey bee eat?', 'nectar'],
   ['What do bees eat?', 'nectar'],
+  ['what is nectar', 'sweet liquid'],
+  ['what are pollen', 'powder'],
+  ['what is wavelengths', 'distance between one crest'],
   ['Where does a honey bee live?', 'habitat'],
   ['What kind of animal is a dolphin?', 'mammal'],
   ['Tell me about the penguin.', 'Penguin'],
@@ -83,6 +93,10 @@ const cases = [
   ['What is 91 - 37?', '54'],
   ['What is (12 + 8) * 3?', '60'],
   ['Calculate 144 divided by 12.', '12'],
+  ['what is 2^2', '4'],
+  ['what is 6^2^2^2', '2821109907456'],
+  ['what is 6^infinity', 'infinity'],
+  ['what is integrations of sin inverse', 'arcsin'],
 ];
 
 let pass = 0;

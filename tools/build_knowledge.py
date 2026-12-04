@@ -25,6 +25,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+from concepts import CONCEPTS  # noqa: E402
 from facts import (  # noqa: E402
     SYSTEM_PROMPT,
     COUNTRIES,
@@ -471,6 +472,17 @@ EXTRAS = [
      "There are seven continents: Africa, Antarctica, Asia, Europe, North America, Oceania, and South America."),
     (("How many oceans are there?",),
      "There are five oceans: the Pacific, Atlantic, Indian, Southern, and Arctic oceans."),
+    (("What is inside Saturn?", "What is Saturn made of?", "What is the inside of Saturn like?",
+      "What is inside saturn?"),
+     "Saturn is mostly hydrogen and helium surrounding a dense core of rock, ice, and heavier elements. Its outer layers are gas, so Saturn has no solid surface to stand on."),
+    (("Who am I?", "Who are you talking to?", "Do you know who I am?"),
+     "I do not know your name because everything runs locally in this chat. You are the person talking to me right now, and I am SatyaAI, an assistant built from scratch."),
+    (("How are you?", "How are you doing?", "How do you feel?"),
+     "I am working well, thanks! I run entirely on this device, so I am ready to answer questions or do arithmetic."),
+    (("What is the integral of arcsin?", "What is the integral of sin inverse?",
+      "Integrate sin inverse.", "What is the integration of sin inverse?",
+      "Integrate arcsin x.", "What is integral of sin^-1 x?"),
+     "The integral of arcsin(x) is x·arcsin(x) + sqrt(1 − x²) + C."),
 ]
 
 
@@ -491,6 +503,7 @@ def main():
     add_animals(idx)
     add_definitions(idx, SCIENCE, "is")
     add_definitions(idx, MATH_CONCEPTS, "is")
+    add_definitions(idx, CONCEPTS, "is")
     add_definitions(idx, LANGUAGE, "is")
     add_definitions(idx, PROGRAMMING, "is")
     add_definitions(idx, GEOGRAPHY, "is")

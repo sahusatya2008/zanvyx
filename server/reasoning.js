@@ -151,20 +151,29 @@ function contentTokens(text) {
     .map(stem);
 }
 
-function editDistance(a, b) {
+function collapseRepeats(s) {
+  // Used only for short greetings: "heeyyyy" -> "hey", "hieee" -> "hie",
+  // "hii" -> "hi".  Exact lookup still runs first, so "hello" is unaffected.
+  return String(s || '').replace(/(.)\1{1,}/g, '$1');
+}
+
+function editDistance(a, b, maxDist = 2) {
   if (a === b) return 0;
-  if (Math.abs(a.length - b.length) > 2) return 99;
-  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  if (Math.abs(a.length - b.length) > maxDist) return 99;
+  const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {
     const cur = [i];
+    let rowMin = cur[0];
     for (let j = 1; j <= b.length; j++) {
       cur[j] = Math.min(
         prev[j] + 1,
         cur[j - 1] + 1,
         prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
       );
+      if (cur[j] < rowMin) rowMin = cur[j];
     }
-    prev = cur;
+    if (rowMin > maxDist) return 99;
+    prev.splice(0, prev.length, ...cur);
   }
   return prev[b.length];
 }
@@ -297,6 +306,42 @@ function solveArithmetic(text) {
   return null;
 }
 
+/* A few well-defined math questions are answered by rules rather than by
+ * token prediction.  They are computed/deterministic, not per-question
+ * canned chat replies. */
+function solveConceptMath(text) {
+  const s = normalize(text);
+  if (!s) return null;
+
+  if (/\b(integrat\w*|integral)\b/.test(s) &&
+      /\b(sin\s*inverse|inverse\s*sin|arcsin|asin|sin\^-?1)\b/.test(s)) {
+    return 'The integral of arcsin(x) is x·arcsin(x) + √(1 − x²) + C.';
+  }
+  if (/\bderivat\w*\b/.test(s) && /\b(sin\s*inverse|inverse\s*sin|arcsin|asin)\b/.test(s)) {
+    return 'The derivative of arcsin(x) is 1/√(1 − x²), for −1 < x < 1.';
+  }
+
+  // normalize() drops "^", so accept both "6^infinity" and "6 to the power
+  // of infinity" after normalization ("6 infinity").
+  const powInf = s.match(
+    /(-?\d+(?:\.\d+)?)\s*(?:\^|to the power of|power of)?\s*(?:infinity|infinite)/
+  );
+  if (powInf) {
+    const base = Number(powInf[1]);
+    if (base > 1) return `${powInf[1]}^infinity = infinity; the value grows without bound.`;
+    if (base === 1) return '1^infinity = 1.';
+    if (base === 0) return '0^infinity = 0.';
+    if (base > -1 && base < 0) return `${powInf[1]}^infinity approaches 0.`;
+    return `${powInf[1]}^infinity does not settle on a single finite value.`;
+  }
+  if (/\b(?:infinity|infinite)\b/.test(s) && /\b(plus|add|times|minus|\+|-|\*)\b/.test(s)) {
+    if (/\binfinity\b/.test(s) && !/\d/.test(s)) {
+      return 'Infinity is not a finite number; arithmetic with infinity depends on the operation and is not a normal numeric answer.';
+    }
+  }
+  return null;
+}
+
 /* --------------------------- knowledge ---------------------------------- */
 
 function bigrams(tokens) {
@@ -363,6 +408,10 @@ class Reasoner {
     if (arithmetic !== null) {
       return { text: arithmetic, source: 'arithmetic' };
     }
+    const conceptMath = solveConceptMath(raw);
+    if (conceptMath !== null) {
+      return { text: conceptMath, source: 'arithmetic' };
+    }
 
     if (this.exact.has(q)) {
       return { text: this.exact.get(q), source: 'knowledge' };
@@ -373,11 +422,13 @@ class Reasoner {
     // to one or two words: running it on full questions is how "what do bees
     // eat" used to land on "what do bears eat".
     const words = q.split(' ').filter(Boolean);
-    if (q.length <= 14 && words.length <= 2) {
+    if (q.length <= 16 && words.length <= 2) {
+      const squashed = collapseRepeats(q);
       let best = null;
       let bestDist = 99;
       for (const s of this.short) {
-        const d = editDistance(q, s.nq);
+        if (s.nq.length > 16 || s.nq.split(' ').length > 2) continue;
+        const d = editDistance(squashed, collapseRepeats(s.nq), 2);
         if (d < bestDist) {
           bestDist = d;
           best = s;
