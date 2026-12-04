@@ -1,0 +1,278 @@
+{
+ "countries": {
+  "France": {
+   "population": 68000000,
+   "area_km2": 551695
+  },
+  "Japan": {
+   "population": 125000000,
+   "area_km2": 377975
+  },
+  "India": {
+   "population": 1430000000,
+   "area_km2": 3287263
+  },
+  "China": {
+   "population": 1410000000,
+   "area_km2": 9596961
+  },
+  "United States": {
+   "population": 335000000,
+   "area_km2": 9833517
+  },
+  "United Kingdom": {
+   "population": 67000000,
+   "area_km2": 243610
+  },
+  "Germany": {
+   "population": 84000000,
+   "area_km2": 357022
+  },
+  "Italy": {
+   "population": 59000000,
+   "area_km2": 301340
+  },
+  "Spain": {
+   "population": 48000000,
+   "area_km2": 505990
+  },
+  "Portugal": {
+   "population": 10000000,
+   "area_km2": 92212
+  },
+  "Netherlands": {
+   "population": 18000000,
+   "area_km2": 41850
+  },
+  "Belgium": {
+   "population": 12000000,
+   "area_km2": 30528
+  },
+  "Switzerland": {
+   "population": 9000000,
+   "area_km2": 41285
+  },
+  "Austria": {
+   "population": 9000000,
+   "area_km2": 83879
+  },
+  "Sweden": {
+   "population": 10000000,
+   "area_km2": 450295
+  },
+  "Norway": {
+   "population": 5500000,
+   "area_km2": 385207
+  },
+  "Denmark": {
+   "population": 6000000,
+   "area_km2": 42933
+  },
+  "Finland": {
+   "population": 5600000,
+   "area_km2": 338455
+  },
+  "Poland": {
+   "population": 38000000,
+   "area_km2": 312696
+  },
+  "Greece": {
+   "population": 10000000,
+   "area_km2": 131957
+  },
+  "Ireland": {
+   "population": 5000000,
+   "area_km2": 70273
+  },
+  "Russia": {
+   "population": 144000000,
+   "area_km2": 17098242
+  },
+  "Canada": {
+   "population": 40000000,
+   "area_km2": 9984670
+  },
+  "United States of America": {
+   "population": 335000000,
+   "area_km2": 9833517
+  },
+  "Mexico": {
+   "population": 128000000,
+   "area_km2": 1964375
+  },
+  "Brazil": {
+   "population": 216000000,
+   "area_km2": 8515767
+  },
+  "Argentina": {
+   "population": 46000000,
+   "area_km2": 2780400
+  },
+  "Chile": {
+   "population": 20000000,
+   "area_km2": 756102
+  },
+  "Peru": {
+   "population": 34000000,
+   "area_km2": 1285216
+  },
+  "Colombia": {
+   "population": 52000000,
+   "area_km2": 1141748
+  },
+  "Australia": {
+   "population": 26000000,
+   "area_km2": 7692024
+  },
+  "New Zealand": {
+   "population": 5000000,
+   "area_km2": 268021
+  },
+  "Indonesia": {
+   "population": 277000000,
+   "area_km2": 1904569
+  },
+  "Philippines": {
+   "population": 117000000,
+   "area_km2": 300000
+  },
+  "Vietnam": {
+   "population": 98000000,
+   "area_km2": 331212
+  },
+  "Thailand": {
+   "population": 72000000,
+   "area_km2": 513120
+  },
+  "Malaysia": {
+   "population": 34000000,
+   "area_km2": 330803
+  },
+  "Singapore": {
+   "population": 6000000,
+   "area_km2": 728
+  },
+  "South Korea": {
+   "population": 52000000,
+   "area_km2": 100210
+  },
+  "Pakistan": {
+   "population": 240000000,
+   "area_km2": 881913
+  },
+  "Bangladesh": {
+   "population": 173000000,
+   "area_km2": 148460
+  },
+  "Nepal": {
+   "population": 30000000,
+   "area_km2": 147181
+  },
+  "Sri Lanka": {
+   "population": 22000000,
+   "area_km2": 65610
+  },
+  "Saudi Arabia": {
+   "population": 36000000,
+   "area_km2": 2149690
+  },
+  "Turkey": {
+   "population": 85000000,
+   "area_km2": 783562
+  },
+  "Iran": {
+   "population": 89000000,
+   "area_km2": 1648195
+  },
+  "Egypt": {
+   "population": 112000000,
+   "area_km2": 1001450
+  },
+  "Nigeria": {
+   "population": 223000000,
+   "area_km2": 923768
+  },
+  "South Africa": {
+   "population": 60000000,
+   "area_km2": 1221037
+  },
+  "Kenya": {
+   "population": 55000000,
+   "area_km2": 580367
+  },
+  "Ethiopia": {
+   "population": 126000000,
+   "area_km2": 1104300
+  }
+ },
+ "planets": {
+  "Mercury": {
+   "moons": 0,
+   "diameter_km": 4879,
+   "distance_from_sun_km": 57900000
+  },
+  "Venus": {
+   "moons": 0,
+   "diameter_km": 12104,
+   "distance_from_sun_km": 108200000
+  },
+  "Earth": {
+   "moons": 1,
+   "diameter_km": 12742,
+   "distance_from_sun_km": 149600000
+  },
+  "Mars": {
+   "moons": 2,
+   "diameter_km": 6779,
+   "distance_from_sun_km": 227900000
+  },
+  "Jupiter": {
+   "moons": 95,
+   "diameter_km": 139820,
+   "distance_from_sun_km": 778500000
+  },
+  "Saturn": {
+   "moons": 146,
+   "diameter_km": 116460,
+   "distance_from_sun_km": 1434000000
+  },
+  "Uranus": {
+   "moons": 28,
+   "diameter_km": 50724,
+   "distance_from_sun_km": 2871000000
+  },
+  "Neptune": {
+   "moons": 16,
+   "diameter_km": 49244,
+   "distance_from_sun_km": 4495000000
+  }
+ },
+ "differences": {
+  "mammal|reptile": "Mammals are warm-blooded, have hair or fur, and feed their young milk. Reptiles are cold-blooded, have scales, and usually lay eggs on land.",
+  "mammal|bird": "Mammals have hair or fur and feed their young milk. Birds have feathers, wings, and lay eggs.",
+  "mammal|fish": "Mammals breathe air with lungs and feed their young milk. Fish breathe with gills and live in water.",
+  "bird|fish": "Birds have feathers, wings, and breathe air with lungs. Fish have scales and gills and live in water.",
+  "mammal|amphibian": "Mammals are warm-blooded and feed their young milk. Amphibians are cold-blooded and usually begin life in water.",
+  "reptile|amphibian": "Reptiles have scales and lay eggs on land. Amphibians have moist skin and usually begin life in water.",
+  "reptile|fish": "Reptiles breathe air with lungs and have scales. Fish breathe with gills and live in water.",
+  "bird|insect": "Birds have feathers, wings, and a backbone. Insects have six legs, three body parts, and no backbone.",
+  "insect|spider": "Insects have six legs and three body parts. Spiders have eight legs and two body parts.",
+  "planet|star": "A planet orbits a star and does not make its own light. A star is a massive body that produces light through nuclear fusion.",
+  "planet|moon": "A planet orbits a star and is large enough to be round. A moon orbits a planet.",
+  "weather|climate": "Weather is the day-to-day state of the atmosphere. Climate is the average pattern over many years.",
+  "democracy|dictatorship": "In a democracy, people choose their leaders through elections. In a dictatorship, one person or group holds power without free elections.",
+  "reptile|mammal": "Mammals are warm-blooded, have hair or fur, and feed their young milk. Reptiles are cold-blooded, have scales, and usually lay eggs on land.",
+  "bird|mammal": "Mammals have hair or fur and feed their young milk. Birds have feathers, wings, and lay eggs.",
+  "fish|mammal": "Mammals breathe air with lungs and feed their young milk. Fish breathe with gills and live in water.",
+  "fish|bird": "Birds have feathers, wings, and breathe air with lungs. Fish have scales and gills and live in water.",
+  "amphibian|mammal": "Mammals are warm-blooded and feed their young milk. Amphibians are cold-blooded and usually begin life in water.",
+  "amphibian|reptile": "Reptiles have scales and lay eggs on land. Amphibians have moist skin and usually begin life in water.",
+  "fish|reptile": "Reptiles breathe air with lungs and have scales. Fish breathe with gills and live in water.",
+  "insect|bird": "Birds have feathers, wings, and a backbone. Insects have six legs, three body parts, and no backbone.",
+  "spider|insect": "Insects have six legs and three body parts. Spiders have eight legs and two body parts.",
+  "star|planet": "A planet orbits a star and does not make its own light. A star is a massive body that produces light through nuclear fusion.",
+  "moon|planet": "A planet orbits a star and is large enough to be round. A moon orbits a planet.",
+  "climate|weather": "Weather is the day-to-day state of the atmosphere. Climate is the average pattern over many years.",
+  "dictatorship|democracy": "In a democracy, people choose their leaders through elections. In a dictatorship, one person or group holds power without free elections."
+ }
+}

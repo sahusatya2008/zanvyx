@@ -557,7 +557,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 311 and 739.<|assistant|>The answer is 1050.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 825 - 281.<|assistant|>The answer is 544.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 976 + 912?<|assistant|>976 + 912 = 1888.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about Neptune.<|assistant|>Neptune is the 8 planet from the Sun and is a ice giant. It has many moons, including Triton and takes about 165 Earth years to orbit the Sun. Neptune is the farthest planet from the Sun and has extremely strong winds.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about Neptune.<|assistant|>Neptune is the eighth planet from the Sun and is an ice giant. It has many moons, including Triton and takes about 165 Earth years to orbit the Sun. Neptune is the farthest planet from the Sun and has extremely strong winds.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 316 from 941.<|assistant|>941 - 316 = 625.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 16 pencils and buys 52 more. How many pencils does Sam have now?<|assistant|>Sam has 68 pencils.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 56 books and buys 41 more. How many books does Sam have now?<|assistant|>Sam has 97 books.<|end|>
@@ -759,7 +759,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 68 times 1?<|assistant|>68 * 1 = 68.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What language is spoken in North Korea?<|assistant|>The main language of North Korea is Korean.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 146 + 778?<|assistant|>The answer is 924.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the element Calcium.<|assistant|>Calcium has the symbol Ca and atomic number 20. It is a alkaline earth metal. It is important for bones and teeth.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the element Calcium.<|assistant|>Calcium has the symbol Ca and atomic number 20. It is an alkaline earth metal. It is important for bones and teeth.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 77 * 0?<|assistant|>The answer is 0.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is the perimeter of a rectangle that is 18 centimeters by 10 centimeters?<|assistant|>The perimeter is 56 centimeters.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 4 x 3?<|assistant|>4 x 3 = 12.<|end|>
@@ -1267,7 +1267,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the Scientific Revolution.<|assistant|>The scientific revolution transformed science in the 16th and 17th centuries.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 139 from 236.<|assistant|>236 - 139 = 97.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 150 / 15.<|assistant|>150 / 15 = 10.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the honey bee.<|assistant|>The honey bee is a insect. It lives in many habitats worldwide and eats nectar and pollen. Honey bees live in colonies and help pollinate many plants.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the honey bee.<|assistant|>The honey bee is an insect. It lives in many habitats worldwide and eats nectar and pollen. Honey bees live in colonies and help pollinate many plants.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 765 and 95.<|assistant|>The answer is 860.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 138 - 77?<|assistant|>The answer is 61.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me the capital of Illinois.<|assistant|>Springfield is the capital of Illinois.<|end|>
@@ -1483,7 +1483,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 337 + 320.<|assistant|>The answer is 657.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 106 plus 270?<|assistant|>106 + 270 = 376.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 5 times 9?<|assistant|>5 * 9 = 45.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the jellyfish.<|assistant|>The jellyfish is a invertebrate. It lives in oceans and eats plankton. Jellyfish have soft bodies and use tentacles to capture food.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the jellyfish.<|assistant|>The jellyfish is an invertebrate. It lives in oceans and eats plankton. Jellyfish have soft bodies and use tentacles to capture food.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 28 and 573.<|assistant|>28 + 573 = 601.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 12 times 6?<|assistant|>The answer is 72.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 470 + 13?<|assistant|>The answer is 483.<|end|>
@@ -1516,7 +1516,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 607 - 152.<|assistant|>607 - 152 = 455.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Multiply 99 by 8.<|assistant|>The answer is 792.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 642 + 941?<|assistant|>642 + 941 = 1583.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is a spider?<|assistant|>A spider is a arachnid. It lives in many habitats worldwide and eats insects. Spiders have eight legs and many species spin webs to catch prey.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is a spider?<|assistant|>A spider is an arachnid. It lives in many habitats worldwide and eats insects. Spiders have eight legs and many species spin webs to catch prey.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is the perimeter of a rectangle that is 12 centimeters by 7 centimeters?<|assistant|>The perimeter is 38 centimeters.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>A box has 2 pencils. How many pencils are in 9 boxes?<|assistant|>There are 18 pencils.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 75 books and buys 22 more. How many books does Sam have now?<|assistant|>Sam has 97 books.<|end|>
@@ -3517,7 +3517,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 636 - 314?<|assistant|>The answer is 322.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 382 from 518.<|assistant|>The answer is 136.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 514 + 718?<|assistant|>514 + 718 = 1232.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is a adverb?<|assistant|>A adverb is a word that describes a verb, adjective, or other adverb.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is an adverb?<|assistant|>A adverb is a word that describes a verb, adjective, or other adverb.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 108 divided by 4?<|assistant|>The answer is 27.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 141 / 3?<|assistant|>The answer is 47.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 612 divided by 17?<|assistant|>The answer is 36.<|end|>
@@ -4384,7 +4384,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 31 - 29?<|assistant|>The answer is 2.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 984 + 21.<|assistant|>The answer is 1005.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 396 - 364?<|assistant|>396 - 364 = 32.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is a adjective?<|assistant|>A adjective is a word that describes a noun.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is an adjective?<|assistant|>A adjective is a word that describes a noun.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Divide 615 by 15.<|assistant|>The answer is 41.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 63 apples and buys 98 more. How many apples does Sam have now?<|assistant|>Sam has 161 apples.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 537 plus 681?<|assistant|>537 + 681 = 1218.<|end|>
@@ -4843,7 +4843,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 51 marbles and buys 89 more. How many marbles does Sam have now?<|assistant|>Sam has 140 marbles.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Multiply 44 by 4.<|assistant|>The answer is 176.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 165 from 691.<|assistant|>691 - 165 = 526.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is an ant?<|assistant|>An ant is a insect. It lives in many habitats worldwide and eats varied. Ants live in colonies and can carry many times their own weight.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is an ant?<|assistant|>An ant is an insect. It lives in many habitats worldwide and eats varied. Ants live in colonies and can carry many times their own weight.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Is 65 a prime number?<|assistant|>No, 65 is not a prime number.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Divide 931 by 19.<|assistant|>The answer is 49.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 992 plus 566?<|assistant|>992 + 566 = 1558.<|end|>
@@ -5479,7 +5479,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 5 stickers and buys 50 more. How many stickers does Sam have now?<|assistant|>Sam has 55 stickers.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 247 - 205?<|assistant|>The answer is 42.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 38 dollars and spend 17. How much money is left?<|assistant|>You have 21 dollars left.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Every apple is a fruits. this apple is a apple. What follows?<|assistant|>this apple is a fruits.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Every apple is a fruits. this apple is an apple. What follows?<|assistant|>this apple is a fruits.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 22 plus 984?<|assistant|>22 + 984 = 1006.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 687 - 613?<|assistant|>687 - 613 = 74.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What language is spoken in Ethiopia?<|assistant|>The main language of Ethiopia is Amharic.<|end|>
@@ -5681,7 +5681,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 35 * 2.<|assistant|>35 * 2 = 70.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What are the colors of the rainbow?<|assistant|>The colors of the rainbow are red, orange, yellow, green, blue, indigo, and violet.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 859 and 403.<|assistant|>The answer is 1262.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the butterfly.<|assistant|>The butterfly is a insect. It lives in many habitats worldwide and eats nectar. Butterflies go through a metamorphosis from caterpillar to adult.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the butterfly.<|assistant|>The butterfly is an insect. It lives in many habitats worldwide and eats nectar. Butterflies go through a metamorphosis from caterpillar to adult.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 796 and 614.<|assistant|>The answer is 1410.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What comes next in the sequence 52, 49, 46, 43?<|assistant|>The next number is 40.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>A box has 15 cards. How many cards are in 7 boxes?<|assistant|>There are 105 cards.<|end|>
@@ -5925,7 +5925,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>A rectangle is 14 centimeters long and 11 centimeters wide. What is its area?<|assistant|>The area is 154 square centimeters.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 136 / 17.<|assistant|>The answer is 8.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 28 dollars and spend 20. How much money is left?<|assistant|>You have 8 dollars left.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about Venus.<|assistant|>Venus is the 2 planet from the Sun and is a rocky planet. It has no moons and takes 225 Earth days to orbit the Sun. Venus is the hottest planet because of its thick carbon dioxide atmosphere.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about Venus.<|assistant|>Venus is the second planet from the Sun and is a rocky planet. It has no moons and takes 225 Earth days to orbit the Sun. Venus is the hottest planet because of its thick carbon dioxide atmosphere.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 184 from 535.<|assistant|>535 - 184 = 351.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 481 + 321.<|assistant|>The answer is 802.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 287 from 993.<|assistant|>The answer is 706.<|end|>
@@ -6047,7 +6047,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 203 and 24.<|assistant|>203 + 24 = 227.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 9 * 1.<|assistant|>The answer is 9.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 687 + 811.<|assistant|>The answer is 1498.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What kind of animal is a frog?<|assistant|>A frog is a amphibian.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What kind of animal is a frog?<|assistant|>A frog is an amphibian.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 24 stickers and buys 97 more. How many stickers does Sam have now?<|assistant|>Sam has 121 stickers.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 781 - 94?<|assistant|>781 - 94 = 687.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 365 plus 826?<|assistant|>365 + 826 = 1191.<|end|>
@@ -7208,7 +7208,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 413 from 548.<|assistant|>The answer is 135.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 66 plus 612?<|assistant|>The answer is 678.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 81 stickers and buys 18 more. How many stickers does Sam have now?<|assistant|>Sam has 99 stickers.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the element Sodium.<|assistant|>Sodium has the symbol Na and atomic number 11. It is a alkali metal. It is part of table salt, sodium chloride.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the element Sodium.<|assistant|>Sodium has the symbol Na and atomic number 11. It is an alkali metal. It is part of table salt, sodium chloride.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 667 plus 580?<|assistant|>667 + 580 = 1247.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 4 books and buys 45 more. How many books does Sam have now?<|assistant|>Sam has 49 books.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is the perimeter of a rectangle that is 10 centimeters by 7 centimeters?<|assistant|>The perimeter is 34 centimeters.<|end|>
@@ -7507,7 +7507,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 6 * 10?<|assistant|>The answer is 60.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 161 minus 55?<|assistant|>The answer is 106.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 655 plus 78?<|assistant|>655 + 78 = 733.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the element Potassium.<|assistant|>Potassium has the symbol K and atomic number 19. It is a alkali metal. It is important for nerve function.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the element Potassium.<|assistant|>Potassium has the symbol K and atomic number 19. It is an alkali metal. It is important for nerve function.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 645 and 734.<|assistant|>645 + 734 = 1379.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 496 plus 729?<|assistant|>496 + 729 = 1225.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 54 stickers and buys 54 more. How many stickers does Sam have now?<|assistant|>Sam has 108 stickers.<|end|>
@@ -8344,7 +8344,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 54 + 755.<|assistant|>The answer is 809.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 142 dollars and spend 111. How much money is left?<|assistant|>You have 31 dollars left.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What does a kangaroo eat?<|assistant|>A kangaroo eats plants.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about Saturn.<|assistant|>Saturn is the 6 planet from the Sun and is a gas giant. It has many moons, including Titan and takes about 29 Earth years to orbit the Sun. Saturn is famous for its bright ring system.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about Saturn.<|assistant|>Saturn is the sixth planet from the Sun and is a gas giant. It has many moons, including Titan and takes about 29 Earth years to orbit the Sun. Saturn is famous for its bright ring system.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 560 plus 153?<|assistant|>The answer is 713.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What continent is Mozambique in?<|assistant|>Mozambique is located in Africa.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>On which continent is Belgium?<|assistant|>Belgium is in Europe.<|end|>
@@ -8431,7 +8431,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 314 plus 646?<|assistant|>The answer is 960.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 659 plus 664?<|assistant|>The answer is 1323.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>A box has 18 cards. How many cards are in 4 boxes?<|assistant|>There are 72 cards.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about Uranus.<|assistant|>Uranus is the 7 planet from the Sun and is a ice giant. It has many moons, including Titania and takes about 84 Earth years to orbit the Sun. Uranus rotates on its side, with an axial tilt of about 98 degrees.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about Uranus.<|assistant|>Uranus is the seventh planet from the Sun and is an ice giant. It has many moons, including Titania and takes about 84 Earth years to orbit the Sun. Uranus rotates on its side, with an axial tilt of about 98 degrees.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 22 from 44.<|assistant|>The answer is 22.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 27 + 40?<|assistant|>27 + 40 = 67.<|user|>What about 67 + 27?<|assistant|>67 + 27 = 94.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 56 plus 724?<|assistant|>56 + 724 = 780.<|end|>
@@ -8592,7 +8592,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 11 * 6?<|assistant|>11 * 6 = 66.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What comes next in the sequence 49, 48, 47, 46?<|assistant|>The next number is 45.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 360 + 527?<|assistant|>The answer is 887.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about Mars.<|assistant|>Mars is the 4 planet from the Sun and is a rocky planet. It has two moons, Phobos and Deimos and takes 687 Earth days to orbit the Sun. Mars is called the red planet because of iron oxide in its soil.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about Mars.<|assistant|>Mars is the fourth planet from the Sun and is a rocky planet. It has two moons, Phobos and Deimos and takes 687 Earth days to orbit the Sun. Mars is called the red planet because of iron oxide in its soil.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 774 rounded to the nearest 100?<|assistant|>774 rounded to the nearest 100 is 800.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 27 + 27?<|assistant|>27 + 27 = 54.<|user|>What about 54 + 27?<|assistant|>54 + 27 = 81.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 20 divided by 5?<|assistant|>20 / 5 = 4.<|end|>
@@ -8977,7 +8977,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 12 x 2?<|assistant|>12 x 2 = 24.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 476 and 249.<|assistant|>476 + 249 = 725.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 144 + 933.<|assistant|>144 + 933 = 1077.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is a apostrophe?<|assistant|>A apostrophe is a punctuation mark used in contractions and possessives.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is an apostrophe?<|assistant|>A apostrophe is a punctuation mark used in contractions and possessives.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 17 books and buys 73 more. How many books does Sam have now?<|assistant|>Sam has 90 books.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 109 dollars and spend 32. How much money is left?<|assistant|>You have 77 dollars left.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is the capital of Cameroon?<|assistant|>The capital of Cameroon is Yaounde.<|end|>
@@ -9507,7 +9507,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 142 - 29?<|assistant|>142 - 29 = 113.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 193 - 186.<|assistant|>The answer is 7.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 122 - 121?<|assistant|>122 - 121 = 1.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the frog.<|assistant|>The frog is a amphibian. It lives in wetlands and forests and eats insects. Frogs begin life as tadpoles and later develop legs.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the frog.<|assistant|>The frog is an amphibian. It lives in wetlands and forests and eats insects. Frogs begin life as tadpoles and later develop legs.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 688 - 335.<|assistant|>688 - 335 = 353.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 1 books and buys 83 more. How many books does Sam have now?<|assistant|>Sam has 84 books.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 49 times 6?<|assistant|>The answer is 294.<|end|>
@@ -9753,7 +9753,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 90 pencils and buys 34 more. How many pencils does Sam have now?<|assistant|>Sam has 124 pencils.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 559 minus 53?<|assistant|>The answer is 506.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What currency is used in Cuba?<|assistant|>The currency used in Cuba is the Cuban peso.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is a jellyfish?<|assistant|>A jellyfish is a invertebrate. It lives in oceans and eats plankton. Jellyfish have soft bodies and use tentacles to capture food.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is a jellyfish?<|assistant|>A jellyfish is an invertebrate. It lives in oceans and eats plankton. Jellyfish have soft bodies and use tentacles to capture food.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 263 + 348.<|assistant|>263 + 348 = 611.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Give me a fact about Lebanon.<|assistant|>Lebanon is known for its mountains, cuisine, and ancient cedar trees.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 350 + 509?<|assistant|>350 + 509 = 859.<|end|>
@@ -11124,7 +11124,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is the capital city of Kuwait?<|assistant|>The capital of Kuwait is Kuwait City.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 145 from 270.<|assistant|>The answer is 125.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 95 pencils and buys 38 more. How many pencils does Sam have now?<|assistant|>Sam has 133 pencils.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about Jupiter.<|assistant|>Jupiter is the 5 planet from the Sun and is a gas giant. It has many moons, including Ganymede and takes about 12 Earth years to orbit the Sun. Jupiter is the largest planet in the solar system and has a giant storm called the Great Red Spot.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about Jupiter.<|assistant|>Jupiter is the fifth planet from the Sun and is a gas giant. It has many moons, including Ganymede and takes about 12 Earth years to orbit the Sun. Jupiter is the largest planet in the solar system and has a giant storm called the Great Red Spot.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 880 divided by 20?<|assistant|>The answer is 44.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is volume?<|assistant|>Volume is the amount of space a three-dimensional object occupies.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Where does the pig live?<|assistant|>The pig lives in farms worldwide.<|end|>
@@ -11882,7 +11882,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 255 divided by 17?<|assistant|>255 / 17 = 15.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 209 and 597.<|assistant|>209 + 597 = 806.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 515 + 298.<|assistant|>515 + 298 = 813.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What kind of animal is a honey bee?<|assistant|>A honey bee is a insect.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What kind of animal is a honey bee?<|assistant|>A honey bee is an insect.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>There are 70 cookies shared equally among 10 children. How many cookies does each child get?<|assistant|>Each child gets 7 cookies.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Multiply 20 by 5.<|assistant|>The answer is 100.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 122 dollars and spend 16. How much money is left?<|assistant|>You have 106 dollars left.<|end|>
@@ -12171,7 +12171,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What comes next in the sequence 19, 23, 27, 31?<|assistant|>The next number is 35.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 247 minus 149?<|assistant|>247 - 149 = 98.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 54 plus 254?<|assistant|>54 + 254 = 308.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the spider.<|assistant|>The spider is a arachnid. It lives in many habitats worldwide and eats insects. Spiders have eight legs and many species spin webs to catch prey.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the spider.<|assistant|>The spider is an arachnid. It lives in many habitats worldwide and eats insects. Spiders have eight legs and many species spin webs to catch prey.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 113 from 203.<|assistant|>The answer is 90.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 365 + 503.<|assistant|>The answer is 868.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 867 + 434?<|assistant|>The answer is 1301.<|end|>
@@ -12922,7 +12922,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What currency is used in Haiti?<|assistant|>The currency used in Haiti is the Haitian gourde.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Which is greater, 796 or 647?<|assistant|>796 is greater than 647.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 10 and 242.<|assistant|>10 + 242 = 252.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the element Beryllium.<|assistant|>Beryllium has the symbol Be and atomic number 4. It is a alkaline earth metal. It is used in lightweight alloys.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the element Beryllium.<|assistant|>Beryllium has the symbol Be and atomic number 4. It is an alkaline earth metal. It is used in lightweight alloys.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 366 minus 84?<|assistant|>The answer is 282.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 369 plus 476?<|assistant|>The answer is 845.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Divide 357 by 17.<|assistant|>357 / 17 = 21.<|end|>
@@ -13327,7 +13327,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>A box has 26 cards. How many cards are in 7 boxes?<|assistant|>There are 182 cards.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What comes next in the sequence 57, 56, 55, 54?<|assistant|>The next number is 53.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Divide 243 by 9.<|assistant|>243 / 9 = 27.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is a antonym?<|assistant|>A antonym is a word with the opposite meaning of another word.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is an antonym?<|assistant|>A antonym is a word with the opposite meaning of another word.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 355 - 94.<|assistant|>The answer is 261.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Define evaporation.<|assistant|>evaporation is the change of a liquid into a gas.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 930 minus 530?<|assistant|>930 - 530 = 400.<|end|>
@@ -14659,7 +14659,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 56 marbles and buys 33 more. How many marbles does Sam have now?<|assistant|>Sam has 89 marbles.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 373 and 788.<|assistant|>The answer is 1161.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 119 - 15.<|assistant|>The answer is 104.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is a frog?<|assistant|>A frog is a amphibian. It lives in wetlands and forests and eats insects. Frogs begin life as tadpoles and later develop legs.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is a frog?<|assistant|>A frog is an amphibian. It lives in wetlands and forests and eats insects. Frogs begin life as tadpoles and later develop legs.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 444 from 485.<|assistant|>485 - 444 = 41.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What comes next in the sequence 19, 17, 15, 13?<|assistant|>The next number is 11.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 6 * 7.<|assistant|>The answer is 42.<|end|>
@@ -15953,7 +15953,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 919 plus 877?<|assistant|>The answer is 1796.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 14 + 42?<|assistant|>14 + 42 = 56.<|user|>What about 56 + 14?<|assistant|>56 + 14 = 70.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 121 plus 228?<|assistant|>121 + 228 = 349.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What kind of animal is an ant?<|assistant|>An ant is a insect.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What kind of animal is an ant?<|assistant|>An ant is an insect.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 579 + 155?<|assistant|>The answer is 734.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 6 * 11?<|assistant|>The answer is 66.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 453 - 439?<|assistant|>453 - 439 = 14.<|end|>
@@ -16437,7 +16437,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Which is greater, 884 or 455?<|assistant|>884 is greater than 455.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 878 plus 445?<|assistant|>878 + 445 = 1323.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 37 * 7?<|assistant|>The answer is 259.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What kind of animal is a butterfly?<|assistant|>A butterfly is a insect.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What kind of animal is a butterfly?<|assistant|>A butterfly is an insect.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 85 pencils and buys 85 more. How many pencils does Sam have now?<|assistant|>Sam has 170 pencils.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 47 pencils and buys 26 more. How many pencils does Sam have now?<|assistant|>Sam has 73 pencils.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 471 from 671.<|assistant|>671 - 471 = 200.<|end|>
@@ -16535,7 +16535,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 103 + 66.<|assistant|>103 + 66 = 169.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Which is greater, 957 or 20?<|assistant|>957 is greater than 20.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Divide 518 by 14.<|assistant|>The answer is 37.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the ant.<|assistant|>The ant is a insect. It lives in many habitats worldwide and eats varied. Ants live in colonies and can carry many times their own weight.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the ant.<|assistant|>The ant is an insect. It lives in many habitats worldwide and eats varied. Ants live in colonies and can carry many times their own weight.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 73 and 77.<|assistant|>The answer is 150.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 79 apples and buys 12 more. How many apples does Sam have now?<|assistant|>Sam has 91 apples.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 107 dollars and spend 20. How much money is left?<|assistant|>You have 87 dollars left.<|end|>
@@ -17036,7 +17036,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 311 rounded to the nearest 10?<|assistant|>311 rounded to the nearest 10 is 310.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 55 minus 45?<|assistant|>55 - 45 = 10.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is the perimeter of a rectangle that is 17 centimeters by 14 centimeters?<|assistant|>The perimeter is 62 centimeters.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What kind of animal is a spider?<|assistant|>A spider is a arachnid.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What kind of animal is a spider?<|assistant|>A spider is an arachnid.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 818 + 817?<|assistant|>The answer is 1635.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>A rectangle is 19 centimeters long and 20 centimeters wide. What is its area?<|assistant|>The area is 380 square centimeters.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 23 marbles and buys 43 more. How many marbles does Sam have now?<|assistant|>Sam has 66 marbles.<|end|>
@@ -17978,7 +17978,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 446 and 708.<|assistant|>The answer is 1154.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 135 dollars and spend 90. How much money is left?<|assistant|>You have 45 dollars left.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 56 * 8.<|assistant|>The answer is 448.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about Mercury.<|assistant|>Mercury is the 1 planet from the Sun and is a rocky planet. It has no moons and takes 88 Earth days to orbit the Sun. Mercury is the smallest planet and the closest to the Sun.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about Mercury.<|assistant|>Mercury is the first planet from the Sun and is a rocky planet. It has no moons and takes 88 Earth days to orbit the Sun. Mercury is the smallest planet and the closest to the Sun.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 3 * 0?<|assistant|>3 * 0 = 0.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 584 + 485?<|assistant|>The answer is 1069.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 18 books and buys 61 more. How many books does Sam have now?<|assistant|>Sam has 79 books.<|end|>
@@ -18006,7 +18006,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 55 books and buys 99 more. How many books does Sam have now?<|assistant|>Sam has 154 books.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>A box has 28 pencils. How many pencils are in 6 boxes?<|assistant|>There are 168 pencils.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is the perimeter of a rectangle that is 3 centimeters by 18 centimeters?<|assistant|>The perimeter is 42 centimeters.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is a alliteration?<|assistant|>A alliteration is the repetition of beginning consonant sounds.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is an alliteration?<|assistant|>A alliteration is the repetition of beginning consonant sounds.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Multiply 33 by 1.<|assistant|>The answer is 33.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Divide 245 by 5.<|assistant|>The answer is 49.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 129 + 452?<|assistant|>129 + 452 = 581.<|end|>
@@ -19111,7 +19111,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 133 dollars and spend 126. How much money is left?<|assistant|>You have 7 dollars left.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 75 / 3.<|assistant|>The answer is 25.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 311 + 247?<|assistant|>311 + 247 = 558.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is a exclamation mark?<|assistant|>A exclamation mark is a punctuation mark that shows strong feeling.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is an exclamation mark?<|assistant|>A exclamation mark is a punctuation mark that shows strong feeling.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Multiply 19 by 11.<|assistant|>The answer is 209.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 696 plus 863?<|assistant|>The answer is 1559.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Define pH.<|assistant|>pH is a scale from 0 to 14 that measures acidity or alkalinity.<|end|>
@@ -19246,7 +19246,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about Turkey.<|assistant|>Turkey is a country in Asia and Europe. Its capital is Ankara, its currency is the Turkish lira, and its main language is Turkish. Turkey connects Europe and Asia across the Bosphorus strait.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 663 - 367.<|assistant|>The answer is 296.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 15 times 1?<|assistant|>The answer is 15.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Every oak is a trees. the old oak is a oak. What follows?<|assistant|>the old oak is a trees.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Every oak is a trees. the old oak is an oak. What follows?<|assistant|>the old oak is a trees.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 335 + 754.<|assistant|>The answer is 1089.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 741 + 641.<|assistant|>741 + 641 = 1382.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 354 - 143.<|assistant|>354 - 143 = 211.<|end|>
@@ -21680,7 +21680,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 847 and 126.<|assistant|>847 + 126 = 973.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 638 plus 714?<|assistant|>638 + 714 = 1352.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Subtract 50 from 376.<|assistant|>The answer is 326.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is a butterfly?<|assistant|>A butterfly is a insect. It lives in many habitats worldwide and eats nectar. Butterflies go through a metamorphosis from caterpillar to adult.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is a butterfly?<|assistant|>A butterfly is an insect. It lives in many habitats worldwide and eats nectar. Butterflies go through a metamorphosis from caterpillar to adult.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 149 dollars and spend 78. How much money is left?<|assistant|>You have 71 dollars left.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What comes next in the sequence 11, 9, 7, 5?<|assistant|>The next number is 3.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Which is greater, 73 or 966?<|assistant|>966 is greater than 73.<|end|>
@@ -22880,7 +22880,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 84 * 0.<|assistant|>The answer is 0.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 29 stickers and buys 43 more. How many stickers does Sam have now?<|assistant|>Sam has 72 stickers.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Which is greater, 959 or 877?<|assistant|>959 is greater than 877.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the element Magnesium.<|assistant|>Magnesium has the symbol Mg and atomic number 12. It is a alkaline earth metal. It is important in chlorophyll and used in light alloys.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the element Magnesium.<|assistant|>Magnesium has the symbol Mg and atomic number 12. It is an alkaline earth metal. It is important in chlorophyll and used in light alloys.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 170 / 17?<|assistant|>170 / 17 = 10.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is the perimeter of a rectangle that is 2 centimeters by 12 centimeters?<|assistant|>The perimeter is 28 centimeters.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 753 - 649?<|assistant|>The answer is 104.<|end|>
@@ -24486,7 +24486,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 900 - 39.<|assistant|>The answer is 861.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 412 plus 161?<|assistant|>The answer is 573.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 197 and 540.<|assistant|>197 + 540 = 737.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the element Lithium.<|assistant|>Lithium has the symbol Li and atomic number 3. It is a alkali metal. It is used in rechargeable batteries.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the element Lithium.<|assistant|>Lithium has the symbol Li and atomic number 3. It is an alkali metal. It is used in rechargeable batteries.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Multiply 48 by 5.<|assistant|>48 * 5 = 240.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 60 pencils and buys 98 more. How many pencils does Sam have now?<|assistant|>Sam has 158 pencils.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 150 dollars and spend 124. How much money is left?<|assistant|>You have 26 dollars left.<|end|>
@@ -24853,7 +24853,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is the Meiji Restoration?<|assistant|>The meiji restoration began in 1868 and modernized Japan.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 254 minus 221?<|assistant|>The answer is 33.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 52 marbles and buys 86 more. How many marbles does Sam have now?<|assistant|>Sam has 138 marbles.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the element Uranium.<|assistant|>Uranium has the symbol U and atomic number 92. It is a actinide. It is used as fuel in nuclear reactors.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about the element Uranium.<|assistant|>Uranium has the symbol U and atomic number 92. It is an actinide. It is used as fuel in nuclear reactors.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Divide 92 by 2.<|assistant|>92 / 2 = 46.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Continue the pattern: 5, 11, 17, 23, ?<|assistant|>29.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 410 + 426?<|assistant|>410 + 426 = 836.<|end|>
@@ -25303,7 +25303,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>You have 138 dollars and spend 29. How much money is left?<|assistant|>You have 109 dollars left.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 794 and 164.<|assistant|>794 + 164 = 958.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 534 - 380.<|assistant|>534 - 380 = 154.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What kind of animal is a jellyfish?<|assistant|>A jellyfish is a invertebrate.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What kind of animal is a jellyfish?<|assistant|>A jellyfish is an invertebrate.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Calculate 308 / 7.<|assistant|>The answer is 44.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Give me a fact about the spider.<|assistant|>Spiders have eight legs and many species spin webs to catch prey.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Continue the pattern: 18, 23, 28, 33, ?<|assistant|>38.<|end|>
@@ -26980,7 +26980,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 995 plus 7?<|assistant|>The answer is 1002.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 50 and 573.<|assistant|>50 + 573 = 623.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>A rectangle is 6 centimeters long and 19 centimeters wide. What is its area?<|assistant|>The area is 114 square centimeters.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about Earth.<|assistant|>Earth is the 3 planet from the Sun and is a rocky planet. It has one moon and takes 365.25 days to orbit the Sun. Earth is the only planet known to support life.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>Tell me about Earth.<|assistant|>Earth is the third planet from the Sun and is a rocky planet. It has one moon and takes 365.25 days to orbit the Sun. Earth is the only planet known to support life.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Sam has 74 apples and buys 15 more. How many apples does Sam have now?<|assistant|>Sam has 89 apples.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 825 + 505?<|assistant|>The answer is 1330.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 455 plus 353?<|assistant|>The answer is 808.<|end|>
@@ -27362,7 +27362,7 @@
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Add 648 and 848.<|assistant|>648 + 848 = 1496.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 45 + 33?<|assistant|>45 + 33 = 78.<|user|>What about 78 + 45?<|assistant|>78 + 45 = 123.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>Multiply 92 by 3.<|assistant|>The answer is 276.<|end|>
-<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is a honey bee?<|assistant|>A honey bee is a insect. It lives in many habitats worldwide and eats nectar and pollen. Honey bees live in colonies and help pollinate many plants.<|end|>
+<|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is a honey bee?<|assistant|>A honey bee is an insect. It lives in many habitats worldwide and eats nectar and pollen. Honey bees live in colonies and help pollinate many plants.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What comes next in the sequence 22, 19, 16, 13?<|assistant|>The next number is 10.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 73 times 8?<|assistant|>73 * 8 = 584.<|end|>
 <|system|>You are SatyaAI, a helpful AI assistant.<|user|>What is 2 times 11?<|assistant|>2 times 11 is 22.<|end|>

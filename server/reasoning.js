@@ -15,6 +15,7 @@
  */
 
 const fs = require('fs');
+const path = require('path');
 
 const STOP = new Set([
   'a', 'an', 'the', 'is', 'are', 'was', 'were', 'be', 'been', 'am', 'being',
@@ -231,6 +232,110 @@ function numericResult(text) {
   if (solved === null) return null;
   const m = String(solved).match(/-?\d+(?:\.\d+)?/);
   return m ? m[0] : null;
+}
+
+/* The numeric result of a previous *assistant* reply, so a chain such as
+ * "12*12" -> "divide that by 4" -> "and add 7" keeps its running value. */
+function lastNumericFromReply(text) {
+  const s = String(text || '');
+  let m = s.match(/(?:the answer is|=)\s*(-?\d+(?:\.\d+)?)/i);
+  if (m) return m[1];
+  m = s.match(/^\s*(-?\d+(?:\.\d+)?)\.?\s*$/);
+  return m ? m[1] : null;
+}
+
+/* Topic words that describe the *kind* of follow-up, not the subject. */
+const META_WORDS = new Set([
+  'example', 'important', 'importance', 'more', 'detail', 'details', 'help',
+  'bigger', 'larger', 'smaller', 'big', 'difference', 'different', 'other',
+  'others', 'something', 'anything', 'people', 'person', 'inhabitants',
+  'inhabitant', 'tell', 'explain', 'describe',
+]);
+
+const PRONOUN_RE = /\b(?:it|its|that|this|them|they|their|he|she|him|her|his|there)\b/;
+
+function stripArticle(s) {
+  return canonical(s).replace(/^(?:a|an|the)\s+/, '').trim();
+}
+
+function capFirst(s) {
+  const t = String(s || '');
+  return t ? t[0].toUpperCase() + t.slice(1) : t;
+}
+
+function answerSubject(text) {
+  const s = String(text || '').trim();
+  if (!s) return null;
+  // "The capital of France is Paris." -> France
+  let m = s.match(
+    /^(?:the\s+)?(?:capital|currency|population|area|language|continent)\s+of\s+([A-Z][\w.'-]*(?:\s+[A-Z][\w.'-]*)*)\s+(?:is|was)\b/
+  );
+  if (m) return stripArticle(m[1]);
+  // "Jupiter is..." / "Isaac Newton is..." / "The Sun is..." / "A dog is..."
+  m = s.match(
+    /^(?:the\s+|a\s+|an\s+)?([A-Z][\w.'-]*(?:\s+[A-Z][\w.'-]*)*)\s+(?:is|was|are|were|has|have|contains|consists)\b/
+  );
+  if (m) return stripArticle(m[1]);
+  return null;
+}
+
+/* Continue an arithmetic conversation from the previous answer. */
+function arithmeticFollowup(s, base) {
+  const b = String(base);
+  let m;
+  if ((m = s.match(/^(?:and\s+|then\s+)?(?:add|plus)\s+(.+)$/))) {
+    return solveArithmetic(`${b}+${m[1]}`);
+  }
+  if ((m = s.match(/^(?:and\s+|then\s+)?(?:subtract|minus)\s+(.+?)(?:\s+from\s+(?:that|it|this|the result|the answer))?$/))) {
+    return solveArithmetic(`${b}-${m[1]}`);
+  }
+  if ((m = s.match(/^(?:and\s+|then\s+)?(?:multiply|times)\s+(?:that\s+|it\s+|this\s+|the result\s+|the answer\s+)?(?:by\s+)?(.+)$/))) {
+    return solveArithmetic(`${b}*${m[1]}`);
+  }
+  if ((m = s.match(/^(?:and\s+|then\s+)?divide\s+(?:that\s+|it\s+|this\s+|the result\s+|the answer\s+)?(?:by\s+)?(.+)$/))) {
+    return solveArithmetic(`${b}/${m[1]}`);
+  }
+  if ((m = s.match(/^(?:and|then)\s+(.+)$/))) {
+    const expr = m[1];
+    const hasOp = /[+*/%^()]|(?:plus|minus|times|divided)/.test(expr);
+    return hasOp ? solveArithmetic(expr) : solveArithmetic(`${b}+${expr}`);
+  }
+  return null;
+}
+
+function formatInt(n) {
+  return Number(n).toLocaleString('en-US');
+}
+
+function humanCount(n) {
+  if (n >= 1e9) return `${(n / 1e9).toFixed(2).replace(/\.?0+$/, '')} billion`;
+  if (n >= 1e6) return `${(n / 1e6).toFixed(1).replace(/\.?0+$/, '')} million`;
+  return formatInt(n);
+}
+
+/* The answer to an attribute follow-up must actually talk about that
+ * attribute, not merely share the subject word. */
+const ATTR_OK = {
+  moons: /\b(?:moons?|satellites?)\b/i,
+  population: /\b(?:population|people|inhabitants?|million|billion)\b/i,
+  currency: /\b(?:currency|dollar|euro|yen|rupee|pound|franc|yuan|real|peso|krona|krone|ruble|lira|won|baht|ringgit|rupiah|dirham|riyal|shekel|dinar|tenge|hryvnia)\b/i,
+  capital: /\bcapital\b/i,
+  language: /\b(?:language|spoken)\b/i,
+  continent: /\b(?:continent|europe|asia|africa|australia|oceania|antarctica|america)\b/i,
+  area: /\b(?:area|square|covers|km2|km²)\b/i,
+  diet: /\b(?:eat|eats|diet|food|feed|feeds|prey|nectar|plants|meat|insects?)\b/i,
+  habitat: /\b(?:habitat|live|lives|found|inhabit|forest|ocean|desert|grassland|water|land|river|sea)\b/i,
+  symbol: /\b(?:symbol|element)\b/i,
+  color: /\b(?:colou?r|red|blue|green|yellow|black|white|brown|grey|gray|orange|purple|pink)\b/i,
+  height: /\b(?:tall|height|high|meters?|metres?|feet|foot|ft|m)\b/i,
+  depth: /\b(?:deep|depth|meters?|metres?|feet|foot|ft|m)\b/i,
+};
+
+function mentionsAll(answer, candidate) {
+  const toks = contentTokens(candidate).filter((t) => !META_WORDS.has(t));
+  if (!toks.length) return false;
+  const ac = ' ' + contentTokens(answer).join(' ') + ' ';
+  return toks.every((t) => ac.includes(' ' + t + ' ') || ac.includes(t));
 }
 
 /* --------------------------- arithmetic --------------------------------- */
@@ -512,6 +617,26 @@ class Reasoner {
       ['animal', ['creature', 'beast']],
       ['plant', ['flower', 'tree']],
     ];
+
+    // Structured relations (population/area/diameter/differences) used for
+    // comparisons.  The file is optional so old checkouts still start.
+    this.relations = { countries: {}, planets: {}, differences: {} };
+    try {
+      const relPath = path.join(path.dirname(indexPath), 'relations.json');
+      const parsed = JSON.parse(fs.readFileSync(relPath, 'utf8'));
+      if (parsed && parsed.countries) this.relations.countries = parsed.countries;
+      if (parsed && parsed.planets) this.relations.planets = parsed.planets;
+      if (parsed && parsed.differences) this.relations.differences = parsed.differences;
+    } catch (err) {
+      // No relations file: comparisons simply stay unavailable.
+    }
+    this.entityNames = [];
+    for (const name of Object.keys(this.relations.countries)) {
+      this.entityNames.push([name.toLowerCase(), name]);
+    }
+    for (const name of Object.keys(this.relations.planets)) {
+      this.entityNames.push([name.toLowerCase(), name]);
+    }
   }
 
   get size() {
@@ -695,13 +820,15 @@ class Reasoner {
       if (!/\bmade of\b/.test(entryText)) return null;
     }
 
-    // A bare "what is X?" must resolve to a definition of X, not to an
-    // unrelated superlative fact ("what is a mammal" -> largest mammal).
+    // A bare "what is X?" must resolve to a definition of X itself, not to a
+    // related compound ("what is water" -> "Water cycle is...").  Require the
+    // answer to start with X followed immediately by a definition verb.
     if (singleDefinitionToken) {
-      const first = canonical(best.entry.a)
-        .split(' ')
-        .find((t) => !STOP.has(t));
-      if (first !== singleDefinitionToken) return null;
+      const token = singleDefinitionToken.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const startsWithDefinition = new RegExp(
+        `^(?:a\\s+|an\\s+|the\\s+)?${token}\\s+(?:is|are|was|were|refers\\s+to|means|describes)\\b`
+      ).test(canonical(best.entry.a));
+      if (!startsWithDefinition) return null;
     }
 
     if (strong || subjectMatch) {
@@ -715,77 +842,333 @@ class Reasoner {
   looksLikeFollowup(text) {
     const s = canonical(text);
     const raw = String(text || '').toLowerCase();
-    return /^(?:and|then|what about|how about|give (?:me )?an? example|example|who (?:discovered|invented) (?:it|this|that)|add|plus|subtract|multiply|divide)\b/.test(s) ||
-      /\b(?:it|its|that|this|them|they|his|her|their)\b/.test(raw);
+    return /^(?:and|then|what about|how about|give (?:me )?an? example|example|tell me more|more about|why is it|how far|how is it|how are they|which one|what did (?:he|she|they)|add|plus|subtract|multiply|divide)\b/.test(s) ||
+      PRONOUN_RE.test(raw);
   }
 
-  /* Content words in the previous question that could be the subject of a
-   * follow-up, with the most recent first. */
-  followupTopics(prev) {
-    return contentTokens(prev)
-      .filter((t) => !INTENT_WORDS.includes(t) && !SELECTOR_WORDS.has(t))
-      .reverse();
-  }
-
-  /* Deterministic, local follow-up handling.  No model guessing and no
-   * per-question script: it rewrites the follow-up into a normal query using
-   * the previous turn's subject or arithmetic result. */
-  resolveFollowup(text, prev) {
-    const s = canonical(text);
-    const prevNumeric = numericResult(prev);
-
-    if (prevNumeric !== null) {
-      let m;
-      let r = null;
-      if ((m = s.match(/^divide (?:that|it|this|the result|the answer) by (.+)$/))) {
-        r = solveArithmetic(`${prevNumeric}/${m[1]}`);
-      } else if ((m = s.match(/^multiply (?:that|it|this|the result|the answer) by (.+)$/))) {
-        r = solveArithmetic(`${prevNumeric}*${m[1]}`);
-      } else if ((m = s.match(/^(?:add|plus) (.+)$/))) {
-        r = solveArithmetic(`${prevNumeric}+${m[1]}`);
-      } else if ((m = s.match(/^subtract (.+) from (?:that|it|this|the result|the answer)$/))) {
-        r = solveArithmetic(`${prevNumeric}-${m[1]}`);
-      } else if ((m = s.match(/^(?:and|then) (.+)$/))) {
-        const expr = m[1];
-        const hasOp = /[+*/%^()]|(?:plus|minus|times|divided)/.test(expr);
-        r = hasOp ? solveArithmetic(expr) : solveArithmetic(`${prevNumeric}+${expr}`);
+  /* Phrases that could be the subject of a follow-up, newest turn first.
+   * Turns that are themselves pure follow-ups ("why is it important") add
+   * nothing, so the original topic survives across several turns. */
+  subjectPhrases(messages) {
+    const users = (Array.isArray(messages) ? messages : [])
+      .filter((m) => m && m.role === 'user' && m.content);
+    const prev = users.slice(0, -1).reverse();
+    const out = [];
+    const push = (v) => {
+      const c = stripArticle(String(v || '').replace(/\?+$/, '').trim());
+      if (!c) return;
+      if (META_WORDS.has(c)) return;
+      if (PRONOUN_RE.test(c)) return;
+      if (!out.includes(c)) out.push(c);
+    };
+    for (const u of prev) {
+      const raw = String(u.content || '');
+      const q = canonical(raw);
+      // "what is the capital of France" -> France
+      let m = q.match(/\b(?:capital|currency|population|area|language|continent|symbol)\s+of\s+(.+?)\??$/);
+      if (m) push(m[1]);
+      // "how far is the Sun from Earth" -> Sun
+      m = q.match(/\b(?:how far is|distance from|distance to)\s+(.+?)(?:\s+from\s+.+)?\??$/);
+      if (m) push(m[1]);
+      // "what is a black hole" / "tell me about the sun" -> phrase
+      m = q.match(/^(?:what is|what are|what s|define|explain|describe|tell me about|who is|who was)\s+(.+?)\??$/);
+      if (m) {
+        const phrase = m[1].replace(/\b(?:made of|used for|important)\b.*$/, '').trim();
+        push(phrase);
       }
+      // single content tokens handle short forms and older turns
+      for (const t of contentTokens(raw)) {
+        if (INTENT_WORDS.includes(t)) continue;
+        if (SELECTOR_WORDS.has(t)) continue;
+        if (META_WORDS.has(t)) continue;
+        push(t);
+      }
+    }
+    return out;
+  }
+
+  /* Subjects taken from previous assistant answers ("Jupiter is ..." -> Jupiter). */
+  answerSubjects(messages) {
+    const assistants = (Array.isArray(messages) ? messages : [])
+      .filter((m) => m && m.role === 'assistant' && m.content)
+      .slice()
+      .reverse();
+    const out = [];
+    for (const a of assistants) {
+      const subj = answerSubject(a.content);
+      if (!subj) continue;
+      if (PRONOUN_RE.test(subj)) continue;
+      if (META_WORDS.has(subj)) continue;
+      if (!out.includes(subj)) out.push(subj);
+    }
+    return out;
+  }
+
+  /* Known country/planet names mentioned in the conversation, newest first.
+   * By default only user turns are scanned: assistant prose contains phrases
+   * like "12 Earth years" that are not references to the planet Earth. */
+  collectEntities(messages, opts = {}) {
+    const includeAssistant = opts.includeAssistant === true;
+    const msgs = (Array.isArray(messages) ? messages : [])
+      .filter((m) => m && m.content && (includeAssistant || m.role === 'user'))
+      .slice()
+      .reverse();
+    const out = [];
+    for (const m of msgs) {
+      const low = ' ' + normalize(m.content) + ' ';
+      for (const [key, name] of this.entityNames) {
+        if (!low.includes(' ' + key + ' ') && !low.includes(' ' + key + ',')) continue;
+        if (!out.includes(name)) out.push(name);
+      }
+    }
+    return out;
+  }
+
+  /* Compare two named countries or planets using real stored numbers. */
+  compareSize(a, b) {
+    const ca = this.relations.countries[a];
+    const cb = this.relations.countries[b];
+    if (ca && cb) {
+      const parts = [];
+      if (ca.area_km2 && cb.area_km2) {
+        const bigger = ca.area_km2 >= cb.area_km2 ? a : b;
+        parts.push(`by area, ${bigger} is bigger (${formatInt(Math.max(ca.area_km2, cb.area_km2))} square kilometers versus ${formatInt(Math.min(ca.area_km2, cb.area_km2))})`);
+      }
+      if (ca.population && cb.population) {
+        const bigger = ca.population >= cb.population ? a : b;
+        parts.push(`by population, ${bigger} is bigger (about ${humanCount(Math.max(ca.population, cb.population))} versus ${humanCount(Math.min(ca.population, cb.population))} people)`);
+      }
+      if (!parts.length) return null;
+      parts[0] = capFirst(parts[0]);
+      return { text: `It depends what you mean. ${parts.join('; ')}.`, source: 'knowledge' };
+    }
+    const pa = this.relations.planets[a];
+    const pb = this.relations.planets[b];
+    if (pa && pb && pa.diameter_km && pb.diameter_km) {
+      const bigger = pa.diameter_km >= pb.diameter_km ? a : b;
+      return {
+        text: `${bigger} is bigger by diameter: ${formatInt(Math.max(pa.diameter_km, pb.diameter_km))} kilometers versus ${formatInt(Math.min(pa.diameter_km, pb.diameter_km))} kilometers.`,
+        source: 'knowledge',
+      };
+    }
+    return null;
+  }
+
+  /* Compare two topics by a curated difference, or by both definitions. */
+  compareTopics(a, b) {
+    const x = stripArticle(a);
+    const y = stripArticle(b);
+    if (!x || !y || x === y) return null;
+
+    // Exact structured lookup first: avoids fuzzy retrieval returning a
+    // superficially similar but unrelated difference.
+    const diff = this.relations.differences[`${x}|${y}`];
+    if (diff) return { text: diff, source: 'knowledge' };
+
+    const dx = this.definitions.get(x);
+    const dy = this.definitions.get(y);
+    if (dx && dy) {
+      return {
+        text: `${capFirst(x)}: ${dx} ${capFirst(y)}: ${dy}`,
+        source: 'knowledge',
+      };
+    }
+    return null;
+  }
+
+  /* Deterministic, local follow-up handling from full conversation context.
+   * No model guessing and no per-question script: it rewrites the follow-up
+   * into a normal query using previous subjects or the running arithmetic. */
+  resolveFollowup(text, messages) {
+    const s = canonical(text);
+    const users = (Array.isArray(messages) ? messages : [])
+      .filter((m) => m && m.role === 'user' && m.content);
+    const prevUser = users.length >= 2 ? users[users.length - 2].content : '';
+    const assistants = (Array.isArray(messages) ? messages : [])
+      .filter((m) => m && m.role === 'assistant' && m.content);
+    const prevAssistant = assistants.length ? assistants[assistants.length - 1].content : '';
+
+    // 1. Arithmetic continuation (uses the previous computed answer).
+    const base = lastNumericFromReply(prevAssistant) || numericResult(prevUser);
+    if (base !== null) {
+      const r = arithmeticFollowup(s, base);
       if (r !== null) return { text: r, source: 'arithmetic' };
     }
 
-    const topics = this.followupTopics(prev);
-    if (!topics.length) return null;
+    const phrases = this.subjectPhrases(messages);
+    const answerSubjects = this.answerSubjects(messages);
+    // The most recent assistant answer is usually the current subject, so it
+    // is tried before older phrases.  This is what lets "how many moons does
+    // it have?" resolve Jupiter from "Jupiter is the largest planet...".
+    const candidates = Array.from(new Set([...answerSubjects, ...phrases]));
 
+    // 2. Identity: "what is it?" / "what is that?" -> current subject.
+    if (/^(?:what|who)\s+(?:is|was|are|were)\s+(?:it|that|this|they|them)$/.test(s)) {
+      for (const c of candidates) {
+        const out = this.resolve(`what is ${c}`);
+        if (out && out.source === 'knowledge') return out;
+      }
+    }
+
+    // 3. Composition: "what is it made of?" -> "what is the sun made of?".
+    if (/\bmade of\b/.test(s)) {
+      for (const c of candidates) {
+        const out = this.resolve(`what is ${c} made of`);
+        if (out && out.source === 'knowledge') return out;
+      }
+    }
+
+    // 3. Distance: "how far is it from Earth?".
+    if (/\b(?:far|distance)\b/.test(s)) {
+      for (const c of candidates) {
+        for (const q of [
+          `how far is ${c} from earth`,
+          `how far is the ${c} from earth`,
+          `how far is ${c} from the sun`,
+        ]) {
+          const out = this.resolve(q);
+          if (out && out.source === 'knowledge') return out;
+        }
+      }
+    }
+
+    // 4. Importance: "why is it important?".
+    if (/\bimportant\b/.test(s)) {
+      for (const c of candidates) {
+        for (const q of [`why is ${c} important`, `why is the ${c} important`]) {
+          const out = this.resolve(q);
+          if (out && out.source === 'knowledge') return out;
+        }
+      }
+    }
+
+    // 5. Examples: "give me an example".
     if (/\bexample\b/.test(s)) {
-      for (const topic of topics) {
-        const out = this.resolve(`what is an example of ${topic}`);
-        if (out && out.source === 'knowledge') return out;
+      for (const c of candidates) {
+        for (const q of [`what is an example of ${c}`, `what is an example of a ${c}`]) {
+          const out = this.resolve(q);
+          if (out && out.source === 'knowledge') return out;
+        }
       }
     }
 
-    const discovered = s.match(/^(?:who|when|where) (discovered|invented|created|found) (?:it|this|that)$/);
+    // 6. Differences: "how is it different from a reptile?".
+    let target = null;
+    const dm = s.match(/\b(?:different from|differ from|than|versus|vs)\s+(.+?)\??$/);
+    if (dm) target = stripArticle(dm[1]);
+    if (target) {
+      for (const c of candidates) {
+        const out = this.compareTopics(c, target);
+        if (out) return out;
+      }
+    }
+
+    // 7. Size comparison: "which one is bigger?".
+    if (/\b(?:bigger|larger|smaller|which one)\b/.test(s)) {
+      const ents = this.collectEntities(messages);
+      // If the user never named the two things, fall back to the subjects of
+      // recent answers ("largest planet" -> Jupiter, "smallest" -> Mercury).
+      const seen = new Set(ents);
+      if (ents.length < 2) {
+        for (const c of [...answerSubjects, ...phrases]) {
+          const match = this.entityNames.find(([k]) => k === String(c).toLowerCase());
+          if (match && !seen.has(match[1])) {
+            seen.add(match[1]);
+            ents.push(match[1]);
+          }
+        }
+      }
+      if (ents.length >= 2) {
+        const out = this.compareSize(ents[1], ents[0]) || this.compareSize(ents[0], ents[1]);
+        if (out) return out;
+      }
+      return {
+        text: 'Which two things would you like me to compare?',
+        source: 'knowledge',
+      };
+    }
+
+    // 8. Invent/discover follow-ups: "who discovered it?" / "what did he invent?".
+    const discovered = s.match(/^(?:who|when|where)\s+(discovered|invented|created|found)\s+(?:it|this|that)$/);
     if (discovered) {
-      for (const topic of topics) {
-        const out = this.resolve(`${discovered[1]} ${topic}`);
+      for (const c of candidates) {
+        const out = this.resolve(`${discovered[1]} ${c}`);
         if (out && out.source === 'knowledge') return out;
       }
     }
-
-    const attrs = [
-      'currency', 'capital', 'language', 'population', 'continent',
-      'area', 'diet', 'habitat', 'moons', 'symbol', 'color',
-    ];
-    for (const attr of attrs) {
-      if (!new RegExp(`\\b${attr}\\b`).test(s)) continue;
-      for (const topic of topics) {
-        const out = this.resolve(`what is the ${attr} of ${topic}`);
-        if (!out || out.source !== 'knowledge') continue;
-        if (out.text === this.definitions.get(attr)) continue;
-        if (new RegExp(`^${attr[0].toUpperCase()}${attr.slice(1)} is\\b`).test(out.text)) continue;
-        return out;
+    if (/\b(?:invent|invented|create|created|discover|discovered|find|found)\b/.test(s)) {
+      const people = [...answerSubjects, ...phrases];
+      for (const c of people) {
+        for (const q of [
+          `what did ${c} invent`,
+          `what did ${c} discover`,
+          `what else did ${c} invent`,
+        ]) {
+          const out = this.resolve(q);
+          if (out && out.source === 'knowledge') return out;
+        }
       }
     }
 
+    // 9. Attribute follow-ups: currency/population/moons/area/...
+    const attrMap = [
+      ['population', /\b(?:population|people|inhabitants?|live)\b/],
+      ['currency', /\b(?:currency|money)\b/],
+      ['capital', /\b(?:capital|capital city)\b/],
+      ['language', /\b(?:language|spoken)\b/],
+      ['continent', /\bcontinent\b/],
+      ['area', /\b(?:area|large|big)\b/],
+      ['diet', /\b(?:diet|eat|eats|food)\b/],
+      ['habitat', /\b(?:habitat|live|lives)\b/],
+      ['moons', /\b(?:moons?|satellites?)\b/],
+      ['symbol', /\b(?:symbol|chemical symbol)\b/],
+      ['color', /\bcolou?r\b/],
+      ['height', /\b(?:tall|height|high)\b/],
+      ['depth', /\b(?:deep|depth)\b/],
+    ];
+    for (const [attr, re] of attrMap) {
+      if (!re.test(s)) continue;
+      for (const c of candidates) {
+        const queries = [`what is the ${attr} of ${c}`, `what are the ${attr} of ${c}`];
+        if (attr === 'moons') queries.unshift(`how many moons does ${c} have`);
+        if (attr === 'population') {
+          queries.unshift(`what is the population of ${c}`, `how many people live in ${c}`);
+        }
+        if (attr === 'height') {
+          queries.unshift(`how tall is ${c}`, `how high is ${c}`, `how tall is the ${c}`, `how high is the ${c}`);
+        }
+        if (attr === 'depth') {
+          queries.unshift(`how deep is ${c}`, `how deep is the ${c}`, `what is the depth of ${c}`);
+        }
+        for (const q of queries) {
+          const out = this.resolve(q);
+          if (!out || out.source !== 'knowledge') continue;
+          if (out.text === this.definitions.get(attr)) continue;
+          if (new RegExp(`^${attr[0].toUpperCase()}${attr.slice(1)} is\\b`).test(out.text)) continue;
+          // The reply must discuss the requested attribute and the candidate
+          // subject, otherwise loose retrieval can return a plausible but
+          // unrelated fact (e.g. Moon distance for "how many moons ...").
+          if (ATTR_OK[attr] && !ATTR_OK[attr].test(out.text)) continue;
+          if (!mentionsAll(out.text, c)) continue;
+          return out;
+        }
+      }
+    }
+
+    // 10. "tell me more" / "go on".  The most recent *user* subject phrase is
+    // the best anchor here ("what is a black hole" -> "tell me more"), and the
+    // returned detail must mention that subject.
+    if (/\b(?:tell me more|more about|elaborate|go on|continue)\b/.test(s)) {
+      const moreCandidates = Array.from(new Set([...phrases, ...answerSubjects]));
+      for (const c of moreCandidates) {
+        for (const q of [`tell me more about ${c}`, `tell me more about the ${c}`]) {
+          const out = this.resolve(q);
+          if (out && out.source === 'knowledge' && mentionsAll(out.text, c)) return out;
+        }
+      }
+    }
+
+    // 11. "what about X" / "and X".
     const topicOnly = s.match(/^(?:what about|how about|and)\s+(.+)$/);
     if (topicOnly) {
       const out = this.resolve(topicOnly[1]);
@@ -803,8 +1186,15 @@ class Reasoner {
     const last = users[users.length - 1].content;
     const out = this.resolve(last);
     if (users.length < 2 || !this.looksLikeFollowup(last)) return out;
-    const contextual = this.resolveFollowup(last, users[users.length - 2].content);
-    return contextual || out;
+    const contextual = this.resolveFollowup(last, messages);
+    if (contextual) return contextual;
+    // A pure follow-up with no resolved context should be honest rather than
+    // falling back to a literal definition of "example" or "currency".
+    if (PRONOUN_RE.test(String(last).toLowerCase()) ||
+        /^(?:and|then|what about|how about|give me an example|example|tell me more|more about|why is it|how far|how is it|which one|add|plus|subtract|multiply|divide)\b/.test(canonical(last))) {
+      return null;
+    }
+    return out;
   }
 }
 

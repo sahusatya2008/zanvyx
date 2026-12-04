@@ -117,6 +117,16 @@ CASES = [
     ("what is blorptanium", "do not have", "unknown"),
     ("what is the population of xylophonia", "do not have", "unknown"),
     ("who is the president of zorbland", "do not have", "unknown"),
+
+    # fundamental substances / measurement facts
+    ("what is water", "liquid", "knowledge"),
+    ("what is earth", "planet", "knowledge"),
+    ("what is air", "gases", "knowledge"),
+    ("what is a honey bee", "an insect", "knowledge"),
+    ("how tall is mount everest", "8,849", "knowledge"),
+    ("how deep is the pacific ocean", "challenger", "knowledge"),
+    ("who was albert einstein", "relativity", "knowledge"),
+    ("who was marie curie", "radioactivity", "knowledge"),
 ]
 
 MULTI = [
@@ -128,6 +138,22 @@ MULTI = [
     (["what is the capital of france", "and germany"], "berlin"),
     (["what is 10*10", "divide that by 4"], "25"),
     (["what is 10*10", "add 5"], "105"),
+    (["what is the capital of france", "how many people live there"], "68 million"),
+    (["what is the capital of france", "what about japan", "which one is bigger"], "area"),
+    (["what is 12*12", "divide that by 4", "and add 7"], "43"),
+    (["what is photosynthesis", "why is it important"], "oxygen"),
+    (["what is photosynthesis", "why is it important", "give me an example"], "leaf"),
+    (["tell me about the sun", "what is it made of"], "hydrogen"),
+    (["tell me about the sun", "how far is it from earth"], "150 million"),
+    (["what is a mammal", "how is it different from a reptile"], "cold-blooded"),
+    (["what is a bird", "how is it different from a fish"], "gills"),
+    (["who discovered gravity", "what did he also invent"], "telescope"),
+    (["what is the largest planet", "how many moons does it have"], "95"),
+    (["what is a black hole", "tell me more"], "event horizon"),
+    (["what is the highest mountain", "how tall is it"], "8,849"),
+    (["what is the largest ocean", "how deep is it"], "challenger"),
+    (["what is water", "what is it"], "liquid"),
+    (["what is jupiter", "which one is bigger"], "which two things"),
 ]
 
 

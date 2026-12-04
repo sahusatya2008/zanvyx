@@ -27,6 +27,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from concepts import CONCEPTS  # noqa: E402
 from more_concepts import MORE_CONCEPTS  # noqa: E402
+from relations import (  # noqa: E402
+    COUNTRY_STATS,
+    PLANET_STATS,
+    DIFFERENCES,
+    add_relations,
+)
 from facts import (  # noqa: E402
     SYSTEM_PROMPT,
     COUNTRIES,
@@ -46,6 +52,7 @@ from facts import (  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "datasets")
 OUT = os.path.join(DATA, "knowledge.json")
+RELATIONS_OUT = os.path.join(DATA, "relations.json")
 
 THE_COUNTRIES = {
     "United States",
@@ -303,16 +310,17 @@ def add_planets(idx):
 
 def add_elements(idx):
     for name, sym, number, kind, use in ELEMENTS:
+        kind_art = article(kind)
         idx.add(f"What is the symbol for {name}?", f"The symbol for {name} is {sym}.")
         idx.add(f"What is the chemical symbol of {name}?", f"The chemical symbol of {name} is {sym}.")
         idx.add(f"Which element has the symbol {sym}?", f"The symbol {sym} stands for {name}.")
         idx.add(f"What is the atomic number of {name}?", f"The atomic number of {name} is {number}.")
-        idx.add(f"What type of element is {name}?", f"{name} is a {kind}.")
+        idx.add(f"What type of element is {name}?", f"{name} is {kind_art} {kind}.")
         idx.add(f"What is {name} used for?", f"{name} is {use}.")
         idx.add(
             f"Tell me about {name}.",
             f"{name} has the symbol {sym} and the atomic number {number}. "
-            f"It is a {kind} and is {use}.",
+            f"It is {kind_art} {kind} and is {use}.",
         )
 
 
@@ -326,17 +334,18 @@ def add_animals(idx):
             a["fact"],
         )
         art = article(n)
+        cls_art = article(cls)
         idx.add(f"What does {art} {n} eat?", f"{cap_first(art)} {n} eats {diet}.")
         idx.add(f"What do {n}s eat?", f"{cap_first(n)}s eat {diet}.")
         idx.add(f"Where does {art} {n} live?", f"{cap_first(art)} {n} lives in {habitat}.")
         idx.add(f"What is the habitat of {art} {n}?", f"{cap_first(art)} {n} lives in {habitat}.")
-        idx.add(f"Is {art} {n} a {cls}?", f"Yes, {art} {n} is a {cls}.")
-        idx.add(f"What kind of animal is {art} {n}?", f"{cap_first(art)} {n} is a {cls}.")
-        idx.add(f"What type of animal is {art} {n}?", f"{cap_first(art)} {n} is a {cls}.")
+        idx.add(f"Is {art} {n} a {cls}?", f"Yes, {art} {n} is {cls_art} {cls}.")
+        idx.add(f"What kind of animal is {art} {n}?", f"{cap_first(art)} {n} is {cls_art} {cls}.")
+        idx.add(f"What type of animal is {art} {n}?", f"{cap_first(art)} {n} is {cls_art} {cls}.")
         idx.add(f"What is a fact about {art} {n}?", fact)
         idx.add(
             f"Tell me about {art} {n}.",
-            f"{cap_first(art)} {n} is a {cls}. It lives in {habitat} and eats {diet}. {fact}",
+            f"{cap_first(art)} {n} is {cls_art} {cls}. It lives in {habitat} and eats {diet}. {fact}",
         )
 
 
@@ -517,6 +526,41 @@ EXTRAS = [
      "Yes, Saturn is famous for its rings, which are made mostly of ice and rock."),
     (("Who discovered gravity?", "Who discovered the law of gravity?"),
      "Isaac Newton is credited with discovering the law of universal gravitation."),
+    (("What did Isaac Newton invent?", "What did Newton invent?",
+      "What else did Isaac Newton invent?", "What did he invent?"),
+     "Isaac Newton built the first practical reflecting telescope and co-developed calculus."),
+
+    # A few widely asked people, so "who was X?" and "what did he discover?"
+    # follow-ups resolve instead of failing.
+    (("Who was Albert Einstein?", "Who is Albert Einstein?"),
+     "Albert Einstein was a physicist best known for the theory of relativity and the equation E = mc^2."),
+    (("What did Albert Einstein discover?", "What did Einstein discover?",
+      "What is Albert Einstein known for?"),
+     "Albert Einstein developed the theory of relativity and explained the photoelectric effect."),
+    (("Who was Marie Curie?", "Who is Marie Curie?"),
+     "Marie Curie was a physicist and chemist known for her work on radioactivity and for winning two Nobel Prizes."),
+    (("What did Marie Curie discover?",),
+     "Marie Curie discovered the elements polonium and radium and studied radioactivity."),
+    (("Who was Charles Darwin?", "Who is Charles Darwin?"),
+     "Charles Darwin was a naturalist best known for the theory of evolution by natural selection."),
+    (("Who was Nikola Tesla?", "Who is Nikola Tesla?"),
+     "Nikola Tesla was an inventor and engineer known for his work on alternating current (AC) electrical systems."),
+    (("Who was Galileo?", "Who was Galileo Galilei?"),
+     "Galileo Galilei was an astronomer who improved the telescope and supported the heliocentric model of the solar system."),
+    (("Who was Stephen Hawking?", "Who is Stephen Hawking?"),
+     "Stephen Hawking was a physicist known for his work on black holes and cosmology."),
+
+    # Measurements that are common follow-ups to superlatives.
+    (("How tall is Mount Everest?", "How high is Mount Everest?",
+      "How tall is Everest?"),
+     "Mount Everest is 8,849 meters (29,032 feet) high above sea level."),
+    (("How deep is the Pacific Ocean?", "How deep is the Pacific?",
+      "What is the depth of the Pacific Ocean?"),
+     "The Pacific Ocean has an average depth of about 4,000 meters; its deepest point, Challenger Deep, is about 10,935 meters down."),
+    (("How deep is the Atlantic Ocean?", "What is the depth of the Atlantic Ocean?"),
+     "The Atlantic Ocean has an average depth of about 3,646 meters."),
+    (("How deep is the Indian Ocean?", "What is the depth of the Indian Ocean?"),
+     "The Indian Ocean has an average depth of about 3,741 meters."),
 
     # World history dates.
     (("When did World War 2 end?", "When did World War II end?",
@@ -548,6 +592,9 @@ EXTRAS = [
      "Good night! I will be here whenever you want to ask something else."),
     (("Good morning",),
      "Good morning! What would you like to know today?"),
+    (("Thanks for the help", "Thanks for your help", "Thank you for the help",
+      "Thank you for your help", "Thanks a lot", "Thanks so much"),
+     "You're welcome! I'm glad I could help. Ask me another question whenever you like."),
 ]
 
 
@@ -575,11 +622,27 @@ def main():
     add_definitions(idx, GEOGRAPHY, "is")
     add_definitions(idx, HISTORY, "was")
     add_lists(idx)
+    add_relations(idx)
     add_extras(idx)
 
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(idx.entries, f, ensure_ascii=False, indent=1)
     print(f"wrote {OUT} ({len(idx.entries)} grounded QA pairs)")
+
+    # Structured data used by the runtime for size comparisons ("which one is
+    # bigger?") that cannot be reduced to a single stored answer.
+    relations = {
+        "countries": COUNTRY_STATS,
+        "planets": PLANET_STATS,
+        "differences": {
+            f"{a}|{b}": answer for a, b, answer in DIFFERENCES
+        } | {
+            f"{b}|{a}": answer for a, b, answer in DIFFERENCES
+        },
+    }
+    with open(RELATIONS_OUT, "w", encoding="utf-8") as f:
+        json.dump(relations, f, ensure_ascii=False, indent=1)
+    print(f"wrote {RELATIONS_OUT} ({len(COUNTRY_STATS)} countries, {len(PLANET_STATS)} planets)")
 
 
 if __name__ == "__main__":

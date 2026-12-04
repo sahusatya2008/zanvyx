@@ -233,7 +233,7 @@
  },
  {
   "q": "Tell me about Neptune.",
-  "a": "Neptune is the 8 planet from the Sun and is a ice giant. It has many moons, including Triton and takes about 165 Earth years to orbit the Sun. Neptune is the farthest planet from the Sun and has extremely strong winds."
+  "a": "Neptune is the eighth planet from the Sun and is an ice giant. It has many moons, including Triton and takes about 165 Earth years to orbit the Sun. Neptune is the farthest planet from the Sun and has extremely strong winds."
  },
  {
   "q": "Tell me about Afghanistan.",
@@ -321,7 +321,7 @@
  },
  {
   "q": "Tell me about the element Calcium.",
-  "a": "Calcium has the symbol Ca and atomic number 20. It is a alkaline earth metal. It is important for bones and teeth."
+  "a": "Calcium has the symbol Ca and atomic number 20. It is an alkaline earth metal. It is important for bones and teeth."
  },
  {
   "q": "What currency is used in El Salvador?",
@@ -517,7 +517,7 @@
  },
  {
   "q": "Tell me about the honey bee.",
-  "a": "The honey bee is a insect. It lives in many habitats worldwide and eats nectar and pollen. Honey bees live in colonies and help pollinate many plants."
+  "a": "The honey bee is an insect. It lives in many habitats worldwide and eats nectar and pollen. Honey bees live in colonies and help pollinate many plants."
  },
  {
   "q": "Tell me the capital of Illinois.",
@@ -577,7 +577,7 @@
  },
  {
   "q": "Tell me about the jellyfish.",
-  "a": "The jellyfish is a invertebrate. It lives in oceans and eats plankton. Jellyfish have soft bodies and use tentacles to capture food."
+  "a": "The jellyfish is an invertebrate. It lives in oceans and eats plankton. Jellyfish have soft bodies and use tentacles to capture food."
  },
  {
   "q": "What continent is Kenya in?",
@@ -585,7 +585,7 @@
  },
  {
   "q": "What is a spider?",
-  "a": "A spider is a arachnid. It lives in many habitats worldwide and eats insects. Spiders have eight legs and many species spin webs to catch prey."
+  "a": "A spider is an arachnid. It lives in many habitats worldwide and eats insects. Spiders have eight legs and many species spin webs to catch prey."
  },
  {
   "q": "Tell me the capital of Pakistan.",
@@ -1508,7 +1508,7 @@
   "a": "Hibernation is a period of inactivity and lowered metabolism in winter."
  },
  {
-  "q": "What is a adverb?",
+  "q": "What is an adverb?",
   "a": "A adverb is a word that describes a verb, adjective, or other adverb."
  },
  {
@@ -1956,7 +1956,7 @@
   "a": "Libya is in Africa."
  },
  {
-  "q": "What is a adjective?",
+  "q": "What is an adjective?",
   "a": "A adjective is a word that describes a noun."
  },
  {
@@ -2209,7 +2209,7 @@
  },
  {
   "q": "What is an ant?",
-  "a": "An ant is a insect. It lives in many habitats worldwide and eats varied. Ants live in colonies and can carry many times their own weight."
+  "a": "An ant is an insect. It lives in many habitats worldwide and eats varied. Ants live in colonies and can carry many times their own weight."
  },
  {
   "q": "Tell me the capital of Portugal.",
@@ -2536,7 +2536,7 @@
   "a": "The currency of Sri Lanka is the Sri Lankan rupee."
  },
  {
-  "q": "Every apple is a fruits. this apple is a apple. What follows?",
+  "q": "Every apple is a fruits. this apple is an apple. What follows?",
   "a": "This apple is a fruits."
  },
  {
@@ -2605,7 +2605,7 @@
  },
  {
   "q": "Tell me about the butterfly.",
-  "a": "The butterfly is a insect. It lives in many habitats worldwide and eats nectar. Butterflies go through a metamorphosis from caterpillar to adult."
+  "a": "The butterfly is an insect. It lives in many habitats worldwide and eats nectar. Butterflies go through a metamorphosis from caterpillar to adult."
  },
  {
   "q": "Tell me the capital of Idaho.",
@@ -2765,7 +2765,7 @@
  },
  {
   "q": "Tell me about Venus.",
-  "a": "Venus is the 2 planet from the Sun and is a rocky planet. It has no moons and takes 225 Earth days to orbit the Sun. Venus is the hottest planet because of its thick carbon dioxide atmosphere."
+  "a": "Venus is the second planet from the Sun and is a rocky planet. It has no moons and takes 225 Earth days to orbit the Sun. Venus is the hottest planet because of its thick carbon dioxide atmosphere."
  },
  {
   "q": "Tell me the capital of Costa Rica.",
@@ -2837,7 +2837,7 @@
  },
  {
   "q": "What kind of animal is a frog?",
-  "a": "A frog is a amphibian."
+  "a": "A frog is an amphibian."
  },
  {
   "q": "Tell me about Zambia.",
@@ -3421,7 +3421,7 @@
  },
  {
   "q": "Tell me about the element Sodium.",
-  "a": "Sodium has the symbol Na and atomic number 11. It is a alkali metal. It is part of table salt, sodium chloride."
+  "a": "Sodium has the symbol Na and atomic number 11. It is an alkali metal. It is part of table salt, sodium chloride."
  },
  {
   "q": "What is the currency of Switzerland?",
@@ -3533,7 +3533,7 @@
  },
  {
   "q": "Tell me about the element Potassium.",
-  "a": "Potassium has the symbol K and atomic number 19. It is a alkali metal. It is important for nerve function."
+  "a": "Potassium has the symbol K and atomic number 19. It is an alkali metal. It is important for nerve function."
  },
  {
   "q": "What is the currency of Costa Rica?",
@@ -3897,7 +3897,7 @@
  },
  {
   "q": "Tell me about Saturn.",
-  "a": "Saturn is the 6 planet from the Sun and is a gas giant. It has many moons, including Titan and takes about 29 Earth years to orbit the Sun. Saturn is famous for its bright ring system."
+  "a": "Saturn is the sixth planet from the Sun and is a gas giant. It has many moons, including Titan and takes about 29 Earth years to orbit the Sun. Saturn is famous for its bright ring system."
  },
  {
   "q": "What continent is Mozambique in?",
@@ -3945,7 +3945,7 @@
  },
  {
   "q": "Tell me about Uranus.",
-  "a": "Uranus is the 7 planet from the Sun and is a ice giant. It has many moons, including Titania and takes about 84 Earth years to orbit the Sun. Uranus rotates on its side, with an axial tilt of about 98 degrees."
+  "a": "Uranus is the seventh planet from the Sun and is an ice giant. It has many moons, including Titania and takes about 84 Earth years to orbit the Sun. Uranus rotates on its side, with an axial tilt of about 98 degrees."
  },
  {
   "q": "What is the capital city of El Salvador?",
@@ -4033,7 +4033,7 @@
  },
  {
   "q": "Tell me about Mars.",
-  "a": "Mars is the 4 planet from the Sun and is a rocky planet. It has two moons, Phobos and Deimos and takes 687 Earth days to orbit the Sun. Mars is called the red planet because of iron oxide in its soil."
+  "a": "Mars is the fourth planet from the Sun and is a rocky planet. It has two moons, Phobos and Deimos and takes 687 Earth days to orbit the Sun. Mars is called the red planet because of iron oxide in its soil."
  },
  {
   "q": "What is the capital of North Carolina?",
@@ -4232,7 +4232,7 @@
   "a": "The currency used in Belize is the Belize dollar."
  },
  {
-  "q": "What is a apostrophe?",
+  "q": "What is an apostrophe?",
   "a": "A apostrophe is a punctuation mark used in contractions and possessives."
  },
  {
@@ -4501,7 +4501,7 @@
  },
  {
   "q": "Tell me about the frog.",
-  "a": "The frog is a amphibian. It lives in wetlands and forests and eats insects. Frogs begin life as tadpoles and later develop legs."
+  "a": "The frog is an amphibian. It lives in wetlands and forests and eats insects. Frogs begin life as tadpoles and later develop legs."
  },
  {
   "q": "What is the currency of Fiji?",
@@ -4617,7 +4617,7 @@
  },
  {
   "q": "What is a jellyfish?",
-  "a": "A jellyfish is a invertebrate. It lives in oceans and eats plankton. Jellyfish have soft bodies and use tentacles to capture food."
+  "a": "A jellyfish is an invertebrate. It lives in oceans and eats plankton. Jellyfish have soft bodies and use tentacles to capture food."
  },
  {
   "q": "Give me a fact about Lebanon.",
@@ -5109,7 +5109,7 @@
  },
  {
   "q": "Tell me about Jupiter.",
-  "a": "Jupiter is the 5 planet from the Sun and is a gas giant. It has many moons, including Ganymede and takes about 12 Earth years to orbit the Sun. Jupiter is the largest planet in the solar system and has a giant storm called the Great Red Spot."
+  "a": "Jupiter is the fifth planet from the Sun and is a gas giant. It has many moons, including Ganymede and takes about 12 Earth years to orbit the Sun. Jupiter is the largest planet in the solar system and has a giant storm called the Great Red Spot."
  },
  {
   "q": "What is volume?",
@@ -5493,7 +5493,7 @@
  },
  {
   "q": "What kind of animal is a honey bee?",
-  "a": "A honey bee is a insect."
+  "a": "A honey bee is an insect."
  },
  {
   "q": "What is the currency of Denmark?",
@@ -5649,7 +5649,7 @@
  },
  {
   "q": "Tell me about the spider.",
-  "a": "The spider is a arachnid. It lives in many habitats worldwide and eats insects. Spiders have eight legs and many species spin webs to catch prey."
+  "a": "The spider is an arachnid. It lives in many habitats worldwide and eats insects. Spiders have eight legs and many species spin webs to catch prey."
  },
  {
   "q": "What does simile mean?",
@@ -5945,7 +5945,7 @@
  },
  {
   "q": "Tell me about the element Beryllium.",
-  "a": "Beryllium has the symbol Be and atomic number 4. It is a alkaline earth metal. It is used in lightweight alloys."
+  "a": "Beryllium has the symbol Be and atomic number 4. It is an alkaline earth metal. It is used in lightweight alloys."
  },
  {
   "q": "Where does a fox live?",
@@ -6112,7 +6112,7 @@
   "a": "The capital of Uruguay is Montevideo."
  },
  {
-  "q": "What is a antonym?",
+  "q": "What is an antonym?",
   "a": "A antonym is a word with the opposite meaning of another word."
  },
  {
@@ -6681,7 +6681,7 @@
  },
  {
   "q": "What is a frog?",
-  "a": "A frog is a amphibian. It lives in wetlands and forests and eats insects. Frogs begin life as tadpoles and later develop legs."
+  "a": "A frog is an amphibian. It lives in wetlands and forests and eats insects. Frogs begin life as tadpoles and later develop legs."
  },
  {
   "q": "What kind of animal is a zebra?",
@@ -7229,7 +7229,7 @@
  },
  {
   "q": "What kind of animal is an ant?",
-  "a": "An ant is a insect."
+  "a": "An ant is an insect."
  },
  {
   "q": "Where does the wolf live?",
@@ -7397,7 +7397,7 @@
  },
  {
   "q": "What kind of animal is a butterfly?",
-  "a": "A butterfly is a insect."
+  "a": "A butterfly is an insect."
  },
  {
   "q": "What language is spoken in Zambia?",
@@ -7429,7 +7429,7 @@
  },
  {
   "q": "Tell me about the ant.",
-  "a": "The ant is a insect. It lives in many habitats worldwide and eats varied. Ants live in colonies and can carry many times their own weight."
+  "a": "The ant is an insect. It lives in many habitats worldwide and eats varied. Ants live in colonies and can carry many times their own weight."
  },
  {
   "q": "What is an integer?",
@@ -7649,7 +7649,7 @@
  },
  {
   "q": "What kind of animal is a spider?",
-  "a": "A spider is a arachnid."
+  "a": "A spider is an arachnid."
  },
  {
   "q": "What currency is used in Angola?",
@@ -8053,7 +8053,7 @@
  },
  {
   "q": "Tell me about Mercury.",
-  "a": "Mercury is the 1 planet from the Sun and is a rocky planet. It has no moons and takes 88 Earth days to orbit the Sun. Mercury is the smallest planet and the closest to the Sun."
+  "a": "Mercury is the first planet from the Sun and is a rocky planet. It has no moons and takes 88 Earth days to orbit the Sun. Mercury is the smallest planet and the closest to the Sun."
  },
  {
   "q": "What does tectonic plate mean?",
@@ -8068,7 +8068,7 @@
   "a": "Venus is the hottest planet because of its thick carbon dioxide atmosphere."
  },
  {
-  "q": "What is a alliteration?",
+  "q": "What is an alliteration?",
   "a": "A alliteration is the repetition of beginning consonant sounds."
  },
  {
@@ -8568,7 +8568,7 @@
   "a": "Force is a push or pull that can change an object's motion."
  },
  {
-  "q": "What is a exclamation mark?",
+  "q": "What is an exclamation mark?",
   "a": "A exclamation mark is a punctuation mark that shows strong feeling."
  },
  {
@@ -8612,7 +8612,7 @@
   "a": "Turkey is a country in Asia and Europe. Its capital is Ankara, its currency is the Turkish lira, and its main language is Turkish. Turkey connects Europe and Asia across the Bosphorus strait."
  },
  {
-  "q": "Every oak is a trees. the old oak is a oak. What follows?",
+  "q": "Every oak is a trees. the old oak is an oak. What follows?",
   "a": "The old oak is a trees."
  },
  {
@@ -9621,7 +9621,7 @@
  },
  {
   "q": "What is a butterfly?",
-  "a": "A butterfly is a insect. It lives in many habitats worldwide and eats nectar. Butterflies go through a metamorphosis from caterpillar to adult."
+  "a": "A butterfly is an insect. It lives in many habitats worldwide and eats nectar. Butterflies go through a metamorphosis from caterpillar to adult."
  },
  {
   "q": "What continent is Ireland in?",
@@ -10089,7 +10089,7 @@
  },
  {
   "q": "Tell me about the element Magnesium.",
-  "a": "Magnesium has the symbol Mg and atomic number 12. It is a alkaline earth metal. It is important in chlorophyll and used in light alloys."
+  "a": "Magnesium has the symbol Mg and atomic number 12. It is an alkaline earth metal. It is important in chlorophyll and used in light alloys."
  },
  {
   "q": "What does experiment mean?",
@@ -10753,7 +10753,7 @@
  },
  {
   "q": "Tell me about the element Lithium.",
-  "a": "Lithium has the symbol Li and atomic number 3. It is a alkali metal. It is used in rechargeable batteries."
+  "a": "Lithium has the symbol Li and atomic number 3. It is an alkali metal. It is used in rechargeable batteries."
  },
  {
   "q": "Explain mass.",
@@ -10893,7 +10893,7 @@
  },
  {
   "q": "Tell me about the element Uranium.",
-  "a": "Uranium has the symbol U and atomic number 92. It is a actinide. It is used as fuel in nuclear reactors."
+  "a": "Uranium has the symbol U and atomic number 92. It is an actinide. It is used as fuel in nuclear reactors."
  },
  {
   "q": "What does a rhinoceros eat?",
@@ -11105,7 +11105,7 @@
  },
  {
   "q": "What kind of animal is a jellyfish?",
-  "a": "A jellyfish is a invertebrate."
+  "a": "A jellyfish is an invertebrate."
  },
  {
   "q": "Give me a fact about the spider.",
@@ -11801,7 +11801,7 @@
  },
  {
   "q": "Tell me about Earth.",
-  "a": "Earth is the 3 planet from the Sun and is a rocky planet. It has one moon and takes 365.25 days to orbit the Sun. Earth is the only planet known to support life."
+  "a": "Earth is the third planet from the Sun and is a rocky planet. It has one moon and takes 365.25 days to orbit the Sun. Earth is the only planet known to support life."
  },
  {
   "q": "What continent is Spain in?",
@@ -11953,7 +11953,7 @@
  },
  {
   "q": "What is a honey bee?",
-  "a": "A honey bee is a insect. It lives in many habitats worldwide and eats nectar and pollen. Honey bees live in colonies and help pollinate many plants."
+  "a": "A honey bee is an insect. It lives in many habitats worldwide and eats nectar and pollen. Honey bees live in colonies and help pollinate many plants."
  },
  {
   "q": "What is a moon?",
@@ -17689,7 +17689,7 @@
  },
  {
   "q": "What type of element is Lithium?",
-  "a": "Lithium is a alkali metal."
+  "a": "Lithium is an alkali metal."
  },
  {
   "q": "What is Lithium used for?",
@@ -17697,7 +17697,7 @@
  },
  {
   "q": "Tell me about Lithium.",
-  "a": "Lithium has the symbol Li and the atomic number 3. It is a alkali metal and is used in rechargeable batteries."
+  "a": "Lithium has the symbol Li and the atomic number 3. It is an alkali metal and is used in rechargeable batteries."
  },
  {
   "q": "What is the symbol for Beryllium?",
@@ -17713,7 +17713,7 @@
  },
  {
   "q": "What type of element is Beryllium?",
-  "a": "Beryllium is a alkaline earth metal."
+  "a": "Beryllium is an alkaline earth metal."
  },
  {
   "q": "What is Beryllium used for?",
@@ -17721,7 +17721,7 @@
  },
  {
   "q": "Tell me about Beryllium.",
-  "a": "Beryllium has the symbol Be and the atomic number 4. It is a alkaline earth metal and is used in lightweight alloys."
+  "a": "Beryllium has the symbol Be and the atomic number 4. It is an alkaline earth metal and is used in lightweight alloys."
  },
  {
   "q": "What is the symbol for Boron?",
@@ -17881,7 +17881,7 @@
  },
  {
   "q": "What type of element is Sodium?",
-  "a": "Sodium is a alkali metal."
+  "a": "Sodium is an alkali metal."
  },
  {
   "q": "What is Sodium used for?",
@@ -17889,7 +17889,7 @@
  },
  {
   "q": "Tell me about Sodium.",
-  "a": "Sodium has the symbol Na and the atomic number 11. It is a alkali metal and is part of table salt, sodium chloride."
+  "a": "Sodium has the symbol Na and the atomic number 11. It is an alkali metal and is part of table salt, sodium chloride."
  },
  {
   "q": "What is the symbol for Magnesium?",
@@ -17905,7 +17905,7 @@
  },
  {
   "q": "What type of element is Magnesium?",
-  "a": "Magnesium is a alkaline earth metal."
+  "a": "Magnesium is an alkaline earth metal."
  },
  {
   "q": "What is Magnesium used for?",
@@ -17913,7 +17913,7 @@
  },
  {
   "q": "Tell me about Magnesium.",
-  "a": "Magnesium has the symbol Mg and the atomic number 12. It is a alkaline earth metal and is important in chlorophyll and used in light alloys."
+  "a": "Magnesium has the symbol Mg and the atomic number 12. It is an alkaline earth metal and is important in chlorophyll and used in light alloys."
  },
  {
   "q": "What is the symbol for Aluminum?",
@@ -18073,7 +18073,7 @@
  },
  {
   "q": "What type of element is Potassium?",
-  "a": "Potassium is a alkali metal."
+  "a": "Potassium is an alkali metal."
  },
  {
   "q": "What is Potassium used for?",
@@ -18081,7 +18081,7 @@
  },
  {
   "q": "Tell me about Potassium.",
-  "a": "Potassium has the symbol K and the atomic number 19. It is a alkali metal and is important for nerve function."
+  "a": "Potassium has the symbol K and the atomic number 19. It is an alkali metal and is important for nerve function."
  },
  {
   "q": "What is the symbol for Calcium?",
@@ -18097,7 +18097,7 @@
  },
  {
   "q": "What type of element is Calcium?",
-  "a": "Calcium is a alkaline earth metal."
+  "a": "Calcium is an alkaline earth metal."
  },
  {
   "q": "What is Calcium used for?",
@@ -18105,7 +18105,7 @@
  },
  {
   "q": "Tell me about Calcium.",
-  "a": "Calcium has the symbol Ca and the atomic number 20. It is a alkaline earth metal and is important for bones and teeth."
+  "a": "Calcium has the symbol Ca and the atomic number 20. It is an alkaline earth metal and is important for bones and teeth."
  },
  {
   "q": "What is the symbol for Iron?",
@@ -18309,7 +18309,7 @@
  },
  {
   "q": "What type of element is Uranium?",
-  "a": "Uranium is a actinide."
+  "a": "Uranium is an actinide."
  },
  {
   "q": "What is Uranium used for?",
@@ -18317,7 +18317,7 @@
  },
  {
   "q": "Tell me about Uranium.",
-  "a": "Uranium has the symbol U and the atomic number 92. It is a actinide and is used as fuel in nuclear reactors."
+  "a": "Uranium has the symbol U and the atomic number 92. It is an actinide and is used as fuel in nuclear reactors."
  },
  {
   "q": "What do lions eat?",
@@ -19121,11 +19121,11 @@
  },
  {
   "q": "Is a frog a amphibian?",
-  "a": "Yes, a frog is a amphibian."
+  "a": "Yes, a frog is an amphibian."
  },
  {
   "q": "What type of animal is a frog?",
-  "a": "A frog is a amphibian."
+  "a": "A frog is an amphibian."
  },
  {
   "q": "What is a fact about a frog?",
@@ -19133,7 +19133,7 @@
  },
  {
   "q": "Tell me about a frog.",
-  "a": "A frog is a amphibian. It lives in wetlands and forests and eats insects. Frogs begin life as tadpoles and later develop legs."
+  "a": "A frog is an amphibian. It lives in wetlands and forests and eats insects. Frogs begin life as tadpoles and later develop legs."
  },
  {
   "q": "What do sea turtles eat?",
@@ -19169,11 +19169,11 @@
  },
  {
   "q": "Is a butterfly a insect?",
-  "a": "Yes, a butterfly is a insect."
+  "a": "Yes, a butterfly is an insect."
  },
  {
   "q": "What type of animal is a butterfly?",
-  "a": "A butterfly is a insect."
+  "a": "A butterfly is an insect."
  },
  {
   "q": "What is a fact about a butterfly?",
@@ -19181,7 +19181,7 @@
  },
  {
   "q": "Tell me about a butterfly.",
-  "a": "A butterfly is a insect. It lives in many habitats worldwide and eats nectar. Butterflies go through a metamorphosis from caterpillar to adult."
+  "a": "A butterfly is an insect. It lives in many habitats worldwide and eats nectar. Butterflies go through a metamorphosis from caterpillar to adult."
  },
  {
   "q": "What do honey bees eat?",
@@ -19193,11 +19193,11 @@
  },
  {
   "q": "Is a honey bee a insect?",
-  "a": "Yes, a honey bee is a insect."
+  "a": "Yes, a honey bee is an insect."
  },
  {
   "q": "What type of animal is a honey bee?",
-  "a": "A honey bee is a insect."
+  "a": "A honey bee is an insect."
  },
  {
   "q": "What is a fact about a honey bee?",
@@ -19205,7 +19205,7 @@
  },
  {
   "q": "Tell me about a honey bee.",
-  "a": "A honey bee is a insect. It lives in many habitats worldwide and eats nectar and pollen. Honey bees live in colonies and help pollinate many plants."
+  "a": "A honey bee is an insect. It lives in many habitats worldwide and eats nectar and pollen. Honey bees live in colonies and help pollinate many plants."
  },
  {
   "q": "What do ants eat?",
@@ -19217,11 +19217,11 @@
  },
  {
   "q": "Is an ant a insect?",
-  "a": "Yes, an ant is a insect."
+  "a": "Yes, an ant is an insect."
  },
  {
   "q": "What type of animal is an ant?",
-  "a": "An ant is a insect."
+  "a": "An ant is an insect."
  },
  {
   "q": "What is a fact about an ant?",
@@ -19229,7 +19229,7 @@
  },
  {
   "q": "Tell me about an ant.",
-  "a": "An ant is a insect. It lives in many habitats worldwide and eats varied. Ants live in colonies and can carry many times their own weight."
+  "a": "An ant is an insect. It lives in many habitats worldwide and eats varied. Ants live in colonies and can carry many times their own weight."
  },
  {
   "q": "What do spiders eat?",
@@ -19241,11 +19241,11 @@
  },
  {
   "q": "Is a spider a arachnid?",
-  "a": "Yes, a spider is a arachnid."
+  "a": "Yes, a spider is an arachnid."
  },
  {
   "q": "What type of animal is a spider?",
-  "a": "A spider is a arachnid."
+  "a": "A spider is an arachnid."
  },
  {
   "q": "What is a fact about a spider?",
@@ -19253,7 +19253,7 @@
  },
  {
   "q": "Tell me about a spider.",
-  "a": "A spider is a arachnid. It lives in many habitats worldwide and eats insects. Spiders have eight legs and many species spin webs to catch prey."
+  "a": "A spider is an arachnid. It lives in many habitats worldwide and eats insects. Spiders have eight legs and many species spin webs to catch prey."
  },
  {
   "q": "What do camels eat?",
@@ -19625,11 +19625,11 @@
  },
  {
   "q": "Is a jellyfish a invertebrate?",
-  "a": "Yes, a jellyfish is a invertebrate."
+  "a": "Yes, a jellyfish is an invertebrate."
  },
  {
   "q": "What type of animal is a jellyfish?",
-  "a": "A jellyfish is a invertebrate."
+  "a": "A jellyfish is an invertebrate."
  },
  {
   "q": "What is a fact about a jellyfish?",
@@ -19637,7 +19637,7 @@
  },
  {
   "q": "Tell me about a jellyfish.",
-  "a": "A jellyfish is a invertebrate. It lives in oceans and eats plankton. Jellyfish have soft bodies and use tentacles to capture food."
+  "a": "A jellyfish is an invertebrate. It lives in oceans and eats plankton. Jellyfish have soft bodies and use tentacles to capture food."
  },
  {
   "q": "What's gravity?",
@@ -42412,6 +42412,50 @@
   "a": "Monsoon season is a season of heavy rain in South Asia caused by seasonal winds."
  },
  {
+  "q": "What is monsoon?",
+  "a": "Monsoon is a seasonal wind that brings heavy rain, especially in South Asia."
+ },
+ {
+  "q": "What's monsoon?",
+  "a": "Monsoon is a seasonal wind that brings heavy rain, especially in South Asia."
+ },
+ {
+  "q": "What is the definition of monsoon?",
+  "a": "Monsoon is a seasonal wind that brings heavy rain, especially in South Asia."
+ },
+ {
+  "q": "Define monsoon.",
+  "a": "Monsoon is a seasonal wind that brings heavy rain, especially in South Asia."
+ },
+ {
+  "q": "Explain monsoon.",
+  "a": "Monsoon is a seasonal wind that brings heavy rain, especially in South Asia."
+ },
+ {
+  "q": "Explain monsoon simply.",
+  "a": "Monsoon is a seasonal wind that brings heavy rain, especially in South Asia."
+ },
+ {
+  "q": "Tell me about monsoon.",
+  "a": "Monsoon is a seasonal wind that brings heavy rain, especially in South Asia."
+ },
+ {
+  "q": "What does monsoon mean?",
+  "a": "Monsoon is a seasonal wind that brings heavy rain, especially in South Asia."
+ },
+ {
+  "q": "What is the meaning of monsoon?",
+  "a": "Monsoon is a seasonal wind that brings heavy rain, especially in South Asia."
+ },
+ {
+  "q": "Can you explain monsoon?",
+  "a": "Monsoon is a seasonal wind that brings heavy rain, especially in South Asia."
+ },
+ {
+  "q": "Give me a simple definition of monsoon.",
+  "a": "Monsoon is a seasonal wind that brings heavy rain, especially in South Asia."
+ },
+ {
   "q": "What is Diwali?",
   "a": "Diwali is the Hindu festival of lights celebrated in India and by Hindus worldwide."
  },
@@ -55692,6 +55736,222 @@
   "a": "Surprise is a feeling caused by something unexpected."
  },
  {
+  "q": "What is water?",
+  "a": "Water is a clear liquid made of hydrogen and oxygen that is essential for life."
+ },
+ {
+  "q": "What's water?",
+  "a": "Water is a clear liquid made of hydrogen and oxygen that is essential for life."
+ },
+ {
+  "q": "What is the definition of water?",
+  "a": "Water is a clear liquid made of hydrogen and oxygen that is essential for life."
+ },
+ {
+  "q": "Define water.",
+  "a": "Water is a clear liquid made of hydrogen and oxygen that is essential for life."
+ },
+ {
+  "q": "Explain water.",
+  "a": "Water is a clear liquid made of hydrogen and oxygen that is essential for life."
+ },
+ {
+  "q": "Explain water simply.",
+  "a": "Water is a clear liquid made of hydrogen and oxygen that is essential for life."
+ },
+ {
+  "q": "Tell me about water.",
+  "a": "Water is a clear liquid made of hydrogen and oxygen that is essential for life."
+ },
+ {
+  "q": "What does water mean?",
+  "a": "Water is a clear liquid made of hydrogen and oxygen that is essential for life."
+ },
+ {
+  "q": "What is the meaning of water?",
+  "a": "Water is a clear liquid made of hydrogen and oxygen that is essential for life."
+ },
+ {
+  "q": "Can you explain water?",
+  "a": "Water is a clear liquid made of hydrogen and oxygen that is essential for life."
+ },
+ {
+  "q": "Give me a simple definition of water.",
+  "a": "Water is a clear liquid made of hydrogen and oxygen that is essential for life."
+ },
+ {
+  "q": "What is earth?",
+  "a": "Earth is the third planet from the Sun and the only known planet with life."
+ },
+ {
+  "q": "What's earth?",
+  "a": "Earth is the third planet from the Sun and the only known planet with life."
+ },
+ {
+  "q": "What is the definition of earth?",
+  "a": "Earth is the third planet from the Sun and the only known planet with life."
+ },
+ {
+  "q": "Define earth.",
+  "a": "Earth is the third planet from the Sun and the only known planet with life."
+ },
+ {
+  "q": "Explain earth.",
+  "a": "Earth is the third planet from the Sun and the only known planet with life."
+ },
+ {
+  "q": "Explain earth simply.",
+  "a": "Earth is the third planet from the Sun and the only known planet with life."
+ },
+ {
+  "q": "What does earth mean?",
+  "a": "Earth is the third planet from the Sun and the only known planet with life."
+ },
+ {
+  "q": "What is the meaning of earth?",
+  "a": "Earth is the third planet from the Sun and the only known planet with life."
+ },
+ {
+  "q": "Can you explain earth?",
+  "a": "Earth is the third planet from the Sun and the only known planet with life."
+ },
+ {
+  "q": "Give me a simple definition of earth.",
+  "a": "Earth is the third planet from the Sun and the only known planet with life."
+ },
+ {
+  "q": "What is air?",
+  "a": "Air is the mixture of gases, mainly nitrogen and oxygen, that surrounds Earth."
+ },
+ {
+  "q": "What's air?",
+  "a": "Air is the mixture of gases, mainly nitrogen and oxygen, that surrounds Earth."
+ },
+ {
+  "q": "What is the definition of air?",
+  "a": "Air is the mixture of gases, mainly nitrogen and oxygen, that surrounds Earth."
+ },
+ {
+  "q": "Define air.",
+  "a": "Air is the mixture of gases, mainly nitrogen and oxygen, that surrounds Earth."
+ },
+ {
+  "q": "Explain air.",
+  "a": "Air is the mixture of gases, mainly nitrogen and oxygen, that surrounds Earth."
+ },
+ {
+  "q": "Explain air simply.",
+  "a": "Air is the mixture of gases, mainly nitrogen and oxygen, that surrounds Earth."
+ },
+ {
+  "q": "Tell me about air.",
+  "a": "Air is the mixture of gases, mainly nitrogen and oxygen, that surrounds Earth."
+ },
+ {
+  "q": "What does air mean?",
+  "a": "Air is the mixture of gases, mainly nitrogen and oxygen, that surrounds Earth."
+ },
+ {
+  "q": "What is the meaning of air?",
+  "a": "Air is the mixture of gases, mainly nitrogen and oxygen, that surrounds Earth."
+ },
+ {
+  "q": "Can you explain air?",
+  "a": "Air is the mixture of gases, mainly nitrogen and oxygen, that surrounds Earth."
+ },
+ {
+  "q": "Give me a simple definition of air.",
+  "a": "Air is the mixture of gases, mainly nitrogen and oxygen, that surrounds Earth."
+ },
+ {
+  "q": "What is ice?",
+  "a": "Ice is frozen water."
+ },
+ {
+  "q": "What's ice?",
+  "a": "Ice is frozen water."
+ },
+ {
+  "q": "What is the definition of ice?",
+  "a": "Ice is frozen water."
+ },
+ {
+  "q": "Define ice.",
+  "a": "Ice is frozen water."
+ },
+ {
+  "q": "Explain ice.",
+  "a": "Ice is frozen water."
+ },
+ {
+  "q": "Explain ice simply.",
+  "a": "Ice is frozen water."
+ },
+ {
+  "q": "Tell me about ice.",
+  "a": "Ice is frozen water."
+ },
+ {
+  "q": "What does ice mean?",
+  "a": "Ice is frozen water."
+ },
+ {
+  "q": "What is the meaning of ice?",
+  "a": "Ice is frozen water."
+ },
+ {
+  "q": "Can you explain ice?",
+  "a": "Ice is frozen water."
+ },
+ {
+  "q": "Give me a simple definition of ice.",
+  "a": "Ice is frozen water."
+ },
+ {
+  "q": "What is steam?",
+  "a": "Steam is water in its gas form, produced by boiling."
+ },
+ {
+  "q": "What's steam?",
+  "a": "Steam is water in its gas form, produced by boiling."
+ },
+ {
+  "q": "What is the definition of steam?",
+  "a": "Steam is water in its gas form, produced by boiling."
+ },
+ {
+  "q": "Define steam.",
+  "a": "Steam is water in its gas form, produced by boiling."
+ },
+ {
+  "q": "Explain steam.",
+  "a": "Steam is water in its gas form, produced by boiling."
+ },
+ {
+  "q": "Explain steam simply.",
+  "a": "Steam is water in its gas form, produced by boiling."
+ },
+ {
+  "q": "Tell me about steam.",
+  "a": "Steam is water in its gas form, produced by boiling."
+ },
+ {
+  "q": "What does steam mean?",
+  "a": "Steam is water in its gas form, produced by boiling."
+ },
+ {
+  "q": "What is the meaning of steam?",
+  "a": "Steam is water in its gas form, produced by boiling."
+ },
+ {
+  "q": "Can you explain steam?",
+  "a": "Steam is water in its gas form, produced by boiling."
+ },
+ {
+  "q": "Give me a simple definition of steam.",
+  "a": "Steam is water in its gas form, produced by boiling."
+ },
+ {
   "q": "What is noun?",
   "a": "Noun is a word that names a person, place, thing, or idea."
  },
@@ -58916,6 +59176,1858 @@
   "a": "Red, orange, yellow, green, blue, indigo, and violet"
  },
  {
+  "q": "What is the population of France?",
+  "a": "France has a population of about 68 million people."
+ },
+ {
+  "q": "How many people live in France?",
+  "a": "France has a population of about 68 million people."
+ },
+ {
+  "q": "What is the area of France?",
+  "a": "France covers about 551,695 square kilometers."
+ },
+ {
+  "q": "How large is France?",
+  "a": "France covers about 551,695 square kilometers."
+ },
+ {
+  "q": "How big is France?",
+  "a": "France covers about 551,695 square kilometers."
+ },
+ {
+  "q": "What is the population of Japan?",
+  "a": "Japan has a population of about 125 million people."
+ },
+ {
+  "q": "How many people live in Japan?",
+  "a": "Japan has a population of about 125 million people."
+ },
+ {
+  "q": "What is the area of Japan?",
+  "a": "Japan covers about 377,975 square kilometers."
+ },
+ {
+  "q": "How large is Japan?",
+  "a": "Japan covers about 377,975 square kilometers."
+ },
+ {
+  "q": "How big is Japan?",
+  "a": "Japan covers about 377,975 square kilometers."
+ },
+ {
+  "q": "What is the population of India?",
+  "a": "India has a population of about 1.43 billion people."
+ },
+ {
+  "q": "How many people live in India?",
+  "a": "India has a population of about 1.43 billion people."
+ },
+ {
+  "q": "What is the area of India?",
+  "a": "India covers about 3,287,263 square kilometers."
+ },
+ {
+  "q": "How large is India?",
+  "a": "India covers about 3,287,263 square kilometers."
+ },
+ {
+  "q": "How big is India?",
+  "a": "India covers about 3,287,263 square kilometers."
+ },
+ {
+  "q": "What is the population of China?",
+  "a": "China has a population of about 1.41 billion people."
+ },
+ {
+  "q": "How many people live in China?",
+  "a": "China has a population of about 1.41 billion people."
+ },
+ {
+  "q": "What is the area of China?",
+  "a": "China covers about 9,596,961 square kilometers."
+ },
+ {
+  "q": "How large is China?",
+  "a": "China covers about 9,596,961 square kilometers."
+ },
+ {
+  "q": "How big is China?",
+  "a": "China covers about 9,596,961 square kilometers."
+ },
+ {
+  "q": "What is the population of United States?",
+  "a": "United States has a population of about 335 million people."
+ },
+ {
+  "q": "How many people live in United States?",
+  "a": "United States has a population of about 335 million people."
+ },
+ {
+  "q": "What is the area of United States?",
+  "a": "United States covers about 9,833,517 square kilometers."
+ },
+ {
+  "q": "How large is United States?",
+  "a": "United States covers about 9,833,517 square kilometers."
+ },
+ {
+  "q": "How big is United States?",
+  "a": "United States covers about 9,833,517 square kilometers."
+ },
+ {
+  "q": "What is the population of United Kingdom?",
+  "a": "United Kingdom has a population of about 67 million people."
+ },
+ {
+  "q": "How many people live in United Kingdom?",
+  "a": "United Kingdom has a population of about 67 million people."
+ },
+ {
+  "q": "What is the area of United Kingdom?",
+  "a": "United Kingdom covers about 243,610 square kilometers."
+ },
+ {
+  "q": "How large is United Kingdom?",
+  "a": "United Kingdom covers about 243,610 square kilometers."
+ },
+ {
+  "q": "How big is United Kingdom?",
+  "a": "United Kingdom covers about 243,610 square kilometers."
+ },
+ {
+  "q": "What is the population of Germany?",
+  "a": "Germany has a population of about 84 million people."
+ },
+ {
+  "q": "How many people live in Germany?",
+  "a": "Germany has a population of about 84 million people."
+ },
+ {
+  "q": "What is the area of Germany?",
+  "a": "Germany covers about 357,022 square kilometers."
+ },
+ {
+  "q": "How large is Germany?",
+  "a": "Germany covers about 357,022 square kilometers."
+ },
+ {
+  "q": "How big is Germany?",
+  "a": "Germany covers about 357,022 square kilometers."
+ },
+ {
+  "q": "What is the population of Italy?",
+  "a": "Italy has a population of about 59 million people."
+ },
+ {
+  "q": "How many people live in Italy?",
+  "a": "Italy has a population of about 59 million people."
+ },
+ {
+  "q": "What is the area of Italy?",
+  "a": "Italy covers about 301,340 square kilometers."
+ },
+ {
+  "q": "How large is Italy?",
+  "a": "Italy covers about 301,340 square kilometers."
+ },
+ {
+  "q": "How big is Italy?",
+  "a": "Italy covers about 301,340 square kilometers."
+ },
+ {
+  "q": "What is the population of Spain?",
+  "a": "Spain has a population of about 48 million people."
+ },
+ {
+  "q": "How many people live in Spain?",
+  "a": "Spain has a population of about 48 million people."
+ },
+ {
+  "q": "What is the area of Spain?",
+  "a": "Spain covers about 505,990 square kilometers."
+ },
+ {
+  "q": "How large is Spain?",
+  "a": "Spain covers about 505,990 square kilometers."
+ },
+ {
+  "q": "How big is Spain?",
+  "a": "Spain covers about 505,990 square kilometers."
+ },
+ {
+  "q": "What is the population of Portugal?",
+  "a": "Portugal has a population of about 10 million people."
+ },
+ {
+  "q": "How many people live in Portugal?",
+  "a": "Portugal has a population of about 10 million people."
+ },
+ {
+  "q": "What is the area of Portugal?",
+  "a": "Portugal covers about 92,212 square kilometers."
+ },
+ {
+  "q": "How large is Portugal?",
+  "a": "Portugal covers about 92,212 square kilometers."
+ },
+ {
+  "q": "How big is Portugal?",
+  "a": "Portugal covers about 92,212 square kilometers."
+ },
+ {
+  "q": "What is the population of Netherlands?",
+  "a": "Netherlands has a population of about 18 million people."
+ },
+ {
+  "q": "How many people live in Netherlands?",
+  "a": "Netherlands has a population of about 18 million people."
+ },
+ {
+  "q": "What is the area of Netherlands?",
+  "a": "Netherlands covers about 41,850 square kilometers."
+ },
+ {
+  "q": "How large is Netherlands?",
+  "a": "Netherlands covers about 41,850 square kilometers."
+ },
+ {
+  "q": "How big is Netherlands?",
+  "a": "Netherlands covers about 41,850 square kilometers."
+ },
+ {
+  "q": "What is the population of Belgium?",
+  "a": "Belgium has a population of about 12 million people."
+ },
+ {
+  "q": "How many people live in Belgium?",
+  "a": "Belgium has a population of about 12 million people."
+ },
+ {
+  "q": "What is the area of Belgium?",
+  "a": "Belgium covers about 30,528 square kilometers."
+ },
+ {
+  "q": "How large is Belgium?",
+  "a": "Belgium covers about 30,528 square kilometers."
+ },
+ {
+  "q": "How big is Belgium?",
+  "a": "Belgium covers about 30,528 square kilometers."
+ },
+ {
+  "q": "What is the population of Switzerland?",
+  "a": "Switzerland has a population of about 9 million people."
+ },
+ {
+  "q": "How many people live in Switzerland?",
+  "a": "Switzerland has a population of about 9 million people."
+ },
+ {
+  "q": "What is the area of Switzerland?",
+  "a": "Switzerland covers about 41,285 square kilometers."
+ },
+ {
+  "q": "How large is Switzerland?",
+  "a": "Switzerland covers about 41,285 square kilometers."
+ },
+ {
+  "q": "How big is Switzerland?",
+  "a": "Switzerland covers about 41,285 square kilometers."
+ },
+ {
+  "q": "What is the population of Austria?",
+  "a": "Austria has a population of about 9 million people."
+ },
+ {
+  "q": "How many people live in Austria?",
+  "a": "Austria has a population of about 9 million people."
+ },
+ {
+  "q": "What is the area of Austria?",
+  "a": "Austria covers about 83,879 square kilometers."
+ },
+ {
+  "q": "How large is Austria?",
+  "a": "Austria covers about 83,879 square kilometers."
+ },
+ {
+  "q": "How big is Austria?",
+  "a": "Austria covers about 83,879 square kilometers."
+ },
+ {
+  "q": "What is the population of Sweden?",
+  "a": "Sweden has a population of about 10 million people."
+ },
+ {
+  "q": "How many people live in Sweden?",
+  "a": "Sweden has a population of about 10 million people."
+ },
+ {
+  "q": "What is the area of Sweden?",
+  "a": "Sweden covers about 450,295 square kilometers."
+ },
+ {
+  "q": "How large is Sweden?",
+  "a": "Sweden covers about 450,295 square kilometers."
+ },
+ {
+  "q": "How big is Sweden?",
+  "a": "Sweden covers about 450,295 square kilometers."
+ },
+ {
+  "q": "What is the population of Norway?",
+  "a": "Norway has a population of about 5.5 million people."
+ },
+ {
+  "q": "How many people live in Norway?",
+  "a": "Norway has a population of about 5.5 million people."
+ },
+ {
+  "q": "What is the area of Norway?",
+  "a": "Norway covers about 385,207 square kilometers."
+ },
+ {
+  "q": "How large is Norway?",
+  "a": "Norway covers about 385,207 square kilometers."
+ },
+ {
+  "q": "How big is Norway?",
+  "a": "Norway covers about 385,207 square kilometers."
+ },
+ {
+  "q": "What is the population of Denmark?",
+  "a": "Denmark has a population of about 6 million people."
+ },
+ {
+  "q": "How many people live in Denmark?",
+  "a": "Denmark has a population of about 6 million people."
+ },
+ {
+  "q": "What is the area of Denmark?",
+  "a": "Denmark covers about 42,933 square kilometers."
+ },
+ {
+  "q": "How large is Denmark?",
+  "a": "Denmark covers about 42,933 square kilometers."
+ },
+ {
+  "q": "How big is Denmark?",
+  "a": "Denmark covers about 42,933 square kilometers."
+ },
+ {
+  "q": "What is the population of Finland?",
+  "a": "Finland has a population of about 5.6 million people."
+ },
+ {
+  "q": "How many people live in Finland?",
+  "a": "Finland has a population of about 5.6 million people."
+ },
+ {
+  "q": "What is the area of Finland?",
+  "a": "Finland covers about 338,455 square kilometers."
+ },
+ {
+  "q": "How large is Finland?",
+  "a": "Finland covers about 338,455 square kilometers."
+ },
+ {
+  "q": "How big is Finland?",
+  "a": "Finland covers about 338,455 square kilometers."
+ },
+ {
+  "q": "What is the population of Poland?",
+  "a": "Poland has a population of about 38 million people."
+ },
+ {
+  "q": "How many people live in Poland?",
+  "a": "Poland has a population of about 38 million people."
+ },
+ {
+  "q": "What is the area of Poland?",
+  "a": "Poland covers about 312,696 square kilometers."
+ },
+ {
+  "q": "How large is Poland?",
+  "a": "Poland covers about 312,696 square kilometers."
+ },
+ {
+  "q": "How big is Poland?",
+  "a": "Poland covers about 312,696 square kilometers."
+ },
+ {
+  "q": "What is the population of Greece?",
+  "a": "Greece has a population of about 10 million people."
+ },
+ {
+  "q": "How many people live in Greece?",
+  "a": "Greece has a population of about 10 million people."
+ },
+ {
+  "q": "What is the area of Greece?",
+  "a": "Greece covers about 131,957 square kilometers."
+ },
+ {
+  "q": "How large is Greece?",
+  "a": "Greece covers about 131,957 square kilometers."
+ },
+ {
+  "q": "How big is Greece?",
+  "a": "Greece covers about 131,957 square kilometers."
+ },
+ {
+  "q": "What is the population of Ireland?",
+  "a": "Ireland has a population of about 5 million people."
+ },
+ {
+  "q": "How many people live in Ireland?",
+  "a": "Ireland has a population of about 5 million people."
+ },
+ {
+  "q": "What is the area of Ireland?",
+  "a": "Ireland covers about 70,273 square kilometers."
+ },
+ {
+  "q": "How large is Ireland?",
+  "a": "Ireland covers about 70,273 square kilometers."
+ },
+ {
+  "q": "How big is Ireland?",
+  "a": "Ireland covers about 70,273 square kilometers."
+ },
+ {
+  "q": "What is the population of Russia?",
+  "a": "Russia has a population of about 144 million people."
+ },
+ {
+  "q": "How many people live in Russia?",
+  "a": "Russia has a population of about 144 million people."
+ },
+ {
+  "q": "What is the area of Russia?",
+  "a": "Russia covers about 17,098,242 square kilometers."
+ },
+ {
+  "q": "How large is Russia?",
+  "a": "Russia covers about 17,098,242 square kilometers."
+ },
+ {
+  "q": "How big is Russia?",
+  "a": "Russia covers about 17,098,242 square kilometers."
+ },
+ {
+  "q": "What is the population of Canada?",
+  "a": "Canada has a population of about 40 million people."
+ },
+ {
+  "q": "How many people live in Canada?",
+  "a": "Canada has a population of about 40 million people."
+ },
+ {
+  "q": "What is the area of Canada?",
+  "a": "Canada covers about 9,984,670 square kilometers."
+ },
+ {
+  "q": "How large is Canada?",
+  "a": "Canada covers about 9,984,670 square kilometers."
+ },
+ {
+  "q": "How big is Canada?",
+  "a": "Canada covers about 9,984,670 square kilometers."
+ },
+ {
+  "q": "What is the population of United States of America?",
+  "a": "United States of America has a population of about 335 million people."
+ },
+ {
+  "q": "How many people live in United States of America?",
+  "a": "United States of America has a population of about 335 million people."
+ },
+ {
+  "q": "What is the area of United States of America?",
+  "a": "United States of America covers about 9,833,517 square kilometers."
+ },
+ {
+  "q": "How large is United States of America?",
+  "a": "United States of America covers about 9,833,517 square kilometers."
+ },
+ {
+  "q": "How big is United States of America?",
+  "a": "United States of America covers about 9,833,517 square kilometers."
+ },
+ {
+  "q": "What is the population of Mexico?",
+  "a": "Mexico has a population of about 128 million people."
+ },
+ {
+  "q": "How many people live in Mexico?",
+  "a": "Mexico has a population of about 128 million people."
+ },
+ {
+  "q": "What is the area of Mexico?",
+  "a": "Mexico covers about 1,964,375 square kilometers."
+ },
+ {
+  "q": "How large is Mexico?",
+  "a": "Mexico covers about 1,964,375 square kilometers."
+ },
+ {
+  "q": "How big is Mexico?",
+  "a": "Mexico covers about 1,964,375 square kilometers."
+ },
+ {
+  "q": "What is the population of Brazil?",
+  "a": "Brazil has a population of about 216 million people."
+ },
+ {
+  "q": "How many people live in Brazil?",
+  "a": "Brazil has a population of about 216 million people."
+ },
+ {
+  "q": "What is the area of Brazil?",
+  "a": "Brazil covers about 8,515,767 square kilometers."
+ },
+ {
+  "q": "How large is Brazil?",
+  "a": "Brazil covers about 8,515,767 square kilometers."
+ },
+ {
+  "q": "How big is Brazil?",
+  "a": "Brazil covers about 8,515,767 square kilometers."
+ },
+ {
+  "q": "What is the population of Argentina?",
+  "a": "Argentina has a population of about 46 million people."
+ },
+ {
+  "q": "How many people live in Argentina?",
+  "a": "Argentina has a population of about 46 million people."
+ },
+ {
+  "q": "What is the area of Argentina?",
+  "a": "Argentina covers about 2,780,400 square kilometers."
+ },
+ {
+  "q": "How large is Argentina?",
+  "a": "Argentina covers about 2,780,400 square kilometers."
+ },
+ {
+  "q": "How big is Argentina?",
+  "a": "Argentina covers about 2,780,400 square kilometers."
+ },
+ {
+  "q": "What is the population of Chile?",
+  "a": "Chile has a population of about 20 million people."
+ },
+ {
+  "q": "How many people live in Chile?",
+  "a": "Chile has a population of about 20 million people."
+ },
+ {
+  "q": "What is the area of Chile?",
+  "a": "Chile covers about 756,102 square kilometers."
+ },
+ {
+  "q": "How large is Chile?",
+  "a": "Chile covers about 756,102 square kilometers."
+ },
+ {
+  "q": "How big is Chile?",
+  "a": "Chile covers about 756,102 square kilometers."
+ },
+ {
+  "q": "What is the population of Peru?",
+  "a": "Peru has a population of about 34 million people."
+ },
+ {
+  "q": "How many people live in Peru?",
+  "a": "Peru has a population of about 34 million people."
+ },
+ {
+  "q": "What is the area of Peru?",
+  "a": "Peru covers about 1,285,216 square kilometers."
+ },
+ {
+  "q": "How large is Peru?",
+  "a": "Peru covers about 1,285,216 square kilometers."
+ },
+ {
+  "q": "How big is Peru?",
+  "a": "Peru covers about 1,285,216 square kilometers."
+ },
+ {
+  "q": "What is the population of Colombia?",
+  "a": "Colombia has a population of about 52 million people."
+ },
+ {
+  "q": "How many people live in Colombia?",
+  "a": "Colombia has a population of about 52 million people."
+ },
+ {
+  "q": "What is the area of Colombia?",
+  "a": "Colombia covers about 1,141,748 square kilometers."
+ },
+ {
+  "q": "How large is Colombia?",
+  "a": "Colombia covers about 1,141,748 square kilometers."
+ },
+ {
+  "q": "How big is Colombia?",
+  "a": "Colombia covers about 1,141,748 square kilometers."
+ },
+ {
+  "q": "What is the population of Australia?",
+  "a": "Australia has a population of about 26 million people."
+ },
+ {
+  "q": "How many people live in Australia?",
+  "a": "Australia has a population of about 26 million people."
+ },
+ {
+  "q": "What is the area of Australia?",
+  "a": "Australia covers about 7,692,024 square kilometers."
+ },
+ {
+  "q": "How large is Australia?",
+  "a": "Australia covers about 7,692,024 square kilometers."
+ },
+ {
+  "q": "How big is Australia?",
+  "a": "Australia covers about 7,692,024 square kilometers."
+ },
+ {
+  "q": "What is the population of New Zealand?",
+  "a": "New Zealand has a population of about 5 million people."
+ },
+ {
+  "q": "How many people live in New Zealand?",
+  "a": "New Zealand has a population of about 5 million people."
+ },
+ {
+  "q": "What is the area of New Zealand?",
+  "a": "New Zealand covers about 268,021 square kilometers."
+ },
+ {
+  "q": "How large is New Zealand?",
+  "a": "New Zealand covers about 268,021 square kilometers."
+ },
+ {
+  "q": "How big is New Zealand?",
+  "a": "New Zealand covers about 268,021 square kilometers."
+ },
+ {
+  "q": "What is the population of Indonesia?",
+  "a": "Indonesia has a population of about 277 million people."
+ },
+ {
+  "q": "How many people live in Indonesia?",
+  "a": "Indonesia has a population of about 277 million people."
+ },
+ {
+  "q": "What is the area of Indonesia?",
+  "a": "Indonesia covers about 1,904,569 square kilometers."
+ },
+ {
+  "q": "How large is Indonesia?",
+  "a": "Indonesia covers about 1,904,569 square kilometers."
+ },
+ {
+  "q": "How big is Indonesia?",
+  "a": "Indonesia covers about 1,904,569 square kilometers."
+ },
+ {
+  "q": "What is the population of Philippines?",
+  "a": "Philippines has a population of about 117 million people."
+ },
+ {
+  "q": "How many people live in Philippines?",
+  "a": "Philippines has a population of about 117 million people."
+ },
+ {
+  "q": "What is the area of Philippines?",
+  "a": "Philippines covers about 300,000 square kilometers."
+ },
+ {
+  "q": "How large is Philippines?",
+  "a": "Philippines covers about 300,000 square kilometers."
+ },
+ {
+  "q": "How big is Philippines?",
+  "a": "Philippines covers about 300,000 square kilometers."
+ },
+ {
+  "q": "What is the population of Vietnam?",
+  "a": "Vietnam has a population of about 98 million people."
+ },
+ {
+  "q": "How many people live in Vietnam?",
+  "a": "Vietnam has a population of about 98 million people."
+ },
+ {
+  "q": "What is the area of Vietnam?",
+  "a": "Vietnam covers about 331,212 square kilometers."
+ },
+ {
+  "q": "How large is Vietnam?",
+  "a": "Vietnam covers about 331,212 square kilometers."
+ },
+ {
+  "q": "How big is Vietnam?",
+  "a": "Vietnam covers about 331,212 square kilometers."
+ },
+ {
+  "q": "What is the population of Thailand?",
+  "a": "Thailand has a population of about 72 million people."
+ },
+ {
+  "q": "How many people live in Thailand?",
+  "a": "Thailand has a population of about 72 million people."
+ },
+ {
+  "q": "What is the area of Thailand?",
+  "a": "Thailand covers about 513,120 square kilometers."
+ },
+ {
+  "q": "How large is Thailand?",
+  "a": "Thailand covers about 513,120 square kilometers."
+ },
+ {
+  "q": "How big is Thailand?",
+  "a": "Thailand covers about 513,120 square kilometers."
+ },
+ {
+  "q": "What is the population of Malaysia?",
+  "a": "Malaysia has a population of about 34 million people."
+ },
+ {
+  "q": "How many people live in Malaysia?",
+  "a": "Malaysia has a population of about 34 million people."
+ },
+ {
+  "q": "What is the area of Malaysia?",
+  "a": "Malaysia covers about 330,803 square kilometers."
+ },
+ {
+  "q": "How large is Malaysia?",
+  "a": "Malaysia covers about 330,803 square kilometers."
+ },
+ {
+  "q": "How big is Malaysia?",
+  "a": "Malaysia covers about 330,803 square kilometers."
+ },
+ {
+  "q": "What is the population of Singapore?",
+  "a": "Singapore has a population of about 6 million people."
+ },
+ {
+  "q": "How many people live in Singapore?",
+  "a": "Singapore has a population of about 6 million people."
+ },
+ {
+  "q": "What is the area of Singapore?",
+  "a": "Singapore covers about 728 square kilometers."
+ },
+ {
+  "q": "How large is Singapore?",
+  "a": "Singapore covers about 728 square kilometers."
+ },
+ {
+  "q": "How big is Singapore?",
+  "a": "Singapore covers about 728 square kilometers."
+ },
+ {
+  "q": "What is the population of South Korea?",
+  "a": "South Korea has a population of about 52 million people."
+ },
+ {
+  "q": "How many people live in South Korea?",
+  "a": "South Korea has a population of about 52 million people."
+ },
+ {
+  "q": "What is the area of South Korea?",
+  "a": "South Korea covers about 100,210 square kilometers."
+ },
+ {
+  "q": "How large is South Korea?",
+  "a": "South Korea covers about 100,210 square kilometers."
+ },
+ {
+  "q": "How big is South Korea?",
+  "a": "South Korea covers about 100,210 square kilometers."
+ },
+ {
+  "q": "What is the population of Pakistan?",
+  "a": "Pakistan has a population of about 240 million people."
+ },
+ {
+  "q": "How many people live in Pakistan?",
+  "a": "Pakistan has a population of about 240 million people."
+ },
+ {
+  "q": "What is the area of Pakistan?",
+  "a": "Pakistan covers about 881,913 square kilometers."
+ },
+ {
+  "q": "How large is Pakistan?",
+  "a": "Pakistan covers about 881,913 square kilometers."
+ },
+ {
+  "q": "How big is Pakistan?",
+  "a": "Pakistan covers about 881,913 square kilometers."
+ },
+ {
+  "q": "What is the population of Bangladesh?",
+  "a": "Bangladesh has a population of about 173 million people."
+ },
+ {
+  "q": "How many people live in Bangladesh?",
+  "a": "Bangladesh has a population of about 173 million people."
+ },
+ {
+  "q": "What is the area of Bangladesh?",
+  "a": "Bangladesh covers about 148,460 square kilometers."
+ },
+ {
+  "q": "How large is Bangladesh?",
+  "a": "Bangladesh covers about 148,460 square kilometers."
+ },
+ {
+  "q": "How big is Bangladesh?",
+  "a": "Bangladesh covers about 148,460 square kilometers."
+ },
+ {
+  "q": "What is the population of Nepal?",
+  "a": "Nepal has a population of about 30 million people."
+ },
+ {
+  "q": "How many people live in Nepal?",
+  "a": "Nepal has a population of about 30 million people."
+ },
+ {
+  "q": "What is the area of Nepal?",
+  "a": "Nepal covers about 147,181 square kilometers."
+ },
+ {
+  "q": "How large is Nepal?",
+  "a": "Nepal covers about 147,181 square kilometers."
+ },
+ {
+  "q": "How big is Nepal?",
+  "a": "Nepal covers about 147,181 square kilometers."
+ },
+ {
+  "q": "What is the population of Sri Lanka?",
+  "a": "Sri Lanka has a population of about 22 million people."
+ },
+ {
+  "q": "How many people live in Sri Lanka?",
+  "a": "Sri Lanka has a population of about 22 million people."
+ },
+ {
+  "q": "What is the area of Sri Lanka?",
+  "a": "Sri Lanka covers about 65,610 square kilometers."
+ },
+ {
+  "q": "How large is Sri Lanka?",
+  "a": "Sri Lanka covers about 65,610 square kilometers."
+ },
+ {
+  "q": "How big is Sri Lanka?",
+  "a": "Sri Lanka covers about 65,610 square kilometers."
+ },
+ {
+  "q": "What is the population of Saudi Arabia?",
+  "a": "Saudi Arabia has a population of about 36 million people."
+ },
+ {
+  "q": "How many people live in Saudi Arabia?",
+  "a": "Saudi Arabia has a population of about 36 million people."
+ },
+ {
+  "q": "What is the area of Saudi Arabia?",
+  "a": "Saudi Arabia covers about 2,149,690 square kilometers."
+ },
+ {
+  "q": "How large is Saudi Arabia?",
+  "a": "Saudi Arabia covers about 2,149,690 square kilometers."
+ },
+ {
+  "q": "How big is Saudi Arabia?",
+  "a": "Saudi Arabia covers about 2,149,690 square kilometers."
+ },
+ {
+  "q": "What is the population of Turkey?",
+  "a": "Turkey has a population of about 85 million people."
+ },
+ {
+  "q": "How many people live in Turkey?",
+  "a": "Turkey has a population of about 85 million people."
+ },
+ {
+  "q": "What is the area of Turkey?",
+  "a": "Turkey covers about 783,562 square kilometers."
+ },
+ {
+  "q": "How large is Turkey?",
+  "a": "Turkey covers about 783,562 square kilometers."
+ },
+ {
+  "q": "How big is Turkey?",
+  "a": "Turkey covers about 783,562 square kilometers."
+ },
+ {
+  "q": "What is the population of Iran?",
+  "a": "Iran has a population of about 89 million people."
+ },
+ {
+  "q": "How many people live in Iran?",
+  "a": "Iran has a population of about 89 million people."
+ },
+ {
+  "q": "What is the area of Iran?",
+  "a": "Iran covers about 1,648,195 square kilometers."
+ },
+ {
+  "q": "How large is Iran?",
+  "a": "Iran covers about 1,648,195 square kilometers."
+ },
+ {
+  "q": "How big is Iran?",
+  "a": "Iran covers about 1,648,195 square kilometers."
+ },
+ {
+  "q": "What is the population of Egypt?",
+  "a": "Egypt has a population of about 112 million people."
+ },
+ {
+  "q": "How many people live in Egypt?",
+  "a": "Egypt has a population of about 112 million people."
+ },
+ {
+  "q": "What is the area of Egypt?",
+  "a": "Egypt covers about 1,001,450 square kilometers."
+ },
+ {
+  "q": "How large is Egypt?",
+  "a": "Egypt covers about 1,001,450 square kilometers."
+ },
+ {
+  "q": "How big is Egypt?",
+  "a": "Egypt covers about 1,001,450 square kilometers."
+ },
+ {
+  "q": "What is the population of Nigeria?",
+  "a": "Nigeria has a population of about 223 million people."
+ },
+ {
+  "q": "How many people live in Nigeria?",
+  "a": "Nigeria has a population of about 223 million people."
+ },
+ {
+  "q": "What is the area of Nigeria?",
+  "a": "Nigeria covers about 923,768 square kilometers."
+ },
+ {
+  "q": "How large is Nigeria?",
+  "a": "Nigeria covers about 923,768 square kilometers."
+ },
+ {
+  "q": "How big is Nigeria?",
+  "a": "Nigeria covers about 923,768 square kilometers."
+ },
+ {
+  "q": "What is the population of South Africa?",
+  "a": "South Africa has a population of about 60 million people."
+ },
+ {
+  "q": "How many people live in South Africa?",
+  "a": "South Africa has a population of about 60 million people."
+ },
+ {
+  "q": "What is the area of South Africa?",
+  "a": "South Africa covers about 1,221,037 square kilometers."
+ },
+ {
+  "q": "How large is South Africa?",
+  "a": "South Africa covers about 1,221,037 square kilometers."
+ },
+ {
+  "q": "How big is South Africa?",
+  "a": "South Africa covers about 1,221,037 square kilometers."
+ },
+ {
+  "q": "What is the population of Kenya?",
+  "a": "Kenya has a population of about 55 million people."
+ },
+ {
+  "q": "How many people live in Kenya?",
+  "a": "Kenya has a population of about 55 million people."
+ },
+ {
+  "q": "What is the area of Kenya?",
+  "a": "Kenya covers about 580,367 square kilometers."
+ },
+ {
+  "q": "How large is Kenya?",
+  "a": "Kenya covers about 580,367 square kilometers."
+ },
+ {
+  "q": "How big is Kenya?",
+  "a": "Kenya covers about 580,367 square kilometers."
+ },
+ {
+  "q": "What is the population of Ethiopia?",
+  "a": "Ethiopia has a population of about 126 million people."
+ },
+ {
+  "q": "How many people live in Ethiopia?",
+  "a": "Ethiopia has a population of about 126 million people."
+ },
+ {
+  "q": "What is the area of Ethiopia?",
+  "a": "Ethiopia covers about 1,104,300 square kilometers."
+ },
+ {
+  "q": "How large is Ethiopia?",
+  "a": "Ethiopia covers about 1,104,300 square kilometers."
+ },
+ {
+  "q": "How big is Ethiopia?",
+  "a": "Ethiopia covers about 1,104,300 square kilometers."
+ },
+ {
+  "q": "How many moons does Mercury have?",
+  "a": "Mercury has no moons."
+ },
+ {
+  "q": "How far is Mercury from the Sun?",
+  "a": "Mercury is about 57.9 million kilometers from the Sun on average."
+ },
+ {
+  "q": "What is the distance from the Sun to Mercury?",
+  "a": "Mercury is about 57.9 million kilometers from the Sun on average."
+ },
+ {
+  "q": "How many moons does Venus have?",
+  "a": "Venus has no moons."
+ },
+ {
+  "q": "How far is Venus from the Sun?",
+  "a": "Venus is about 108.2 million kilometers from the Sun on average."
+ },
+ {
+  "q": "What is the distance from the Sun to Venus?",
+  "a": "Venus is about 108.2 million kilometers from the Sun on average."
+ },
+ {
+  "q": "How many moons does Earth have?",
+  "a": "Earth has one natural satellite, the Moon."
+ },
+ {
+  "q": "How far is Earth from the Sun?",
+  "a": "Earth is about 149.6 million kilometers from the Sun on average."
+ },
+ {
+  "q": "What is the distance from the Sun to Earth?",
+  "a": "Earth is about 149.6 million kilometers from the Sun on average."
+ },
+ {
+  "q": "How many moons does Mars have?",
+  "a": "Mars has at least 2 confirmed moons."
+ },
+ {
+  "q": "How far is Mars from the Sun?",
+  "a": "Mars is about 227.9 million kilometers from the Sun on average."
+ },
+ {
+  "q": "What is the distance from the Sun to Mars?",
+  "a": "Mars is about 227.9 million kilometers from the Sun on average."
+ },
+ {
+  "q": "How many moons does Jupiter have?",
+  "a": "Jupiter has at least 95 confirmed moons."
+ },
+ {
+  "q": "How far is Jupiter from the Sun?",
+  "a": "Jupiter is about 778.5 million kilometers from the Sun on average."
+ },
+ {
+  "q": "What is the distance from the Sun to Jupiter?",
+  "a": "Jupiter is about 778.5 million kilometers from the Sun on average."
+ },
+ {
+  "q": "How many moons does Saturn have?",
+  "a": "Saturn has at least 146 confirmed moons."
+ },
+ {
+  "q": "How far is Saturn from the Sun?",
+  "a": "Saturn is about 1.43 billion kilometers from the Sun on average."
+ },
+ {
+  "q": "What is the distance from the Sun to Saturn?",
+  "a": "Saturn is about 1.43 billion kilometers from the Sun on average."
+ },
+ {
+  "q": "How many moons does Uranus have?",
+  "a": "Uranus has at least 28 confirmed moons."
+ },
+ {
+  "q": "How far is Uranus from the Sun?",
+  "a": "Uranus is about 2.87 billion kilometers from the Sun on average."
+ },
+ {
+  "q": "What is the distance from the Sun to Uranus?",
+  "a": "Uranus is about 2.87 billion kilometers from the Sun on average."
+ },
+ {
+  "q": "How many moons does Neptune have?",
+  "a": "Neptune has at least 16 confirmed moons."
+ },
+ {
+  "q": "How far is Neptune from the Sun?",
+  "a": "Neptune is about 4.5 billion kilometers from the Sun on average."
+ },
+ {
+  "q": "What is the distance from the Sun to Neptune?",
+  "a": "Neptune is about 4.5 billion kilometers from the Sun on average."
+ },
+ {
+  "q": "How far is the Sun from Earth?",
+  "a": "The Sun is about 150 million kilometers (93 million miles) from Earth on average."
+ },
+ {
+  "q": "What is the distance from Earth to the Sun?",
+  "a": "The Sun is about 150 million kilometers (93 million miles) from Earth on average."
+ },
+ {
+  "q": "How far away is the Sun?",
+  "a": "The Sun is about 150 million kilometers (93 million miles) from Earth on average."
+ },
+ {
+  "q": "How far is the Moon from Earth?",
+  "a": "The Moon is about 384,400 kilometers (239,000 miles) from Earth on average."
+ },
+ {
+  "q": "What is the distance from Earth to the Moon?",
+  "a": "The Moon is about 384,400 kilometers (239,000 miles) from Earth on average."
+ },
+ {
+  "q": "How far away is the Moon?",
+  "a": "The Moon is about 384,400 kilometers (239,000 miles) from Earth on average."
+ },
+ {
+  "q": "Why is photosynthesis important?",
+  "a": "Photosynthesis is important because it produces oxygen and is the base of most food chains on Earth."
+ },
+ {
+  "q": "Why does photosynthesis matter?",
+  "a": "Photosynthesis is important because it produces oxygen and is the base of most food chains on Earth."
+ },
+ {
+  "q": "Why is water important?",
+  "a": "Water is important because every living cell needs it, and it carries nutrients and helps control body temperature."
+ },
+ {
+  "q": "Why does water matter?",
+  "a": "Water is important because every living cell needs it, and it carries nutrients and helps control body temperature."
+ },
+ {
+  "q": "Why is trees important?",
+  "a": "Trees are important because they produce oxygen, store carbon, and provide habitat for many species."
+ },
+ {
+  "q": "Why does trees matter?",
+  "a": "Trees are important because they produce oxygen, store carbon, and provide habitat for many species."
+ },
+ {
+  "q": "Why is bees important?",
+  "a": "Bees are important because they pollinate many crops and wild plants, which helps food production."
+ },
+ {
+  "q": "Why does bees matter?",
+  "a": "Bees are important because they pollinate many crops and wild plants, which helps food production."
+ },
+ {
+  "q": "Why is sleep important?",
+  "a": "Sleep is important because it lets the body repair itself and helps the brain consolidate memories."
+ },
+ {
+  "q": "Why does sleep matter?",
+  "a": "Sleep is important because it lets the body repair itself and helps the brain consolidate memories."
+ },
+ {
+  "q": "Why is exercise important?",
+  "a": "Exercise is important because it strengthens the heart, muscles, and bones and supports mental health."
+ },
+ {
+  "q": "Why does exercise matter?",
+  "a": "Exercise is important because it strengthens the heart, muscles, and bones and supports mental health."
+ },
+ {
+  "q": "Why is education important?",
+  "a": "Education is important because it builds skills and helps people make informed decisions."
+ },
+ {
+  "q": "Why does education matter?",
+  "a": "Education is important because it builds skills and helps people make informed decisions."
+ },
+ {
+  "q": "Why is vaccines important?",
+  "a": "Vaccines are important because they train the immune system to fight serious diseases safely."
+ },
+ {
+  "q": "Why does vaccines matter?",
+  "a": "Vaccines are important because they train the immune system to fight serious diseases safely."
+ },
+ {
+  "q": "Why is electricity important?",
+  "a": "Electricity is important because it powers homes, hospitals, transport, and communication."
+ },
+ {
+  "q": "Why does electricity matter?",
+  "a": "Electricity is important because it powers homes, hospitals, transport, and communication."
+ },
+ {
+  "q": "Why is internet important?",
+  "a": "The internet is important because it lets people share information and communicate worldwide."
+ },
+ {
+  "q": "Why does internet matter?",
+  "a": "The internet is important because it lets people share information and communicate worldwide."
+ },
+ {
+  "q": "Why is artificial intelligence important?",
+  "a": "Artificial intelligence is important because it can automate analysis and help with tasks at scale, but it still needs human oversight."
+ },
+ {
+  "q": "Why does artificial intelligence matter?",
+  "a": "Artificial intelligence is important because it can automate analysis and help with tasks at scale, but it still needs human oversight."
+ },
+ {
+  "q": "Why is dna important?",
+  "a": "DNA is important because it carries the genetic instructions for building and running living things."
+ },
+ {
+  "q": "Why does dna matter?",
+  "a": "DNA is important because it carries the genetic instructions for building and running living things."
+ },
+ {
+  "q": "Why is gravity important?",
+  "a": "Gravity is important because it keeps planets, stars, and galaxies together and keeps us on Earth."
+ },
+ {
+  "q": "Why does gravity matter?",
+  "a": "Gravity is important because it keeps planets, stars, and galaxies together and keeps us on Earth."
+ },
+ {
+  "q": "Why is sunlight important?",
+  "a": "Sunlight is important because it provides energy for photosynthesis and warmth for the planet."
+ },
+ {
+  "q": "Why does sunlight matter?",
+  "a": "Sunlight is important because it provides energy for photosynthesis and warmth for the planet."
+ },
+ {
+  "q": "Why is reading important?",
+  "a": "Reading is important because it builds knowledge, vocabulary, and empathy."
+ },
+ {
+  "q": "Why does reading matter?",
+  "a": "Reading is important because it builds knowledge, vocabulary, and empathy."
+ },
+ {
+  "q": "Why is recycling important?",
+  "a": "Recycling is important because it saves raw materials and reduces waste in landfills."
+ },
+ {
+  "q": "Why does recycling matter?",
+  "a": "Recycling is important because it saves raw materials and reduces waste in landfills."
+ },
+ {
+  "q": "Why is democracy important?",
+  "a": "Democracy is important because it lets people choose their leaders and hold them accountable."
+ },
+ {
+  "q": "Why does democracy matter?",
+  "a": "Democracy is important because it lets people choose their leaders and hold them accountable."
+ },
+ {
+  "q": "Why is biodiversity important?",
+  "a": "Biodiversity is important because it keeps ecosystems resilient and supports human food and medicine."
+ },
+ {
+  "q": "Why does biodiversity matter?",
+  "a": "Biodiversity is important because it keeps ecosystems resilient and supports human food and medicine."
+ },
+ {
+  "q": "Why is soil important?",
+  "a": "Soil is important because it supports plant growth and stores water and carbon."
+ },
+ {
+  "q": "Why does soil matter?",
+  "a": "Soil is important because it supports plant growth and stores water and carbon."
+ },
+ {
+  "q": "Why is the sun important?",
+  "a": "The Sun is important because it provides the light and heat that make life on Earth possible."
+ },
+ {
+  "q": "Why does the sun matter?",
+  "a": "The Sun is important because it provides the light and heat that make life on Earth possible."
+ },
+ {
+  "q": "What is an example of photosynthesis?",
+  "a": "An example is a green leaf using sunlight, water, and carbon dioxide to make glucose and release oxygen."
+ },
+ {
+  "q": "Give me an example of photosynthesis.",
+  "a": "An example is a green leaf using sunlight, water, and carbon dioxide to make glucose and release oxygen."
+ },
+ {
+  "q": "Give an example of photosynthesis.",
+  "a": "An example is a green leaf using sunlight, water, and carbon dioxide to make glucose and release oxygen."
+ },
+ {
+  "q": "What is an example of gravity?",
+  "a": "An example is an apple falling to the ground, or the Moon staying in orbit around Earth."
+ },
+ {
+  "q": "Give me an example of gravity.",
+  "a": "An example is an apple falling to the ground, or the Moon staying in orbit around Earth."
+ },
+ {
+  "q": "Give an example of gravity.",
+  "a": "An example is an apple falling to the ground, or the Moon staying in orbit around Earth."
+ },
+ {
+  "q": "What is an example of electricity?",
+  "a": "An example is the current that lights a bulb or charges a phone."
+ },
+ {
+  "q": "Give me an example of electricity.",
+  "a": "An example is the current that lights a bulb or charges a phone."
+ },
+ {
+  "q": "Give an example of electricity.",
+  "a": "An example is the current that lights a bulb or charges a phone."
+ },
+ {
+  "q": "What is an example of dna?",
+  "a": "An example is the genetic instructions that determine a person's eye color."
+ },
+ {
+  "q": "Give me an example of dna.",
+  "a": "An example is the genetic instructions that determine a person's eye color."
+ },
+ {
+  "q": "Give an example of dna.",
+  "a": "An example is the genetic instructions that determine a person's eye color."
+ },
+ {
+  "q": "What is an example of greenhouse effect?",
+  "a": "An example is a car left in the sun: sunlight passes in, but the trapped heat makes the inside warmer."
+ },
+ {
+  "q": "Give me an example of greenhouse effect.",
+  "a": "An example is a car left in the sun: sunlight passes in, but the trapped heat makes the inside warmer."
+ },
+ {
+  "q": "Give an example of greenhouse effect.",
+  "a": "An example is a car left in the sun: sunlight passes in, but the trapped heat makes the inside warmer."
+ },
+ {
+  "q": "What is an example of ecosystem?",
+  "a": "An example is a pond, where plants, insects, fish, and microbes all depend on one another."
+ },
+ {
+  "q": "Give me an example of ecosystem.",
+  "a": "An example is a pond, where plants, insects, fish, and microbes all depend on one another."
+ },
+ {
+  "q": "Give an example of ecosystem.",
+  "a": "An example is a pond, where plants, insects, fish, and microbes all depend on one another."
+ },
+ {
+  "q": "What is an example of renewable energy?",
+  "a": "An example is electricity from solar panels or wind turbines."
+ },
+ {
+  "q": "Give me an example of renewable energy.",
+  "a": "An example is electricity from solar panels or wind turbines."
+ },
+ {
+  "q": "Give an example of renewable energy.",
+  "a": "An example is electricity from solar panels or wind turbines."
+ },
+ {
+  "q": "What is an example of machine learning?",
+  "a": "An example is a spam filter that learns from labeled emails to recognize new spam."
+ },
+ {
+  "q": "Give me an example of machine learning.",
+  "a": "An example is a spam filter that learns from labeled emails to recognize new spam."
+ },
+ {
+  "q": "Give an example of machine learning.",
+  "a": "An example is a spam filter that learns from labeled emails to recognize new spam."
+ },
+ {
+  "q": "What is an example of friction?",
+  "a": "An example is the force that slows a sliding box or lets a car's tires grip the road."
+ },
+ {
+  "q": "Give me an example of friction.",
+  "a": "An example is the force that slows a sliding box or lets a car's tires grip the road."
+ },
+ {
+  "q": "Give an example of friction.",
+  "a": "An example is the force that slows a sliding box or lets a car's tires grip the road."
+ },
+ {
+  "q": "What is an example of evaporation?",
+  "a": "An example is a puddle drying up on a warm day as water turns into vapor."
+ },
+ {
+  "q": "Give me an example of evaporation.",
+  "a": "An example is a puddle drying up on a warm day as water turns into vapor."
+ },
+ {
+  "q": "Give an example of evaporation.",
+  "a": "An example is a puddle drying up on a warm day as water turns into vapor."
+ },
+ {
+  "q": "Tell me more about black hole.",
+  "a": "Black holes form when massive stars collapse. The boundary beyond which nothing can escape is called the event horizon, and the center is called the singularity."
+ },
+ {
+  "q": "More about black hole.",
+  "a": "Black holes form when massive stars collapse. The boundary beyond which nothing can escape is called the event horizon, and the center is called the singularity."
+ },
+ {
+  "q": "Tell me more about photosynthesis.",
+  "a": "In photosynthesis, chlorophyll captures light, water is split, and carbon dioxide is converted into glucose, releasing oxygen."
+ },
+ {
+  "q": "More about photosynthesis.",
+  "a": "In photosynthesis, chlorophyll captures light, water is split, and carbon dioxide is converted into glucose, releasing oxygen."
+ },
+ {
+  "q": "Tell me more about the sun.",
+  "a": "The Sun is about 4.6 billion years old. Its energy comes from nuclear fusion, which turns hydrogen into helium."
+ },
+ {
+  "q": "More about the sun.",
+  "a": "The Sun is about 4.6 billion years old. Its energy comes from nuclear fusion, which turns hydrogen into helium."
+ },
+ {
+  "q": "Tell me more about sun.",
+  "a": "The Sun is about 4.6 billion years old. Its energy comes from nuclear fusion, which turns hydrogen into helium."
+ },
+ {
+  "q": "More about sun.",
+  "a": "The Sun is about 4.6 billion years old. Its energy comes from nuclear fusion, which turns hydrogen into helium."
+ },
+ {
+  "q": "Tell me more about gravity.",
+  "a": "Gravity is one of the four fundamental forces. Einstein described it as the bending of space and time by mass and energy."
+ },
+ {
+  "q": "More about gravity.",
+  "a": "Gravity is one of the four fundamental forces. Einstein described it as the bending of space and time by mass and energy."
+ },
+ {
+  "q": "Tell me more about mammal.",
+  "a": "Mammals are warm-blooded vertebrates. Most give birth to live young, feed them milk, and have hair or fur."
+ },
+ {
+  "q": "More about mammal.",
+  "a": "Mammals are warm-blooded vertebrates. Most give birth to live young, feed them milk, and have hair or fur."
+ },
+ {
+  "q": "Tell me more about earth.",
+  "a": "Earth is the third planet from the Sun and the only world known to support life. About 71 percent of its surface is covered by water."
+ },
+ {
+  "q": "More about earth.",
+  "a": "Earth is the third planet from the Sun and the only world known to support life. About 71 percent of its surface is covered by water."
+ },
+ {
+  "q": "Tell me more about dna.",
+  "a": "DNA is a double helix made of four bases: adenine, thymine, guanine, and cytosine. The order of these bases encodes genes."
+ },
+ {
+  "q": "More about dna.",
+  "a": "DNA is a double helix made of four bases: adenine, thymine, guanine, and cytosine. The order of these bases encodes genes."
+ },
+ {
+  "q": "Tell me more about internet.",
+  "a": "The internet is a network of networks. Data is split into packets and routed between computers using protocols such as TCP/IP."
+ },
+ {
+  "q": "More about internet.",
+  "a": "The internet is a network of networks. Data is split into packets and routed between computers using protocols such as TCP/IP."
+ },
+ {
+  "q": "Tell me more about water.",
+  "a": "Water is a polar molecule. Its polarity lets it dissolve many substances and gives it a high boiling point."
+ },
+ {
+  "q": "More about water.",
+  "a": "Water is a polar molecule. Its polarity lets it dissolve many substances and gives it a high boiling point."
+ },
+ {
+  "q": "Tell me more about moon.",
+  "a": "The Moon is about 384,400 kilometers from Earth and is locked in synchronous rotation, so the same side always faces us."
+ },
+ {
+  "q": "More about moon.",
+  "a": "The Moon is about 384,400 kilometers from Earth and is locked in synchronous rotation, so the same side always faces us."
+ },
+ {
+  "q": "Tell me more about jupiter.",
+  "a": "Jupiter is a gas giant with a giant storm called the Great Red Spot. It has a strong magnetic field and dozens of moons."
+ },
+ {
+  "q": "More about jupiter.",
+  "a": "Jupiter is a gas giant with a giant storm called the Great Red Spot. It has a strong magnetic field and dozens of moons."
+ },
+ {
+  "q": "Tell me more about saturn.",
+  "a": "Saturn's rings are made mostly of ice and rock. The planet also has dozens of moons, including Titan."
+ },
+ {
+  "q": "More about saturn.",
+  "a": "Saturn's rings are made mostly of ice and rock. The planet also has dozens of moons, including Titan."
+ },
+ {
+  "q": "Tell me more about volcano.",
+  "a": "A volcano forms where molten rock, called magma, reaches the surface. Eruptions can build mountains and change the climate."
+ },
+ {
+  "q": "More about volcano.",
+  "a": "A volcano forms where molten rock, called magma, reaches the surface. Eruptions can build mountains and change the climate."
+ },
+ {
+  "q": "Tell me more about earthquake.",
+  "a": "Earthquakes happen when stress built up along a fault suddenly releases, sending seismic waves through the ground."
+ },
+ {
+  "q": "More about earthquake.",
+  "a": "Earthquakes happen when stress built up along a fault suddenly releases, sending seismic waves through the ground."
+ },
+ {
+  "q": "How is a mammal different from a reptile?",
+  "a": "Mammals are warm-blooded, have hair or fur, and feed their young milk. Reptiles are cold-blooded, have scales, and usually lay eggs on land."
+ },
+ {
+  "q": "What is the difference between a mammal and a reptile?",
+  "a": "Mammals are warm-blooded, have hair or fur, and feed their young milk. Reptiles are cold-blooded, have scales, and usually lay eggs on land."
+ },
+ {
+  "q": "How are mammals different from reptiles?",
+  "a": "Mammals are warm-blooded, have hair or fur, and feed their young milk. Reptiles are cold-blooded, have scales, and usually lay eggs on land."
+ },
+ {
+  "q": "How is a reptile different from a mammal?",
+  "a": "Mammals are warm-blooded, have hair or fur, and feed their young milk. Reptiles are cold-blooded, have scales, and usually lay eggs on land."
+ },
+ {
+  "q": "What is the difference between a reptile and a mammal?",
+  "a": "Mammals are warm-blooded, have hair or fur, and feed their young milk. Reptiles are cold-blooded, have scales, and usually lay eggs on land."
+ },
+ {
+  "q": "How are reptiles different from mammals?",
+  "a": "Mammals are warm-blooded, have hair or fur, and feed their young milk. Reptiles are cold-blooded, have scales, and usually lay eggs on land."
+ },
+ {
+  "q": "How is a mammal different from a bird?",
+  "a": "Mammals have hair or fur and feed their young milk. Birds have feathers, wings, and lay eggs."
+ },
+ {
+  "q": "What is the difference between a mammal and a bird?",
+  "a": "Mammals have hair or fur and feed their young milk. Birds have feathers, wings, and lay eggs."
+ },
+ {
+  "q": "How are mammals different from birds?",
+  "a": "Mammals have hair or fur and feed their young milk. Birds have feathers, wings, and lay eggs."
+ },
+ {
+  "q": "How is a bird different from a mammal?",
+  "a": "Mammals have hair or fur and feed their young milk. Birds have feathers, wings, and lay eggs."
+ },
+ {
+  "q": "What is the difference between a bird and a mammal?",
+  "a": "Mammals have hair or fur and feed their young milk. Birds have feathers, wings, and lay eggs."
+ },
+ {
+  "q": "How are birds different from mammals?",
+  "a": "Mammals have hair or fur and feed their young milk. Birds have feathers, wings, and lay eggs."
+ },
+ {
+  "q": "How is a mammal different from a fish?",
+  "a": "Mammals breathe air with lungs and feed their young milk. Fish breathe with gills and live in water."
+ },
+ {
+  "q": "What is the difference between a mammal and a fish?",
+  "a": "Mammals breathe air with lungs and feed their young milk. Fish breathe with gills and live in water."
+ },
+ {
+  "q": "How are mammals different from fishs?",
+  "a": "Mammals breathe air with lungs and feed their young milk. Fish breathe with gills and live in water."
+ },
+ {
+  "q": "How is a fish different from a mammal?",
+  "a": "Mammals breathe air with lungs and feed their young milk. Fish breathe with gills and live in water."
+ },
+ {
+  "q": "What is the difference between a fish and a mammal?",
+  "a": "Mammals breathe air with lungs and feed their young milk. Fish breathe with gills and live in water."
+ },
+ {
+  "q": "How are fishs different from mammals?",
+  "a": "Mammals breathe air with lungs and feed their young milk. Fish breathe with gills and live in water."
+ },
+ {
+  "q": "How is a bird different from a fish?",
+  "a": "Birds have feathers, wings, and breathe air with lungs. Fish have scales and gills and live in water."
+ },
+ {
+  "q": "What is the difference between a bird and a fish?",
+  "a": "Birds have feathers, wings, and breathe air with lungs. Fish have scales and gills and live in water."
+ },
+ {
+  "q": "How are birds different from fishs?",
+  "a": "Birds have feathers, wings, and breathe air with lungs. Fish have scales and gills and live in water."
+ },
+ {
+  "q": "How is a fish different from a bird?",
+  "a": "Birds have feathers, wings, and breathe air with lungs. Fish have scales and gills and live in water."
+ },
+ {
+  "q": "What is the difference between a fish and a bird?",
+  "a": "Birds have feathers, wings, and breathe air with lungs. Fish have scales and gills and live in water."
+ },
+ {
+  "q": "How are fishs different from birds?",
+  "a": "Birds have feathers, wings, and breathe air with lungs. Fish have scales and gills and live in water."
+ },
+ {
+  "q": "How is a mammal different from an amphibian?",
+  "a": "Mammals are warm-blooded and feed their young milk. Amphibians are cold-blooded and usually begin life in water."
+ },
+ {
+  "q": "What is the difference between a mammal and an amphibian?",
+  "a": "Mammals are warm-blooded and feed their young milk. Amphibians are cold-blooded and usually begin life in water."
+ },
+ {
+  "q": "How are mammals different from amphibians?",
+  "a": "Mammals are warm-blooded and feed their young milk. Amphibians are cold-blooded and usually begin life in water."
+ },
+ {
+  "q": "How is an amphibian different from a mammal?",
+  "a": "Mammals are warm-blooded and feed their young milk. Amphibians are cold-blooded and usually begin life in water."
+ },
+ {
+  "q": "What is the difference between an amphibian and a mammal?",
+  "a": "Mammals are warm-blooded and feed their young milk. Amphibians are cold-blooded and usually begin life in water."
+ },
+ {
+  "q": "How are amphibians different from mammals?",
+  "a": "Mammals are warm-blooded and feed their young milk. Amphibians are cold-blooded and usually begin life in water."
+ },
+ {
+  "q": "How is a reptile different from an amphibian?",
+  "a": "Reptiles have scales and lay eggs on land. Amphibians have moist skin and usually begin life in water."
+ },
+ {
+  "q": "What is the difference between a reptile and an amphibian?",
+  "a": "Reptiles have scales and lay eggs on land. Amphibians have moist skin and usually begin life in water."
+ },
+ {
+  "q": "How are reptiles different from amphibians?",
+  "a": "Reptiles have scales and lay eggs on land. Amphibians have moist skin and usually begin life in water."
+ },
+ {
+  "q": "How is an amphibian different from a reptile?",
+  "a": "Reptiles have scales and lay eggs on land. Amphibians have moist skin and usually begin life in water."
+ },
+ {
+  "q": "What is the difference between an amphibian and a reptile?",
+  "a": "Reptiles have scales and lay eggs on land. Amphibians have moist skin and usually begin life in water."
+ },
+ {
+  "q": "How are amphibians different from reptiles?",
+  "a": "Reptiles have scales and lay eggs on land. Amphibians have moist skin and usually begin life in water."
+ },
+ {
+  "q": "How is a reptile different from a fish?",
+  "a": "Reptiles breathe air with lungs and have scales. Fish breathe with gills and live in water."
+ },
+ {
+  "q": "What is the difference between a reptile and a fish?",
+  "a": "Reptiles breathe air with lungs and have scales. Fish breathe with gills and live in water."
+ },
+ {
+  "q": "How are reptiles different from fishs?",
+  "a": "Reptiles breathe air with lungs and have scales. Fish breathe with gills and live in water."
+ },
+ {
+  "q": "How is a fish different from a reptile?",
+  "a": "Reptiles breathe air with lungs and have scales. Fish breathe with gills and live in water."
+ },
+ {
+  "q": "What is the difference between a fish and a reptile?",
+  "a": "Reptiles breathe air with lungs and have scales. Fish breathe with gills and live in water."
+ },
+ {
+  "q": "How are fishs different from reptiles?",
+  "a": "Reptiles breathe air with lungs and have scales. Fish breathe with gills and live in water."
+ },
+ {
+  "q": "How is a bird different from an insect?",
+  "a": "Birds have feathers, wings, and a backbone. Insects have six legs, three body parts, and no backbone."
+ },
+ {
+  "q": "What is the difference between a bird and an insect?",
+  "a": "Birds have feathers, wings, and a backbone. Insects have six legs, three body parts, and no backbone."
+ },
+ {
+  "q": "How are birds different from insects?",
+  "a": "Birds have feathers, wings, and a backbone. Insects have six legs, three body parts, and no backbone."
+ },
+ {
+  "q": "How is an insect different from a bird?",
+  "a": "Birds have feathers, wings, and a backbone. Insects have six legs, three body parts, and no backbone."
+ },
+ {
+  "q": "What is the difference between an insect and a bird?",
+  "a": "Birds have feathers, wings, and a backbone. Insects have six legs, three body parts, and no backbone."
+ },
+ {
+  "q": "How are insects different from birds?",
+  "a": "Birds have feathers, wings, and a backbone. Insects have six legs, three body parts, and no backbone."
+ },
+ {
+  "q": "How is an insect different from a spider?",
+  "a": "Insects have six legs and three body parts. Spiders have eight legs and two body parts."
+ },
+ {
+  "q": "What is the difference between an insect and a spider?",
+  "a": "Insects have six legs and three body parts. Spiders have eight legs and two body parts."
+ },
+ {
+  "q": "How are insects different from spiders?",
+  "a": "Insects have six legs and three body parts. Spiders have eight legs and two body parts."
+ },
+ {
+  "q": "How is a spider different from an insect?",
+  "a": "Insects have six legs and three body parts. Spiders have eight legs and two body parts."
+ },
+ {
+  "q": "What is the difference between a spider and an insect?",
+  "a": "Insects have six legs and three body parts. Spiders have eight legs and two body parts."
+ },
+ {
+  "q": "How are spiders different from insects?",
+  "a": "Insects have six legs and three body parts. Spiders have eight legs and two body parts."
+ },
+ {
+  "q": "How is a planet different from a star?",
+  "a": "A planet orbits a star and does not make its own light. A star is a massive body that produces light through nuclear fusion."
+ },
+ {
+  "q": "What is the difference between a planet and a star?",
+  "a": "A planet orbits a star and does not make its own light. A star is a massive body that produces light through nuclear fusion."
+ },
+ {
+  "q": "How are planets different from stars?",
+  "a": "A planet orbits a star and does not make its own light. A star is a massive body that produces light through nuclear fusion."
+ },
+ {
+  "q": "How is a star different from a planet?",
+  "a": "A planet orbits a star and does not make its own light. A star is a massive body that produces light through nuclear fusion."
+ },
+ {
+  "q": "What is the difference between a star and a planet?",
+  "a": "A planet orbits a star and does not make its own light. A star is a massive body that produces light through nuclear fusion."
+ },
+ {
+  "q": "How are stars different from planets?",
+  "a": "A planet orbits a star and does not make its own light. A star is a massive body that produces light through nuclear fusion."
+ },
+ {
+  "q": "How is a planet different from a moon?",
+  "a": "A planet orbits a star and is large enough to be round. A moon orbits a planet."
+ },
+ {
+  "q": "What is the difference between a planet and a moon?",
+  "a": "A planet orbits a star and is large enough to be round. A moon orbits a planet."
+ },
+ {
+  "q": "How are planets different from moons?",
+  "a": "A planet orbits a star and is large enough to be round. A moon orbits a planet."
+ },
+ {
+  "q": "How is a moon different from a planet?",
+  "a": "A planet orbits a star and is large enough to be round. A moon orbits a planet."
+ },
+ {
+  "q": "What is the difference between a moon and a planet?",
+  "a": "A planet orbits a star and is large enough to be round. A moon orbits a planet."
+ },
+ {
+  "q": "How are moons different from planets?",
+  "a": "A planet orbits a star and is large enough to be round. A moon orbits a planet."
+ },
+ {
+  "q": "How is a weather different from a climate?",
+  "a": "Weather is the day-to-day state of the atmosphere. Climate is the average pattern over many years."
+ },
+ {
+  "q": "What is the difference between a weather and a climate?",
+  "a": "Weather is the day-to-day state of the atmosphere. Climate is the average pattern over many years."
+ },
+ {
+  "q": "How are weathers different from climates?",
+  "a": "Weather is the day-to-day state of the atmosphere. Climate is the average pattern over many years."
+ },
+ {
+  "q": "How is a climate different from a weather?",
+  "a": "Weather is the day-to-day state of the atmosphere. Climate is the average pattern over many years."
+ },
+ {
+  "q": "What is the difference between a climate and a weather?",
+  "a": "Weather is the day-to-day state of the atmosphere. Climate is the average pattern over many years."
+ },
+ {
+  "q": "How are climates different from weathers?",
+  "a": "Weather is the day-to-day state of the atmosphere. Climate is the average pattern over many years."
+ },
+ {
+  "q": "How is a democracy different from a dictatorship?",
+  "a": "In a democracy, people choose their leaders through elections. In a dictatorship, one person or group holds power without free elections."
+ },
+ {
+  "q": "What is the difference between a democracy and a dictatorship?",
+  "a": "In a democracy, people choose their leaders through elections. In a dictatorship, one person or group holds power without free elections."
+ },
+ {
+  "q": "How are democracys different from dictatorships?",
+  "a": "In a democracy, people choose their leaders through elections. In a dictatorship, one person or group holds power without free elections."
+ },
+ {
+  "q": "How is a dictatorship different from a democracy?",
+  "a": "In a democracy, people choose their leaders through elections. In a dictatorship, one person or group holds power without free elections."
+ },
+ {
+  "q": "What is the difference between a dictatorship and a democracy?",
+  "a": "In a democracy, people choose their leaders through elections. In a dictatorship, one person or group holds power without free elections."
+ },
+ {
+  "q": "How are dictatorships different from democracys?",
+  "a": "In a democracy, people choose their leaders through elections. In a dictatorship, one person or group holds power without free elections."
+ },
+ {
   "q": "What is the largest ocean?",
   "a": "The Pacific Ocean is the largest and deepest ocean on Earth."
  },
@@ -59236,10 +61348,6 @@
   "a": "A base is a substance with a pH above 7 that can accept hydrogen ions. Bases are also called alkaline."
  },
  {
-  "q": "How many moons does Earth have?",
-  "a": "Earth has one natural satellite, the Moon."
- },
- {
   "q": "How many moons does the Earth have?",
   "a": "Earth has one natural satellite, the Moon."
  },
@@ -59262,6 +61370,126 @@
  {
   "q": "Who discovered the law of gravity?",
   "a": "Isaac Newton is credited with discovering the law of universal gravitation."
+ },
+ {
+  "q": "What did Isaac Newton invent?",
+  "a": "Isaac Newton built the first practical reflecting telescope and co-developed calculus."
+ },
+ {
+  "q": "What did Newton invent?",
+  "a": "Isaac Newton built the first practical reflecting telescope and co-developed calculus."
+ },
+ {
+  "q": "What else did Isaac Newton invent?",
+  "a": "Isaac Newton built the first practical reflecting telescope and co-developed calculus."
+ },
+ {
+  "q": "What did he invent?",
+  "a": "Isaac Newton built the first practical reflecting telescope and co-developed calculus."
+ },
+ {
+  "q": "Who was Albert Einstein?",
+  "a": "Albert Einstein was a physicist best known for the theory of relativity and the equation E = mc^2."
+ },
+ {
+  "q": "Who is Albert Einstein?",
+  "a": "Albert Einstein was a physicist best known for the theory of relativity and the equation E = mc^2."
+ },
+ {
+  "q": "What did Albert Einstein discover?",
+  "a": "Albert Einstein developed the theory of relativity and explained the photoelectric effect."
+ },
+ {
+  "q": "What did Einstein discover?",
+  "a": "Albert Einstein developed the theory of relativity and explained the photoelectric effect."
+ },
+ {
+  "q": "What is Albert Einstein known for?",
+  "a": "Albert Einstein developed the theory of relativity and explained the photoelectric effect."
+ },
+ {
+  "q": "Who was Marie Curie?",
+  "a": "Marie Curie was a physicist and chemist known for her work on radioactivity and for winning two Nobel Prizes."
+ },
+ {
+  "q": "Who is Marie Curie?",
+  "a": "Marie Curie was a physicist and chemist known for her work on radioactivity and for winning two Nobel Prizes."
+ },
+ {
+  "q": "What did Marie Curie discover?",
+  "a": "Marie Curie discovered the elements polonium and radium and studied radioactivity."
+ },
+ {
+  "q": "Who was Charles Darwin?",
+  "a": "Charles Darwin was a naturalist best known for the theory of evolution by natural selection."
+ },
+ {
+  "q": "Who is Charles Darwin?",
+  "a": "Charles Darwin was a naturalist best known for the theory of evolution by natural selection."
+ },
+ {
+  "q": "Who was Nikola Tesla?",
+  "a": "Nikola Tesla was an inventor and engineer known for his work on alternating current (AC) electrical systems."
+ },
+ {
+  "q": "Who is Nikola Tesla?",
+  "a": "Nikola Tesla was an inventor and engineer known for his work on alternating current (AC) electrical systems."
+ },
+ {
+  "q": "Who was Galileo?",
+  "a": "Galileo Galilei was an astronomer who improved the telescope and supported the heliocentric model of the solar system."
+ },
+ {
+  "q": "Who was Galileo Galilei?",
+  "a": "Galileo Galilei was an astronomer who improved the telescope and supported the heliocentric model of the solar system."
+ },
+ {
+  "q": "Who was Stephen Hawking?",
+  "a": "Stephen Hawking was a physicist known for his work on black holes and cosmology."
+ },
+ {
+  "q": "Who is Stephen Hawking?",
+  "a": "Stephen Hawking was a physicist known for his work on black holes and cosmology."
+ },
+ {
+  "q": "How tall is Mount Everest?",
+  "a": "Mount Everest is 8,849 meters (29,032 feet) high above sea level."
+ },
+ {
+  "q": "How high is Mount Everest?",
+  "a": "Mount Everest is 8,849 meters (29,032 feet) high above sea level."
+ },
+ {
+  "q": "How tall is Everest?",
+  "a": "Mount Everest is 8,849 meters (29,032 feet) high above sea level."
+ },
+ {
+  "q": "How deep is the Pacific Ocean?",
+  "a": "The Pacific Ocean has an average depth of about 4,000 meters; its deepest point, Challenger Deep, is about 10,935 meters down."
+ },
+ {
+  "q": "How deep is the Pacific?",
+  "a": "The Pacific Ocean has an average depth of about 4,000 meters; its deepest point, Challenger Deep, is about 10,935 meters down."
+ },
+ {
+  "q": "What is the depth of the Pacific Ocean?",
+  "a": "The Pacific Ocean has an average depth of about 4,000 meters; its deepest point, Challenger Deep, is about 10,935 meters down."
+ },
+ {
+  "q": "How deep is the Atlantic Ocean?",
+  "a": "The Atlantic Ocean has an average depth of about 3,646 meters."
+ },
+ {
+  "q": "What is the depth of the Atlantic Ocean?",
+  "a": "The Atlantic Ocean has an average depth of about 3,646 meters."
+ },
+ {
+  "q": "How deep is the Indian Ocean?",
+  "a": "The Indian Ocean has an average depth of about 3,741 meters."
+ },
+ {
+  "q": "What is the depth of the Indian Ocean?",
+  "a": "The Indian Ocean has an average depth of about 3,741 meters."
  },
  {
   "q": "When did World War 2 end?",
@@ -59350,5 +61578,29 @@
  {
   "q": "Night",
   "a": "Good night! I will be here whenever you want to ask something else."
+ },
+ {
+  "q": "Thanks for the help",
+  "a": "You're welcome! I'm glad I could help. Ask me another question whenever you like."
+ },
+ {
+  "q": "Thanks for your help",
+  "a": "You're welcome! I'm glad I could help. Ask me another question whenever you like."
+ },
+ {
+  "q": "Thank you for the help",
+  "a": "You're welcome! I'm glad I could help. Ask me another question whenever you like."
+ },
+ {
+  "q": "Thank you for your help",
+  "a": "You're welcome! I'm glad I could help. Ask me another question whenever you like."
+ },
+ {
+  "q": "Thanks a lot",
+  "a": "You're welcome! I'm glad I could help. Ask me another question whenever you like."
+ },
+ {
+  "q": "Thanks so much",
+  "a": "You're welcome! I'm glad I could help. Ask me another question whenever you like."
  }
 ]

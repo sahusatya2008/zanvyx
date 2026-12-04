@@ -138,6 +138,16 @@ const cases = [
   ['wht is the capital of india?', 'new delhi'],
   ['good night', 'good night'],
 
+  // Fundamental substances plus measurement questions.
+  ['what is water?', 'liquid'],
+  ['what is earth?', 'planet'],
+  ['what is air?', 'gases'],
+  ['what is a honey bee?', 'an insect'],
+  ['how tall is mount everest?', '8,849'],
+  ['how deep is the pacific ocean?', 'challenger'],
+  ['who was albert einstein?', 'relativity'],
+  ['who was marie curie?', 'radioactivity'],
+
   // Additional arithmetic forms computed locally.
   ['what is 9 factorial', '362880'],
   ['9!', '362880'],
@@ -156,6 +166,37 @@ const multi = [
   [['what is 10*10', 'divide that by 4'], '25'],
   [['what is 10*10', 'multiply that by 2'], '200'],
   [['what is 10*10', 'add 5'], '105'],
+  // Population / size-comparison follow-ups.
+  [['what is the capital of france', 'how many people live there'], '68 million'],
+  [['what is the capital of france', 'what about japan', 'which one is bigger'], 'area'],
+  [['what is the capital of australia', 'what about canada', 'which one is bigger'], 'population'],
+  // Running arithmetic chain.
+  [['what is 12*12', 'divide that by 4', 'and add 7'], '43'],
+  [['what is 100/4', 'multiply that by 3', 'subtract 10'], '65'],
+  // Importance / example / detail follow-ups.
+  [['what is photosynthesis', 'why is it important'], 'oxygen'],
+  [['what is photosynthesis', 'why is it important', 'give me an example'], 'leaf'],
+  [['what is water', 'why is it important'], 'cell'],
+  [['what is a black hole', 'tell me more'], 'event horizon'],
+  // Composition / distance follow-ups.
+  [['tell me about the sun', 'what is it made of'], 'hydrogen'],
+  [['tell me about the sun', 'how far is it from earth'], '150 million'],
+  [['what is the moon', 'how far is it from earth'], '384,400'],
+  // Differences.
+  [['what is a mammal', 'how is it different from a reptile'], 'cold-blooded'],
+  [['what is a bird', 'how is it different from a fish'], 'gills'],
+  // Inventor follow-ups.
+  [['who discovered gravity', 'what did he also invent'], 'telescope'],
+  // Attribute follow-ups must not latch onto a wrong same-word fact.
+  [['what is the largest planet', 'how many moons does it have'], '95'],
+  [['tell me about jupiter', 'how many moons does it have'], '95'],
+  // Height / depth follow-ups.
+  [['what is the highest mountain', 'how tall is it'], '8,849'],
+  [['what is the largest ocean', 'how deep is it'], 'challenger'],
+  // Identity follow-up.
+  [['what is water', 'what is it'], 'liquid'],
+  // A single named thing cannot be compared; ask which two.
+  [['what is jupiter', 'which one is bigger'], 'which two things'],
 ];
 
 let pass = 0;

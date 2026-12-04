@@ -270,6 +270,7 @@ MORE_CONCEPTS = [
     ("Ganges", "a major river in northern India considered sacred by many people"),
     ("Brahmaputra", "a major river that flows through Tibet, India, and Bangladesh"),
     ("monsoon season", "a season of heavy rain in South Asia caused by seasonal winds"),
+    ("monsoon", "a seasonal wind that brings heavy rain, especially in South Asia"),
     ("Diwali", "the Hindu festival of lights celebrated in India and by Hindus worldwide"),
     ("Holi", "a Hindu festival of colors celebrated in spring"),
     ("Eid", "a Muslim festival marking the end of Ramadan or the feast of sacrifice"),
@@ -593,4 +594,19 @@ MORE_CONCEPTS = [
     ("fear", "a feeling of worry or terror caused by danger or a threat"),
     ("anger", "a strong feeling of annoyance or displeasure"),
     ("surprise", "a feeling caused by something unexpected"),
+
+    # --- fundamental substances and everyday nouns ------------------------
+    ("water", "a clear liquid made of hydrogen and oxygen that is essential for life"),
+    ("earth", "the third planet from the Sun and the only known planet with life"),
+    ("air", "the mixture of gases, mainly nitrogen and oxygen, that surrounds Earth"),
+    ("ice", "frozen water"),
+    ("steam", "water in its gas form, produced by boiling"),
+    ("salt", "a mineral made of sodium and chlorine that is used to flavor and preserve food"),
+    ("sugar", "a sweet substance that living things use for energy"),
+    ("light", "the energy that makes vision possible"),
+    ("sound", "a wave of vibrating air or another material that can be heard"),
+    ("heat", "the transfer of thermal energy from a hotter object to a cooler one"),
+    ("time", "the ongoing sequence of events measured in seconds, minutes, hours, and years"),
+    ("money", "a medium of exchange used to buy goods and services"),
+    ("work", "the transfer of energy when a force moves an object"),
 ]
