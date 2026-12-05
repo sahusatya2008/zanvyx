@@ -115,27 +115,63 @@ function stripQuestionPrefix(text) {
     .trim();
 }
 
+const MATH_FUNCTION_NAMES = new Set([
+  'sqrt', 'sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'arctan', 'arcsin', 'arccos',
+  'log', 'ln', 'exp', 'cbrt', 'abs', 'floor', 'ceil', 'round', 'pow', 'gcd', 'lcm',
+  'comb', 'max', 'min', 'hypot',
+]);
+
+// Drop conversational lead-ins that precede a math expression, one English
+// word at a time, stopping when the remainder actually starts with math.
+// "sqrt(x) = 5" keeps its function name; "please help me with: x^2 - 4 = 0"
+// reduces to "x^2 - 4 = 0"; "i am stuck ... for 3x + 7 = 22" reduces to
+// "3x + 7 = 22".
+function stripEquationJunk(s) {
+  let t = String(s || '')
+    .trim()
+    .replace(/^[?!\s]+/, '')
+    .replace(/[?!\s]+$/, '');
+  let guard = 0;
+  while (guard++ < 60) {
+    const m = t.match(/^([a-zA-Z][a-zA-Z_0-9]*)([\s?!:;]*)(.*)$/s);
+    if (!m) break;
+    const word = m[1].toLowerCase();
+    const rest = m[3].trim();
+    if (MATH_FUNCTION_NAMES.has(word)) break; // function names are math: keep them
+    if (/^[xX]$/.test(word) || /^[xyzXYZ]$/.test(word)) break; // single-letter math variable: keep it
+    if (rest.startsWith('=') || /^[-+0-9xX(]/.test(rest) || /^[-+0-9]/.test(rest)) {
+      // The next piece of text is mathematical: drop this filler word.
+      t = rest.trim();
+      break;
+    }
+    t = rest.trim();
+  }
+  t = t.replace(/^[a-zA-Z][a-zA-Z_0-9]*\s*:\s*/i, '').trim();
+  t = t.replace(/[?!\s:]+$/, '').trim();
+  return t;
+}
+
 function cleanEquationQuery(text) {
-  let s = String(text || '')
-    .replace(/^\s*is\s+/i, '')
+  const eqText = stripEquationJunk(text);
+  let out = eqText
     .replace(/\s+equal\s+to\s+/gi, ' = ')
     .replace(/\s+equals\s+/gi, ' = ')
-    .replace(/^\s*(?:please\s+)?(?:solve|find|determine|calculate)\s+(?:the\s+)?(?:equation\s+)?(?:system\s+(?:of\s+equations?\s*)?)?(?:for\s+[a-z]\s*)?:?\s*/i, '')
-    .replace(/^\s*(?:solve\s+)?for\s+[a-z]\s*:?\s*/i, '')
-    .replace(/^\s*(?:what\s+is|what's)\s+(?:the\s+)?(?:value\s+of\s+)?[a-z]\s+(?:if|when)\s+/i, '')
-    .replace(/^\s*[a-z]\s+(?:if|when)\s+/i, '')
-    .replace(/^\s*if\s+/i, '')
-    .replace(/,?\s*(?:and\s+)?(?:solve\s+)?for\s+[a-z]\s*$/i, '')
-    .replace(/,?\s*(?:what\s+is|find|determine)\s+[a-z](?:\s*(?:,|and)\s*[a-z])*\s*\??$/i, '')
-    .replace(/\?+\s*$/g, '')
+    .replace(/\s+/g, ' ')
     .trim();
-  return s;
+  out = out.replace(/^\s*(?:solve|find|determine|calculate|work\s+out|figure\s+out|compute)\s+(?:the\s+)?(?:equation\s+)?(?:system\s+(?:of\s+equations?\s*)?)?(?:for\s+[a-z]\s*)?:?\s*/i, '');
+  out = out.replace(/^\s*(?:solve\s+)?for\s+[a-z]\s*:?\s*/i, '').trim();
+  out = out.replace(/\s*[?!\s]+$/, '').trim();
+  return out;
 }
 
 function englishArithmetic(text) {
   let s = stripQuestionPrefix(text).toLowerCase();
   s = W.numberWord(s);
+  // Strip conversational fillers such as "the answer to", "the result of",
+  // "the value of" so math expressions are what remains.
   s = s
+    .replace(/^\s*(?:the\s+)?(?:answer|answers|result|results|value|values|solution|solutions|number|numbers|calc|calculations?|compute|computations?|output|outputs|finding|findings|figure|figures|point|points)\b[^\d]{0,80}?(?=[-+0-9(])/i, '')
+    .replace(/^(.+?)\s+less\s+than\s+(.+)$/, (m, value, base) => `${base} - ${value}`)
     .replace(/^\s*(?:the|a|an)\s+/i, '')
     .replace(/^\s*(?:calculate|compute|evaluate|work\s+out)\s+/i, '')
     .replace(/^\s*(?:find|what\s+is|what's)\s+the\s+value\s+of\s+/i, '')
@@ -167,6 +203,7 @@ function englishArithmetic(text) {
     .replace(/\btimes\b/g, '*')
     .replace(/\bover\b/g, '/')
     .replace(/\bpercent\s+of\b/g, '% of')
+    .replace(/\s*\([a-z][a-z\s]*\)\s*$/i, '')
     .replace(/[^0-9a-z+\-*/^().!%= ]/g, ' ')
     .replace(/\s+/g, ' ')
     .replace(/[.\s]+$/g, '')
@@ -327,18 +364,37 @@ function buildFollowUp(follow, last, cursor = 0) {
 
 /* --------------------------- extraction --------------------------- */
 
+const POWER_WORDS = {
+  squared: '2', cubed: '3', third: '3', fourth: '4', fifth: '5', sixth: '6',
+  seventh: '7', eighth: '8', ninth: '9', tenth: '10',
+};
+
+function powerNotation(s) {
+  let t = String(s || '');
+  const wordRe = new RegExp(`\\b([a-zA-Z_]\\w*|\\d+(?:\\.\\d+)?)\\s+(${Object.keys(POWER_WORDS).join('|')})\\b`, 'gi');
+  t = t.replace(wordRe, (m, base, word) => `${base}^${POWER_WORDS[String(word).toLowerCase()]}`);
+  t = t.replace(/([a-zA-Z_]\w*|\d+(?:\.\d+)?)\s+to\s+the\s+power\s+of\s+(-?\d+(?:\.\d+)?)/gi, '$1^$2');
+  t = t.replace(/([a-zA-Z_]\w*|\d+(?:\.\d+)?)\s+to\s+the\s+power\s+(-?\d+(?:\.\d+)?)/gi, '$1^$2');
+  t = t.replace(/([a-zA-Z_]\w*|\d+(?:\.\d+)?)\s+(?:raised|power|powered)\s+(?:to\s+)?(?:the\s+)?(?:power\s+of\s+)?(-?\d+(?:\.\d+)?)/gi, '$1^$2');
+  t = t.replace(/\s+/g, ' ').trim();
+  return t || null;
+}
+
 function derivativeBody(text) {
-  let s = String(text || '')
-    .replace(/^\s*(?:what\s+is|what's|find|calculate|compute|determine|evaluate)\s+(?:the\s+)?/i, '')
-    .replace(/\s+(?:with\s+respect\s+to|wrt|about)\s+[a-z]\b.*$/i, '')
-    .replace(/\s*d[a-z]\s*$/i, '')
-    .replace(/\s*\?+\s*$/g, '')
-    .trim();
-  let m = s.match(/(?:derivative|differentiate|diff)\s*(?:of|for)?\s*(.+)$/i);
-  if (!m) m = s.match(/d\s*\/\s*d[a-z]\s*(.+)$/i);
+  const trimmed = String(text || '')
+    .trim()
+    .replace(/^[?!\s]+/, '')
+    .replace(/[?!\s]+$/, '');
+  const m = trimmed.match(/(?:(?:derivatives?|differentiate|diff|antiderivative)\b|∫)\s*(?:of|for)?\s*(.+)$/i) || trimmed.match(/d\s*\/\s*d[a-z]\s*(.+)$/i);
   if (!m) return null;
-  const body = m[1].trim();
-  return body || null;
+  let body = m[1].trim()
+    .replace(/\s+with\s+respect\s+to\s+[a-z]\b.*$/i, ' ')
+    .replace(/[?!\s]+$/, '')
+    .trim();
+  body = powerNotation(body);
+  if (!body) return null;
+  const after = body.replace(/^d\s*\/\s*d[a-z]\s*/i, '');
+  return after.trim() || body;
 }
 
 function integralBody(text) {
@@ -365,6 +421,15 @@ function integralBody(text) {
   body = body.replace(/\s+d[a-z]\s*$/i, ' ');
   body = body.replace(/\s*\?+\s*$/g, '');
   body = body.trim();
+  // Conversational lead-ins ("how to integrate x^2", "can you do integrals"):
+  // keep only what follows the integral keyword, and decline to parse a body
+  // that contains no recognisable mathematical expression.
+  const mid = body.match(/\b(?:integrals?|antiderivative)\b\s*(?:of\s+)?(.+)$/i) || body.match(/\bintegrate\b\s+(.+)$/i);
+  if (mid) body = mid[1].trim();
+  body = body.replace(/\s*\?+\s*$/g, '').trim();
+  if (!body) return null;
+  const looksMathy = /[0-9^()]/.test(body) || /^[a-z](?:\s|$)/.test(body) || /\b(?:sin|cos|tan|ln|sqrt|exp|abs)\b/.test(body);
+  if (!looksMathy) return null;
   return body || null;
 }
 
@@ -447,6 +512,10 @@ function answerMath(rawText, options = {}) {
       const r = S.derivative(body);
       if (r && r.ok) return finish(r, original);
       if (r) return finish(r, original);
+    } else if (/\b(?:how|know|explain|can\s+you|could\s+you)\b/i.test(text)) {
+      return finish(S.result('Calculus', 'Yes — send me the function and I will differentiate it step by step. I can handle polynomials, sums, products, quotients, powers, sin, cos, tan, ln, exp and sqrt, including simple chains. For example: "derivative of x^3", "derivative of sin(x)", or "derivative of e^(2x)".', [
+        S.step('Give me a function', 'For example: derivative of x^3 + 2x'),
+      ]), original);
     }
   }
   if (/[∫]|integral|integrate|antiderivative/i.test(text)) {
@@ -454,6 +523,10 @@ function answerMath(rawText, options = {}) {
     if (body) {
       const r = S.integral(body);
       if (r) return finish(r, original);
+    } else if (/\b(?:how|know|explain|can\s+you|could\s+you)\b/i.test(text)) {
+      return finish(S.result('Calculus', 'Yes — send me an integrand and I will integrate it step by step. I can do polynomials, 1/x, and simple constant multiples of sin, cos and exp, plus definite integrals over a finite interval. For example: "integral of x^2", "integrate sin(x)", or "integral of x^3 from 0 to 2".', [
+        S.step('Give me an integrand', 'For example: integral of x^2 from 0 to 3'),
+      ]), original);
     }
   }
   if (/\b(?:limit|lim)\b/i.test(text)) {
@@ -465,9 +538,19 @@ function answerMath(rawText, options = {}) {
     if (r && r.ok) return finish(r, original);
   }
 
+  // Number of terms in an arithmetic/geometric sequence ("how many terms...").
+  if (/sequence/i.test(lower) && /how\s+(?:many|much|long|far|terms)/.test(lower)) {
+    const r = S.sequenceTermCount(text);
+    if (r) return finish(r, original);
+  }
   // Sequences and standard series.
   if (/(?:next\s+(?:term|number)|nth\s+term|\d+(?:st|nd|rd|th)\s+term|sequence|series|sum\s+of\s+(?:the\s+)?first)/i.test(text)) {
     const r = S.specialSeries(text) || S.sequence(text);
+    if (r) return finish(r, original);
+  }
+  // Fibonacci numbers.
+  if (/fibonacci/i.test(lower)) {
+    const r = S.fibonacci(Number((lower.match(/(\d+)(?:st|nd|rd|th)?\s*fibonacci/i) || [])[1] || 10));
     if (r) return finish(r, original);
   }
 
@@ -577,6 +660,12 @@ function answerMath(rawText, options = {}) {
     if (r) return finish(r, original);
   }
 
+  // Discriminant of a quadratic.
+  if (/\bdiscriminant\b/i.test(lower)) {
+    const r = S.discriminant(text);
+    if (r) return finish(r, original);
+  }
+
   // Equations and systems.
   if (text.includes('=')) {
     const eqText = cleanEquationQuery(text);
@@ -649,6 +738,9 @@ module.exports = {
   buildFollowUp,
   normalizeInput,
   englishArithmetic,
+  cleanEquationQuery,
+  derivativeBody,
+  integralBody,
   CAPABILITIES,
   HELP_TEXT,
 };

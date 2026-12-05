@@ -251,11 +251,13 @@ function parseExpression(text) {
 function splitTopLevel(text, sep) {
   const s = normalizeMathText(text);
   let depth = 0;
+  let inAbs = false;
   for (let i = 0; i < s.length; i++) {
     const ch = s[i];
-    if (ch === '(' || ch === '[' || ch === '|') depth++;
-    else if (ch === ')' || ch === ']' || ch === '|') depth = Math.max(0, depth - 1);
-    else if (ch === sep && depth === 0) return [s.slice(0, i), s.slice(i + 1)];
+    if (ch === '|') { inAbs = !inAbs; continue; }
+    if (ch === '(' || ch === '[') depth++;
+    else if (ch === ')' || ch === ']') depth = Math.max(0, depth - 1);
+    else if (ch === sep && depth === 0 && !inAbs) return [s.slice(0, i), s.slice(i + 1)];
   }
   return null;
 }

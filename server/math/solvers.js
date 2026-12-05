@@ -458,6 +458,46 @@ function prepareEquation(text) {
   return { variable, eq, polynomial: false };
 }
 
+function absNode(node) {
+  if (node && node.t === 'call' && node.name === 'abs') return node.args[0];
+  return null;
+}
+
+function solveAbsEquation(absInner, other, variable) {
+  const A = absInner && absInner.args ? absInner.args[0] : absInner;
+  const B = other;
+  const valid = new Map();
+  const attempts = [
+    { name: 'positive case', node: { t: 'op', op: '-', a: A, b: B } },
+    { name: 'negative case', node: { t: 'op', op: '-', a: A, b: { t: 'neg', a: B } } },
+  ];
+  for (const att of attempts) {
+    let poly = null;
+    try { poly = E.toPoly(att.node, variable); } catch { poly = null; }
+    if (!poly) continue;
+    const solved = solvePolynomial(poly, variable, '');
+    if (!solved || !solved.ok) continue;
+    const roots = solved.roots || (solved.value !== undefined ? [solved.value] : []);
+    for (const root of roots) {
+      const xv = R.toNumber(root);
+      const av = Math.abs(R.toNumber(E.evalNode(A, { [variable]: xv })));
+      const bv = R.toNumber(E.evalNode(B, { [variable]: xv }));
+      if (Math.abs(av - bv) < 1e-9) valid.set(fmt(root), root);
+    }
+  }
+  const roots = [...valid.values()];
+  if (!roots.length) {
+    return fail('No real value satisfies that absolute-value equation.', { topic: 'Algebra' });
+  }
+  const answer = roots.map((r) => `${variable} = ${fmt(r)}`).join(' or ');
+  const steps = [
+    step('Isolate the absolute value', `|${E.astToString(A)}| = ${E.astToString(B)}`),
+    step('Remove the absolute value', 'The inside can be positive or negative, so try both cases and keep only the valid roots.'),
+    step('Check in the original equation', 'Every candidate is substituted back into |...| = ... and accepted only if both sides match.'),
+  ];
+  return result('Algebra', answer, steps, { value: roots[0], roots });
+}
+
 function radicalBase(node) {
   if (node.t === 'call' && node.name === 'sqrt' && node.args.length === 1) return node.args[0];
   if (node.t === 'op' && node.op === '^' && node.b.t === 'num') {
@@ -580,6 +620,16 @@ function solveEquation(text) {
   // Square-root equations can be squared into a polynomial, then checked.
   const leftRadical = radicalBase(prep.eq.left);
   const rightRadical = radicalBase(prep.eq.right);
+  const leftAbs = absNode(prep.eq.left);
+  const rightAbs = absNode(prep.eq.right);
+  if (leftAbs && !rightAbs) {
+    const absResult = solveAbsEquation(leftAbs, prep.eq.right, prep.variable);
+    if (absResult) return absResult;
+  }
+  if (rightAbs && !leftAbs) {
+    const absResult = solveAbsEquation(rightAbs, prep.eq.left, prep.variable);
+    if (absResult) return absResult;
+  }
   if (leftRadical && !rightRadical) {
     const r = solveRadicalEquation(leftRadical, prep.eq.right, prep.variable);
     if (r) return r;
@@ -1399,6 +1449,69 @@ function sequence(text) {
   return result('Sequences', `The sequence is geometric with ratio ${fmt(r)}; the next term is ${fmt(term)}.`, steps, { value: term });
 }
 
+function fibonacci(n) {
+  const count = Number.isFinite(n) && n > 0 ? Math.floor(n) : 10;
+  let a = 0n;
+  let b = 1n;
+  for (let i = 0; i < count; i++) {
+    const c = a + b;
+    a = b;
+    b = c;
+  }
+  const answer = `The ${count}th Fibonacci number is ${a}`;
+  const steps = [
+    step('Start the sequence', 'F₀ = 0, F₁ = 1'),
+    step('Add the previous two terms', 'Fₙ = Fₙ₋₁ + Fₙ₋₂'),
+    step('Iterate', `After ${count} steps the term is ${a}`),
+  ];
+  return result('Sequences', answer, steps, { value: Number(a) });
+}
+
+function discriminant(text) {
+  let expr = clean(text).replace(/\?+\s*$/, '').trim();
+  const ofMatch = expr.match(/discriminant\s+(?:of\s+)?(.+)$/i);
+  if (ofMatch) expr = ofMatch[1].trim();
+  if (!expr.includes('=')) expr = `${expr} = 0`;
+  const prep = prepareEquation(expr);
+  if (!prep || prep.multi || !prep.poly) return null;
+  const degree = E.polyDegree(prep.poly);
+  if (degree < 2) return null;
+  const a = prep.poly.get(2) || R.ZERO;
+  const b = prep.poly.get(1) || R.ZERO;
+  const c = prep.poly.get(0) || R.ZERO;
+  const disc = R.sub(R.mul(b, b), R.mul(R.mul(a, c), R.rat(4n, 1n))); // b^2 - 4ac
+  const answer = `The discriminant is ${fmt(disc)}.`;
+  const steps = [
+    step('Write the quadratic in standard form', 'ax² + bx + c = 0.'),
+    step('Compute b²', `${fmt(b)}² = ${fmt(R.mul(b, b))}.`),
+    step('Compute 4ac', `4 × ${fmt(a)} × ${fmt(c)} = ${fmt(R.mul(R.mul(a, c), R.rat(4n, 1n)))}.`),
+    step('Subtract', `${fmt(R.mul(b, b))} − ${fmt(R.mul(R.mul(a, c), R.rat(4n, 1n)))} = ${fmt(disc)}.`),
+  ];
+  return result('Algebra', answer, steps, { value: disc });
+}
+
+function sequenceTermCount(text) {
+  const s = clean(text).toLowerCase();
+  const startM = s.match(/(?:starting|starts|begin(?:s)?|begins|first|with)\s+(?:the\s+)?(?:term\s+)?(?:at\s+)?(\d+(?:\.\d+)?)/);
+  const diffM = s.match(/(?:adding|with\s+difference|add(?:s|ed|ing)?\s+(?:the\s+)?difference(?:\s+of)?)\s+(?:the\s+)?difference\s+(?:of\s+)?(\d+(?:\.\d+)?)/i)
+    || s.match(/(?:adding|add|with\s+difference)\s+(\d+(?:\.\d+)?)/i);
+  const lastM = s.match(/ending\s+at\s+(\d+(?:\.\d+)?)/);
+  if (!startM || !diffM || !lastM) return null;
+  const start = Number(startM[1]);
+  const diff = Number(diffM[1]);
+  const last = Number(lastM[1]);
+  if (diff === 0) return null;
+  const n = Math.round((last - start) / diff) + 1;
+  const answer = `There are ${n} terms in that arithmetic sequence.`;
+  const steps = [
+    step('Read the first term', `a₁ = ${fmt(start)}.`),
+    step('Read the common difference', `d = ${fmt(diff)}.`),
+    step('Read the last term', `aₙ = ${fmt(last)}.`),
+    step('Use the term formula', `n = ((aₙ − a₁) / d) + 1 = ${n}.`),
+  ];
+  return result('Sequences', answer, steps, { value: n });
+}
+
 function specialSeries(text) {
   const s = clean(text).toLowerCase();
   let m = s.match(/sum\s+of\s+(?:the\s+)?first\s+(\d+)\s+(?:(natural|positive|even|odd)\s+)?(?:numbers?|integers?)/i);
@@ -1672,7 +1785,7 @@ function baseSolve(text) {
     if (b) return Number(b[1]);
     return names[tok] || null;
   };
-  const digits = '[0-9a-f]+';
+  const digits = '-?[0-9a-f]+(?:\\.[0-9a-f]+)?';
   let m;
   let from = null;
   let to = null;
@@ -1700,20 +1813,68 @@ function baseSolve(text) {
     from = 2;
     assumedBinary = true;
   }
-  if (!/^\d+$/.test(valueText) && from === 10) return null;
   if (from < 2 || from > 36 || to < 2 || to > 36) return fail('Bases must be between 2 and 36.', { topic: 'Number bases' });
 
+  let negative = false;
+  let unsigned = valueText;
+  if (unsigned.startsWith('-')) { negative = true; unsigned = unsigned.slice(1); }
+
+  const parseBaseDigits = (digitsText) => {
+    let v = 0n;
+    for (const ch of digitsText) {
+      const d = parseInt(ch, 36);
+      if (!Number.isFinite(d) || d >= from) return null;
+      v = v * BigInt(from) + BigInt(d);
+    }
+    return v;
+  };
+
+  // Fractional values ("0.5 to binary"): convert the integer and fraction
+  // parts separately with exact BigInt remainders, so 0.5 -> 0.1 in base 2.
+  if (unsigned.includes('.')) {
+    const [intPartRaw, fracPartRaw] = unsigned.split('.');
+    const intVal = parseBaseDigits(intPartRaw || '0');
+    const fracNum = parseBaseDigits(fracPartRaw || '');
+    if (intVal === null || fracNum === null) {
+      const bad = [...unsigned].find((ch) => ch !== '.' && parseInt(ch, 36) >= from);
+      return fail(`"${bad || '?'}" is not a valid digit in base ${from}.`, { topic: 'Number bases' });
+    }
+    const fracDen = BigInt(from) ** BigInt(fracPartRaw.length);
+    const totalNum = intVal * fracDen + fracNum;
+    const intOut = totalNum / fracDen;
+    let remNum = totalNum % fracDen;
+    let fracDigits = '';
+    for (let i = 0; i < 32 && remNum !== 0n; i++) {
+      remNum *= BigInt(to);
+      const digit = remNum / fracDen;
+      fracDigits += Number(digit).toString(36).toUpperCase();
+      remNum %= fracDen;
+    }
+    const truncated = remNum !== 0n;
+    if (!fracDigits) fracDigits = '0';
+    const signStr = negative && totalNum !== 0n ? '-' : '';
+    const out = `${signStr}${intOut.toString(to).toUpperCase()}.${fracDigits}${truncated ? '…' : ''}`;
+    const steps = [
+      step('Interpret the digits', `Read ${valueText} in base ${from}.`),
+      step('Convert the integer part', `${intPartRaw || '0'} (base ${from}) = ${intOut.toString(10)} (base 10) = ${intOut.toString(to).toUpperCase()} (base ${to})`),
+      step('Convert the fraction part', `Multiply the fractional remainder by ${to} repeatedly and read off the integer parts: .${fracDigits}${truncated ? '…' : ''}`),
+    ];
+    if (truncated) steps.push(step('Note', 'This fraction does not terminate in the target base, so the digits shown are truncated, not exact.'));
+    if (assumedBinary) steps.unshift(step('Assume base 2', 'No source base was given, and the digits are only 0 and 1, so I read the number as binary.'));
+    return result('Number bases', out, steps, { value: out });
+  }
+
   let value = 0n;
-  for (const ch of valueText) {
+  for (const ch of unsigned) {
     const d = parseInt(ch, 36);
     if (!Number.isFinite(d) || d >= from) return fail(`"${ch}" is not a valid digit in base ${from}.`, { topic: 'Number bases' });
     value = value * BigInt(from) + BigInt(d);
   }
-  const out = value.toString(to).toUpperCase();
+  const out = `${negative && value !== 0n ? '-' : ''}${value.toString(to).toUpperCase()}`;
   const steps = [
     step('Interpret the digits', `Read ${valueText} in base ${from}.`),
-    step('Convert through base 10', `${valueText} (base ${from}) = ${value} (base 10)`),
-    step('Write the target digits', `${value} (base 10) = ${out} (base ${to})`),
+    step('Convert through base 10', `${valueText} (base ${from}) = ${negative && value !== 0n ? '-' : ''}${value} (base 10)`),
+    step('Write the target digits', `${negative && value !== 0n ? '-' : ''}${value} (base 10) = ${out} (base ${to})`),
   ];
   if (assumedBinary) {
     steps.unshift(step('Assume base 2', 'No source base was given, and the digits are only 0 and 1, so I read the number as binary.'));
@@ -1778,6 +1939,7 @@ module.exports = {
   simplifyExpression, expandExpression, factorExpression, evaluateAt,
   derivative, integral, limit, tangentLine, diffNode,
   sequence, specialSeries, parseNumberList,
+  fibonacci, sequenceTermCount, discriminant,
   percentSolve, interestSolve, profitSolve,
   numberTheory, baseSolve, romanSolve, ratioSolve,
   primeFactors, divisorsOf,

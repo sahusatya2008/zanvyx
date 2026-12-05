@@ -304,6 +304,31 @@ function twoNumbers(text) {
       step('Subtract to isolate the other number', `y = ${num(other)}`),
     ], { value: other });
   }
+  m = s.match(/product\s+of\s+(?:the\s+)?(?:2|two)\s+numbers?\s*(?:is|=|:)?\s*(-?\d+(?:\.\d+)?)[^.]*?\bsum\s*(?:is|=|:)?\s*(-?\d+(?:\.\d+)?)/)
+    || s.match(/sum\s*(?:is|=|:)?\s*(-?\d+(?:\.\d+)?)[^.]*?product\s+of\s+(?:the\s+)?(?:2|two)\s+numbers?\s*(?:is|=|:)?\s*(-?\d+(?:\.\d+)?)/);
+  if (m) {
+    const lowerMatch = m[0].toLowerCase();
+    const productFirst = lowerMatch.indexOf('product') < lowerMatch.indexOf('sum');
+    const P = Number(productFirst ? m[1] : m[2]);
+    const S = Number(productFirst ? m[2] : m[1]);
+    const disc = S * S - 4 * P;
+    const steps = [
+      step('Set up equations', `x + y = ${num(S)} and x·y = ${num(P)}`),
+      step('Use the quadratic', `x and y are the roots of t² − (${num(S)})t + (${num(P)}) = 0`),
+      step('Compute the discriminant', `${num(S)}² − 4(${num(P)}) = ${num(disc)}`),
+    ];
+    if (disc >= 0) {
+      const sq = Math.sqrt(disc);
+      const a = (S + sq) / 2;
+      const b = (S - sq) / 2;
+      const exact = Number.isInteger(sq);
+      steps.push(step('Solve', exact ? `The numbers are ${num(a)} and ${num(b)}.` : `√${num(disc)} is irrational, so the numbers are approximately ${num(a)} and ${num(b)}.`));
+      return result('Word problem', exact ? `${num(a)} and ${num(b)}` : `≈ ${num(a)} and ≈ ${num(b)}`, steps, { value: [a, b] });
+    }
+    const answer = `No real numbers have sum ${num(S)} and product ${num(P)} (the discriminant ${num(disc)} is negative); the complex pair is (${num(S)} ± i√${num(-disc)})/2.`;
+    steps.push(step('Conclude', answer));
+    return result('Word problem', answer, steps, { value: [] });
+  }
   return null;
 }
 
@@ -504,6 +529,141 @@ function ratioProblem(text) {
   return null;
 }
 
+function rectangleSides(text) {
+  const s = clean(text).toLowerCase();
+  const area = s.match(/(?:area|area\s+is|the\s+area)\s+(\d+(?:\.\d+)?)/);
+  const perimeter = s.match(/(?:perimeter|perimeter\s+is|the\s+perimeter)\s+(\d+(?:\.\d+)?)/);
+  if (!area || !perimeter) return null;
+  const a = Number(area[1]);
+  const p = Number(perimeter[1]);
+  const half = p / 2;
+  const disc = half * half - 4 * a;
+  const sides = [];
+  if (disc >= 0) {
+    const root = Math.sqrt(disc);
+    sides.push((half + root) / 2);
+    if (root > 1e-9) sides.push((half - root) / 2);
+  }
+  return result('Word problem', `The sides are ${sides.map((v) => num(v)).join(' and ')}`, [
+    step('Use the rectangle relations', 'Area = length × width and perimeter = 2(length + width).'),
+    step('Substitute', `A = ${num(a)}, P = ${num(p)}.`),
+    step('Solve the quadratic', `length + width = ${num(half)}; length × width = ${num(a)}.`),
+    step('Read off the sides', sides.map((v) => `one side = ${num(v)}`).join('; ')),
+  ], { value: sides });
+}
+
+function pizzaFraction(text) {
+  const s = clean(text).toLowerCase();
+  const wholeM = s.match(/(?:cut|split|divided|made|shared|cut\s+into|divided\s+into|made\s+into|cut\s+into\s+parts)\s+(?:into\s+)?(\d+(?:\.\d+)?)/);
+  const eatenM = s.match(/(?:ate|had|took|used|consumed|lost|eating)\s+(?:a\s+)?(\d+(?:\.\d+)?)/);
+  if (!wholeM || !eatenM) return null;
+  const whole = Number(wholeM[1]);
+  const eaten = Number(eatenM[1]);
+  if (whole <= 0) return null;
+  const left = whole - eaten;
+  return result('Word problem', `${num(left)}/${num(whole)}`, [
+    step('Find the whole', `${num(whole)} slices were cut.`),
+    step('Subtract what was eaten', `${num(eaten)} eaten, ${num(left)} left.`),
+    step('Write the fraction left', `${num(left)}/${num(whole)}`),
+  ], { value: left / whole });
+}
+
+function netRate(text) {
+  const s = clean(text).toLowerCase();
+  const leakM = s.match(/leaks?\b[^.]{0,40}?(\d+(?:\.\d+)?)\s*(?:per\s+|an?\s+|each\s+)?(?:hour|hr|hrs|hour|hours?|min(?:ute)?s?|minute|minutes?|second|seconds?)/) || s.match(/(\d+(?:\.\d+)?)\s*(?:gallons?|liters?|litres?|quarts?|oz|units?|pints?|cups?)\b[^.]*?(?:leaks?|loses?|drains?|drain|empties?|empty|escapes?|escape)/);
+  const fillM = s.match(/(?:fills?|refills?|pours?|inflows?|add(?:s|ed)?|adds|replenish(?:s|ed)?)\s+(?:at\s+)?(\d+(?:\.\d+)?)\s*(?:per\s+|an?\s+|each\s+)?(?:hour|hr|hrs|hour|hours?|min(?:ute)?s?|minute|minutes?|second|seconds?)/);
+  if (!leakM || !fillM) return null;
+  const leak = Number(leakM[1]);
+  const fill = Number(fillM[1]);
+  const net = fill - leak;
+  const unit = /gallon|liter|litre|quart|oz|unit|pint|cup/i.test(fillM[0] || leakM[0] || '') ? 'gal/h' : 'units/h';
+  return result('Word problem', `${num(Math.abs(net))} ${unit}`, [
+    step('Find the fill rate', `Fills at ${num(fill)}.`),
+    step('Find the leak rate', `Leaks at ${num(leak)}.`),
+    step('Subtract', `${num(fill)} - ${num(leak)} = ${num(net)}; net rate is ${num(Math.abs(net))} ${unit}.`),
+  ], { value: net });
+}
+
+function growthDoubling(text) {
+  const s = clean(text).toLowerCase();
+  const doubleM = s.match(/doubles?\s+every\s+(?:hour|hr|hrs|hour|hours?|day|days|week|weeks|minute|minutes?|second|seconds?)/);
+  const startM = s.match(/(?:starts?|start|begins?|begin|initial(?:ly)?(?:\s+value)?(?:\s+is)?)\s+(?:at\s+)?(\d+(?:\.\d+)?)/);
+  const afterM = s.match(/(?:after|in|later)\s+(?:an?\s+)?(?:hours?|hrs?|hour|days?|weeks?|minutes?|seconds?|steps?|turns?|doublings?)\s*(?:is\s+)?(\d+(?:\.\d+)?)/) || s.match(/(?:after|in|later)\s+(\d+(?:\.\d+)?)\s*(?:hours?|days?|steps?|doublings?)/);
+  const baseM = s.match(/(?:starts?|start|begins?|begin|initial(?:ly)?(?:\s+value)?(?:\s+is)?)\s+(?:at\s+)?(\d+(?:\.\d+)?)/);
+  if (!doubleM) return null;
+  const base = baseM ? Number(baseM[1]) : 2;
+  const after = afterM ? Number(afterM[1]) : 10;
+  const unit = /hour|hr/.test(doubleM[1]) ? 'hours' : /day/.test(doubleM[1]) ? 'days' : /week/.test(doubleM[1]) ? 'weeks' : /minute|second/.test(doubleM[1]) ? 'minutes' : 'hours';
+  const value = base * Math.pow(2, after);
+  return result('Word problem', `${num(value)}`, [
+    step('Read the starting amount', `${num(base)}.`),
+    step('Read the doubling time', `It doubles every ${doubleM[1]}.`),
+    step('Read how long', `${num(after)} ${unit}(s).`),
+    step('Apply the doubling formula', `${num(base)} × 2^${Math.floor(after)} = ${num(value)}.`),
+  ], { value });
+}
+
+function trainsApproach(text) {
+  const s = clean(text).toLowerCase();
+  if (!/\b(?:approach|towards?\s+each\s+other|meet)\b/.test(s)) return null;
+  const distM = s.match(/(\d+(?:\.\d+)?)\s*(km|kilomet(?:er|re)s?|miles?|mi)\b[^.]*?\b(?:apart|separation)\b/)
+    || s.match(/(?:apart|separation)[^.]*?(\d+(?:\.\d+)?)\s*(km|kilomet(?:er|re)s?|miles?|mi)\b/)
+    || s.match(/(\d+(?:\.\d+)?)\s*(km|kilomet(?:er|re)s?|miles?|mi)\b[^.]*?\bapproach\b/);
+  if (!distM) return null;
+  const speedUnit = '(?:km\\/h|mph|kilomet(?:er|re)s?\\/h|miles?\\s+per\\s+hour)';
+  let speeds = null;
+  const pair = s.match(new RegExp(`(\\d+(?:\\.\\d+)?)\\s+and\\s+(\\d+(?:\\.\\d+)?)\\s*(${speedUnit})`, 'i'));
+  if (pair) {
+    speeds = [Number(pair[1]), Number(pair[2])];
+  } else {
+    const all = [...s.matchAll(new RegExp(`(\\d+(?:\\.\\d+)?)\\s*(${speedUnit})\\b`, 'gi'))];
+    if (all.length >= 2) speeds = [Number(all[0][1]), Number(all[1][1])];
+  }
+  if (!speeds) return null;
+  const D = Number(distM[1]);
+  const closing = speeds[0] + speeds[1];
+  if (!(D > 0) || !(closing > 0)) return null;
+  const t = D / closing;
+  return result('Word problem', `${num(t)} hours`, [
+    step('Find the closing speed', `The gap shrinks at ${num(speeds[0])} + ${num(speeds[1])} = ${num(closing)} per hour.`),
+    step('Divide the distance by the closing speed', `${num(D)} / ${num(closing)} = ${num(t)} hours.`),
+  ], { value: t });
+}
+
+function trainMeet(text) {
+  const s = clean(text).toLowerCase();
+  const times = [...s.matchAll(/leaves?\s+(?:the\s+)?(?:at\s+)?(?:(\d{1,2})(?::(\d{1,2}))?\s*)?(am|pm|o'?clock)/gi)];
+  if (times.length < 2) return null;
+  const toHours = (m) => {
+    let h = Number(m[1] || 0);
+    const min = Number(m[2] || 0);
+    const ap = (m[3] || 'am').toLowerCase();
+    if (ap === 'pm') h += 12;
+    if (ap === 'am' && h === 12) h = 0;
+    return h + min / 60;
+  };
+  const tA = toHours(times[0]);
+  const tB = toHours(times[1]);
+  const speedRe = /(\d+(?:\.\d+)?)\s*(?:km\/h|mph|kilomet(?:er|re)s?\/h|miles?\s+per\s+hour|meters?\s+per\s+second|m\/s|metres?\s+per\s+second)\b/gi;
+  const speeds = [...s.matchAll(speedRe)].map((m) => Number(m[1]));
+  const D = Number((s.match(/(?:total\s+)?(?:distance|separation|gap)\s+(?:of|is|between)?\s*(\d+(?:\.\d+)?)/i) || [])[1] || 0);
+  const va = speeds[0];
+  const vb = speeds[1];
+  if (va == null || vb == null || !(va > 0) || !(vb > 0) || !(D > 0)) return null;
+  const meet = (D + va * tA + vb * tB) / (va + vb);
+  const h = Math.floor(meet);
+  const mm = Math.round((meet - h) * 60);
+  const ap = h < 12 ? 'am' : 'pm';
+  const hr = h % 12 === 0 ? 12 : h % 12;
+  const answer = `They meet at ${hr}:${String(mm).padStart(2, '0')} ${ap}`;
+  return result('Word problem', answer, [
+    step('Model both departures', `First traveler leaves at ${tA}h, second at ${tB}h.`),
+    step('Use the closing-speed equation', `v1·(t − t1) + v2·(t − t2) = D`),
+    step('Solve', `t = (${num(D)} + ${num(va * tA)} + ${num(vb * tB)}) / (${num(va)} + ${num(vb)}) = ${num(meet)}`),
+    step('State the meeting time', answer),
+  ], { value: meet });
+}
+
 function recipeScale(text) {
   const s = numberWord(clean(text).toLowerCase());
   const m = s.match(/(\d+(?:\.\d+)?)\s+([a-z]+)\s+for\s+(\d+(?:\.\d+)?)\s+([a-z]+)[\s\S]*?how\s+many\s+(?:[a-z]+\s+)?for\s+(\d+(?:\.\d+)?)/);
@@ -609,6 +769,8 @@ function translateLinear(text) {
 function solveWordProblem(text) {
   const s = clean(text).toLowerCase();
   const handlers = [
+    trainMeet,
+    trainsApproach,
     distanceRateTime,
     shopping,
     workProblem,
@@ -618,6 +780,10 @@ function solveWordProblem(text) {
     twoNumbers,
     coinProblem,
     ticketProblem,
+    rectangleSides,
+    pizzaFraction,
+    netRate,
+    growthDoubling,
     ratioKnownPart,
     mapScale,
     inverseProportion,
@@ -634,4 +800,4 @@ function solveWordProblem(text) {
   return null;
 }
 
-module.exports = { solveWordProblem, distanceRateTime, shopping, workProblem, mixture, consecutiveIntegers, ageProblem, twoNumbers, ratioKnownPart, mapScale, inverseProportion, ratioProblem, recipeScale, translateLinear, ticketProblem, coinProblem, numberWord };
+module.exports = { solveWordProblem, distanceRateTime, shopping, workProblem, mixture, consecutiveIntegers, ageProblem, twoNumbers, ratioKnownPart, mapScale, inverseProportion, ratioProblem, recipeScale, translateLinear, ticketProblem, coinProblem, numberWord, rectangleSides, pizzaFraction, netRate, growthDoubling, trainMeet, trainsApproach };

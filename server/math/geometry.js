@@ -208,12 +208,12 @@ function square(text) {
 function similarTriangles(text) {
   const s = clean(text).toLowerCase();
   if (!/\btriangles?\b/.test(s) || !/\bsimilar\b|\bscale\s+factor\b/.test(s)) return null;
-  const m = s.match(/sides?\s+([\d.,\s]+?)\s*(?:,|and|with|by)?\s*(?:a\s+)?(?:scale\s+factor|factor|ratio)\s+(?:of\s+)?(\d+(?:\.\d+)?)/);
-  if (!m) return null;
-  const sides = m[1].split(/[,\s]+/).map(Number).filter((v) => Number.isFinite(v));
-  if (sides.length < 2) return null;
-  const k = Number(m[2]);
-  if (!(k > 0)) return null;
+  const scaleM = s.match(/(?:scale\s+factor|factor|ratio)\s+(?:of\s+)?(\d+(?:\.\d+)?)/);
+  const sidesM = s.match(/sides?\s*(?:of\s+)?([\d.,\s]+?)(?:\s+(?:and|with|by)|$)/);
+  if (!scaleM || !sidesM) return null;
+  const k = Number(scaleM[1]);
+  const sides = sidesM[1].split(/[,\s]+/).map(Number).filter((v) => Number.isFinite(v));
+  if (!(k > 0) || sides.length < 2) return null;
   const scaled = sides.map((v) => v * k);
   return result('Geometry', `sides ${scaled.map((v) => num(v)).join(', ')}; area × ${num(k * k)}`, [
     step('Multiply every side by the scale factor', `${sides.map((v) => num(v)).join(', ')} × ${num(k)} = ${scaled.map((v) => num(v)).join(', ')}`),
@@ -237,7 +237,23 @@ function triangle(text) {
     const area = 0.5 * base * height;
     return geoAnswer(text, `${num(area)} ${unit}`, 'Geometry', 'A = ½ × base × height', `A = ½ × ${num(base)} × ${num(height)}`);
   }
+  // Triangle described only by three coordinates: area = ½|x₁(y₂−y₃) + x₂(y₃−y₁) + x₃(y₁−y₂)|.
+  const pointList = [...clean(text).matchAll(/\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)/g)];
+  if (pointList.length >= 3 && sideA == null) {
+    const x1 = Number(pointList[0][1]);
+    const y1 = Number(pointList[0][2]);
+    const x2 = Number(pointList[1][1]);
+    const y2 = Number(pointList[1][2]);
+    const x3 = Number(pointList[2][1]);
+    const y3 = Number(pointList[2][2]);
+    const area = Math.abs(x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2)) / 2;
+    return geoAnswer(text, `${num(area)} ${unit}`, 'Geometry', 'A = ½|x₁(y₂−y₃) + x₂(y₃−y₁) + x₃(y₁−y₂)|', `A = ½|(${num(x1)})(${num(y2)} − ${num(y3)}) + (${num(x2)})(${num(y3)} − ${num(y1)}) + (${num(x3)})(${num(y1)} − ${num(y2)})|`);
+  }
   if (sideA != null && sideB != null && sideC != null) {
+    const perimeter = sideA + sideB + sideC;
+    if (wants(text, 'perimeter')) {
+      return geoAnswer(text, `${num(perimeter)} ${linearUnit(text)}`, 'Geometry', 'P = a + b + c', `P = ${num(sideA)} + ${num(sideB)} + ${num(sideC)} = ${num(perimeter)}`);
+    }
     const s = (sideA + sideB + sideC) / 2;
     const radicand = s * (s - sideA) * (s - sideB) * (s - sideC);
     if (radicand < 0) return fail('Those three side lengths cannot form a triangle.', { topic: 'Geometry' });
@@ -512,6 +528,12 @@ function lineThroughPoints(text) {
 
 function solveGeometry(text) {
   const s = clean(text).toLowerCase();
+  // Triangle area from coordinates (shoelace-style formula) must be handled
+  // before the generic coordinate handlers, which only know about distances.
+  if (/triangle/.test(s) && /\barea\b/.test(s)) {
+    const tri = triangle(text);
+    if (tri) return tri;
+  }
   if (/coordinate|points?|midpoint|distance|slope|line through|equation of the line/.test(s)) {
     if (/slope|midpoint|distance/.test(s)) {
       const coord = coordinateGeometry(text);
@@ -898,6 +920,7 @@ const UNIT_TABLE = {
 
   // speed, base m/s
   'm/s': { base: 'mps', factor: 1, label: 'metres per second' },
+  mps: { base: 'mps', factor: 1, label: 'metres per second' },
   'km/h': { base: 'mps', factor: 1000 / 3600, label: 'kilometres per hour' },
   kph: { base: 'mps', factor: 1000 / 3600, label: 'kilometres per hour' },
   mph: { base: 'mps', factor: 1609.344 / 3600, label: 'miles per hour' },
@@ -951,14 +974,15 @@ function unitSolve(text) {
       step(`Convert to ${to.label}`, `${num(c)} °C = ${num(out)} ${sym(to.label)}`),
     ], { value: out });
   }
-  // "how many cm in 2.5 m" (target first)
-  m = s.match(/how many\s+([a-z0-9/^]+)\s+(?:are\s+)?(?:in|to)\s+(-?\d+(?:\.\d+)?)\s*([a-z0-9/^]+)/);
+  // "how many cm in 2.5 m" (target first).  Units may be multi-word such as
+  // "miles per hour" or "meters per second".
+  m = s.match(/how many\s+([a-z0-9/^]+(?:\s+[a-z0-9/^]+)*?)\s+(?:are\s+)?(?:in|to)\s+(-?\d+(?:\.\d+)?)\s*([a-z0-9/^]+(?:\s+[a-z0-9/^]+)*)/);
   if (m) {
     const out = convertValue(Number(m[2]), m[3], m[1]);
     if (out) return out;
   }
   // "5 km to miles"
-  m = s.match(/(-?\d+(?:\.\d+)?)\s*([a-z0-9/^]+)\s*(?:to|into|in)\s*([a-z0-9/^]+)/);
+  m = s.match(/(-?\d+(?:\.\d+)?)\s+([a-z0-9/^]+(?:\s+[a-z0-9/^]+)*)\s+(?:to|into|in)\s+([a-z0-9/^]+(?:\s+[a-z0-9/^]+)*)/);
   if (m) {
     const out = convertValue(Number(m[1]), m[2], m[3]);
     if (out) return out;
@@ -997,6 +1021,10 @@ function normalizeUnit(raw) {
     gallons: 'gal', gallon: 'gal', bytes: 'b', byte: 'b', kilobytes: 'kb', megabytes: 'mb',
     gigabytes: 'gb', terabytes: 'tb', 'kmph': 'km/h', 'kmh': 'km/h', 'milesperhour': 'mph',
     hectares: 'hectare', acres: 'acre',
+    meterspersecond: 'mps', metrespersecond: 'mps', meterpersecond: 'mps', metrepersecond: 'mps',
+    kilometersperhour: 'km/h', kilometresperhour: 'km/h', kilometerperhour: 'km/h', kilometreperhour: 'km/h',
+    milesperhour: 'mph', mileshour: 'mph',
+    metersperhour: 'km/h', metresperhour: 'km/h',
     squaremetres: 'm2', squaremeters: 'm2', squaremetre: 'm2', squaremeter: 'm2',
     squarecentimetres: 'cm2', squarecentimeters: 'cm2', squarecentimetre: 'cm2', squarecentimeter: 'cm2',
     squaremillimetres: 'mm2', squaremillimeters: 'mm2',

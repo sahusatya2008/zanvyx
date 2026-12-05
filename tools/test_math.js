@@ -238,6 +238,27 @@ const SOLVER_CASES = [
   { q: 'Explain what a fraction is.', expect: 'part of a whole' },
   { q: 'What is a rectangle?', expect: 'four right angles' },
 
+  // regressions: conversational prefixes, absolute value, discriminant,
+  // fractional bases, sequence counts, and word problems
+  { q: 'hey can you solve this for me? 5x + 10 = 25', expect: 'x = 3' },
+  { q: 'please help me with: x^2 - 4 = 0', expect: ['x = 2', 'x = -2'] },
+  { q: 'i am stuck on this problem can you walk me through the steps for 3x + 7 = 22', expect: 'x = 5' },
+  { q: 'can you explain how to find the derivative of x cubed', expect: '3x^2' },
+  { q: 'What is the discriminant of x^2 - 5x + 6?', expect: 'discriminant is 1' },
+  { q: 'Solve |x + 3| = 7', expect: ['x = 4', 'x = -10'] },
+  { q: 'convert 0.5 to binary', expect: '0.1' },
+  { q: 'convert 10.5 to binary', expect: '1010.1' },
+  { q: 'convert 50 miles per hour to meters per second', expect: '22.352' },
+  { q: 'How many terms are in the arithmetic sequence starting at 2, adding 3, ending at 50?', expect: '17 terms' },
+  { q: 'The product of two numbers is 48 and their sum is 13. What are they?', expect: ['No real numbers', 'complex'] },
+  { q: 'The product of two numbers is 24 and their sum is 10. What are they?', expect: '6 and 4' },
+  { q: 'Two trains 300 km apart approach each other at 60 and 40 km/h. How long until they meet?', expect: '3 hours' },
+  { q: 'What is the area of the triangle formed by points (0,0), (6,0), (0,8)?', expect: '24 square units' },
+  { q: 'Evaluate 2^3^2 (careful with convention)', expect: '512' },
+  { q: 'What is the 10th Fibonacci number?', expect: '55' },
+  { q: 'do you know how to do integrals', expect: 'integrate it step by step' },
+  { q: 'do you know how to do derivatives', expect: 'differentiate it step by step' },
+
   // honesty: non-math and unsupported requests must be declined
   { q: 'What is the capital of France?', ok: false },
   { q: 'Write me a poem about the ocean.', ok: false },
