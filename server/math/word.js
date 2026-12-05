@@ -1122,6 +1122,71 @@ function journeyCost(text) {
   return result('Word problem', `${cur}${num(total)}`, steps, { value: total });
 }
 
+function printersPacks(text) {
+  const orig = clean(text);
+  const s = orig.toLowerCase().replace(/(\d),(?=\d)/g, '$1');
+  if (!/packs?\s+of/.test(s)) return null;
+  const labelByLetter = new Map();
+  for (const lm of orig.matchAll(/\b(Printer|Machine|Engine|Worker)s?\s+([A-Za-z])\b/g)) {
+    const key = lm[2].toLowerCase();
+    if (!labelByLetter.has(key)) labelByLetter.set(key, `${lm[1]} ${lm[2].toUpperCase()}`);
+  }
+  const label = (key) => labelByLetter.get(key) || key.toUpperCase();
+  let fastKey = null;
+  let slowKey = null;
+  let ratio = null;
+  let m = s.match(/\b([a-z])\s+(?:prints|works|runs|produces|is)\b[^.]*?(\d+(?:\.\d+)?)\s*%\s+faster\s+than[^.]*?\b([a-z])\b/);
+  if (m) {
+    fastKey = m[1]; slowKey = m[3]; ratio = 1 + Number(m[2]) / 100;
+  } else if ((m = s.match(/\b([a-z])\s+(?:prints|works|runs|produces|is)\b[^.]*?(\d+(?:\.\d+)?)\s*%\s+slower\s+than[^.]*?\b([a-z])\b/))) {
+    const p = Number(m[2]);
+    if (p >= 100) return null;
+    slowKey = m[1]; fastKey = m[3]; ratio = 1 / (1 - p / 100);
+  } else if ((m = s.match(/\b([a-z])\b[^.]*?(twice|double|three times|(\d+(?:\.\d+)?)\s+times)\s+as\s+fast\s+as[^.]*?\b([a-z])\b/))) {
+    fastKey = m[1];
+    slowKey = m[4];
+    ratio = /twice|double/.test(m[2]) ? 2 : /three/.test(m[2]) ? 3 : Number(m[3]);
+  }
+  if (!fastKey || !slowKey || !(ratio > 0)) return null;
+  const Q = (s.match(/(?:bulk\s+)?order\s+of\s*(\d+(?:\.\d+)?)/) || s.match(/entire\s+(\d+(?:\.\d+)?)[-\s]/) || s.match(/job\s+of\s*(\d+(?:\.\d+)?)/) || s.match(/(\d+(?:\.\d+)?)\s+(?:brochures|items|units|pages|copies|books|bottles)\b[^.]*?\bin\s+(?:exactly\s+)?\d+(?:\.\d+)?\s*hours?/))?.[1];
+  const T = (s.match(/finish[^.]*?\bin\s+(?:exactly\s+)?(\d+(?:\.\d+)?)\s*hours?/) || s.match(/in\s+(?:exactly\s+)?(\d+(?:\.\d+)?)\s*hours?/))?.[1];
+  const packM = s.match(/packs?\s+of\s+(\d+)\s+at\s+(?:₹|rs\.?|\$)?\s*([\d,]+(?:\.\d+)?)/);
+  if (Q == null || T == null || !packM) return null;
+  const totalQty = Number(Q);
+  const hours = Number(T);
+  const packSize = Number(packM[1]);
+  const packPrice = Number(packM[2].replace(/,/g, ''));
+  if (!(totalQty > 0) || !(hours > 0) || !(packSize > 0)) return null;
+  const defects = new Map();
+  for (const dm of s.matchAll(/(\d+(?:\.\d+)?)\s*%\s+of[^.]*?(?:printed|made|produced)\s+by\s+(?:printer\s+|machine\s+|worker\s+)?([a-z])\b/g)) {
+    defects.set(dm[2], Number(dm[1]));
+  }
+  const combinedRate = totalQty / hours;
+  const slowRate = combinedRate / (ratio + 1);
+  const fastRate = ratio * slowRate;
+  const producedSlow = slowRate * hours;
+  const producedFast = fastRate * hours;
+  const goodSlow = producedSlow * (1 - (defects.get(slowKey) || 0) / 100);
+  const goodFast = producedFast * (1 - (defects.get(fastKey) || 0) / 100);
+  const goodTotal = goodFast + goodSlow;
+  const packs = Math.floor(goodTotal / packSize);
+  const leftover = goodTotal - packs * packSize;
+  const revenue = packs * packPrice;
+  const cur = /₹/.test(text) ? '₹' : (/\$/.test(text) ? '$' : '');
+  const steps = [
+    step('Combined rate', `${num(totalQty)} in ${num(hours)} hours means ${num(combinedRate)} per hour together`),
+    step('Split by relative speed', `${label(fastKey)} is ${num(ratio)}× as fast as ${label(slowKey)}, so ${label(slowKey)} does ${num(slowRate)} per hour and ${label(fastKey)} does ${num(fastRate)} per hour`),
+    step('How many each produced', `${label(slowKey)}: ${num(producedSlow)}; ${label(fastKey)}: ${num(producedFast)}`),
+    step('Remove the misprinted/defective ones', defects.size
+      ? `${label(fastKey)}: ${num(producedFast)} − ${num(defects.get(fastKey) || 0)}% = ${num(goodFast)} good; ${label(slowKey)}: ${num(producedSlow)} − ${num(defects.get(slowKey) || 0)}% = ${num(goodSlow)} good`
+      : `No defect percentages were given, so all ${num(goodTotal)} are good`),
+    step('Total good items', `${num(goodFast)} + ${num(goodSlow)} = ${num(goodTotal)}`),
+    step('Complete packs', `${num(goodTotal)} ÷ ${packSize} = ${packs} complete packs (${num(leftover)} leftover donated/not sold)`),
+    step('Total revenue', `${packs} packs × ${cur}${num(packPrice)} = ${cur}${num(revenue)}`),
+  ];
+  return result('Word problem', `${cur}${num(revenue)}`, steps, { value: revenue });
+}
+
 function trainMeet(text) {
   const s = clean(text).toLowerCase();
   const times = [...s.matchAll(/leaves?\s+(?:the\s+)?(?:at\s+)?(?:(\d{1,2})(?::(\d{1,2}))?\s*)?(am|pm|o'?clock)/gi)];
@@ -1263,6 +1328,7 @@ function solveWordProblem(text) {
   const handlers = [
     bakeryRevenue,
     journeyCost,
+    printersPacks,
     trainMeet,
     trainsApproach,
     borderPath,
@@ -1302,4 +1368,4 @@ function solveWordProblem(text) {
   return null;
 }
 
-module.exports = { solveWordProblem, distanceRateTime, shopping, workProblem, mixture, consecutiveIntegers, ageProblem, twoNumbers, ratioKnownPart, mapScale, inverseProportion, ratioProblem, recipeScale, translateLinear, ticketProblem, coinProblem, numberWord, rectangleSides, pizzaFraction, netRate, growthDoubling, trainMeet, trainsApproach, borderPath, accelerationSimple, roundTripSpeed, maxRectangleArea, tankFillTime, digitNumber, peopleMoney, physicsWork, bakeryRevenue, journeyCost };
+module.exports = { solveWordProblem, distanceRateTime, shopping, workProblem, mixture, consecutiveIntegers, ageProblem, twoNumbers, ratioKnownPart, mapScale, inverseProportion, ratioProblem, recipeScale, translateLinear, ticketProblem, coinProblem, numberWord, rectangleSides, pizzaFraction, netRate, growthDoubling, trainMeet, trainsApproach, borderPath, accelerationSimple, roundTripSpeed, maxRectangleArea, tankFillTime, digitNumber, peopleMoney, physicsWork, bakeryRevenue, journeyCost, printersPacks };

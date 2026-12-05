@@ -238,7 +238,9 @@ function englishArithmetic(text) {
 function smallTalk(lower) {
   const s = lower.replace(/[!.,]+$/g, '').trim();
   if (/^(?:hi+|hello|hey|yo|namaste|greetings|good\s+(?:morning|afternoon|evening))$/.test(s)) return 'greeting';
-  if (/^(?:thanks|thank\s+you|thx|ty|great|awesome|perfect|nice|cool|good\s+job|well\s+done)$/.test(s)) return 'thanks';
+  if (/^(?:thanks|thank\s+you|thx|ty|great|awesome|perfect|nice|cool|good\s+job|well\s+done|ok|okay|got\s+it|understood)$/.test(s)) return 'thanks';
+  if (/^how\s+(?:are\s+you|are\s+u|are\s+you\s+doing|do\s+you\s+feel)$|^how(?:'s| is)\s+it\s+going$|^what(?:'s| is)\s+up$|^how(?:'s| is)\s+(?:everything|life)$/.test(s)) return 'howru';
+  if (/^(?:wrong|incorrect|not\s+right|that's\s+wrong|thats\s+wrong)$/.test(s)) return 'wrong';
   if (/^(?:who|what)\s+are\s+you$|^what\s+is\s+satyaai$|^your\s+name$/.test(s)) return 'identity';
   if (/^(?:help|what\s+can\s+you\s+do|what\s+do\s+you\s+do|capabilities|how\s+do\s+you\s+work|what\s+can\s+i\s+ask)$/.test(s)) return 'help';
   if (s.length > 0 && !/[a-z0-9]/.test(s) && /[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(s)) return 'greeting';
@@ -247,6 +249,8 @@ function smallTalk(lower) {
 
 function smallTalkResult(kind) {
   if (kind === 'greeting') return message('Greeting', GREETING_TEXT);
+  if (kind === 'howru') return message('Greeting', "I'm doing well, thanks for asking! Ready when you are — send me any math problem, in any wording, and I'll work through it step by step.");
+  if (kind === 'wrong') return message('Greeting', "Sorry about that — please resend the problem (or tell me the answer you expected) and I'll work through it carefully step by step.");
   if (kind === 'thanks') return message('Greeting', THANKS_TEXT);
   if (kind === 'identity') return message('About SatyaAI', IDENTITY_TEXT);
   return message('Help', HELP_TEXT);
