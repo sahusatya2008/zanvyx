@@ -61,6 +61,40 @@ function stats(text) {
   const sorted = [...list].sort((a, b) => a - b);
   const mean = sum / n;
   const range = sorted[n - 1] - sorted[0];
+  const askedStats = [
+    ['mean', /\b(?:mean|average)\b/],
+    ['median', /\bmedian\b/],
+    ['mode', /\bmode\b/],
+    ['range', /\brange\b/],
+    ['variance', /\bvariance\b/],
+    ['standard deviation', /(?:standard\s+deviation|std\.?\s*dev\.?)/],
+    ['sum', /\bsum\b/],
+  ].filter(([, re]) => re.test(s))
+    .sort((aa, bb) => s.search(aa[1]) - s.search(bb[1]));
+  const isReverseAverage = /(?:mean|average)\s+(?:of\s+)?\d+\s+(?:numbers?|values?|items?|observations?)/.test(s);
+  if (askedStats.length > 1 && !isReverseAverage) {
+    const countsM = new Map();
+    for (const x of list) countsM.set(x, (countsM.get(x) || 0) + 1);
+    const maxCount = Math.max(...countsM.values());
+    const modeStr = maxCount === 1 ? 'no mode' : [...countsM.entries()].filter(([, c]) => c === maxCount).map(([x]) => num(x)).join(', ');
+    const medianVal = n % 2 === 1 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+    const varianceVal = list.reduce((acc, x) => acc + (x - mean) ** 2, 0) / n;
+    const meanExact = R.approximate(mean);
+    const values = {
+      mean: meanExact ? fmt(meanExact) : num(mean),
+      median: num(medianVal),
+      mode: modeStr,
+      range: num(range),
+      variance: num(varianceVal),
+      'standard deviation': num(Math.sqrt(varianceVal)),
+      sum: num(sum),
+    };
+    const answer = askedStats.map(([name]) => `${name[0].toUpperCase()}${name.slice(1)} = ${values[name]}`).join('; ');
+    return result('Statistics', answer, [
+      step('Sort the values', sorted.join(', ')),
+      step('Compute each requested statistic', answer),
+    ], { value: mean });
+  }
   if (kind === 'sum') {
     return result('Statistics', `${num(sum)}`, [
       step('Add the values', list.join(' + ') + ` = ${num(sum)}`),
@@ -318,8 +352,8 @@ function probability(text) {
         step('Write the probability', `${favorable}/${total} = ${fracText(favorable, total)}`),
       ], { value: favorable / total });
     }
-    if (/heads?/.test(s)) {
-      const nMatch = cs.match(/(\d+)\s+(?:flips?|tosses?|coins?)/);
+    if (/heads?|tails?/.test(s)) {
+      const nMatch = cs.match(/(\d+)\s+(?:flips?|tosses?|coins?|times)\b/) || cs.match(/(?:flips?|tosses?)\s+(?:a\s+)?(?:coin\s+)?(\d+)\b/);
       const n = nMatch ? Number(nMatch[1]) : 1;
       if (/at least one/.test(s)) {
         const favorable = 2 ** n - 1;
@@ -327,6 +361,15 @@ function probability(text) {
           step('Use the complement', `P(at least one head) = 1 - P(all tails)`),
           step('Compute', `1 - 1/${2 ** n} = ${fracText(favorable, 2 ** n)}`),
         ], { value: favorable / 2 ** n });
+      }
+      const allMatch = s.match(/all\s+(heads?|tails?)/) || s.match(/every\s+(?:flip|toss)[^.]*?\bheads?\b/) || s.match(/every\s+(?:flip|toss)[^.]*?\btails?\b/);
+      if (allMatch) {
+        const which = /tails?/.test(allMatch[0]) ? 'tails' : 'heads';
+        return result('Probability', fracText(1, 2 ** n), [
+          step('Count the total outcomes', `${n} flips give 2^${n} = ${2 ** n} equally likely sequences.`),
+          step('Count the favorable outcomes', `Only 1 sequence has ${which} on every flip.`),
+          step('Write the probability', `1/${2 ** n} = ${fracText(1, 2 ** n)}`),
+        ], { value: 1 / (2 ** n) });
       }
       return result('Probability', '1/2', [step('A fair coin has two equally likely outcomes', 'P(heads) = 1/2')], { value: 0.5 });
     }

@@ -259,6 +259,25 @@ const SOLVER_CASES = [
   { q: 'do you know how to do integrals', expect: 'integrate it step by step' },
   { q: 'do you know how to do derivatives', expect: 'differentiate it step by step' },
 
+  // regressions (round 2): integration wording, rational integrands,
+  // border/path widths, coins, acceleration, areas between curves, tone
+  { q: 'integration of 2', expect: '2x + C' },
+  { q: 'integral of (x-2)/(x+2)', expect: 'x-4ln|x+2|' },
+  { q: 'integral of x-2/x+2', expect: 'x^2/2+2x-2ln|x|' },
+  { q: 'antiderivative of 5x^4', expect: 'x^5 + C' },
+  { q: 'intigration of x^2', expect: 'x^3/3' },
+  { q: 'limit as x approaches 0 of sin(x)/x', expect: '1' },
+  { q: 'A rectangular garden is 12 meters long and 8 meters wide. A walking path of uniform width w meters is built around the outside of the garden. The combined area of the garden and the path is 195 square meters.', expect: ['√199', '2.0533'] },
+  { q: 'A pool is 10 meters by 5 meters. A deck of uniform width w is built around the outside. The total area is 90 square meters. Find w.', expect: '√385' },
+  { q: 'A rectangular picture is 10 inches by 8 inches. A frame of uniform width w around the outside gives a combined area of 144 square inches. Find the width.', expect: '√145' },
+  { q: 'Find the area between y=x^2 and y=0 from 0 to 2', expect: '8/3' },
+  { q: 'If I flip a coin 3 times, what is the probability of all heads?', expect: '1/8' },
+  { q: 'mean, median and mode of 1, 2, 2, 3, 10', expect: ['Mean = 18/5', 'Median = 2', 'Mode = 2'] },
+  { q: 'A car accelerates from 0 to 60 km/h in 12 seconds. What is the acceleration?', expect: '1.3888' },
+  { q: 'URGENT!!! homework due in 10 mins: solve x/3 + 2 = 5', expect: 'x = 9' },
+  { q: 'can u solve 5x-8=22 pls', expect: 'x = 6' },
+  { q: 'equation: 3(y+2)=21, y=?', expect: 'y = 5' },
+
   // honesty: non-math and unsupported requests must be declined
   { q: 'What is the capital of France?', ok: false },
   { q: 'Write me a poem about the ocean.', ok: false },

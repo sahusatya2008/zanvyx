@@ -630,6 +630,134 @@ function trainsApproach(text) {
   ], { value: t });
 }
 
+function accelerationSimple(text) {
+  const s = clean(text).toLowerCase();
+  if (!/accelerat/.test(s)) return null;
+  const unitRe = '(?:km\\/h|kmph|mph|m\\/s|kilomet(?:er|re)s?\\/h|miles?\\s+per\\s+hour|met(?:er|re)s?\\s+per\\s+second)';
+  const m1 = s.match(new RegExp(`from\\s+(-?\\d+(?:\\.\\d+)?)\\s*(${unitRe})?\\s*(?:to|through)\\s+(-?\\d+(?:\\.\\d+)?)\\s*(${unitRe})`, 'i'));
+  const m2 = !m1 && s.match(new RegExp(`(?:reaches|goes\\s+(?:up\\s+)?to|increases?\\s+to)\\s+(-?\\d+(?:\\.\\d+)?)\\s*(${unitRe})`, 'i'));
+  if (!m1 && !m2) return null;
+  let fromVal = 0;
+  let toVal;
+  let fromUnit;
+  let toUnit;
+  if (m1) {
+    fromVal = Number(m1[1]);
+    fromUnit = m1[2] || m1[4];
+    toVal = Number(m1[3]);
+    toUnit = m1[4];
+  } else {
+    toVal = Number(m2[1]);
+    fromUnit = m2[2];
+    toUnit = m2[2];
+  }
+  if (!toUnit) return null;
+  const timeM = s.match(/in\s+(\d+(?:\.\d+)?)\s*(seconds?|secs?|minutes?|mins?|hours?|hrs?)\b/)
+    || s.match(/over\s+(\d+(?:\.\d+)?)\s*(seconds?|secs?|minutes?|mins?|hours?|hrs?)\b/);
+  if (!timeM) return null;
+  const toMps = (u) => {
+    const uu = u.replace(/\s+/g, ' ');
+    if (uu === 'km/h' || uu === 'kmph' || /kilomet/.test(uu)) return 1 / 3.6;
+    if (uu === 'mph' || /miles?/.test(uu)) return 0.44704;
+    return 1;
+  };
+  const tVal = Number(timeM[1]);
+  const tUnit = timeM[2];
+  const tSec = /min/.test(tUnit) ? tVal * 60 : /hour|hr/.test(tUnit) ? tVal * 3600 : tVal;
+  if (!(tSec > 0)) return null;
+  const v1 = fromVal * toMps(fromUnit || toUnit);
+  const v2 = toVal * toMps(toUnit);
+  const a = (v2 - v1) / tSec;
+  return result('Word problem', `${num(a)} m/s²`, [
+    step('Convert the speeds to m/s', `${num(v1)} m/s → ${num(v2)} m/s`),
+    step('Convert the time to seconds', `${num(tVal)} ${tUnit} = ${num(tSec)} s`),
+    step('Use a = (v₂ − v₁) / t', `(${num(v2)} − ${num(v1)}) / ${num(tSec)} = ${num(a)} m/s²`),
+  ], { value: a });
+}
+
+function borderPath(text) {
+  const s = numberWord(clean(text).toLowerCase());
+  if (!/\b(?:path|walkway|border|frame|margin|strip|deck|patio|terrace)\b/.test(s)) return null;
+  if (!/\b(?:rectangle|rectangular|garden|field|plot|room|hall|yard|lawn|pool|picture|photo|painting|poster)\b/.test(s)) return null;
+  let L = null;
+  let Wd = null;
+  let em;
+  if ((em = s.match(/length\s*(?:is|=|:)?\s*(\d+(?:\.\d+)?)[^.]*?width\s*(?:is|=|:)?\s*(\d+(?:\.\d+)?)/))) {
+    L = Number(em[1]); Wd = Number(em[2]);
+  } else if ((em = s.match(/width\s*(?:is|=|:)?\s*(\d+(?:\.\d+)?)[^.]*?length\s*(?:is|=|:)?\s*(\d+(?:\.\d+)?)/))) {
+    Wd = Number(em[1]); L = Number(em[2]);
+  } else if ((em = s.match(/(\d+(?:\.\d+)?)\s*(?:meters?|metres?|feet|ft|m|cm)?\s+(?:long|in length)\b[^.]*?(\d+(?:\.\d+)?)\s*(?:meters?|metres?|feet|ft|m|cm)?\s+(?:wide|in width)\b/))) {
+    L = Number(em[1]); Wd = Number(em[2]);
+  } else if ((em = s.match(/(\d+(?:\.\d+)?)\s*(?:meters?|metres?|feet|ft|inches|in|m)\s*(?:by|x)\s*(\d+(?:\.\d+)?)/))) {
+    L = Number(em[1]); Wd = Number(em[2]);
+  }
+  if (L == null || Wd == null || !(L > 0) || !(Wd > 0)) return null;
+  const areaM = s.match(/(?:combined|total|overall)\s+area[^.]*?(\d+(?:\.\d+)?)/)
+    || s.match(/area[^.]*?(?:is|=|:)\s*(\d+(?:\.\d+)?)\s*(?:square|sq\b)/)
+    || s.match(/(?:remaining|inner|left(?:\s+over)?)\s+area[^.]*?(\d+(?:\.\d+)?)/);
+  if (!areaM) return null;
+  const A = Number(areaM[1]);
+  const combined = /(?:combined|total|overall)\s+area/.test(s);
+  const insideRemaining = !combined && /\binside\b|\bwithin\b/.test(s) && /remaining|inner|left/.test(s);
+  const unitM = s.match(/\b(meters?|metres?|feet|ft|inches|inch|cm)\b/) || s.match(/\b(\d+(?:\.\d+)?)\s*(m)\b/);
+  const unit = unitM ? ({ meter: 'meters', meters: 'meters', metre: 'meters', metres: 'meters', m: 'meters', feet: 'feet', ft: 'feet', cm: 'cm', inches: 'inches', inch: 'inches' }[unitM[unitM.length - 1]] || 'meters') : 'units';
+  const sign = insideRemaining ? -1 : 1;
+  if (!insideRemaining && !(A > L * Wd)) return null;
+  if (insideRemaining && !(A < L * Wd)) return null;
+  // (L + 2s·w)(W + 2s·w) = A with s=+1 outside, s=-1 inside:
+  // 4w² + 2s(L+W)w + (LW − A) = 0.
+  const aq = 4;
+  const bq = 2 * sign * (L + Wd);
+  const cq = L * Wd - A;
+  const disc = bq * bq - 4 * aq * cq;
+  if (!(disc >= 0)) return null;
+  const sqrtDisc = Math.sqrt(disc);
+  const root = insideRemaining ? (-bq - sqrtDisc) / (2 * aq) : (-bq + sqrtDisc) / (2 * aq);
+  if (!(root > 0)) return null;
+  if (insideRemaining && !(root < Math.min(L, Wd) / 2)) {
+    return fail(`A path that wide would not fit inside a ${num(L)} by ${num(Wd)} rectangle.`, { topic: 'Geometry' });
+  }
+  const gcd = (x, y) => (y === 0 ? x : gcd(y, x % y));
+  let exactText = null;
+  if (Number.isInteger(L) && Number.isInteger(Wd) && Number.isInteger(A)) {
+    const bInt = Math.round(bq);
+    const discInt = Math.round(disc);
+    let out = 1;
+    let rem = discInt;
+    for (let f = 2; f * f <= rem && f <= 1000000; f++) {
+      while (rem % (f * f) === 0) { rem /= f * f; out *= f; }
+    }
+    if (rem === 1) {
+      const rootRat = R.div(R.rat(BigInt(-bInt + (insideRemaining ? -out : out)), 1n), R.rat(BigInt(2 * aq), 1n));
+      exactText = fmt(rootRat);
+    } else {
+      const g = gcd(gcd(Math.abs(-bInt), out), 2 * aq);
+      const n1 = -bInt / g;
+      const co = out / g;
+      const den = (2 * aq) / g;
+      const rad = co === 1 ? `√${rem}` : `${co}√${rem}`;
+      const expr = insideRemaining ? `${n1} - ${rad}` : `${n1} + ${rad}`;
+      exactText = den === 1 ? expr : `(${expr})/${den}`;
+    }
+  }
+  const dimsText = insideRemaining
+    ? `Remaining length = ${num(L)} − 2w and remaining width = ${num(Wd)} − 2w.`
+    : `Outer length = ${num(L)} + 2w and outer width = ${num(Wd)} + 2w.`;
+  const eqText = insideRemaining
+    ? `(${num(L)} − 2w)(${num(Wd)} − 2w) = ${num(A)}`
+    : `(${num(L)} + 2w)(${num(Wd)} + 2w) = ${num(A)}`;
+  const steps = [
+    step('Model the new dimensions', dimsText),
+    step('Write the area equation', eqText),
+    step('Expand and simplify', `${num(aq)}w² ${bq >= 0 ? '+' : '−'} ${num(Math.abs(bq))}w ${cq >= 0 ? '+' : '−'} ${num(Math.abs(cq))} = 0.`),
+    step('Solve the quadratic', exactText ? `w = ${exactText} (the other root is negative / does not fit, so it is rejected).` : `w = (−b + √disc)/(2a) gives w ≈ ${num(root)} (the negative root is rejected).`),
+  ];
+  const answer = exactText
+    ? (exactText === num(root) ? `w = ${exactText} ${unit}` : `w = ${exactText} ≈ ${num(root)} ${unit}`)
+    : `w ≈ ${num(root)} ${unit}`;
+  return result('Geometry', answer, steps, { value: root });
+}
+
 function trainMeet(text) {
   const s = clean(text).toLowerCase();
   const times = [...s.matchAll(/leaves?\s+(?:the\s+)?(?:at\s+)?(?:(\d{1,2})(?::(\d{1,2}))?\s*)?(am|pm|o'?clock)/gi)];
@@ -771,6 +899,8 @@ function solveWordProblem(text) {
   const handlers = [
     trainMeet,
     trainsApproach,
+    borderPath,
+    accelerationSimple,
     distanceRateTime,
     shopping,
     workProblem,
@@ -800,4 +930,4 @@ function solveWordProblem(text) {
   return null;
 }
 
-module.exports = { solveWordProblem, distanceRateTime, shopping, workProblem, mixture, consecutiveIntegers, ageProblem, twoNumbers, ratioKnownPart, mapScale, inverseProportion, ratioProblem, recipeScale, translateLinear, ticketProblem, coinProblem, numberWord, rectangleSides, pizzaFraction, netRate, growthDoubling, trainMeet, trainsApproach };
+module.exports = { solveWordProblem, distanceRateTime, shopping, workProblem, mixture, consecutiveIntegers, ageProblem, twoNumbers, ratioKnownPart, mapScale, inverseProportion, ratioProblem, recipeScale, translateLinear, ticketProblem, coinProblem, numberWord, rectangleSides, pizzaFraction, netRate, growthDoubling, trainMeet, trainsApproach, borderPath, accelerationSimple };

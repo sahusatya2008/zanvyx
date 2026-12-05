@@ -152,7 +152,24 @@ function stripEquationJunk(s) {
 }
 
 function cleanEquationQuery(text) {
-  const eqText = stripEquationJunk(text);
+  let work = String(text || '');
+  // Drop everything before the last sentence break ( ? ! ; ) or ": " that
+  // precedes the equation, e.g. "URGENT!!! homework due in 10 mins: solve …".
+  const eqIdx = work.indexOf('=');
+  if (eqIdx > 0) {
+    const head = work.slice(0, eqIdx);
+    const cutPunct = Math.max(head.lastIndexOf('?'), head.lastIndexOf('!'), head.lastIndexOf(';'));
+    if (cutPunct >= 0) {
+      work = work.slice(cutPunct + 1);
+    }
+    const eqIdx2 = work.indexOf('=');
+    if (eqIdx2 > 0) {
+      const head2 = work.slice(0, eqIdx2);
+      const colon = head2.lastIndexOf(': ');
+      if (colon >= 0) work = work.slice(colon + 2);
+    }
+  }
+  const eqText = stripEquationJunk(work);
   let out = eqText
     .replace(/\s+equal\s+to\s+/gi, ' = ')
     .replace(/\s+equals\s+/gi, ' = ')
@@ -160,6 +177,11 @@ function cleanEquationQuery(text) {
     .trim();
   out = out.replace(/^\s*(?:solve|find|determine|calculate|work\s+out|figure\s+out|compute)\s+(?:the\s+)?(?:equation\s+)?(?:system\s+(?:of\s+equations?\s*)?)?(?:for\s+[a-z]\s*)?:?\s*/i, '');
   out = out.replace(/^\s*(?:solve\s+)?for\s+[a-z]\s*:?\s*/i, '').trim();
+  out = out.replace(/,\s*[a-zA-Z]\s*=\s*\??\s*$/, '').trim();
+  let remarkGuard = 0;
+  while (remarkGuard++ < 4 && /[\d)\]]\s+[a-z]{2,}\s*$/i.test(out)) {
+    out = out.replace(/\s+[a-z]{2,}\s*$/i, '').trim();
+  }
   out = out.replace(/\s*[?!\s]+$/, '').trim();
   return out;
 }
@@ -385,7 +407,7 @@ function derivativeBody(text) {
     .trim()
     .replace(/^[?!\s]+/, '')
     .replace(/[?!\s]+$/, '');
-  const m = trimmed.match(/(?:(?:derivatives?|differentiate|diff|antiderivative)\b|∫)\s*(?:of|for)?\s*(.+)$/i) || trimmed.match(/d\s*\/\s*d[a-z]\s*(.+)$/i);
+  const m = trimmed.match(/(?:\b(?:derivatives?|differentiate|diff)\b|∫)\s*(?:of|for)?\s*(.+)$/i) || trimmed.match(/d\s*\/\s*d[a-z]\s*(.+)$/i);
   if (!m) return null;
   let body = m[1].trim()
     .replace(/\s+with\s+respect\s+to\s+[a-z]\b.*$/i, ' ')
@@ -402,10 +424,10 @@ function integralBody(text) {
     .replace(/^\s*(?:what\s+is|what's|find|calculate|compute|evaluate|determine)\s+(?:the\s+)?/i, '')
     .replace(/\s*\?+\s*$/g, '')
     .trim();
-  if (!/[∫]|integral|integrate|antiderivative/i.test(s)) return null;
+  if (!/[∫]|integral|integrate|integration|antiderivative/i.test(s)) return null;
 
   // "integral from 0 to 3 of x^2"
-  let m = s.match(/(?:integral|integrate|antiderivative)\s*(?:of\s+)?(?:from|between)\s*(-?\d+(?:\.\d+)?|pi)\s*(?:to|and)\s*(-?\d+(?:\.\d+)?|pi)\s*(?:of\s+)?(.+)$/i);
+  let m = s.match(/(?:integral|integrate|integration|antiderivative)\s*(?:of\s+)?(?:from|between)\s*(-?\d+(?:\.\d+)?|pi)\s*(?:to|and)\s*(-?\d+(?:\.\d+)?|pi)\s*(?:of\s+)?(.+)$/i);
   if (m) {
     const lo = boundValue(m[1]);
     const hi = boundValue(m[2]);
@@ -413,7 +435,7 @@ function integralBody(text) {
   }
 
   let body = s.replace(/^[∫]\s*/, '');
-  body = body.replace(/^(?:the\s+)?(?:definite\s+)?(?:integral|antiderivative)\s*(?:of|for)?\s*/i, '');
+  body = body.replace(/^(?:the\s+)?(?:definite\s+)?(?:integral|integration|antiderivative)\s*(?:of|for)?\s*/i, '');
   body = body.replace(/^integrate\s*/i, '');
   body = body.replace(/\s+(?:with\s+respect\s+to)\s+[a-z]\b.*$/i, '');
   // Drop the differential, keeping any bounds that follow it.
@@ -424,7 +446,7 @@ function integralBody(text) {
   // Conversational lead-ins ("how to integrate x^2", "can you do integrals"):
   // keep only what follows the integral keyword, and decline to parse a body
   // that contains no recognisable mathematical expression.
-  const mid = body.match(/\b(?:integrals?|antiderivative)\b\s*(?:of\s+)?(.+)$/i) || body.match(/\bintegrate\b\s+(.+)$/i);
+  const mid = body.match(/\b(?:integrals?|integration|antiderivative)\b\s*(?:of\s+)?(.+)$/i) || body.match(/\bintegrate\b\s+(.+)$/i);
   if (mid) body = mid[1].trim();
   body = body.replace(/\s*\?+\s*$/g, '').trim();
   if (!body) return null;
@@ -444,7 +466,12 @@ function answerMath(rawText, options = {}) {
   const original = String(rawText == null ? '' : rawText).trim();
   if (!original) return message('Math', EMPTY_TEXT);
 
-  const text = normalizeInput(original);
+  const text = normalizeInput(original)
+    .replace(/\bintigration\b/gi, 'integration')
+    .replace(/\bintergral\b/gi, 'integral')
+    .replace(/\bderivitive\b/gi, 'derivative')
+    .replace(/\bdiferentiate\b/gi, 'differentiate')
+    .replace(/\bdifferentate\b/gi, 'differentiate');
   const lower = text.toLowerCase();
 
   const talk = smallTalk(lower);
@@ -499,6 +526,13 @@ function answerMath(rawText, options = {}) {
     ], { value: R.rat(top, d) }), original);
   }
 
+  // Area between / under curves must run before word problems and geometry,
+  // whose looser patterns otherwise claim phrases like "area between y=…".
+  if (/area\s+(?:between|under)\b/i.test(lower)) {
+    const r = S.areaBetweenCurves(text);
+    if (r) return finish(r, original);
+  }
+
   // Word problems get first claim on sentence-shaped input.
   try {
     const w = W.solveWordProblem(text);
@@ -506,7 +540,7 @@ function answerMath(rawText, options = {}) {
   } catch { /* keep routing */ }
 
   // Calculus.
-  if (/(?:derivative|differentiate|\bd\s*\/\s*d[a-z]\b)/i.test(text)) {
+  if (/(?:\bderivatives?\b|differentiate|\bd\s*\/\s*d[a-z]\b)/i.test(text)) {
     const body = derivativeBody(text);
     if (body) {
       const r = S.derivative(body);
@@ -518,7 +552,7 @@ function answerMath(rawText, options = {}) {
       ]), original);
     }
   }
-  if (/[∫]|integral|integrate|antiderivative/i.test(text)) {
+  if (/[∫]|integral|integrate|integration|antiderivative/i.test(text)) {
     const body = integralBody(text);
     if (body) {
       const r = S.integral(body);

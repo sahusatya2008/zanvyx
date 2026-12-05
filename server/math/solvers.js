@@ -1054,6 +1054,37 @@ function integrateNode(node, v) {
     const { poly: p, logs } = E.polyIntegral(poly);
     return { poly: p, logs };
   }
+  // Rational functions: divide first.  P/Q with deg(Q) = 1 gives a polynomial
+  // quotient plus c·ln|ax+b|; exact divisions (remainder 0) work for any Q.
+  if (node.t === 'op' && node.op === '/') {
+    let numPoly = null;
+    let denPoly = null;
+    try { numPoly = E.toPoly(node.a, v); denPoly = E.toPoly(node.b, v); } catch { numPoly = null; denPoly = null; }
+    if (numPoly && denPoly) {
+      const denDeg = E.polyDegree(denPoly);
+      if (denDeg === 1) {
+        const div = E.polyDivide(numPoly, denPoly);
+        if (div && E.polyDegree(div.remainder) < 1) {
+          const { poly: qPoly, logs: qLogs } = E.polyIntegral(div.quotient);
+          const a = denPoly.get(1) || R.ZERO;
+          const b = denPoly.get(0) || R.ZERO;
+          const remConst = div.remainder.get(0) || R.ZERO;
+          return {
+            poly: qPoly,
+            logs: qLogs,
+            linLogs: R.isZero(remConst) ? [] : [{ coef: R.div(remConst, a), a, b }],
+            division: { quotient: div.quotient, remainder: div.remainder, denominator: denPoly },
+          };
+        }
+      } else if (denDeg > 1) {
+        const div = E.polyDivide(numPoly, denPoly);
+        if (div && [...div.remainder.values()].every((c) => R.isZero(c))) {
+          const { poly: qPoly, logs: qLogs } = E.polyIntegral(div.quotient);
+          return { poly: qPoly, logs: qLogs };
+        }
+      }
+    }
+  }
   // Linear sums and constant multiples of simple functions.
   if (node.t === 'op' && (node.op === '+' || node.op === '-')) {
     const a = integrateNode(node.a, v);
@@ -1169,18 +1200,37 @@ function integral(text, options = {}) {
   let answer;
   let antiText;
   if (anti.poly) {
-    antiText = polyToExpression(anti.poly, v);
-    if (anti.logs && anti.logs.length) {
-      const logPart = anti.logs.map((c) => `${R.isOne(c) ? '' : fmt(c)}ln|${v}|`).join('+');
-      antiText = antiText === '0' ? logPart : `${antiText}+${logPart}`;
-    }
-    antiText = antiText.replace(/^\+/, '');
+    const linInner = (a, b) => {
+      let t;
+      if (R.isOne(a)) t = v;
+      else if (a.n === -1n && a.d === 1n) t = `-${v}`;
+      else t = `${fmt(a)}${v}`;
+      if (!R.isZero(b)) t += b.n > 0n ? `+${fmt(b)}` : `${fmt(b)}`;
+      return t;
+    };
+    const signedLog = (coef, inner) => {
+      const mag = R.abs(coef);
+      const magText = R.isOne(mag) ? '' : fmt(mag);
+      return `${coef.n < 0n ? '-' : '+'}${magText}ln|${inner}|`;
+    };
+    const terms = [];
+    const polyText = polyToExpression(anti.poly, v);
+    if (polyText !== '0') terms.push(polyText);
+    if (anti.logs) for (const c of anti.logs) if (!R.isZero(c)) terms.push(signedLog(c, v));
+    if (anti.linLogs) for (const t of anti.linLogs) if (!R.isZero(t.coef)) terms.push(signedLog(t.coef, linInner(t.a, t.b)));
+    antiText = (terms.length ? terms.join('') : '0').replace(/^\+/, '');
     answer = `${antiText} + C`;
   } else {
     antiText = E.astToString(E.simplifyNode(anti.ast));
     answer = `${antiText} + C`;
   }
   const steps = [step('Integrate term by term', `∫ ${E.astToString(node)} d${v}`)];
+  if (anti.division) {
+    const qText = polyToExpression(anti.division.quotient, v);
+    const rText = polyToExpression(anti.division.remainder, v);
+    const dText = polyToExpression(anti.division.denominator, v);
+    steps.push(step('Divide the numerator by the denominator', `${E.astToString(node)} = ${qText} + (${rText})/(${dText})`));
+  }
   steps.push(step('Apply the power and standard rules', `∫ ${v}ⁿ d${v} = ${v}ⁿ⁺¹/(n+1) and ∫ 1/${v} d${v} = ln|${v}|.`));
   steps.push(step('Add the constant of integration', answer));
   if (lower !== null && upper !== null) {
@@ -1190,6 +1240,7 @@ function integral(text, options = {}) {
         if (anti.poly) {
           let val = E.polyEval(anti.poly, R.rat(BigInt(Math.round(x * 1e6)), 1000000n));
           if (anti.logs) for (const c of anti.logs) val = R.add(val, R.mul(c, Math.log(Math.abs(x))));
+          if (anti.linLogs) for (const t of anti.linLogs) val = R.add(val, R.mul(t.coef, Math.log(Math.abs(R.toNumber(t.a) * x + R.toNumber(t.b)))));
           return R.toNumber(val);
         }
         return R.toNumber(E.evalNode(anti.ast, scope));
@@ -1207,11 +1258,23 @@ function integral(text, options = {}) {
 }
 
 function limit(text) {
+  let exprText;
+  let v;
+  let targetRaw;
   const m = clean(text).match(/(?:limit|lim)\s+(?:of\s+)?(.+?)\s+(?:as|when)\s+([a-z])\s*(?:->|→|tends to|approaches)\s*(-?\d+(?:\.\d+)?|infinity|inf)/i);
-  if (!m) return null;
-  const exprText = m[1];
-  const v = m[2];
-  const target = /inf/i.test(m[3]) ? Infinity : Number(m[3]);
+  const m2 = !m && clean(text).match(/(?:limit|lim)\s+as\s+([a-z])\s*(?:->|→|tends?\s+to|approaches?)\s*(-?\d+(?:\.\d+)?|infinity|inf)\s+of\s+(.+)$/i);
+  if (m) {
+    exprText = m[1];
+    v = m[2];
+    targetRaw = m[3];
+  } else if (m2) {
+    v = m2[1];
+    targetRaw = m2[2];
+    exprText = m2[3];
+  } else {
+    return null;
+  }
+  const target = /inf/i.test(targetRaw) ? Infinity : Number(targetRaw);
   let node;
   try { node = E.parseExpression(exprText); } catch (err) { return fail(`I could not read that expression: ${err.message}`, { topic: 'Calculus' }); }
   const poly = E.toPoly(node, v);
@@ -1465,6 +1528,111 @@ function fibonacci(n) {
     step('Iterate', `After ${count} steps the term is ${a}`),
   ];
   return result('Sequences', answer, steps, { value: Number(a) });
+}
+
+function areaBetweenCurves(text) {
+  const s = clean(text);
+  let fText;
+  let gText;
+  let loRaw;
+  let hiRaw;
+  let m = s.match(/area\s+between\s+(?:y\s*=\s*)?(.+?)\s+and\s+(?:y\s*=\s*)?(.+?)\s+from\s+(-?\d+(?:\.\d+)?)\s+to\s+(-?\d+(?:\.\d+)?)/i);
+  if (m) {
+    [, fText, gText, loRaw, hiRaw] = m;
+  } else {
+    m = s.match(/area\s+under\s+(?:y\s*=\s*)?(.+?)\s+from\s+(-?\d+(?:\.\d+)?)\s+to\s+(-?\d+(?:\.\d+)?)/i);
+    if (!m) return null;
+    fText = m[1];
+    gText = '0';
+    loRaw = m[2];
+    hiRaw = m[3];
+  }
+  let fNode;
+  let gNode;
+  try {
+    fNode = E.parseExpression(fText);
+    gNode = E.parseExpression(gText);
+  } catch (err) {
+    return fail(`I could not read those curves: ${err.message}`, { topic: 'Calculus' });
+  }
+  const vars = new Set([...E.collectVars(fNode), ...E.collectVars(gNode)]);
+  if (![...vars].every((vv) => vv === 'x')) {
+    return fail('Area between curves is supported here for functions of x.', { topic: 'Calculus' });
+  }
+  const lo = Number(loRaw);
+  const hi = Number(hiRaw);
+  if (!(hi > lo)) return fail('The upper bound must be greater than the lower bound.', { topic: 'Calculus' });
+  const diffNode = { t: 'op', op: '-', a: fNode, b: gNode };
+  const fv = (x) => R.toNumber(E.evalNode(diffNode, { x }));
+  let sign = 0;
+  let crosses = false;
+  try {
+    for (let i = 0; i <= 40; i++) {
+      const yv = fv(lo + ((hi - lo) * i) / 40);
+      const sg = yv > 1e-12 ? 1 : yv < -1e-12 ? -1 : 0;
+      if (sg !== 0) {
+        if (sign !== 0 && sg !== sign) crosses = true;
+        sign = sg;
+      }
+    }
+  } catch {
+    return null;
+  }
+  const fStr = E.astToString(fNode);
+  const gStr = E.astToString(gNode);
+  const setupStep = step('Set up the integral', `∫ from ${fmt(lo)} to ${fmt(hi)} of ((${fStr}) − (${gStr})) dx`);
+  const fp = E.toPoly(fNode, 'x');
+  const gp = E.toPoly(gNode, 'x');
+  if (fp && gp && !crosses) {
+    const dPoly = E.polyAdd(fp, gp, -1);
+    const { poly: anti, logs } = E.polyIntegral(dPoly);
+    try {
+      const evalAt = (raw) => {
+        const xr = R.decimalToBig(String(raw));
+        let val = E.polyEval(anti, xr);
+        if (logs) {
+          for (const c of logs) {
+            const xv = R.toNumber(xr);
+            if (xv === 0) throw new Error('log singularity at a bound');
+            val = R.add(val, R.mul(c, Math.log(Math.abs(xv))));
+          }
+        }
+        return val;
+      };
+      let area = R.sub(evalAt(hiRaw), evalAt(loRaw));
+      if (area.n < 0n) area = R.neg(area);
+      let disp = polyToExpression(anti, 'x');
+      if (logs && logs.length) {
+        for (const c of logs) {
+          const mag = R.abs(c);
+          disp += `${c.n < 0n ? '-' : '+'}${R.isOne(mag) ? '' : fmt(mag)}ln|x|`;
+        }
+        disp = disp.replace(/^\+/, '');
+      }
+      return result('Calculus', fmt(area), [
+        setupStep,
+        step('Integrate term by term', `An antiderivative of the difference is ${disp}.`),
+        step('Evaluate at the bounds', `F(${fmt(hi)}) − F(${fmt(lo)}) = ${fmt(area)}.`),
+      ], { value: area });
+    } catch { /* fall through to numeric */ }
+  }
+  try {
+    const n = 4000;
+    const h = (hi - lo) / n;
+    let sum = 0;
+    for (let i = 0; i <= n; i++) {
+      const wgt = i === 0 || i === n ? 1 : (i % 2 ? 4 : 2);
+      sum += wgt * Math.abs(fv(lo + i * h));
+    }
+    const value = (h / 3) * sum;
+    return result('Calculus', `≈ ${fmt(value)}`, [
+      setupStep,
+      step('Integrate numerically', `The curves cross or have no simple antiderivative here, so I integrated |(${fStr}) − (${gStr})| with Simpson’s rule.`),
+      step('State the area', `≈ ${fmt(value)}`),
+    ], { value, approximate: true });
+  } catch {
+    return fail('This area is outside my symbolic and numerical subset.', { topic: 'Calculus' });
+  }
 }
 
 function discriminant(text) {
@@ -1939,7 +2107,7 @@ module.exports = {
   simplifyExpression, expandExpression, factorExpression, evaluateAt,
   derivative, integral, limit, tangentLine, diffNode,
   sequence, specialSeries, parseNumberList,
-  fibonacci, sequenceTermCount, discriminant,
+  fibonacci, sequenceTermCount, discriminant, areaBetweenCurves,
   percentSolve, interestSolve, profitSolve,
   numberTheory, baseSolve, romanSolve, ratioSolve,
   primeFactors, divisorsOf,
