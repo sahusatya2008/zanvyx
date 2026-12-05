@@ -1,0 +1,637 @@
+'use strict';
+/*
+ * Natural-language word problems.  Each handler recognises a well-defined
+ * situation, extracts the quantities, writes the equation or formula and
+ * solves it.  When the situation is ambiguous the handler declines instead of
+ * inventing an answer.
+ */
+
+const R = require('./rational');
+const { fmt, clean, step, result, fail, solveEquation, solveLinearSystem } = require('./solvers');
+
+const num = (v) => (typeof v === 'number' ? R.formatNumber(v) : fmt(v));
+
+function numberWord(s) {
+  const small = {
+    one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+    eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17,
+    eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60,
+    seventy: 70, eighty: 80, ninety: 90, hundred: 100, thousand: 1000,
+  };
+  return String(s || '').replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\b/gi, (w) => String(small[w.toLowerCase()] ?? w));
+}
+
+function unitsOf(timeUnit) {
+  if (/hour|hr|h\b/i.test(timeUnit)) return 'hours';
+  if (/minute|min/i.test(timeUnit)) return 'minutes';
+  if (/second|sec/i.test(timeUnit)) return 'seconds';
+  if (/day/i.test(timeUnit)) return 'days';
+  return 'hours';
+}
+
+function distanceRateTime(text) {
+  const s = numberWord(clean(text).toLowerCase());
+  if (!/(?:travel|drive|ride|run|walk|fly|journey|trip|speed|distance)/.test(s)) return null;
+  const speed = s.match(/(\d+(?:\.\d+)?)\s*(km\s*\/\s*h|km\s*per\s*hour|kilomet(?:er|re)s?\s*per\s*hour|mph|miles?\s*per\s*hour|m\s*\/\s*s|meters?\s*per\s*second|metres?\s*per\s*second)/i);
+  const time = s.match(/(\d+(?:\.\d+)?)\s*(hours?|hrs?|minutes?|mins?|seconds?|secs?|days?)/i);
+  // Remove the speed phrase before looking for a distance.
+  const withoutSpeed = speed ? s.replace(speed[0], ' ') : s;
+  const dist = withoutSpeed.match(/(\d+(?:\.\d+)?)\s*(km|kilomet(?:er|re)s?|miles?|mi|m|meters?|metres?|feet|ft)/i);
+  const asksDistance = /how far|what distance|distance (?:travelled|traveled|covered)/.test(s);
+  const asksTime = /how long|what time|time (?:taken|needed)/.test(s);
+  const asksSpeed = /what speed|how fast|average speed|speed of|\bspeed\b/.test(s);
+
+  if (speed && time && (asksDistance || !dist)) {
+    const r = Number(speed[1]);
+    const t = Number(time[1]);
+    let minutes = t;
+    if (/minute|min/i.test(time[2])) minutes = t / 60;
+    if (/second|sec/i.test(time[2])) minutes = t / 3600;
+    if (/day/i.test(time[2])) minutes = t * 24;
+    const unit = /mph|miles?\s*per\s*hour/i.test(speed[2]) ? 'miles' : /m\/s|meters?\s*per\s*second|metres?\s*per\s*second/i.test(speed[2]) ? 'metres' : 'kilometres';
+    const d = r * minutes;
+    return result('Word problem', `${num(d)} ${unit}`, [
+      step('Identify the formula', 'distance = speed × time'),
+      step('Substitute', `d = ${num(r)} × ${num(minutes)}`),
+      step('Compute', `${num(d)} ${unit}`),
+    ], { value: d });
+  }
+  if (dist && time && asksSpeed) {
+    const d = Number(dist[1]);
+    const t = Number(time[1]);
+    const distanceUnit = /^(?:km|kilomet)/i.test(dist[2]) ? 'km'
+      : /^(?:miles?|mi)$/i.test(dist[2]) ? 'miles'
+        : 'metres';
+    let r;
+    let unit;
+    if (distanceUnit === 'metres' && /second|sec/i.test(time[2])) {
+      r = d / t;
+      unit = 'm/s';
+    } else {
+      let hours = t;
+      if (/minute|min/i.test(time[2])) hours = t / 60;
+      if (/second|sec/i.test(time[2])) hours = t / 3600;
+      r = d / hours;
+      unit = distanceUnit === 'km' ? 'km/h' : distanceUnit === 'miles' ? 'mph' : 'metres per hour';
+    }
+    return result('Word problem', `${num(r)} ${unit}`, [
+      step('Identify the formula', 'speed = distance / time'),
+      step('Substitute', `r = ${num(d)} ${distanceUnit} / ${num(t)} ${time[2]}`),
+      step('Compute', `${num(r)} ${unit}`),
+    ], { value: r });
+  }
+  if (dist && speed && asksTime) {
+    const d = Number(dist[1]);
+    const r = Number(speed[1]);
+    const t = d / r;
+    return result('Word problem', `${num(t)} hours`, [
+      step('Identify the formula', 'time = distance / speed'),
+      step('Substitute', `t = ${num(d)} / ${num(r)}`),
+      step('Compute', `${num(t)} hours`),
+    ], { value: t });
+  }
+  if (dist && time && /average speed|speed/.test(s)) {
+    const d = Number(dist[1]);
+    const t = Number(time[1]);
+    const r = d / t;
+    return result('Word problem', `${num(r)} per hour`, [
+      step('Use average speed', 'speed = total distance / total time'),
+      step('Substitute', `${num(d)} / ${num(t)} = ${num(r)}`),
+    ], { value: r });
+  }
+  return null;
+}
+
+function shopping(text) {
+  const s = numberWord(clean(text).toLowerCase());
+  // Ticket problems have their own handler; do not let the generic unit-price
+  // pattern claim them and return a single ticket's price.
+  if (/\btickets?\b|\badults?\b|\bchild(?:ren)?\b/.test(s)) return null;
+
+  // Bulk pricing: "If 5 pens cost $40, how much do 8 pens cost?"  This must be
+  // checked before the plain unit-price pattern, which would otherwise read
+  // $40 as the price of one pen.
+  let m = s.match(/(\d+)\s+([a-z ]+?)\s+cost\s+\$?\s*(\d+(?:\.\d+)?)[^.]*?how much (?:do|will|would|does)\s+(\d+)/);
+  if (m) {
+    const q1 = Number(m[1]);
+    const c1 = Number(m[3]);
+    const q2 = Number(m[4]);
+    const unit = c1 / q1;
+    const total = unit * q2;
+    return result('Word problem', `$${num(total)}`, [
+      step('Find the unit price', `${num(c1)} / ${q1} = ${num(unit)} per item`),
+      step('Multiply by the new quantity', `${num(unit)} × ${q2} = ${num(total)}`),
+    ], { value: total });
+  }
+
+  // Plain unit price: "Sam buys 3 apples at $2 each. What is the total cost?"
+  m = s.match(/(\d+)\s+([a-z ]+?)\s+(?:cost|costs|at|for)\s+\$?\s*(\d+(?:\.\d+)?)\s*(?:each|apiece|per item)?/);
+  if (m && /(?:total|altogether|how much|cost)/.test(s)) {
+    const qty = Number(m[1]);
+    const price = Number(m[3]);
+    const total = qty * price;
+    return result('Word problem', `$${num(total)}`, [
+      step('Identify the unit price', `${qty} items at $${num(price)} each`),
+      step('Multiply', `${qty} × ${num(price)} = ${num(total)}`),
+    ], { value: total });
+  }
+
+  // Discount with the percentage first: "20% off $80", "20% discount on $80".
+  m = s.match(/(\d+(?:\.\d+)?)\s*%\s+(?:discount|off)[^0-9]*\$?\s*(\d+(?:\.\d+)?)/);
+  if (m) {
+    const pct = Number(m[1]);
+    const price = Number(m[2]);
+    const discount = price * pct / 100;
+    const total = price - discount;
+    return result('Word problem', `$${num(total)}`, [
+      step('Find the discount', `${num(pct)}% of $${num(price)} = $${num(discount)}`),
+      step('Subtract from the price', `$${num(price)} - $${num(discount)} = $${num(total)}`),
+    ], { value: total });
+  }
+
+  // Discount with the price first: "A shirt costs $80 with a 20% discount."
+  m = s.match(/(?:costs?|priced?|marked|price)\s*(?:at|is|of)?\s*\$?\s*(\d+(?:\.\d+)?)[^.]*?(\d+(?:\.\d+)?)\s*%\s*(?:discount|off)/);
+  if (!m) {
+    m = s.match(/\$\s*(\d+(?:\.\d+)?)[^.]*?(\d+(?:\.\d+)?)\s*%\s*(?:discount|off)/);
+  }
+  if (m) {
+    const price = Number(m[1]);
+    const pct = Number(m[2]);
+    const discount = price * pct / 100;
+    const total = price - discount;
+    return result('Word problem', `$${num(total)}`, [
+      step('Find the discount', `${num(pct)}% of $${num(price)} = $${num(discount)}`),
+      step('Subtract from the price', `$${num(price)} - $${num(discount)} = $${num(total)}`),
+    ], { value: total });
+  }
+  return null;
+}
+
+function workProblem(text) {
+  const s = numberWord(clean(text).toLowerCase());
+  if (!/(?:together|both|combined)/.test(s)) return null;
+  if (!/(?:finish|complete|do|build|fill|paint|clean).*(?:job|work|task|pool|tank|wall|house)/.test(s)) return null;
+  const times = [...s.matchAll(/(\d+(?:\.\d+)?)\s*(hours?|hrs?|days?|minutes?|mins?)/g)].map((m) => ({ value: Number(m[1]), unit: m[2] }));
+  if (times.length < 2) return null;
+  const [a, b] = times;
+  // Convert both to the smaller unit so the arithmetic is consistent.
+  const toHours = (t) => (/day/i.test(t.unit) ? t.value * 24 : /minute|min/i.test(t.unit) ? t.value / 60 : t.value);
+  const ta = toHours(a);
+  const tb = toHours(b);
+  const together = 1 / (1 / ta + 1 / tb);
+  const unit = /day/i.test(a.unit) && /day/i.test(b.unit) ? 'days' : 'hours';
+  const shown = unit === 'days' ? together / 24 : together;
+  return result('Word problem', `${num(shown)} ${unit}`, [
+    step('Use the work formula', 'together time = 1 / (1/a + 1/b)'),
+    step('Substitute', `1 / (1/${num(ta)} + 1/${num(tb)})`),
+    step('Compute', `${num(shown)} ${unit}`),
+  ], { value: shown });
+}
+
+function mixture(text) {
+  const s = numberWord(clean(text).toLowerCase());
+  const m = s.match(/(\d+(?:\.\d+)?)\s*(liters?|litres?|l|ml|gallons?|cups?)\s+of\s+(?:a\s+)?(\d+(?:\.\d+)?)\s*%\s*(?:solution|acid|sugar|salt|alcohol)?[^.]*?(?:with|and)\s+(\d+(?:\.\d+)?)\s*(liters?|litres?|l|ml|gallons?|cups?)\s+of\s+(?:a\s+)?(\d+(?:\.\d+)?)\s*%/);
+  if (m) {
+    const v1 = Number(m[1]);
+    const p1 = Number(m[3]);
+    const v2 = Number(m[4]);
+    const p2 = Number(m[6]);
+    const total = v1 + v2;
+    const concentration = (v1 * p1 + v2 * p2) / total;
+    return result('Word problem', `${num(concentration)}%`, [
+      step('Find the amount of pure substance', `${num(v1)} × ${num(p1)}% + ${num(v2)} × ${num(p2)}% = ${num(v1 * p1 / 100 + v2 * p2 / 100)}`),
+      step('Divide by the total volume', `${num(v1 * p1 / 100 + v2 * p2 / 100)} / ${num(total)} × 100%`),
+      step('Compute', `${num(concentration)}%`),
+    ], { value: concentration });
+  }
+  return null;
+}
+
+function consecutiveIntegers(text) {
+  const s = numberWord(clean(text).toLowerCase());
+  const m = s.match(/sum\s+of\s+(\d+)\s+consecutive\s+(integers?|even\s+(?:integers?|numbers?)|odd\s+(?:integers?|numbers?))\s+(?:is|=|to)\s+(-?\d+)/) ||
+    s.match(/(\d+)\s+consecutive\s+(integers?|even\s+(?:integers?|numbers?)|odd\s+(?:integers?|numbers?))\s+sum\s+(?:to|is|=)\s+(-?\d+)/);
+  if (!m) return null;
+  const count = Number(m[1]);
+  const kind = m[2];
+  const total = Number(m[3]);
+  const stepSize = /even|odd/.test(kind) ? 2 : 1;
+  // a + (a+step) + ... = count*a + step*count*(count-1)/2
+  const a = (total - stepSize * count * (count - 1) / 2) / count;
+  if (!Number.isInteger(a)) return fail('Those conditions do not give integer values.', { topic: 'Word problem' });
+  const values = [];
+  for (let i = 0; i < count; i++) values.push(a + i * stepSize);
+  const kindLabel = /even/.test(kind) ? 'consecutive even integers' : /odd/.test(kind) ? 'consecutive odd integers' : 'consecutive integers';
+  return result('Word problem', values.join(', '), [
+    step('Let the first number be x', `The ${kindLabel} are x, x+${stepSize}, …, x+${stepSize * (count - 1)}.`),
+    step('Write the sum', `${count}x + ${stepSize * count * (count - 1) / 2} = ${total}`),
+    step('Solve for x', `x = ${num(a)}`),
+    step('List the numbers', values.join(', ')),
+  ], { value: values });
+}
+
+function ageProblem(text) {
+  const s = numberWord(clean(text).toLowerCase());
+  let m = s.match(/([a-z]+)\s+is\s+(\d+)\s+times\s+as\s+old\s+as\s+(?:his|her|the)?\s*([a-z]+)/);
+  if (m && /sum/.test(s)) {
+    const sumMatch = s.match(/sum\s+of\s+(?:their\s+)?ages?\s+(?:is|=|to)\s+(\d+)/) ||
+      s.match(/(?:their\s+)?ages?\s+sum\s+(?:is|=|to)\s+(\d+)/);
+    if (sumMatch) {
+      const k = Number(m[2]);
+      const total = Number(sumMatch[1]);
+      const younger = total / (k + 1);
+      const older = k * younger;
+      return result('Word problem', `${m[3]} is ${num(younger)} and ${m[1]} is ${num(older)}`, [
+        step('Assign a variable', `Let ${m[3]} = x. Then ${m[1]} = ${k}x.`),
+        step('Write the sum', `x + ${k}x = ${total}`),
+        step('Solve', `x = ${num(younger)}; ${m[1]} = ${num(older)}`),
+      ], { value: { younger, older } });
+    }
+  }
+  m = s.match(/([a-z]+)\s+is\s+(\d+)\s+years?\s+older\s+than\s+([a-z]+)/);
+  if (m && /sum/.test(s)) {
+    const diff = Number(m[2]);
+    const sumMatch = s.match(/sum\s+of\s+(?:their\s+)?ages?\s+(?:is|=|to)\s+(\d+)/) ||
+      s.match(/(?:their\s+)?ages?\s+sum\s+(?:is|=|to)\s+(\d+)/);
+    if (sumMatch) {
+      const total = Number(sumMatch[1]);
+      const younger = (total - diff) / 2;
+      const older = younger + diff;
+      return result('Word problem', `${m[3]} is ${num(younger)} and ${m[1]} is ${num(older)}`, [
+        step('Assign a variable', `Let ${m[3]} = x. Then ${m[1]} = x + ${diff}.`),
+        step('Write the sum', `x + (x + ${diff}) = ${total}`),
+        step('Solve', `x = ${num(younger)}; ${m[1]} = ${num(older)}`),
+      ], { value: { younger, older } });
+    }
+  }
+  return null;
+}
+
+function twoNumbers(text) {
+  const s = numberWord(clean(text).toLowerCase());
+  let m = s.match(/sum\s+of\s+(?:two|2)\s+numbers?\s+(?:is|=)\s+(-?\d+)[^.]*?difference\s+(?:is|=)\s+(-?\d+)/);
+  if (m) {
+    const sum = Number(m[1]);
+    const diff = Number(m[2]);
+    const a = (sum + diff) / 2;
+    const b = (sum - diff) / 2;
+    return result('Word problem', `${num(a)} and ${num(b)}`, [
+      step('Set up equations', `x + y = ${sum}; x - y = ${diff}`),
+      step('Add the equations', `2x = ${sum + diff}, so x = ${num(a)}`),
+      step('Find the other number', `y = ${num(b)}`),
+    ], { value: [a, b] });
+  }
+  m = s.match(/sum\s+of\s+(?:two|2)\s+numbers?\s+(?:is|=)\s+(-?\d+)[^.]*?(?:one|first|1)\s+(?:is|=)\s+(?:(\d+)\s+times\s+(?:the\s+)?(?:other|second)|twice\s+(?:the\s+)?(?:other|second))/);
+  if (m) {
+    const sum = Number(m[1]);
+    const k = m[2] ? Number(m[2]) : 2;
+    const b = sum / (k + 1);
+    const a = sum - b;
+    return result('Word problem', `${num(a)} and ${num(b)}`, [
+      step('Set up equations', `x + y = ${sum}; x = ${k}y`),
+      step('Substitute', `${k}y + y = ${sum}`),
+      step('Solve', `y = ${num(b)}, x = ${num(a)}`),
+    ], { value: [a, b] });
+  }
+  m = s.match(/sum\s+of\s+(?:two|2)\s+numbers?\s+(?:is|=)\s+(-?\d+)[^.]*?(?:one|first|1)\s+(?:of\s+(?:them|the\s+numbers?)\s+)?(?:is|=)\s+(-?\d+)(?!\s*times)/);
+  if (m) {
+    const sum = Number(m[1]);
+    const one = Number(m[2]);
+    const other = sum - one;
+    return result('Word problem', `${num(other)}`, [
+      step('Set up the relationship', `x + y = ${sum} and x = ${num(one)}`),
+      step('Substitute', `${num(one)} + y = ${sum}`),
+      step('Subtract to isolate the other number', `y = ${num(other)}`),
+    ], { value: other });
+  }
+  return null;
+}
+
+function coinProblem(text) {
+  const s = numberWord(clean(text).toLowerCase());
+  const m = s.match(/(\d+)\s+coins?[^.]*?(?:dimes?|quarters?|nickels?)[^.]*?(?:total|worth)\s+\$?\s*(\d+(?:\.\d+)?)/);
+  if (!m) return null;
+  if (!/dimes?/.test(s) || !/quarters?/.test(s)) return null;
+  const count = Number(m[1]);
+  const total = Number(m[2]);
+  const q = (total - 0.1 * count) / 0.15;
+  const d = count - q;
+  if (q < 0 || d < 0 || Math.abs(q - Math.round(q)) > 1e-9) return fail('Those coin values do not give a whole number of coins.', { topic: 'Word problem' });
+  return result('Word problem', `${Math.round(q)} quarters and ${Math.round(d)} dimes`, [
+    step('Let the number of quarters be q', `dimes = ${count} - q`),
+    step('Write the value equation', `0.25q + 0.10(${count} - q) = ${num(total)}`),
+    step('Solve', `q = ${Math.round(q)}, dimes = ${Math.round(d)}`),
+  ], { value: { quarters: Math.round(q), dimes: Math.round(d) } });
+}
+
+function ticketProblem(text) {
+  const s = numberWord(clean(text).toLowerCase());
+  if (!/tickets?/.test(s) || !/adults?/.test(s) || !/child(?:ren)?/.test(s)) return null;
+
+  // Prices can be written "adult tickets cost $10" or "$10 for adults".
+  const adultPrice = ticketPrice(s, 'adult', 'child');
+  const childPrice = ticketPrice(s, 'child', 'adult');
+  if (adultPrice == null || childPrice == null) return null;
+  // The number of tickets may come before or after the word "tickets".
+  const totalTickets = firstNumber([
+    s.match(/(\d+)\s+tickets?\b/),
+    s.match(/tickets?[^0-9]*?(\d+)\s+(?:were\s+)?(?:sold|total|altogether)/),
+    s.match(/(?:sold|total)[^0-9]*?(\d+)\s+tickets?/),
+  ]);
+  const revenue = firstNumber([
+    s.match(/(?:total|raised|collected|sold\s+for)[^0-9]*?(?:a\s+total\s+of\s+|an\s+amount\s+of\s+)?\$?\s*(\d+(?:\.\d+)?)/),
+    s.match(/\$\s*(\d+(?:\.\d+)?)/g) ? String((s.match(/\$\s*(\d+(?:\.\d+)?)/g) || []).slice(-1)[0]).replace(/[^0-9.]/g, '') : null,
+  ]);
+  if (adultPrice == null || childPrice == null || totalTickets == null || revenue == null) return null;
+  if (adultPrice === childPrice) return null;
+
+  const adults = (revenue - childPrice * totalTickets) / (adultPrice - childPrice);
+  const children = totalTickets - adults;
+  if (!Number.isFinite(adults) || adults < 0 || children < 0 || Math.abs(adults - Math.round(adults)) > 1e-9) {
+    return fail('Those ticket prices and totals do not give a whole number of tickets.', { topic: 'Word problem' });
+  }
+  return result('Word problem', `${Math.round(adults)} adult and ${Math.round(children)} child tickets`, [
+    step('Set up equations', `a + c = ${totalTickets}; ${num(adultPrice)}a + ${num(childPrice)}c = ${num(revenue)}`),
+    step('Eliminate c', `Subtract ${num(childPrice)} × (a + c) from the revenue equation.`),
+    step('Solve', `a = ${Math.round(adults)}, c = ${Math.round(children)}`),
+  ], { value: { adults: Math.round(adults), children: Math.round(children) } });
+}
+
+function firstNumber(matches) {
+  for (const m of matches) {
+    if (!m) continue;
+    const value = Number(m[1] != null ? m[1] : m[0]);
+    if (Number.isFinite(value)) return value;
+  }
+  return null;
+}
+
+function ticketPrice(s, who, other) {
+  const whoPlural = who === 'child' ? 'child(?:ren)?' : `${who}s?`;
+  // "$10 for adults" / "$5 per child"
+  let m = s.match(new RegExp(`\\$\\s*(\\d+(?:\\.\\d+)?)\\s*(?:for|per)\\s+${whoPlural}`));
+  if (m) return Number(m[1]);
+  // "adult tickets cost $10" (make sure the other group does not intervene)
+  m = s.match(new RegExp(`${whoPlural}[^.$]{0,40}?\\$\\s*(\\d+(?:\\.\\d+)?)`));
+  if (m && !new RegExp(`${whoPlural}[^.$]*${other}`).test(m[0])) return Number(m[1]);
+  return null;
+}
+
+function ratioKnownPart(text) {
+  const s = numberWord(clean(text).toLowerCase());
+  const m = s.match(/ratio\s+of\s+([a-z]+)\s+to\s+([a-z]+)\s+is\s+(\d+(?:\.\d+)?)\s*:\s*(\d+(?:\.\d+)?)/);
+  if (!m) return null;
+  const first = m[1].replace(/s$/, '');
+  const second = m[2].replace(/s$/, '');
+  const p1 = Number(m[3]);
+  const p2 = Number(m[4]);
+  const firstGiven = s.match(new RegExp(`(\\d+(?:\\.\\d+)?)\\s+${first}s?\\b`));
+  const secondGiven = s.match(new RegExp(`(\\d+(?:\\.\\d+)?)\\s+${second}s?\\b`));
+  const askedFirst = new RegExp(`how\\s+many\\s+${first}s?\\b|number\\s+of\\s+${first}s?\\b`).test(s);
+  const askedSecond = new RegExp(`how\\s+many\\s+${second}s?\\b|number\\s+of\\s+${second}s?\\b`).test(s);
+  let given;
+  let givenPart;
+  let askedPart;
+  if (askedFirst && secondGiven) {
+    given = Number(secondGiven[1]);
+    givenPart = p2;
+    askedPart = p1;
+  } else if (askedSecond && firstGiven) {
+    given = Number(firstGiven[1]);
+    givenPart = p1;
+    askedPart = p2;
+  } else {
+    return null;
+  }
+  if (!givenPart) return null;
+  const unit = given / givenPart;
+  const answer = askedPart * unit;
+  const askedName = askedFirst ? first : second;
+  return result('Word problem', `${num(answer)} ${askedName}s`, [
+    step('Use the ratio', `${first}:${second} = ${p1}:${p2}`),
+    step('Find one ratio part', `${num(given)} / ${givenPart} = ${num(unit)}`),
+    step('Multiply by the asked share', `${askedPart} × ${num(unit)} = ${num(answer)}`),
+  ], { value: answer });
+}
+
+function mapScale(text) {
+  const s = numberWord(clean(text).toLowerCase());
+  const scale = s.match(/(?:scale\s*(?:is|of)?\s*)?\b1\s*:\s*(\d+)\b/);
+  if (!scale || !/\b(?:map|scale)\b/.test(s)) return null;
+  if (!/how\s+(?:many|much|far|long)\b|what\s+is\s+the\s+(?:actual|real)\s+distance/.test(s)) return null;
+  const measured = s.match(/(\d+(?:\.\d+)?)\s*(cm|mm|km|m|inches?|in|feet|ft)\b/);
+  if (!measured) return null;
+  const factors = { mm: 0.001, cm: 0.01, m: 1, km: 1000, in: 0.0254, inch: 0.0254, inches: 0.0254, ft: 0.3048, foot: 0.3048, feet: 0.3048 };
+  const mapLength = Number(measured[1]);
+  const mapUnit = measured[2];
+  const ask = s.match(/how\s+(?:many|much|far|long)\s+(cm|mm|km|m|inches?|in|feet|ft)\b/);
+  const targetUnit = ask ? ask[1] : mapUnit;
+  if (!factors[mapUnit] || !factors[targetUnit]) return null;
+  const mapMetres = mapLength * factors[mapUnit];
+  const realMetres = mapMetres * Number(scale[1]);
+  const answer = realMetres / factors[targetUnit];
+  return result('Word problem', `${num(answer)} ${targetUnit}`, [
+    step('Read the scale', `1 ${mapUnit} on the map represents ${num(scale[1])} ${mapUnit} in reality.`),
+    step('Multiply by the scale', `${num(mapLength)} × ${num(scale[1])} = ${num(mapLength * Number(scale[1]))} ${mapUnit}`),
+    step('Convert to the asked unit', `${num(mapLength * Number(scale[1]))} ${mapUnit} = ${num(answer)} ${targetUnit}`),
+  ], { value: answer });
+}
+
+function inverseProportion(text) {
+  const s = numberWord(clean(text).toLowerCase());
+  const nounMatch = s.match(/\b(workers?|men|women|people|machines?|pumps?|pipes?|taps?)\b/);
+  if (!nounMatch) return null;
+  if (!/\b(?:days?|hours?|weeks?|minutes?)\b/.test(s)) return null;
+  const first = s.match(/(\d+)\s+(workers?|men|women|people|machines?|pumps?|pipes?|taps?)\b[^.]*?(?:in|takes?|take|for|within)\s*(\d+(?:\.\d+)?)\s*(days?|hours?|weeks?|minutes?)/);
+  if (!first) return null;
+  const noun = first[2].replace(/s$/, '');
+  const questionPart = s.split(/\bhow\b/)[1] || '';
+  let askedCount = null;
+  const qm = questionPart.match(new RegExp(`(\\d+)\\s+${noun}s?\\b`));
+  if (qm) askedCount = Number(qm[1]);
+  if (!askedCount) {
+    const mentions = [...s.matchAll(new RegExp(`(\\d+)\\s+${noun}s?\\b`, 'g'))];
+    if (mentions.length >= 2) askedCount = Number(mentions[mentions.length - 1][1]);
+  }
+  if (!askedCount || askedCount === Number(first[1])) return null;
+  const totalWork = Number(first[1]) * Number(first[3]);
+  const answer = totalWork / askedCount;
+  const unit = first[4];
+  return result('Word problem', `${num(answer)} ${unit}`, [
+    step('Recognise inverse proportion', 'More workers do the same job in less time, so workers × time is constant.'),
+    step('Find the total work', `${first[1]} × ${num(first[3])} = ${num(totalWork)} worker-${unit.replace(/s$/, '')}`),
+    step('Divide by the new number of workers', `${num(totalWork)} / ${askedCount} = ${num(answer)} ${unit}`),
+  ], { value: answer });
+}
+
+function ratioProblem(text) {
+  const s = numberWord(clean(text).toLowerCase());
+  const m = s.match(/(?:ratio\s+of\s+([a-z]+)\s+to\s+([a-z]+)\s+is\s+(\d+)\s*:\s*(\d+)|([a-z]+)\s*:\s*([a-z]+)\s*=\s*(\d+)\s*:\s*(\d+))[^.]*?(?:total|altogether)[^0-9]*(\d+)/);
+  if (m) {
+    const a = Number(m[3] || m[7]);
+    const b = Number(m[4] || m[8]);
+    const total = Number(m[9]);
+    const unit = total / (a + b);
+    return result('Word problem', `${num(a * unit)} and ${num(b * unit)}`, [
+      step('Add the ratio parts', `${a} + ${b} = ${a + b}`),
+      step('Find one part', `${total} / ${a + b} = ${num(unit)}`),
+      step('Multiply each part', `${a} × ${num(unit)} = ${num(a * unit)}; ${b} × ${num(unit)} = ${num(b * unit)}`),
+    ], { value: [a * unit, b * unit] });
+  }
+  // One share is known: "A and B in ratio 3:5. If B gets 40, what does A get?"
+  const pair = s.match(/(\d+)\s*:\s*(\d+)/);
+  const names = s.match(/between\s+([a-z]+)\s+and\s+([a-z]+)/);
+  const given = s.match(/\bif\s+([a-z]+)\s+gets?\s+(\d+(?:\.\d+)?)/);
+  const asked = s.match(/what\s+does\s+([a-z]+)\s+get|\bhow\s+much\s+does\s+([a-z]+)\s+get/);
+  if (/\bratio\b/.test(s) && pair && names && given && asked) {
+    const [r1, r2] = [Number(pair[1]), Number(pair[2])];
+    const [, first, second] = names;
+    const giver = given[1];
+    const receiver = asked[1] || asked[2];
+    const givenPart = giver === first ? r1 : giver === second ? r2 : null;
+    const askedPart = receiver === first ? r1 : receiver === second ? r2 : null;
+    if (givenPart && askedPart) {
+      const amount = Number(given[2]);
+      const unit = amount / givenPart;
+      const answer = askedPart * unit;
+      return result('Word problem', `${num(answer)}`, [
+        step('Use the ratio', `${first}:${second} = ${r1}:${r2}`),
+        step('Find one ratio part', `${num(amount)} / ${givenPart} = ${num(unit)}`),
+        step('Multiply by the asked share', `${askedPart} × ${num(unit)} = ${num(answer)}`),
+      ], { value: answer });
+    }
+  }
+  return null;
+}
+
+function recipeScale(text) {
+  const s = numberWord(clean(text).toLowerCase());
+  const m = s.match(/(\d+(?:\.\d+)?)\s+([a-z]+)\s+for\s+(\d+(?:\.\d+)?)\s+([a-z]+)[\s\S]*?how\s+many\s+(?:[a-z]+\s+)?for\s+(\d+(?:\.\d+)?)/);
+  if (!m) return null;
+  const amount = Number(m[1]);
+  const unit = m[2];
+  const base = Number(m[3]);
+  const target = Number(m[5]);
+  if (!base) return null;
+  const answer = (amount / base) * target;
+  return result('Word problem', `${num(answer)} ${unit}`, [
+    step('Find the amount for one serving', `${num(amount)} / ${base} = ${num(amount / base)}`),
+    step('Multiply by the new number of servings', `${num(amount / base)} × ${target} = ${num(answer)}`),
+  ], { value: answer });
+}
+
+function translateLinear(text) {
+  let s = numberWord(clean(text).toLowerCase());
+  if (!/(?:number|find|what is the value)/.test(s)) return null;
+
+  // Remove the question part so only the relation remains.
+  s = s
+    .replace(/\b(?:find|what\s+is|what's|whats|calculate|determine)\s+(?:the\s+)?(?:value\s+of\s+)?(?:the\s+)?(?:unknown\s+)?number\b/g, ' ')
+    .replace(/\bwhat\s+is\s+(?:it|x)\b/g, ' ')
+    .replace(/\bfind\s+(?:it|x)\b/g, ' ')
+    .replace(/\?/g, ' ');
+  // Reorder "less than" phrases before the generic operator substitutions.
+  s = s
+    .replace(/\b(\d+(?:\.\d+)?)\s+less\s+than\s+(?:a|the)\s+number\b/g, '(x - $1)')
+    .replace(/\b(\d+(?:\.\d+)?)\s+more\s+than\s+(?:a|the)\s+number\b/g, '(x + $1)');
+
+  // Word phrases to symbols.
+  s = s
+    .replace(/\bunknown\s+number\b/g, 'x')
+    .replace(/\b(?:an|a|the)\s+number\b/g, 'x')
+    .replace(/\btwice\b/g, '2 times')
+    .replace(/\bthrice\b/g, '3 times')
+    .replace(/\b(?:one|a)\s+half\s+of\b/g, '(1/2) times')
+    .replace(/\bhalf\s+of\b/g, '(1/2) times')
+    .replace(/\b(?:a|one)\s+third\s+of\b/g, '(1/3) times')
+    .replace(/\bthe\s+sum\s+of\b/g, ' ')
+    .replace(/\bsum\s+of\b/g, ' ')
+    .replace(/\bthe\s+product\s+of\b/g, ' ')
+    .replace(/\bproduct\s+of\b/g, ' ')
+    .replace(/\bthe\s+difference\s+(?:between|of)\b/g, ' ')
+    .replace(/\bdifference\s+(?:between|of)\b/g, ' ')
+    .replace(/\bis\s+equal\s+to\b/g, ' = ')
+    .replace(/\bis\s+added\s+to\b/g, ' + ')
+    .replace(/\bis\s+subtracted\s+from\b/g, ' - ')
+    .replace(/\bequals\b/g, ' = ')
+    .replace(/\bmultiplied\s+by\b/g, ' * ')
+    .replace(/\bdivided\s+by\b/g, ' / ')
+    .replace(/\bdecreased\s+by\b/g, ' - ')
+    .replace(/\bincreased\s+by\b/g, ' + ')
+    .replace(/\badded\s+to\b/g, ' + ')
+    .replace(/\bsubtracted\s+from\b/g, ' - ')
+    .replace(/\bmore\s+than\b/g, ' + ')
+    .replace(/\bless\s+than\b/g, ' - ')
+    .replace(/\bplus\b/g, ' + ')
+    .replace(/\bminus\b/g, ' - ')
+    .replace(/\btimes\b/g, ' * ')
+    .replace(/\band\b/g, ' + ')
+    .replace(/\bis\b/g, ' = ');
+
+  // Keep only equation characters.
+  s = s
+    .replace(/[^0-9x+\-*/^().= ]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  // Remove empty parentheses and repeated/leading/trailing operators.
+  s = s
+    .replace(/\(\s*\)/g, ' ')
+    .replace(/(?<!\d)\.|\.(?!\d)/g, ' ')
+    .replace(/=\s*[+\-*/]+/g, '=')
+    .replace(/[+\-*/]+\s*=/g, '=')
+    .replace(/[+\-*/]{2,}/g, (op) => (op.includes('*') || op.includes('/') ? '*' : '+'))
+    .replace(/([+\-*/])\s*\)/g, '$1 0)')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^[+\-*/=]+/, '')
+    .replace(/[+\-*/=]+$/, '');
+
+  if (!/=/.test(s) || !/x/.test(s)) return null;
+  if ((s.match(/=/g) || []).length !== 1) return null;
+  const [lhs, rhs] = s.split('=').map((part) => part.trim());
+  if (!lhs || !rhs) return null;
+  const equation = `${lhs}=${rhs}`;
+
+  let solved;
+  try {
+    solved = solveEquation(equation);
+  } catch {
+    return null;
+  }
+  if (!solved || !solved.ok) return null;
+  return result('Word problem', solved.answer, [
+    step('Translate the sentence', `${clean(text)} → ${equation}`),
+    ...solved.steps,
+  ], { equation });
+}
+
+function solveWordProblem(text) {
+  const s = clean(text).toLowerCase();
+  const handlers = [
+    distanceRateTime,
+    shopping,
+    workProblem,
+    mixture,
+    consecutiveIntegers,
+    ageProblem,
+    twoNumbers,
+    coinProblem,
+    ticketProblem,
+    ratioKnownPart,
+    mapScale,
+    inverseProportion,
+    ratioProblem,
+    recipeScale,
+    translateLinear,
+  ];
+  for (const handler of handlers) {
+    try {
+      const r = handler(text);
+      if (r && r.ok) return r;
+    } catch { /* keep trying */ }
+  }
+  return null;
+}
+
+module.exports = { solveWordProblem, distanceRateTime, shopping, workProblem, mixture, consecutiveIntegers, ageProblem, twoNumbers, ratioKnownPart, mapScale, inverseProportion, ratioProblem, recipeScale, translateLinear, ticketProblem, coinProblem, numberWord };

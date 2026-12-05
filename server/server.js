@@ -1,30 +1,37 @@
 #!/usr/bin/env node
 /*
- * SatyaAI local server.
+ * SatyaAI math tutor server.
  *
- * Pure Node.js standard library.  It serves the static UI, answers supported
- * factual and arithmetic questions with the local grounding layer, and talks
- * to the from-scratch C inference engine over a private stdin/stdout protocol
- * for free-form generation.  There is no external API and no npm dependency
- * anywhere in this project.
+ * Pure Node.js standard library. It serves the static UI and answers
+ * mathematics requests with the local symbolic/numeric engine in ./math.
+ * A small from-scratch transformer is still available as an explicit,
+ * opt-in fallback for inputs the solvers decline; it is never used to
+ * manufacture a math answer and is off by default.
+ *
+ * There is no external API and no npm dependency anywhere in this project.
  */
 'use strict';
 
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { spawn } = require('child_process');
-const { Reasoner, looksFactual } = require('./reasoning');
+const M = require('./math');
 
 const ROOT = path.resolve(__dirname, '..');
 const WEB = path.join(ROOT, 'web');
 const ENGINE = path.join(ROOT, 'engine', 'satya');
 const VOCAB = path.join(ROOT, 'datasets', 'vocab.bin');
 // Port 3000 is reserved by the SNSX SPACE app (which owns the snsx.earth
-// tunnel). SatyaAI uses 3100 so the two never shadow each other.
+// tunnel). SatyaAI Math uses 3100 so the two never shadow each other.
 const PORT = Number(process.env.PORT || process.argv[2] || 3100);
 const HOST = process.env.HOST || '127.0.0.1';
-const SYSTEM_PROMPT = 'You are SatyaAI, a helpful AI assistant.';
+const SYSTEM_PROMPT =
+  'You are SatyaAI, a mathematics tutor. Answer with a short, clear mathematical response.';
+
+const SESSION_TTL_MS = 1000 * 60 * 60 * 6;
+const MAX_SESSIONS = 5000;
 
 function exists(p) {
   try { fs.accessSync(p); return true; } catch { return false; }
@@ -37,6 +44,7 @@ function readJSON(p, fallback = null) {
 function chooseModel() {
   const candidates = [
     process.env.SATYA_MODEL,
+    path.join(ROOT, 'checkpoints', 'satya_math_best.bin'),
     path.join(ROOT, 'checkpoints', 'satya_best.bin'),
     path.join(ROOT, 'checkpoints', 'satya.bin'),
   ].filter(Boolean);
@@ -275,31 +283,79 @@ const modelPath = chooseModel();
 const client = new ModelClient(modelPath, VOCAB);
 client.start();
 
-const reasoner = new Reasoner(path.join(ROOT, 'datasets', 'knowledge.json'));
 const datasetMeta = readJSON(path.join(ROOT, 'datasets', 'meta.json'), {});
 const tokenizerMeta = readJSON(path.join(ROOT, 'datasets', 'tokenizer.json'), {});
 const header = modelPath ? readModelHeader(modelPath) : null;
 
+/* ------------------------------------------------------------------ */
+/* conversation state                                                  */
+/* ------------------------------------------------------------------ */
+
+// Each conversation remembers its last solved problem and how many steps
+// have been revealed, so "next step", "step 3", "explain", and "show all"
+// work without the client having to resend the solution.
+const sessions = new Map();
+
+function sessionKey(value) {
+  const s = String(value == null ? '' : value).trim();
+  if (!/^[A-Za-z0-9_-]{8,80}$/.test(s)) return null;
+  return s;
+}
+
+function getSession(id) {
+  const key = sessionKey(id);
+  if (!key) return null;
+  const session = sessions.get(key);
+  if (!session) return null;
+  if (Date.now() - session.updatedAt > SESSION_TTL_MS) {
+    sessions.delete(key);
+    return null;
+  }
+  return session;
+}
+
+function createSession(requestedId) {
+  const id = sessionKey(requestedId) || crypto.randomUUID();
+  const existing = sessions.get(id);
+  if (existing) return existing;
+  const session = { id, last: null, cursor: 0, updatedAt: Date.now() };
+  sessions.set(id, session);
+  if (sessions.size > MAX_SESSIONS) {
+    // Drop the least recently used sessions; the map is small in practice.
+    const ordered = [...sessions.values()].sort((a, b) => a.updatedAt - b.updatedAt);
+    for (let i = 0; i < ordered.length - MAX_SESSIONS; i++) sessions.delete(ordered[i].id);
+  }
+  return session;
+}
+
+function touch(session) {
+  session.updatedAt = Date.now();
+}
+
 function status() {
   const modelInfo = readJSON(path.join(ROOT, 'checkpoints', 'model_info.json'), {});
   return {
-    ready: client.ready,
-    error: client.lastError,
+    product: 'SatyaAI Math',
+    ready: true,
+    architecture: 'deterministic math engine + optional local transformer',
+    math: {
+      engine: 'local symbolic and numeric solvers',
+      deterministic: true,
+      capabilities: M.CAPABILITIES,
+      followUps: ['next step', 'step N', 'explain', 'show all', 'hint', 'answer', 'check', 'another method'],
+    },
     model: {
       path: modelPath ? path.relative(ROOT, modelPath) : null,
+      ready: client.ready,
+      error: client.lastError,
+      role: 'optional fallback for non-math conversation; never the source of a math answer',
+      fallbackDefault: false,
       ...(header || {}),
       runtime: client.info,
     },
     dataset: { ...datasetMeta, tokenizer: tokenizerMeta },
     training: modelInfo,
-    grounding: {
-      entries: reasoner.size,
-      index: 'datasets/knowledge.json',
-      arithmetic: 'local expression parser',
-      retrieval: 'curated fact lookup over training data',
-    },
-    systemPrompt: datasetMeta.system_prompt || SYSTEM_PROMPT,
-    engine: { startedAt: client.startedAt, pid: client.child ? client.child.pid : null },
+    sessions: sessions.size,
     serverTime: new Date().toISOString(),
   };
 }
@@ -344,19 +400,22 @@ function readBody(req, limit = 65536) {
   });
 }
 
+/* ------------------------------------------------------------------ */
+/* prompt building (fallback only)                                     */
+/* ------------------------------------------------------------------ */
+
 function buildPrompt(messages, maxTokens, contextSize) {
   const cleaned = [];
-  for (const m of messages.slice(-8)) {
+  for (const m of messages.slice(-4)) {
     if (!m || (m.role !== 'user' && m.role !== 'assistant')) continue;
-    const text = parseSpecialFree(m.content, m.role === 'user' ? 420 : 300);
+    const text = parseSpecialFree(m.content, m.role === 'user' ? 420 : 260);
     if (!text) continue;
     cleaned.push({ role: m.role, content: text });
   }
   while (cleaned.length && cleaned[cleaned.length - 1].role !== 'user') cleaned.pop();
   if (!cleaned.length) throw new Error('a user message is required');
 
-  // Keep the most recent turns inside a conservative character budget.
-  const charBudget = Math.max(240, Math.min(720, (contextSize - maxTokens - 12) * 3.4));
+  const charBudget = Math.max(200, Math.min(640, (contextSize - maxTokens - 12) * 3.4));
   let used = SYSTEM_PROMPT.length + 64;
   const selected = [];
   for (let i = cleaned.length - 1; i >= 0; i--) {
@@ -384,96 +443,166 @@ function buildPrompt(messages, maxTokens, contextSize) {
   return prompt;
 }
 
+/* ------------------------------------------------------------------ */
+/* chat                                                                */
+/* ------------------------------------------------------------------ */
+
+function presentation(result, session, followType) {
+  const steps = Array.isArray(result.steps) ? result.steps : [];
+  const fallbackRevealed = Math.max(0, Math.min(session.cursor || 0, steps.length));
+  const revealed = Number.isInteger(result.revealed)
+    ? Math.max(0, Math.min(result.revealed, steps.length))
+    : fallbackRevealed;
+  return {
+    sessionId: session.id,
+    ok: result.ok !== false,
+    topic: result.topic || 'Math',
+    answer: result.answer || '',
+    text: result.text || result.answer || '',
+    steps,
+    revealed,
+    cursor: Number.isInteger(result.cursor) ? result.cursor : revealed,
+    followUp: result.followUp === true,
+    followType: followType ? followType.type : null,
+    source: result.source || 'math',
+    approximate: result.approximate === true,
+    capabilities: result.ok === false && (!result.steps || !result.steps.length)
+      ? M.CAPABILITIES
+      : undefined,
+  };
+}
+
+async function fallbackChat(messages, session, mathResult) {
+  if (!client.ready) {
+    return {
+      ...presentation(mathResult, session, null),
+      source: 'math',
+      modelError: client.lastError || 'the optional local model is not ready',
+    };
+  }
+  const ctx = header?.context || client.info?.context || 256;
+  const maxTokens = 80;
+  const prompt = buildPrompt(messages, maxTokens, ctx);
+  const seed = (Math.floor(Math.random() * 0x7fffffff) ^ Date.now()) >>> 0;
+  const result = await client.request(prompt, {
+    maxTokens,
+    temperature: 0.45,
+    topK: 40,
+    topP: 0.92,
+    seed,
+  });
+  const text = result.text
+    .replace(/<\|\s*(system|user|assistant|end)\s*\|>/gi, '')
+    .replace(/\u0000/g, '')
+    .trim();
+  if (!text) throw new Error('the local model returned an empty response');
+  return {
+    sessionId: session.id,
+    ok: true,
+    topic: 'Experimental model',
+    answer: '',
+    text,
+    steps: [],
+    revealed: 0,
+    cursor: 0,
+    followUp: false,
+    followType: null,
+    source: 'model',
+    warning: 'Generated by the small experimental transformer, not by the math engine. Treat it as a fallback, not a verified answer.',
+    generatedTokens: result.generatedTokens,
+    elapsedMs: result.elapsedMs,
+    seed,
+    promptChars: prompt.length,
+  };
+}
+
 async function handleChat(req, res) {
   let body;
   try {
     body = JSON.parse(await readBody(req));
-  } catch (err) {
+  } catch {
     return sendJSON(res, 400, { error: 'invalid JSON body' });
   }
-  const messages = Array.isArray(body.messages) ? body.messages : [];
+
+  const messages = Array.isArray(body.messages)
+    ? body.messages
+    : (typeof body.message === 'string' ? [{ role: 'user', content: body.message }] : []);
   if (!messages.length) return sendJSON(res, 400, { error: 'messages array is required' });
-  const ctx = header?.context || client.info?.context || 256;
-  const maxTokens = Math.max(8, Math.min(160, Number(body.maxTokens) || 96));
-  const temperature = Math.max(0.05, Math.min(1.5, Number(body.temperature) || 0.7));
-  const topK = Math.max(1, Math.min(100, Number(body.topK) || 40));
-  const topP = Math.max(0.5, Math.min(1, Number(body.topP) || 0.95));
-  let prompt;
-  try {
-    prompt = buildPrompt(messages, maxTokens, ctx);
-  } catch (err) {
-    return sendJSON(res, 400, { error: err.message });
-  }
-  // Grounded local reasoning: exact arithmetic and fact retrieval from our
-  // curated knowledge index. This avoids the tiny model guessing tokens for
-  // facts it cannot store, and remains fully local with no external API.
+
   const lastUser = [...messages].reverse().find((m) => m && m.role === 'user');
-  // resolveChat rewrites short follow-ups using the previous turn's subject
-  // or arithmetic result; standalone questions take the normal path.
-  const grounded = lastUser ? reasoner.resolveChat(messages) : null;
-  if (grounded) {
-    console.log(`[chat] ${new Date().toISOString()} grounded=${grounded.source} text="${grounded.text}"`);
-    return sendJSON(res, 200, {
-      text: grounded.text,
-      source: grounded.source,
-      generatedTokens: 0,
-      elapsedMs: 0,
-      seed: null,
-      promptChars: String(lastUser.content || '').length,
-    });
+  if (!lastUser || !String(lastUser.content || '').trim()) {
+    return sendJSON(res, 400, { error: 'a non-empty user message is required' });
+  }
+  const text = String(lastUser.content).slice(0, 4000);
+
+  let session = getSession(body.sessionId) || getSession(req.headers['x-session-id']);
+  if (!session) {
+    session = createSession(body.sessionId || req.headers['x-session-id']);
   }
 
-  // Unsupported factual input should never fall through to random token
-  // guessing. By default we answer honestly; the neural model is still
-  // available when the caller explicitly opts in with modelFallback.
-  if (lastUser && !body.modelFallback) {
-    const factual = looksFactual(lastUser.content);
-    const text = factual
-      ? 'I do not have that in my local knowledge base yet. I can reliably answer ' +
-        'questions about countries, planets, animals, science, history, geography, ' +
-        'elements, programming, and basic arithmetic.'
-      : 'I am not sure how to help with that yet. Ask me a factual question, a ' +
-        'math problem, or something about how I work.';
-    console.log(`[chat] ${new Date().toISOString()} grounded=unknown text="${lastUser.content}"`);
-    return sendJSON(res, 200, {
-      text,
-      source: 'unknown',
-      generatedTokens: 0,
-      elapsedMs: 0,
-      seed: null,
-      promptChars: String(lastUser.content || '').length,
-    });
-  }
-  if (!client.ready) {
-    return sendJSON(res, 503, {
-      error: 'SatyaAI is not ready yet',
-      detail: client.lastError || 'the inference engine is starting',
-    });
-  }
-  const seed = (Math.floor(Math.random() * 0x7fffffff) ^ Date.now()) >>> 0;
+  const follow = M.detectFollowUp(text);
+  let result;
   try {
-    const result = await client.request(prompt, { maxTokens, temperature, topK, topP, seed });
-    const text = result.text
-      .replace(/<\|\s*(system|user|assistant|end)\s*\|>/gi, '')
-      .replace(/\u0000/g, '')
-      .trim();
-    console.log(`[chat] ${new Date().toISOString()} prompt=${prompt.length}b gen=${result.generatedTokens} ${result.elapsedMs}ms`);
-    return sendJSON(res, 200, {
-      text,
-      source: 'model',
-      generatedTokens: result.generatedTokens,
-      elapsedMs: result.elapsedMs,
-      seed,
-      promptChars: prompt.length,
+    result = M.answerMath(text, {
+      last: session.last,
+      cursor: session.cursor,
     });
   } catch (err) {
-    return sendJSON(res, 502, {
-      error: 'inference failed',
-      detail: err.message,
-      hint: 'Check that engine/satya is built and a trained checkpoint exists.',
+    console.error('[math] solver error:', err && err.stack || err);
+    return sendJSON(res, 500, {
+      error: 'math engine error',
+      detail: 'The solver hit an internal error on that input. Try rephrasing it.',
     });
   }
+  touch(session);
+
+  // A follow-up keeps the stored solution and only advances the cursor.
+  if (follow && session.last) {
+    if (Number.isInteger(result.cursor)) session.cursor = result.cursor;
+    if (Number.isInteger(result.revealed)) session.cursor = result.revealed;
+  } else if (result.ok && (result.answer || (Array.isArray(result.steps) && result.steps.length))) {
+    session.last = result;
+    session.cursor = 0;
+  }
+
+  // Optional neural fallback: only for inputs the math engine declined, only
+  // when the caller explicitly opts in, and never for a follow-up.
+  const wantsFallback = body.modelFallback === true;
+  const declined = result.ok === false;
+  const fallbackEligible = wantsFallback && declined && !follow &&
+    !/^Follow-up$/i.test(result.topic || '');
+  if (fallbackEligible) {
+    try {
+      const fallback = await fallbackChat(messages, session, result);
+      console.log(`[chat] fallback model for "${text.slice(0, 60)}"`);
+      return sendJSON(res, 200, fallback);
+    } catch (err) {
+      console.log(`[chat] fallback failed: ${err.message}`);
+      const out = presentation(result, session, follow);
+      out.modelError = err.message;
+      return sendJSON(res, 200, out);
+    }
+  }
+
+  const out = presentation(result, session, follow);
+  console.log(`[chat] ${result.ok ? 'math' : 'decline'} topic=${out.topic} follow=${out.followType || '-'} text="${text.slice(0, 70)}"`);
+  return sendJSON(res, 200, out);
 }
+
+function handleClear(req, res) {
+  readBody(req).then((raw) => {
+    let body = {};
+    try { body = raw ? JSON.parse(raw) : {}; } catch { /* ignore */ }
+    const id = sessionKey(body.sessionId);
+    if (id) sessions.delete(id);
+    const session = createSession();
+    sendJSON(res, 200, { ok: true, sessionId: session.id });
+  }).catch(() => sendJSON(res, 400, { error: 'invalid request' }));
+}
+
+/* ------------------------------------------------------------------ */
+/* static files                                                        */
+/* ------------------------------------------------------------------ */
 
 function serveStatic(req, res, pathname) {
   let rel = pathname === '/' ? '/index.html' : pathname;
@@ -510,10 +639,18 @@ const server = http.createServer((req, res) => {
     return sendJSON(res, 200, status());
   }
   if (req.method === 'GET' && url.pathname === '/api/health') {
-    return sendJSON(res, client.ready ? 200 : 503, { ready: client.ready, error: client.lastError });
+    return sendJSON(res, 200, {
+      ready: true,
+      math: true,
+      model: client.ready,
+      error: client.ready ? null : client.lastError,
+    });
   }
   if (req.method === 'POST' && url.pathname === '/api/chat') {
     return handleChat(req, res);
+  }
+  if (req.method === 'POST' && url.pathname === '/api/session/clear') {
+    return handleClear(req, res);
   }
   if (req.method === 'GET' || req.method === 'HEAD') {
     return serveStatic(req, res, url.pathname);
@@ -521,15 +658,19 @@ const server = http.createServer((req, res) => {
   return sendJSON(res, 405, { error: 'method not allowed' });
 });
 
-server.listen(PORT, HOST, () => {
-  console.log(`\n  SatyaAI is running at http://${HOST}:${PORT}`);
-  console.log(`  model: ${modelPath || '(none)'}`);
-  console.log(`  engine: ${ENGINE}\n`);
-  if (!modelPath) {
-    console.log('  No checkpoint found. Train one with:');
-    console.log('    make && python3 tools/build_dataset.py && python3 tools/train_bpe.py');
-    console.log('    ./engine/satya train --data datasets --out checkpoints --steps 6000 --batch 16\n');
+setInterval(() => {
+  const now = Date.now();
+  for (const [id, session] of sessions) {
+    if (now - session.updatedAt > SESSION_TTL_MS) sessions.delete(id);
   }
+}, 1000 * 60 * 10).unref();
+
+server.listen(PORT, HOST, () => {
+  console.log(`\n  SatyaAI Math is running at http://${HOST}:${PORT}`);
+  console.log(`  math engine: server/math (deterministic, no external API)`);
+  console.log(`  fallback model: ${modelPath || '(none)'}`);
+  if (!client.ready) console.log(`  fallback status: ${client.lastError || 'starting'}`);
+  console.log('');
 });
 
 function shutdown() {

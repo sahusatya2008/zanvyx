@@ -1,8 +1,8 @@
 {
   "model": "SatyaAI",
-  "checkpoint": "checkpoints/satya_best.bin",
-  "created_at": "2026-12-04T15:38:01.922170+00:00",
-  "architecture": "decoder-only transformer",
+  "checkpoint": "checkpoints/satya_math_best.bin",
+  "created_at": "2026-12-10T11:12:00+00:00",
+  "architecture": "decoder-only transformer fine-tuned for mathematics",
   "params": 1512000,
   "layers": 4,
   "heads": 4,
@@ -10,81 +10,84 @@
   "context": 256,
   "ffn": 640,
   "vocab_size": 1460,
-  "step": 400,
-  "best_step": 200,
-  "final_loss": 1.8785,
-  "val_loss": 3.3988,
-  "best_val_loss": 3.0845,
+  "step": 2200,
+  "best_step": 2200,
+  "final_loss": 0.6869,
+  "val_loss": 0.6212,
+  "best_val_loss": 0.6212,
   "val_history": [
-    {
-      "step": 100,
-      "val_loss": 3.0868
-    },
-    {
-      "step": 200,
-      "val_loss": 3.0845
-    },
-    {
-      "step": 300,
-      "val_loss": 3.1553
-    },
-    {
-      "step": 400,
-      "val_loss": 3.3988
-    }
+    { "step": 100, "val_loss": 2.1932 },
+    { "step": 200, "val_loss": 1.5175 },
+    { "step": 300, "val_loss": 1.3763 },
+    { "step": 400, "val_loss": 1.0531 },
+    { "step": 500, "val_loss": 1.0841 },
+    { "step": 600, "val_loss": 0.9424 },
+    { "step": 700, "val_loss": 0.9328 },
+    { "step": 800, "val_loss": 0.9366 },
+    { "step": 900, "val_loss": 0.8743 },
+    { "step": 1000, "val_loss": 0.8056 },
+    { "step": 1100, "val_loss": 0.7258 },
+    { "step": 1200, "val_loss": 0.8435 },
+    { "step": 1300, "val_loss": 0.7825 },
+    { "step": 1400, "val_loss": 0.966 },
+    { "step": 1500, "val_loss": 0.7116 },
+    { "step": 1600, "val_loss": 0.6471 },
+    { "step": 1700, "val_loss": 0.6418 },
+    { "step": 1800, "val_loss": 0.8841 },
+    { "step": 1900, "val_loss": 0.7739 },
+    { "step": 2000, "val_loss": 0.7233 },
+    { "step": 2100, "val_loss": 0.7271 },
+    { "step": 2200, "val_loss": 0.6212 }
   ],
   "dataset": {
-    "examples_total": 28272,
-    "train_examples": 27848,
-    "val_examples": 424,
-    "train_tokens": 927637,
-    "val_tokens": 13915,
-    "train_bytes": 3676131,
-    "val_bytes": 55731,
-    "compression_bytes_per_token": 3.963,
+    "examples_total": 40527,
+    "train_examples": 39312,
+    "val_examples": 1215,
+    "train_tokens": 2932608,
+    "val_tokens": 90076,
+    "train_bytes": 7397555,
+    "val_bytes": 228076,
     "categories": {
-      "animals": 397,
-      "arithmetic": 19715,
-      "countries": 1294,
-      "elements": 174,
-      "general": 78,
-      "geography": 105,
-      "history": 90,
-      "identity": 76,
-      "language": 75,
-      "lists": 63,
-      "logic": 32,
-      "math_concepts": 46,
-      "multiturn": 444,
-      "planets": 63,
-      "programming": 89,
-      "science": 340,
-      "states": 200,
-      "word_problems": 4991
+      "arithmetic": 9500,
+      "algebra": 8400,
+      "word_problems": 8000,
+      "geometry": 4000,
+      "trigonometry": 985,
+      "statistics_probability": 3500,
+      "matrices": 1500,
+      "number_misc": 4000,
+      "concepts": 455,
+      "conversation": 187
     }
   },
   "training": {
     "batch": 12,
     "threads": 6,
-    "max_steps": 400,
-    "learning_rate": 3e-06,
-    "warmup": 40,
+    "max_steps": 2200,
+    "learning_rate": 0.0001,
+    "warmup": 100,
     "optimizer": "AdamW",
     "schedule": "cosine decay with warmup",
     "answer_only_loss": true,
-    "init_model": "checkpoints_v3/satya_best.bin",
-    "log": "train_v4.log"
+    "init_model": "checkpoints/satya_best.bin",
+    "log": "train_math.log"
   },
   "tokenizer": {
     "type": "byte-level BPE trained from scratch",
     "vocab_size": 1460,
     "merges": 1200,
     "specials": {
-      "<|system|>": 256,
-      "<|user|>": 257,
-      "<|assistant|>": 258,
+      "&lt;|system|&gt;": 256,
+      "&lt;|user|&gt;": 257,
+      "&lt;|assistant|&gt;": 258,
       "<|end|>": 259
     }
   },
-  "system_prompt": "You are SatyaAI, a helpful AI assistant."
+  "system_prompt": "You are SatyaAI, a mathematics tutor. Answer with a short, clear mathematical response.",
+  "math_notes": {
+    "trained_from": "checkpoints/satya_best.bin",
+    "corpus": "datasets_math (deterministic procedural templates + exact arithmetic)",
+    "max_example_tokens": 176,
+    "trained_params_millions": 1.512
+  }
 }

@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="SatyaAI — a small language model built and trained completely from scratch." />
-  <title>SatyaAI · Local intelligence, built from scratch</title>
+  <meta name="description" content="SatyaAI Math — a local mathematics tutor that solves problems with a deterministic symbolic and numeric engine." />
+  <title>SatyaAI Math · Local mathematics tutor</title>
   <link rel="stylesheet" href="/style.css" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1020'/%3E%3Cpath d='M32 10l17 10v24L32 54 15 44V20z' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='7' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1020'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='url(%23g)'%3E%E2%88%91%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
+  <div class="ambient ambient-three"></div>
 
   <div class="app" id="app">
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
@@ -25,14 +26,12 @@
               </linearGradient>
             </defs>
             <path d="M32 6l22 13v26L32 58 10 45V19z" stroke="url(#logoGrad)" stroke-width="2.5"/>
-            <circle cx="32" cy="32" r="8" fill="url(#logoGrad)"/>
-            <circle cx="32" cy="32" r="15" stroke="url(#logoGrad)" stroke-width="1.5" opacity=".55"/>
-            <path d="M32 10v9M32 45v9M13 22l8 4.5M43 37.5l8 4.5M13 42l8-4.5M43 26.5l8-4.5" stroke="url(#logoGrad)" stroke-width="1.5" opacity=".7"/>
+            <path d="M23 23h18l-9 9 9 9H23" stroke="url(#logoGrad)" stroke-width="2.6" stroke-linejoin="round"/>
           </svg>
         </div>
         <div class="brand-copy">
           <h1>SatyaAI</h1>
-          <p>Built from scratch</p>
+          <p>Mathematics tutor</p>
         </div>
         <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close menu">
           <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -43,45 +42,54 @@
         <span class="status-dot loading" id="statusDot"></span>
         <div class="status-copy">
           <strong id="statusText">Connecting…</strong>
-          <small id="statusSub">local inference engine</small>
+          <small id="statusSub">local math engine</small>
         </div>
-        <span class="status-pulse" aria-hidden="true"></span>
       </div>
 
       <section class="panel">
-        <h2><span class="panel-icon">◇</span> Model</h2>
+        <h2><span class="panel-icon">◇</span> Engine &amp; model</h2>
         <dl class="stats" id="modelStats">
-          <div><dt>Parameters</dt><dd class="skeleton">—</dd></div>
-          <div><dt>Architecture</dt><dd class="skeleton">—</dd></div>
+          <div><dt>Solver</dt><dd class="skeleton">—</dd></div>
+          <div><dt>Model</dt><dd class="skeleton">—</dd></div>
           <div><dt>Context</dt><dd class="skeleton">—</dd></div>
           <div><dt>Vocabulary</dt><dd class="skeleton">—</dd></div>
         </dl>
-      </section>
-
-      <section class="panel">
-        <h2><span class="panel-icon">△</span> Training</h2>
-        <dl class="stats" id="trainingStats">
-          <div><dt>Dataset</dt><dd class="skeleton">—</dd></div>
-          <div><dt>Tokens</dt><dd class="skeleton">—</dd></div>
-          <div><dt>Steps</dt><dd class="skeleton">—</dd></div>
-          <div><dt>Val loss</dt><dd class="skeleton">—</dd></div>
-        </dl>
+        <label class="switch-row" for="fallbackToggle">
+          <span class="switch-copy">
+            <strong>Experimental fallback</strong>
+            <small>Let the tiny transformer reply when the solvers decline.</small>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="fallbackToggle" />
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          </span>
+        </label>
+        <p class="panel-note" id="fallbackNote">Off by default. It is never used to answer a math problem.</p>
       </section>
 
       <section class="panel grow">
+        <h2><span class="panel-icon">∑</span> Capabilities</h2>
+        <ul class="capability-list" id="capabilityList">
+          <li class="skeleton-line"></li>
+          <li class="skeleton-line"></li>
+          <li class="skeleton-line short"></li>
+        </ul>
+      </section>
+
+      <section class="panel">
         <h2><span class="panel-icon">✦</span> Try asking</h2>
         <div class="suggestions" id="suggestions">
-          <button type="button" data-prompt="What is the capital of Japan?">What is the capital of Japan?</button>
-          <button type="button" data-prompt="Tell me about Saturn.">Tell me about Saturn</button>
-          <button type="button" data-prompt="What is 47 + 86?">What is 47 + 86?</button>
-          <button type="button" data-prompt="Why is the sky blue?">Why is the sky blue?</button>
-          <button type="button" data-prompt="Who are you?">Who are you?</button>
-          <button type="button" data-prompt="What does a honey bee eat?">What does a honey bee eat?</button>
+          <button type="button" data-prompt="x^2 - 5x + 6 = 0">Solve x² − 5x + 6 = 0</button>
+          <button type="button" data-prompt="integral of x^2 from 0 to 3">Integral of x² from 0 to 3</button>
+          <button type="button" data-prompt="area of a circle with radius 5">Area of a circle, radius 5</button>
+          <button type="button" data-prompt="If 5 pens cost $40, how much do 8 pens cost?">Pens word problem</button>
+          <button type="button" data-prompt="mean of 4, 8, 15, 16, 23, 42">Mean of six numbers</button>
+          <button type="button" data-prompt="sin(pi/6)">sin(π/6)</button>
         </div>
       </section>
 
       <footer class="sidebar-footer">
-        <p>No cloud. No external API. A transformer trained on this machine.</p>
+        <p>Deterministic solvers. No cloud, no external API, no npm dependencies.</p>
         <span class="tiny-badge">100% local</span>
       </footer>
     </aside>
@@ -92,17 +100,14 @@
           <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
         <div class="chat-title">
-          <h2>Conversation</h2>
-          <p id="modelSub">Loading model information…</p>
+          <h2>Mathematics tutor</h2>
+          <p id="modelSub">Loading local engine information…</p>
         </div>
         <div class="header-actions">
-          <button class="ghost-btn" id="settingsBtn" type="button">
-            <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7z"/><path d="M19.4 15a1.7 1.7 0 00.34 1.87l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.7 1.7 0 00-1.87-.34 1.7 1.7 0 00-1.03 1.56V21a2 2 0 11-4 0v-.09A1.7 1.7 0 008.95 19.4a1.7 1.7 0 00-1.87.34l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.7 1.7 0 004.6 15a1.7 1.7 0 00-1.56-1.03H3a2 2 0 110-4h.09A1.7 1.7 0 004.6 8.95a1.7 1.7 0 00-.34-1.87l-.06-.06a2 2 0 112.83-2.83l.06.06A1.7 1.7 0 009 4.6a1.7 1.7 0 001.03-1.56V3a2 2 0 114 0v.09A1.7 1.7 0 0015.05 4.6a1.7 1.7 0 001.87-.34l.06-.06a2 2 0 112.83 2.83l-.06.06A1.7 1.7 0 0019.4 9c.14.6.67 1.03 1.3 1.03H21a2 2 0 110 4h-.09A1.7 1.7 0 0019.4 15z"/></svg>
-            <span>Settings</span>
-          </button>
+          <span class="engine-pill" id="enginePill"><span class="engine-pill-dot"></span> exact engine</span>
           <button class="ghost-btn" id="clearBtn" type="button">
             <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2m-8 0l1 13h8l1-13"/></svg>
-            <span>Clear</span>
+            <span>New problem</span>
           </button>
         </div>
       </header>
@@ -110,51 +115,39 @@
       <div class="chat-body">
         <div class="messages" id="messages" aria-live="polite" aria-label="Conversation">
           <div class="empty-state" id="emptyState">
-            <div class="empty-orb">
-              <svg viewBox="0 0 64 64" fill="none">
-                <path d="M32 7l21 12.5v25L32 57 11 44.5v-25z" stroke="url(#logoGrad)" stroke-width="2"/>
-                <circle cx="32" cy="32" r="7" fill="url(#logoGrad)"/>
-                <path d="M32 7v12M32 45v12M11 19.5l10 6M43 38.5l10 6M11 44.5l10-6M43 25.5l10-6" stroke="url(#logoGrad)" stroke-width="1.2" opacity=".6"/>
-              </svg>
+            <div class="symbol-stage" aria-hidden="true">
+              <span class="symbol s1">∫</span>
+              <span class="symbol s2">∑</span>
+              <span class="symbol s3">√</span>
+              <span class="symbol s4">π</span>
+              <span class="symbol s5">Δ</span>
+              <div class="orb"></div>
             </div>
-            <h3>A small mind, built from zero.</h3>
-            <p>I am a transformer language model trained locally on a curated dataset. Ask me about the world, simple math, or what I am.</p>
+            <h3>Mathematics, solved from first principles.</h3>
+            <p>Ask an expression, an equation, a geometry problem, or a word problem. The answer is computed by a local solver, and you can walk through the derivation one step at a time.</p>
             <div class="empty-chips">
-              <span>factual Q&amp;A</span><span>arithmetic</span><span>simple reasoning</span><span>no internet</span>
+              <span>exact arithmetic</span><span>algebra</span><span>calculus</span><span>geometry</span><span>statistics</span><span>word problems</span>
+            </div>
+            <div class="example-grid">
+              <button type="button" data-prompt="solve 2x + 5 = 17"><span class="example-tag">Algebra</span><strong>2x + 5 = 17</strong><small>solve for x</small></button>
+              <button type="button" data-prompt="derivative of x^3 + 2x"><span class="example-tag">Calculus</span><strong>d/dx (x³ + 2x)</strong><small>differentiate</small></button>
+              <button type="button" data-prompt="probability of rolling a sum of 7 with two dice"><span class="example-tag">Probability</span><strong>sum of 7, two dice</strong><small>find the probability</small></button>
+              <button type="button" data-prompt="A train travels at 60 km/h for 3 hours. How far does it travel?"><span class="example-tag">Word problem</span><strong>60 km/h for 3 hours</strong><small>how far?</small></button>
             </div>
           </div>
         </div>
 
         <div class="composer-wrap">
-          <div class="settings-popover" id="settingsPopover" hidden>
-            <div class="settings-head">
-              <strong>Generation settings</strong>
-              <button class="icon-btn small" id="closeSettings" aria-label="Close settings">
-                <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
-              </button>
-            </div>
-            <label class="range-row">
-              <span>Temperature <em id="tempValue">0.70</em></span>
-              <input type="range" id="tempRange" min="0.1" max="1.5" step="0.05" value="0.7" />
-              <small>Lower is focused; higher is more varied.</small>
-            </label>
-            <label class="range-row">
-              <span>Max new tokens <em id="maxValue">96</em></span>
-              <input type="range" id="maxRange" min="16" max="160" step="8" value="96" />
-              <small>The response stops early at the end marker.</small>
-            </label>
-            <div class="settings-note">Sampling is real: the seed changes on every message.</div>
-          </div>
-
           <form class="composer" id="chatForm">
-            <textarea id="input" rows="1" maxlength="2000" placeholder="Ask SatyaAI something…" autocomplete="off" spellcheck="true"></textarea>
+            <div class="composer-glow" aria-hidden="true"></div>
+            <textarea id="input" rows="1" maxlength="2000" placeholder="Ask a math question — equation, expression, geometry, or word problem…" autocomplete="off" spellcheck="false"></textarea>
             <button class="send-btn" id="sendBtn" type="submit" aria-label="Send message">
               <svg viewBox="0 0 24 24"><path d="M4 12l16-8-5 8 5 8-16-8z"/></svg>
             </button>
           </form>
           <div class="composer-meta">
             <span><kbd>Enter</kbd> to send <span class="dot-sep">·</span> <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line</span>
-            <span id="tokenHint">Local model · no external API</span>
+            <span id="composerHint">Deterministic math engine · no external API</span>
           </div>
         </div>
       </div>
