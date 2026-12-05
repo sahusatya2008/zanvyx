@@ -206,6 +206,30 @@ const SOLVER_CASES = [
   { q: 'The average of 4 numbers is 12. What is their sum?', expect: '48' },
   { q: 'A recipe uses 2 cups for 4 servings. How many cups for 10 servings?', expect: '5' },
   { q: 'A sum of money is divided between A and B in ratio 3:5. If B gets 40, what does A get?', expect: '24' },
+  { q: 'The ratio of boys to girls is 3:4. If there are 28 girls, how many boys?', expect: ['21', 'boys'] },
+  { q: 'A map scale is 1:50000. 4 cm represents how many km?', expect: '2 km' },
+  { q: 'If 7 workers build a wall in 12 days, how long will 4 workers take?', expect: '21 days' },
+
+  // algebra: radical and rational equations
+  { q: 'sqrt(x) = 5', expect: 'x = 25' },
+  { q: 'sqrt(x + 4) = 3', expect: 'x = 5' },
+  { q: '2/(x+1) = 3', expect: ['x = -1/3'] },
+  { q: '1/x = 4', expect: ['x = 1/4'] },
+
+  // units: area conversions
+  { q: 'convert 1 hectare to square metres', expect: ['10000', 'square metres'] },
+  { q: 'convert 100 cm^2 to m^2', expect: ['0.01', 'square metres'] },
+  { q: 'convert 1 hectare to acres', expect: ['2.47', 'acre'] },
+
+  // geometry: similar triangles
+  { q: 'similar triangles with sides 3, 4, 5 and scale factor 2', expect: ['sides 6, 8, 10'] },
+
+  // percentages
+  { q: 'What percent of 80 is 20?', expect: '25%' },
+  { q: '80 increased by 25%', expect: '100' },
+  { q: '200 decreased by 10%', expect: '180' },
+  { q: 'A price rises from 40 to 50. What is the percentage increase?', expect: '25% increase' },
+  { q: 'A price falls from 50 to 40. What is the percentage decrease?', expect: '20% decrease' },
 
   // concepts
   { q: 'What is a prime number?', expect: 'prime number is' },
