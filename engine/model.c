@@ -9,8 +9,16 @@
 #endif
 
 static inline float dotf(const float *restrict a, const float *restrict b, int n) {
-    float s = 0.0f;
-    for (int i = 0; i < n; i++) s += a[i] * b[i];
+    float s0 = 0.0f, s1 = 0.0f, s2 = 0.0f, s3 = 0.0f;
+    int i = 0;
+    for (; i + 3 < n; i += 4) {
+        s0 += a[i] * b[i];
+        s1 += a[i + 1] * b[i + 1];
+        s2 += a[i + 2] * b[i + 2];
+        s3 += a[i + 3] * b[i + 3];
+    }
+    float s = (s0 + s1) + (s2 + s3);
+    for (; i < n; i++) s += a[i] * b[i];
     return s;
 }
 
@@ -104,8 +112,16 @@ static void linear_forward(float *restrict y, const float *restrict x,
         float *yr = y + (size_t)t * O;
         for (int o = 0; o < O; o++) {
             const float *wr = W + (size_t)o * I;
-            float s = b ? b[o] : 0.0f;
-            for (int i = 0; i < I; i++) s += xr[i] * wr[i];
+            float s0 = b ? b[o] : 0.0f, s1 = 0.0f, s2 = 0.0f, s3 = 0.0f;
+            int i = 0;
+            for (; i + 3 < I; i += 4) {
+                s0 += xr[i] * wr[i];
+                s1 += xr[i + 1] * wr[i + 1];
+                s2 += xr[i + 2] * wr[i + 2];
+                s3 += xr[i + 3] * wr[i + 3];
+            }
+            float s = (s0 + s1) + (s2 + s3);
+            for (; i < I; i++) s += xr[i] * wr[i];
             yr[o] = s;
         }
     }
@@ -124,7 +140,18 @@ static void linear_backward(float *restrict dx, float *restrict dW,
             if (db) db[o] += d;
             float *dwr = dW + (size_t)o * I;
             const float *wr = W + (size_t)o * I;
-            for (int i = 0; i < I; i++) {
+            int i = 0;
+            for (; i + 3 < I; i += 4) {
+                dwr[i] += d * xr[i];
+                dxr[i] += d * wr[i];
+                dwr[i + 1] += d * xr[i + 1];
+                dxr[i + 1] += d * wr[i + 1];
+                dwr[i + 2] += d * xr[i + 2];
+                dxr[i + 2] += d * wr[i + 2];
+                dwr[i + 3] += d * xr[i + 3];
+                dxr[i + 3] += d * wr[i + 3];
+            }
+            for (; i < I; i++) {
                 dwr[i] += d * xr[i];
                 dxr[i] += d * wr[i];
             }
@@ -155,7 +182,18 @@ static void output_backward(float *restrict dx, float *restrict dwte,
             float d = dlr[v];
             const float *wr = wte + (size_t)v * C;
             float *dwr = dwte + (size_t)v * C;
-            for (int c = 0; c < C; c++) {
+            int c = 0;
+            for (; c + 3 < C; c += 4) {
+                dxr[c] += d * wr[c];
+                dwr[c] += d * xr[c];
+                dxr[c + 1] += d * wr[c + 1];
+                dwr[c + 1] += d * xr[c + 1];
+                dxr[c + 2] += d * wr[c + 2];
+                dwr[c + 2] += d * xr[c + 2];
+                dxr[c + 3] += d * wr[c + 3];
+                dwr[c + 3] += d * xr[c + 3];
+            }
+            for (; c < C; c++) {
                 dxr[c] += d * wr[c];
                 dwr[c] += d * xr[c];
             }

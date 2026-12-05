@@ -33,5 +33,9 @@ eval_system_report.json
 __pycache__/
 *.pyc
 
+# 10M training run artifacts (reproduce with scripts/train_10m.sh)
+checkpoints_10m/
+train_10m*.log
+
 # macOS
 .DS_Store

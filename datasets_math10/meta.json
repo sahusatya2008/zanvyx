@@ -1,0 +1,25 @@
+{
+  "examples_total": 40527,
+  "train_examples": 59801,
+  "val_examples": 1215,
+  "categories": {
+    "arithmetic": 9500,
+    "algebra": 8400,
+    "word_problems": 8000,
+    "geometry": 4000,
+    "trigonometry": 985,
+    "statistics_probability": 3500,
+    "matrices": 1500,
+    "number_misc": 4000,
+    "concepts": 455,
+    "conversation": 187
+  },
+  "system_prompt": "You are SatyaAI, a mathematics tutor. Answer with a short, clear mathematical response.",
+  "train_bytes": 7397555,
+  "val_bytes": 228076,
+  "seed": 20261205,
+  "scale": 1.0,
+  "train_examples_raw": 39312,
+  "tone_augmented_added": 20489,
+  "source_dataset": "datasets_math + tone augmentation (tools/augment_tones.py)"
+}

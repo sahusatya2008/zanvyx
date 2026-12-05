@@ -88,32 +88,31 @@ Fallback path:            model output + warning banner + source "model"
 ### Model configuration
 
 ```text
-layers      4
-heads       4
-embedding   160
-FFN         640
+layers      12
+heads       8
+embedding   256
+FFN         1024
 context     256 tokens
 vocabulary  1,460 tokens
-parameters  1,512,000
+parameters  9,916,928
 ```
 
-### Training data and fine-tune
+### Training data and training
 
-- Math corpus: **40,527 examples** generated locally — **39,312 train / 1,215 val** — **2,932,608 train tokens / 90,076 val tokens**, max 176 tokens per example, vocab 1,460.
+- Math corpus: **40,527 examples** generated locally (39,312 train / 1,215 val in `datasets_math`), tone-augmented to **59,801 train examples / 4,662,571 train tokens** in `datasets_math10` (20,489 casual/urgent/polite/uppercase copies with identical answers, via `tools/augment_tones.py`), max 176 tokens per example, vocab 1,460.
 - Categories: arithmetic 9,500 · algebra 8,400 · word problems 8,000 · geometry 4,000 · statistics/probability 3,500 · number theory/misc 8,000 · matrices 1,500 · trigonometry 985 · concepts 455 · conversation 187.
 
-Fine-tune command:
+The 9.92M model was trained from scratch with PyTorch (CPU BLAS) using `tools/train_torch_10m.py`, which mirrors the C engine architecture exactly and exports checkpoints in the engine binary format. Answer-only loss, 1,500 steps, batch 32, lr 0.0012 cosine:
 
 ```bash
-./engine/satya train \
-  --data datasets_math --out checkpoints_math \
-  --init-model checkpoints/satya_best.bin \
-  --steps 2200 --batch 12 --threads 6 \
-  --lr 0.0001 --warmup 100 --answer-loss \
-  --val-every 100 --save-every 200 --seed 20261205
+./scripts/train_10m.sh
+# equivalently:
+python3 tools/train_torch_10m.py --device cpu --data datasets_math10 \
+  --out checkpoints_10m --steps 1500 --batch 32 --lr 0.0012 \
+  --warmup 150 --eval-every 100 --seed 20261206
 ```
 
-Final result: **step 2200, final loss 0.6869, best validation loss 0.6212**. Best checkpoint written to `checkpoints_math/satya_best.bin`, then adopted as `checkpoints/satya_math_best.bin`.
+Final result: **step 1500, best validation loss 0.5746**. Best checkpoint adopted as `checkpoints/satya_math_best.bin` (previous 1,512,000-parameter checkpoint kept locally as `checkpoints/satya_math_1p5m_best.bin`, val 0.6212). The C engine trainer can also train this shape (`./engine/satya train --model 12,8,256,256,1024 ...`) but is much slower on CPU.
 
 ---
 
@@ -124,14 +123,15 @@ node tools/test_math.js --skip-model   # deterministic solver + follow-up + HTTP
 node tools/test_math.js --models checkpoints/satya_best.bin checkpoints_math/satya_best.bin
 ```
 
-Latest full run: **136/136 solver cases passed**, **161/161 checks passed**, HTTP smoke test against the running server on 3100 passed, follow-ups and session state passed.
+Latest full run: **194/194 solver cases passed**, **219/219 checks passed**, HTTP smoke test against the running server on 3100 passed, follow-ups and session state passed.
 
 Neural fallback comparison (greedy, experimental only, `tools/test_math.js --models ...`):
 
-- `checkpoints/satya_best.bin` (pre-math fine-tune): 0/11 short-answer heuristics matched.
-- `checkpoints_math/satya_best.bin` (math fine-tune): 1/11 short-answer heuristics matched.
+- `checkpoints/satya_best.bin` (pre-math fine-tune, 1.5M): 0/11 short-answer heuristics matched.
+- `checkpoints/satya_math_1p5m_best.bin` (1.5M math fine-tune): 1/11 short-answer heuristics matched.
+- `checkpoints/satya_math_best.bin` (9.92M, tone-augmented corpus): 2/11 short-answer heuristics matched, val loss 0.5746 vs 0.6212.
 
-These greedy short-replies are weak by design; the tiny model is not the answer path. The deterministic engine is what carries correctness.
+These greedy short-replies are weak by design; even at 9.92M parameters the transformer is not the answer path and stays off by default behind `modelFallback`. The deterministic engine is what carries correctness, tone/intent routing, and step-by-step solutions.
 
 ---
 
