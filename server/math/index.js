@@ -426,8 +426,16 @@ function integralBody(text) {
     .trim();
   if (!/[∫]|integral|integrate|integration|antiderivative/i.test(s)) return null;
 
+  // "∫ body dx from a to b" (the form LaTeX conversion produces)
+  const boundPat = '(-?\\d+(?:\\.\\d+)?(?:\\s*/\\s*\\d+(?:\\.\\d+)?)?|pi(?:\\s*/\\s*\\d+(?:\\.\\d+)?)?|\\(pi\\)(?:\\s*/\\s*\\d+(?:\\.\\d+)?)?)';
+  const mint = s.match(new RegExp(`[∫]\\s*(.+?)\\s+from\\s+${boundPat}\\s+to\\s+${boundPat}\\s*$`, 'i'));
+  if (mint) {
+    const ibody = mint[1].trim().replace(/\s*d[a-z]\s*$/i, '').trim();
+    return `${ibody} from ${boundValue(mint[2])} to ${boundValue(mint[3])}`;
+  }
+
   // "integral from 0 to 3 of x^2"
-  let m = s.match(/(?:integral|integrate|integration|antiderivative)\s*(?:of\s+)?(?:from|between)\s*(-?\d+(?:\.\d+)?|pi)\s*(?:to|and)\s*(-?\d+(?:\.\d+)?|pi)\s*(?:of\s+)?(.+)$/i);
+  let m = s.match(new RegExp(`(?:integral|integrate|integration|antiderivative)\\s*(?:of\\s+)?(?:from|between)\\s+${boundPat}\\s*(?:to|and)\\s+${boundPat}\\s*(?:of\\s+)?(.+)$`, 'i'));
   if (m) {
     const lo = boundValue(m[1]);
     const hi = boundValue(m[2]);
@@ -456,7 +464,9 @@ function integralBody(text) {
 }
 
 function boundValue(raw) {
-  if (/^pi$/i.test(raw)) return R.formatNumber(Math.PI);
+  const t = String(raw).replace(/[()\s]/g, '');
+  const mm = t.match(/^pi(?:\/(\d+(?:\.\d+)?))?$/i);
+  if (mm) return R.formatNumber(Math.PI / (mm[1] ? Number(mm[1]) : 1));
   return String(raw);
 }
 
@@ -603,7 +613,7 @@ function answerMath(rawText, options = {}) {
   }
 
   // Number theory.
-  if (/\b(?:gcd|hcf|lcm|prime|divisors?|factors?|factorization|factorisation|round)\b/i.test(lower)) {
+  if (/\b(?:gcd|hcf|lcm|prime|divisors?|factors?|factorization|factorisation|round|remainder|modulo|last\s+\w+\s+digits?)\b/i.test(lower) || /\bmod\s+\d+/i.test(lower)) {
     const r = S.numberTheory(text);
     if (r) return finish(r, original);
   }
@@ -633,7 +643,7 @@ function answerMath(rawText, options = {}) {
   }
 
   // Probability and combinatorics.
-  if (/probabilit|chance|odds|combination|permutation|expected\s+value|\bdice\b|\bdie\b|\bcoin|card|marble|ball|how\s+many\s+ways|\bchoose\b/i.test(lower)) {
+  if (/probabilit|chance|odds|combination|permutation|expected\s+value|expected\s+(?:number\s+of\s+)?rolls|\bdice\b|\bdie\b|\bcoin|card|marble|ball|how\s+many\s+ways|\bchoose\b/i.test(lower)) {
     m = lower.match(/\b(\d+)\s+choose\s+(\d+)\b/);
     if (m) {
       const r = D.probability(`choose ${m[2]} from ${m[1]}`);

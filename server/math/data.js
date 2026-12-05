@@ -179,7 +179,7 @@ function fracText(n, d) {
 
 function probability(text) {
   const s = clean(text).toLowerCase();
-  if (!/probabilit|chance|odds|expected value|how many ways|combinations?|permutations?|choose|arrange/.test(s)) return null;
+  if (!/probabilit|chance|odds|expected value|expected\s+(?:number\s+of\s+)?rolls|how many ways|combinations?|permutations?|choose|arrange/.test(s)) return null;
 
   // nPr direct phrasing.
   let m = s.match(/permutations?\s+of\s+(\d+)\s+(?:items?|objects?|things?)?\s*(?:taken|chosen|selected|picked)\s+(\d+)\s+at\s+a\s+time/);
@@ -217,6 +217,42 @@ function probability(text) {
     const n = Number(m[2]);
     const v = combination(n, k);
     return result('Probability', String(v), [step('Use C(n, k)', `C(${n}, ${k}) = ${v}`)], { value: v });
+  }
+
+  // Expected number of rolls until the cumulative sum reaches a target.
+  if (/expected\s+(?:number\s+of\s+)?rolls/.test(s) && /die|dice|rolls?/.test(s)) {
+    const sideWords = { four: 4, six: 6, eight: 8, ten: 10, twelve: 12, twenty: 20 };
+    let sides = 6;
+    const sidesNum = s.match(/(\d+)-sided/);
+    if (sidesNum) sides = Number(sidesNum[1]);
+    else for (const [w, v] of Object.entries(sideWords)) if (s.includes(`${w}-sided`) || s.includes(`${w} sided`)) sides = v;
+    let target = null;
+    const tm = s.match(/(?:greater than or equal to|at least|reach(?:es|ing)?|>=)\s*(\d+)/) || s.match(/(?:until|when)[^.]*?(?:sum|total)[^.]*?(\d+)/);
+    if (tm) {
+      target = Number(tm[1]);
+    } else {
+      const tm2 = s.match(/(?:exceeds?|greater than|more than|above)\s*(\d+)/);
+      if (tm2) target = Number(tm2[1]) + 1;
+    }
+    if (target != null && target >= 1 && target <= 200 && sides >= 2) {
+      const F = [R.ZERO];
+      for (let n = 1; n <= target; n++) {
+        let sum = R.ZERO;
+        for (let face = 1; face <= sides; face++) {
+          sum = R.add(sum, n - face > 0 ? F[n - face] : R.ZERO);
+        }
+        F[n] = R.add(R.ONE, R.div(sum, R.rat(BigInt(sides), 1n)));
+      }
+      const ans = F[target];
+      const shown = F.slice(1, Math.min(target, 12) + 1).map((v, i) => `f(${i + 1}) = ${fmt(v)}`).join(', ');
+      const steps = [
+        step('Model the remaining amount', `Let f(n) be the expected rolls still needed to reach a total of at least ${target} when n more is needed. One roll is always spent, then the needed amount drops by the face rolled.`),
+        step('Use the recurrence', `f(0) = 0 and f(n) = 1 + (1/${sides})·Σ f(max(n − face, 0)) over faces 1…${sides}.`),
+        step('Compute the values', shown + (target > 12 ? ', …' : '')),
+        step('Answer', `Expected rolls = ${fmt(ans)} ≈ ${num(R.toNumber(ans))}`),
+      ];
+      return result('Probability', fmt(ans), steps, { value: R.toNumber(ans) });
+    }
   }
 
   // Expected value of a fair die.

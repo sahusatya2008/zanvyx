@@ -278,6 +278,17 @@ const SOLVER_CASES = [
   { q: 'can u solve 5x-8=22 pls', expect: 'x = 6' },
   { q: 'equation: 3(y+2)=21, y=?', expect: 'y = 5' },
 
+  // regressions (round 3): proportional distance, inscribed cylinder,
+  // LaTeX input, expected rolls, modular remainder, function powers
+  { q: 'A train travels 180 km in 2.5 hours. At the same average speed, how far will it travel in 4 hours?', expect: '288 km' },
+  { q: 'Find the maximum possible volume of a right circular cylinder that can be inscribed inside a right circular cone with a base radius of 6 cm and a height of 12 cm.', expect: ['64π', '201.0619'] },
+  { q: 'Evaluate the definite integral: \\(\\int _{0}^{\\pi /2}\\frac{\\sin ^{3}x}{\\sin ^{3}x+\\cos ^{3}x}\\,dx\\)', expect: '0.7853981633' },
+  { q: '\\(\\frac{1}{2}+\\frac{1}{3}\\)', expect: '5/6' },
+  { q: 'A fair six-sided die is rolled repeatedly until the sum of all rolls is greater than or equal to 3. What is the expected number of rolls required?', expect: '49/36' },
+  { q: 'Find the remainder when \\(7^{2026}\\) is divided by \\(100\\) (in other words, find the last two digits of \\(7^{2026}\\)).', expect: '49' },
+  { q: 'derivative of sin^2(x)', expect: 'sin(x) * cos(x)' },
+  { q: 'What is 7^2026 mod 100?', expect: '49' },
+
   // honesty: non-math and unsupported requests must be declined
   { q: 'What is the capital of France?', ok: false },
   { q: 'Write me a poem about the ocean.', ok: false },

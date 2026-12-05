@@ -56,6 +56,38 @@ function distanceRateTime(text) {
       step('Compute', `${num(d)} ${unit}`),
     ], { value: d });
   }
+  if (dist && time && asksDistance && !speed) {
+    // Same-speed proportionality: "180 km in 2.5 hours; how far in 4 hours?"
+    const toHours = (val, unit) => (/min/i.test(unit) ? val / 60 : /sec/i.test(unit) ? val / 3600 : /day/i.test(unit) ? val * 24 : val);
+    const allTimes = [...s.matchAll(/(\d+(?:\.\d+)?)\s*(hours?|hrs?|minutes?|mins?|seconds?|secs?|days?)/gi)]
+      .map((mm) => ({ val: Number(mm[1]), unit: mm[2], hours: toHours(Number(mm[1]), mm[2]) }));
+    const targetM = s.match(/how far[^.]*?\bin\s+(\d+(?:\.\d+)?)\s*(hours?|hrs?|minutes?|mins?|seconds?|secs?|days?)/i);
+    const t2 = targetM ? toHours(Number(targetM[1]), targetM[2]) : (allTimes.length >= 2 ? allTimes[1].hours : null);
+    if (t2 != null && allTimes.length >= 1) {
+      const d1 = Number(dist[1]);
+      const unit = /^(?:km|kilomet)/i.test(dist[2]) ? 'km' : /^(?:miles?|mi)$/i.test(dist[2]) ? 'miles' : 'metres';
+      const spd = d1 / allTimes[0].hours;
+      const d2 = spd * t2;
+      return result('Word problem', `${num(d2)} ${unit}`, [
+        step('Find the average speed', `${num(d1)} ${unit} / ${num(allTimes[0].val)} ${allTimes[0].unit} = ${num(spd)} ${unit} per hour`),
+        step('Use the same speed for the new time', `${num(spd)} × ${num(t2)} = ${num(d2)} ${unit}`),
+      ], { value: d2 });
+    }
+  }
+  if (dist && time && asksTime && /same/.test(s)) {
+    const toHours2 = (val, unit) => (/min/i.test(unit) ? val / 60 : /sec/i.test(unit) ? val / 3600 : /day/i.test(unit) ? val * 24 : val);
+    const allDists = [...withoutSpeed.matchAll(/(\d+(?:\.\d+)?)\s*(km|kilomet(?:er|re)s?|miles?|mi|m|meters?|metres?|feet|ft)/gi)].map((mm) => Number(mm[1]));
+    if (allDists.length >= 2) {
+      const t1 = toHours2(Number(time[1]), time[2]);
+      const d1 = allDists[0];
+      const d2 = allDists[1];
+      const t = (d2 / d1) * t1;
+      return result('Word problem', `${num(t)} hours`, [
+        step('Use the same speed', `Time scales with distance: ${num(d2)} / ${num(d1)} × ${num(t1)} hours`),
+        step('Compute', `${num(t)} hours`),
+      ], { value: t });
+    }
+  }
   if (dist && time && asksSpeed) {
     const d = Number(dist[1]);
     const t = Number(time[1]);

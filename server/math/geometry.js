@@ -340,6 +340,34 @@ function sphere(text) {
   return geoAnswer(text, `${num(volume)} ${volumeUnit(text)}`, 'Geometry', 'V = (4/3)πr³', `V = (4/3)π × ${num(r)}³ ≈ ${num(volume)}`);
 }
 
+function inscribedCylinder(text) {
+  const low = clean(text).toLowerCase();
+  if (!/inscribed/.test(low) || !/cylinder/.test(low) || !/cone/.test(low)) return null;
+  const Rr = getNum(text, ['base radius', 'radius', 'r']);
+  const H = getNum(text, ['height', 'h']);
+  if (Rr == null || H == null || !(Rr > 0) || !(H > 0)) {
+    return fail('Tell me the cone base radius and its height.', { topic: 'Geometry' });
+  }
+  const rMax = (2 * Rr) / 3;
+  const hMax = H / 3;
+  const coeff = (4 * Rr * Rr * H) / 27;
+  const value = coeff * PI;
+  const unit = volumeUnit(text);
+  const lin = linearUnit(text);
+  let exactPart = null;
+  if (Number.isInteger(Rr) && Number.isInteger(H)) {
+    exactPart = fmt(R.rat(BigInt(4 * Rr * Rr * H), 27n));
+  }
+  const answer = exactPart ? `${exactPart}π ${unit} (≈ ${num(value)} ${unit})` : `${num(value)} ${unit}`;
+  const steps = [
+    step('Use similar triangles', `For a cylinder of radius r and height h in the cone, (H − h)/H = r/R, so h = ${num(H)}(1 − r/${num(Rr)}) with R = ${num(Rr)} and H = ${num(H)}.`),
+    step('Write V in terms of r', `V = πr²h = ${num(H)}π(r² − r³/${num(Rr)})`),
+    step('Maximise', `Setting dV/dr = 0 gives r = 2R/3 = ${num(rMax)} ${lin} and h = H/3 = ${num(hMax)} ${lin}; the endpoints give V = 0, so this critical point is the maximum.`),
+    step('Maximum volume', answer),
+  ];
+  return result('Geometry', answer, steps, { value });
+}
+
 function cylinder(text) {
   if (!/\bcylinder\b/i.test(text)) return null;
   const radius = getNum(text, ['radius', 'r']);
@@ -533,6 +561,10 @@ function solveGeometry(text) {
   if (/triangle/.test(s) && /\barea\b/.test(s)) {
     const tri = triangle(text);
     if (tri) return tri;
+  }
+  if (/inscribed/.test(s) && /cylinder/.test(s) && /cone/.test(s)) {
+    const insc = inscribedCylinder(text);
+    if (insc) return insc;
   }
   if (/coordinate|points?|midpoint|distance|slope|line through|equation of the line/.test(s)) {
     if (/slope|midpoint|distance/.test(s)) {

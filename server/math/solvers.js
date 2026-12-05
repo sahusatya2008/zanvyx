@@ -1156,11 +1156,19 @@ function integral(text, options = {}) {
   let body = text;
   let lower = null;
   let upper = null;
-  const def = clean(text).match(/^(.+?)\s*(?:,|\bfrom\b|\bbetween\b)\s*(-?\d+(?:\.\d+)?)\s*(?:to|and)\s*(-?\d+(?:\.\d+)?)$/i);
+  const boundNum = (raw) => {
+    const t = String(raw).replace(/[()\s]/g, '');
+    const pm = t.match(/^pi(?:\/(\d+(?:\.\d+)?))?$/i);
+    if (pm) return Math.PI / (pm[1] ? Number(pm[1]) : 1);
+    const fr = t.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+    if (fr) return Number(fr[1]) / Number(fr[2]);
+    return Number(t);
+  };
+  const def = clean(text).match(/^(.+?)\s*(?:,|\bfrom\b|\bbetween\b)\s*(-?\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)?|pi(?:\/\d+(?:\.\d+)?)?|\(pi\)(?:\/\d+(?:\.\d+)?)?)\s*(?:to|and)\s*(-?\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)?|pi(?:\/\d+(?:\.\d+)?)?|\(pi\)(?:\/\d+(?:\.\d+)?)?)$/i);
   if (def) {
     body = def[1];
-    lower = Number(def[2]);
-    upper = Number(def[3]);
+    lower = boundNum(def[2]);
+    upper = boundNum(def[3]);
   }
   const vars = [...E.collectVars((() => { try { return E.parseExpression(body); } catch { return { t: 'num', v: R.ZERO }; } })())];
   const v = vars.includes('x') ? 'x' : (vars[0] || 'x');
@@ -1868,6 +1876,65 @@ function primeFactors(n) {
 
 function numberTheory(text) {
   const s = clean(text).toLowerCase();
+  // Modular remainder: "remainder when 7^2026 is divided by 100",
+  // "7^2026 mod 100", "last two digits of 7^2026" — exact BigInt powers.
+  const modPowBig = (base, exp, mod) => {
+    let r = 1n % mod;
+    let bb = ((base % mod) + mod) % mod;
+    let e = exp;
+    while (e > 0n) {
+      if (e & 1n) r = (r * bb) % mod;
+      bb = (bb * bb) % mod;
+      e >>= 1n;
+    }
+    return r;
+  };
+  let mm = s.match(/(-?\d+)\s*(?:\^|\*\*)\s*\(?\s*(-?\d+)\s*\)?\s*(?:is\s+)?(?:divided by|mod(?:ulo)?)\s*\(?\s*(\d+)\s*\)?/)
+    || s.match(/remainder\s+when\s+(-?\d+)\s*(?:\^|\*\*)\s*\(?\s*(-?\d+)\s*\)?\s*,?\s*(?:is\s+)?(?:divided by|mod(?:ulo)?)\s*(\d+)/);
+  let lastDigits = false;
+  let digitsCount = null;
+  if (!mm) {
+    const lm = s.match(/last\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+digits?\s+of\s+(-?\d+)\s*(?:\^|\*\*)\s*\(?\s*(-?\d+)/);
+    if (lm) {
+      const wmap = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+      digitsCount = /^\d+$/.test(lm[1]) ? Number(lm[1]) : wmap[lm[1]];
+      if (digitsCount != null && digitsCount >= 1 && digitsCount <= 15) {
+        mm = [lm[0], lm[2], lm[3], String(10 ** digitsCount)];
+        lastDigits = true;
+      }
+    }
+  }
+  if (mm) {
+    const base = BigInt(mm[1]);
+    const exp = BigInt(mm[2]);
+    const mod = BigInt(mm[3]);
+    if (mod <= 0n) return fail('The modulus must be positive.', { topic: 'Number theory' });
+    if (exp < 0n) return fail('A negative exponent needs a modular inverse, which I do not compute here.', { topic: 'Number theory' });
+    const rem = modPowBig(base, exp, mod);
+    const steps = [step('Use modular exponentiation', `Compute ${base}^${exp} mod ${mod} by repeated squaring, reducing modulo ${mod} at every step (the full power is never formed).`)];
+    const absBase = base < 0n ? -base : base;
+    if (mod > 1n && mod <= 1000000000000n && R.bigGcd(absBase, mod) === 1n && exp >= 2n) {
+      let phi = mod;
+      let tmp = mod;
+      let pp = 2n;
+      const primes = [];
+      while (pp * pp <= tmp) {
+        if (tmp % pp === 0n) {
+          while (tmp % pp === 0n) tmp /= pp;
+          primes.push(pp);
+        }
+        pp += pp === 2n ? 1n : 2n;
+      }
+      if (tmp > 1n) primes.push(tmp);
+      for (const p of primes) phi = (phi / p) * (p - 1n);
+      if (phi > 0n && exp > phi) {
+        steps.push(step('Reduce the exponent (Euler)', `φ(${mod}) = ${phi} and gcd(${base}, ${mod}) = 1, so the exponent can be reduced modulo ${phi}: ${exp} ≡ ${exp % phi} (mod ${phi}).`));
+      }
+    }
+    steps.push(step('Remainder', lastDigits ? `Modulo ${10n ** BigInt(digitsCount)} the result is ${rem}, so the last ${digitsCount} digit(s) are ${String(rem).padStart(digitsCount, '0')}.` : `The remainder is ${rem}.`));
+    const answer = lastDigits ? String(rem).padStart(digitsCount, '0') : String(rem);
+    return result('Number theory', answer, steps, { value: rem });
+  }
   let m = s.match(/\b(?:gcd|hcf|greatest common (?:divisor|factor))\b[^0-9]*((?:\d+\s*[,and ]*\s*)+)/);
   if (m) {
     const nums = (m[1].match(/\d+/g) || []).map(BigInt);

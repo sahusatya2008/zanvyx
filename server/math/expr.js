@@ -30,8 +30,112 @@ const FUNCTION_NAMES = new Set([
 
 const TOKEN_RE = /\s*(\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|\.\d+(?:[eE][+-]?\d+)?|[A-Za-z_][A-Za-z_0-9]*|\*\*|<=|>=|!=|[+\-*/^%(),!|[\]=<>])/y;
 
+function parseTexGroup(s, openIdx) {
+  let depth = 0;
+  for (let i = openIdx; i < s.length; i++) {
+    if (s[i] === '{') depth++;
+    else if (s[i] === '}') {
+      depth--;
+      if (depth === 0) return [s.slice(openIdx + 1, i), i + 1];
+    }
+  }
+  return null;
+}
+
+function convertTexFracs(s) {
+  let out = String(s);
+  let guard = 0;
+  while (guard++ < 60) {
+    const cmd = out.match(/\\[dt]?frac\s*\{/);
+    if (!cmd) break;
+    const idx = cmd.index;
+    const braceIdx = idx + cmd[0].length - 1;
+    const a = parseTexGroup(out, braceIdx);
+    if (!a) break;
+    let j = a[1];
+    while (out[j] === ' ') j++;
+    if (out[j] !== '{') break;
+    const b = parseTexGroup(out, j);
+    if (!b) break;
+    out = out.slice(0, idx) + `((${a[0]})/(${b[0]}))` + out.slice(b[1]);
+  }
+  return out;
+}
+
+function polishTex(s) {
+  let t = String(s || '');
+  t = t.replace(/\\\(|\\\)|\\\[|\\\]|\$/g, ' ');
+  t = t.replace(/\\[,;:!]/g, ' ');
+  let intLo = null;
+  let intHi = null;
+  const intIdx = t.indexOf('\\int');
+  if (intIdx >= 0) {
+    let i = intIdx + 4;
+    for (let k = 0; k < 2; k++) {
+      while (t[i] === ' ') i++;
+      if (t[i] !== '_' && t[i] !== '^') break;
+      const kind = t[i];
+      i++;
+      while (t[i] === ' ') i++;
+      if (t[i] === '{') {
+        const g = parseTexGroup(t, i);
+        if (!g) break;
+        if (kind === '_') intLo = g[0];
+        else intHi = g[0];
+        i = g[1];
+      } else {
+        const mm = t.slice(i).match(/^[^\s^_]+/);
+        if (!mm) break;
+        if (kind === '_') intLo = mm[0];
+        else intHi = mm[0];
+        i += mm[0].length;
+      }
+    }
+    t = t.slice(0, intIdx) + '∫ ' + t.slice(i);
+  }
+  let guardS = 0;
+  while (guardS++ < 30) {
+    const idx = t.indexOf('\\sqrt');
+    if (idx < 0) break;
+    let j = idx + 5;
+    while (t[j] === ' ') j++;
+    if (t[j] !== '{') break;
+    const g = parseTexGroup(t, j);
+    if (!g) break;
+    t = t.slice(0, idx) + `sqrt(${g[0]})` + t.slice(g[1]);
+  }
+  t = convertTexFracs(t);
+  t = t.replace(/\\cdot\b|\\times\b/g, '*').replace(/\\div\b/g, '/');
+  t = t.replace(/\\pi\b/g, 'pi');
+  t = t.replace(/\\(arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|ln|log|exp)\b/g, '$1');
+  t = t.replace(/\b(sin|cos|tan|ln|log|exp)\s*\^\{([^{}]+)\}\s*(\([^()]*\)|[a-zA-Z])/g, (mm, name, pow, arg) => {
+    const call = arg.startsWith('(') ? `${name}${arg}` : `${name}(${arg})`;
+    return `(${call})^(${pow})`;
+  });
+  t = t.replace(/\^\{([^{}]+)\}/g, '^($1)');
+  t = t.replace(/_\{([^{}]+)\}/g, '$1');
+  t = t.replace(/\\([a-zA-Z]+)/g, ' $1 ');
+  if (intLo !== null || intHi !== null) {
+    const convBound = (raw) => {
+      if (raw == null) return null;
+      return convertTexFracs(String(raw))
+        .replace(/\\pi\b/g, 'pi')
+        .replace(/\(\(pi\)\/\((\d+(?:\.\d+)?)\)\)/g, 'pi/$1')
+        .replace(/\^\{([^{}]+)\}/g, '^($1)')
+        .replace(/\\([a-zA-Z]+)/g, ' $1 ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    };
+    const lo = convBound(intLo);
+    const hi = convBound(intHi);
+    t = t.trim();
+    if (lo != null && hi != null) t = `${t} from ${lo} to ${hi}`;
+  }
+  return t;
+}
+
 function normalizeMathText(text) {
-  return String(text == null ? '' : text)
+  let s = String(text == null ? '' : text)
     .replace(/\u2212/g, '-')
     .replace(/[\u2013\u2014]/g, '-')
     .replace(/\u00d7/g, '*')
@@ -58,6 +162,7 @@ function normalizeMathText(text) {
     .replace(/\u00bc/g, '(1/4)')
     .replace(/\u00be/g, '(3/4)')
     .replace(/\u2044/g, '/');
+  return polishTex(s);
 }
 
 function tokenize(text) {
@@ -204,6 +309,20 @@ class Parser {
           }
           this.expect(')');
           return { t: 'call', name, args };
+        }
+        // Power of a function: "sin^2 x", "sin^(3)(x)" mean (sin(x))² / (sin(x))³.
+        if (this.peek().type === 'op' && this.peek().value === '^') {
+          this.next();
+          const expNode = this.parsePostfix();
+          let arg;
+          if (this.peek().type === 'op' && this.peek().value === '(') {
+            this.next();
+            arg = this.parseExpr();
+            this.expect(')');
+          } else {
+            arg = this.parseTerm();
+          }
+          return { t: 'op', op: '^', a: { t: 'call', name, args: [arg] }, b: expNode };
         }
         // Bare function argument: "sin x", "sqrt 9", "ln x".
         const arg = this.parseTerm();
