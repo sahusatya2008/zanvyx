@@ -241,6 +241,7 @@ function smallTalk(lower) {
   if (/^(?:thanks|thank\s+you|thx|ty|great|awesome|perfect|nice|cool|good\s+job|well\s+done)$/.test(s)) return 'thanks';
   if (/^(?:who|what)\s+are\s+you$|^what\s+is\s+satyaai$|^your\s+name$/.test(s)) return 'identity';
   if (/^(?:help|what\s+can\s+you\s+do|what\s+do\s+you\s+do|capabilities|how\s+do\s+you\s+work|what\s+can\s+i\s+ask)$/.test(s)) return 'help';
+  if (s.length > 0 && !/[a-z0-9]/.test(s) && /[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(s)) return 'greeting';
   return null;
 }
 

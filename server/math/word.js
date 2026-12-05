@@ -32,6 +32,8 @@ function unitsOf(timeUnit) {
 function distanceRateTime(text) {
   const s = numberWord(clean(text).toLowerCase());
   if (!/(?:travel|drive|ride|run|walk|fly|journey|trip|speed|distance)/.test(s)) return null;
+  const speedMentions = (s.match(/(\d+(?:\.\d+)?)\s*(?:km\s*\/\s*h|mph|miles?\s*per\s*hour)/gi) || []).length;
+  if (speedMentions >= 2 && /(?:first|next|then|finally|remaining|segment|rest stop|roadwork)/.test(s)) return null;
   const speed = s.match(/(\d+(?:\.\d+)?)\s*(km\s*\/\s*h|km\s*per\s*hour|kilomet(?:er|re)s?\s*per\s*hour|mph|miles?\s*per\s*hour|m\s*\/\s*s|meters?\s*per\s*second|metres?\s*per\s*second)/i);
   const time = s.match(/(\d+(?:\.\d+)?)\s*(hours?|hrs?|minutes?|mins?|seconds?|secs?|days?)/i);
   // Remove the speed phrase before looking for a distance.
@@ -139,6 +141,10 @@ function shopping(text) {
   // Ticket problems have their own handler; do not let the generic unit-price
   // pattern claim them and return a single ticket's price.
   if (/\btickets?\b|\badults?\b|\bchild(?:ren)?\b/.test(s)) return null;
+  // Composite problems (production rates, unsold stock, conditional fees,
+  // multi-part journeys) belong to the multi-step handlers; never let a
+  // lone "for 4 hours" be misread as a $4 unit price.
+  if (/unsold|delivery charge|bulk dispatch|per hour for \d|remaining\s+\w+\s+at\b/.test(s)) return null;
 
   // Bulk pricing: "If 5 pens cost $40, how much do 8 pens cost?"  This must be
   // checked before the plain unit-price pattern, which would otherwise read
@@ -158,7 +164,7 @@ function shopping(text) {
 
   // Plain unit price: "Sam buys 3 apples at $2 each. What is the total cost?"
   m = s.match(/(\d+)\s+([a-z ]+?)\s+(?:cost|costs|at|for)\s+\$?\s*(\d+(?:\.\d+)?)\s*(?:each|apiece|per item)?/);
-  if (m && /(?:total|altogether|how much|cost)/.test(s)) {
+  if (m && /(?:total|altogether|how much|cost)/.test(s) && !/^\s*(?:hours?|hrs?|minutes?|mins?|seconds?|days?)\b/.test(s.slice(m.index + m[0].length))) {
     const qty = Number(m[1]);
     const price = Number(m[3]);
     const total = qty * price;
@@ -984,6 +990,138 @@ function physicsWork(text) {
   ], { value: W });
 }
 
+function bakeryRevenue(text) {
+  const s = numberWord(clean(text).toLowerCase());
+  const singular = (w) => (w.endsWith('ies') ? `${w.slice(0, -3)}y` : w.endsWith('ses') ? w.slice(0, -2) : w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
+  const prodRe = /(?:bakes?|produces?|makes?|manufactures?|prepares?|creates?)\s+([a-z][a-z\s]*?)\s+at\s+(?:a\s+)?(?:rate\s+of\s+)?(\d+(?:\.\d+)?)\s*(?:per hour|\/\s*hour|an hour|each hour)\s+for\s+(\d+(?:\.\d+)?)\s*hours?/g;
+  const prodRe2 = /(?:,\s*and|;\s*also|\balso\b)\s+([a-z][a-z\s]*?)\s+at\s+(?:a\s+)?(?:rate\s+of\s+)?(\d+(?:\.\d+)?)\s*(?:per hour|\/\s*hour|an hour|each hour)\s+for\s+(\d+(?:\.\d+)?)\s*hours?/g;
+  const items = [];
+  const seenItems = new Set();
+  const collectProd = (re) => {
+    for (const mm of s.matchAll(re)) {
+      const words = mm[1].trim().replace(/^(?:the\s+|a\s+|an\s+)+/i, '').trim().split(/\s+/).filter(Boolean);
+      const rawItem = words[words.length - 1];
+      if (!rawItem) continue;
+      const sing = singular(rawItem);
+      if (seenItems.has(sing)) continue;
+      seenItems.add(sing);
+      items.push({ item: sing, rate: Number(mm[2]), hours: Number(mm[3]) });
+    }
+  };
+  collectProd(prodRe);
+  collectProd(prodRe2);
+  if (items.length < 2) return null;
+  const unsoldSeg = (s.split('.').find((seg) => /unsold/.test(seg)) || '');
+  for (const it of items) {
+    const um = unsoldSeg.match(new RegExp(`(\\d+(?:\\.\\d+)?)\\s*%\\s+of\\s+(?:the\\s+)?${it.item}s?\\b`));
+    if (!um) return null;
+    it.unsoldPct = Number(um[1]);
+    it.produced = it.rate * it.hours;
+    it.remaining = (it.produced * it.unsoldPct) / 100;
+    const dm1 = s.match(new RegExp(`remaining\\s+${it.item}s?\\b[^.]*?(\\d+(?:\\.\\d+)?)\\s*%\\s+discount[^0-9]*?(?:₹|rs\\.?|\\$)?\\s*([\\d,]+(?:\\.\\d+)?)`));
+    const dm2 = !dm1 && s.match(new RegExp(`remaining\\s+${it.item}s?\\b[^.]*?(?:₹|rs\\.?|\\$)?\\s*([\\d,]+(?:\\.\\d+)?)[^.]*?(\\d+(?:\\.\\d+)?)\\s*%\\s+discount`));
+    if (dm1) {
+      it.discPct = Number(dm1[1]);
+      it.price = Number(dm1[2].replace(/,/g, ''));
+    } else if (dm2) {
+      it.price = Number(dm2[1].replace(/,/g, ''));
+      it.discPct = Number(dm2[2]);
+    } else {
+      return null;
+    }
+    it.discPrice = it.price * (1 - it.discPct / 100);
+    it.revenue = it.remaining * it.discPrice;
+  }
+  const feeM = s.match(/(?:adds?|charges?)[^.]*?(?:flat\s+)?(?:₹|rs\.?|\$)?\s*([\d,]+(?:\.\d+)?)\s+delivery/)
+    || s.match(/delivery\s+(?:charge|fee)\s+of\s+(?:₹|rs\.?|\$)?\s*([\d,]+(?:\.\d+)?)/)
+    || s.match(/(?:fee|charge)\s+of\s+(?:₹|rs\.?|\$)?\s*([\d,]+(?:\.\d+)?)[^.]*?delivery/);
+  const thrM = s.match(/(?:less than|below|under|reaches)\s*(?:₹|rs\.?|\$)?\s*([\d,]+(?:\.\d+)?)/);
+  const itemTotal = items.reduce((acc, it) => acc + it.revenue, 0);
+  let fee = 0;
+  let feeAmount = 0;
+  let threshold = null;
+  if (feeM && thrM) {
+    feeAmount = Number(feeM[1].replace(/,/g, ''));
+    threshold = Number(thrM[1].replace(/,/g, ''));
+    fee = itemTotal < threshold ? feeAmount : 0;
+  }
+  const cur = /₹/.test(text) ? '₹' : (/\$/.test(text) ? '$' : '');
+  const steps = [];
+  for (const it of items) {
+    steps.push(step(`How many ${it.item}s were baked`, `${num(it.rate)} per hour × ${num(it.hours)} hours = ${num(it.produced)}`));
+    steps.push(step(`How many ${it.item}s remain`, `${num(it.unsoldPct)}% of ${num(it.produced)} are unsold, leaving ${num(it.remaining)}`));
+    steps.push(step(`Tuesday revenue for ${it.item}s`, `Price ${cur}${num(it.price)} less ${num(it.discPct)}% = ${cur}${num(it.discPrice)}; ${num(it.remaining)} × ${cur}${num(it.discPrice)} = ${cur}${num(it.revenue)}`));
+  }
+  steps.push(step('Add the Tuesday item total', items.map((it) => `${cur}${num(it.revenue)}`).join(' + ') + ` = ${cur}${num(itemTotal)}`));
+  if (feeM && thrM) {
+    steps.push(step('Check the delivery charge', `${cur}${num(itemTotal)} is ${itemTotal < threshold ? 'less than' : 'at least'} ${cur}${num(threshold)}, so ${fee ? `the ${cur}${num(feeAmount)} delivery charge applies` : 'no delivery charge applies'}`));
+  }
+  const total = itemTotal + fee;
+  steps.push(step('Total Tuesday revenue', `${cur}${num(total)}`));
+  return result('Word problem', `${cur}${num(total)}`, steps, { value: total });
+}
+
+function journeyCost(text) {
+  const s = clean(text).toLowerCase();
+  const grab = (re) => {
+    const mm = s.match(re);
+    return mm ? Number(String(mm[1]).replace(/,/g, '')) : null;
+  };
+  const D = grab(/([\d,]+(?:\.\d+)?)\s*(?:kilometers?|km)\s+apart/) ?? grab(/(?:total distance|distance of)\s*(?:is\s*)?([\d,]+(?:\.\d+)?)/);
+  const speeds = [...s.matchAll(/(\d+(?:\.\d+)?)\s*km\/h/g)].map((mm) => Number(mm[1]));
+  const dur1 = grab(/first\s+(\d+(?:\.\d+)?)\s*hours?/) ?? grab(/for\s+(?:the\s+)?(?:first\s+)?(\d+(?:\.\d+)?)\s*hours?/);
+  const dur2 = grab(/next\s+(\d+(?:\.\d+)?)\s*hours?/);
+  const dur3 = grab(/remaining distance[^.]*?\bin\s+(\d+(?:\.\d+)?)\s*hours?/) ?? grab(/final[^.]*?\bin\s+(\d+(?:\.\d+)?)\s*hours?/);
+  if (D == null || speeds.length < 2 || dur1 == null || dur2 == null || dur3 == null) return null;
+  if (!/fuel|diesel|petrol|gasoline|overtime|bonus/.test(s)) return null;
+  let restHours = 0;
+  const restM = s.match(/(\d+(?:\.\d+)?)\s*[- ]?\s*(minutes?|mins?|hours?|hrs?)\s*(?:rest|stop|break)/) || s.match(/(?:rest stop|break)[^0-9]*?(\d+(?:\.\d+)?)\s*-?\s*(minutes?|hours?)/);
+  if (restM) restHours = /min/.test(restM[2]) ? Number(restM[1]) / 60 : Number(restM[1]);
+  const d1 = speeds[0] * dur1;
+  const d2 = speeds[1] * dur2;
+  const d3 = D - d1 - d2;
+  if (!(d3 > 0)) return null;
+  const fuelRates = [...s.matchAll(/1\s+liters?\s+every\s+(\d+(?:\.\d+)?)\s*kilometers?/gi)].map((mm) => Number(mm[1]));
+  const per100 = s.match(/(\d+(?:\.\d+)?)\s+liters?\s+per\s+100\s*km/);
+  let fuelLiters = null;
+  const segLiters = [];
+  if (fuelRates.length >= 3) {
+    segLiters.push(d1 / fuelRates[0], d2 / fuelRates[1], d3 / fuelRates[2]);
+    fuelLiters = segLiters.reduce((a, b) => a + b, 0);
+  } else if (per100) {
+    fuelLiters = (D * Number(per100[1])) / 100;
+  } else {
+    return null;
+  }
+  const priceM = s.match(/diesel[^0-9]*?(?:₹|rs\.?|\$)?\s*([\d,]+(?:\.\d+)?)\s*(?:per|a|\/)\s*liter/)
+    || s.match(/(?:costs?|price)[^0-9]*?(?:₹|rs\.?|\$)?\s*([\d,]+(?:\.\d+)?)\s*(?:per|a|\/)\s*liter/)
+    || s.match(/([\d,]+(?:\.\d+)?)\s*(?:₹|rs\.?|\$)\s*(?:per|a|\/)\s*liter/);
+  if (!priceM) return null;
+  const price = Number(priceM[1].replace(/,/g, ''));
+  const bonusM = s.match(/bonus of\s*(?:₹|rs\.?|\$)?\s*([\d,]+(?:\.\d+)?)/);
+  const thrM = s.match(/exceeds\s+(\d+(?:\.\d+)?)\s*hours?/);
+  const totalDur = dur1 + dur2 + restHours + dur3;
+  const overtime = bonusM && thrM && totalDur > Number(thrM[1]) ? Number(bonusM[1].replace(/,/g, '')) : 0;
+  const fuelCost = fuelLiters * price;
+  const total = fuelCost + overtime;
+  const cur = /₹/.test(text) ? '₹' : (/\$/.test(text) ? '$' : '');
+  const steps = [
+    step('Distance in each part', `${num(d1)} km at ${num(speeds[0])} km/h, then ${num(d2)} km at ${num(speeds[1])} km/h; remaining ${num(d3)} km`),
+  ];
+  if (segLiters.length === 3) {
+    steps.push(step('Fuel used in each part', `${num(segLiters[0])} L + ${num(segLiters[1])} L + ${num(segLiters[2])} L = ${num(fuelLiters)} L`));
+  } else {
+    steps.push(step('Fuel used', `${num(fuelLiters)} L in total`));
+  }
+  steps.push(step('Fuel cost', `${num(fuelLiters)} L × ${cur}${num(price)} per liter = ${cur}${num(fuelCost)}`));
+  steps.push(step('Total trip duration', `${num(dur1)} + ${num(dur2)}${restHours ? ` + ${num(restHours)} (rest)` : ''} + ${num(dur3)} = ${num(totalDur)} hours`));
+  if (bonusM && thrM) {
+    steps.push(step('Check the overtime bonus', `${num(totalDur)} hours ${totalDur > Number(thrM[1]) ? 'exceeds' : 'does not exceed'} ${num(Number(thrM[1]))} hours, so overtime is ${cur}${num(overtime)}`));
+  }
+  steps.push(step('Total combined cost', `${cur}${num(fuelCost)} + ${cur}${num(overtime)} = ${cur}${num(total)}`));
+  return result('Word problem', `${cur}${num(total)}`, steps, { value: total });
+}
+
 function trainMeet(text) {
   const s = clean(text).toLowerCase();
   const times = [...s.matchAll(/leaves?\s+(?:the\s+)?(?:at\s+)?(?:(\d{1,2})(?::(\d{1,2}))?\s*)?(am|pm|o'?clock)/gi)];
@@ -1123,6 +1261,8 @@ function translateLinear(text) {
 function solveWordProblem(text) {
   const s = clean(text).toLowerCase();
   const handlers = [
+    bakeryRevenue,
+    journeyCost,
     trainMeet,
     trainsApproach,
     borderPath,
@@ -1162,4 +1302,4 @@ function solveWordProblem(text) {
   return null;
 }
 
-module.exports = { solveWordProblem, distanceRateTime, shopping, workProblem, mixture, consecutiveIntegers, ageProblem, twoNumbers, ratioKnownPart, mapScale, inverseProportion, ratioProblem, recipeScale, translateLinear, ticketProblem, coinProblem, numberWord, rectangleSides, pizzaFraction, netRate, growthDoubling, trainMeet, trainsApproach, borderPath, accelerationSimple, roundTripSpeed, maxRectangleArea, tankFillTime, digitNumber, peopleMoney, physicsWork };
+module.exports = { solveWordProblem, distanceRateTime, shopping, workProblem, mixture, consecutiveIntegers, ageProblem, twoNumbers, ratioKnownPart, mapScale, inverseProportion, ratioProblem, recipeScale, translateLinear, ticketProblem, coinProblem, numberWord, rectangleSides, pizzaFraction, netRate, growthDoubling, trainMeet, trainsApproach, borderPath, accelerationSimple, roundTripSpeed, maxRectangleArea, tankFillTime, digitNumber, peopleMoney, physicsWork, bakeryRevenue, journeyCost };
