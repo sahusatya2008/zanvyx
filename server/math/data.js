@@ -28,7 +28,42 @@ function listNumbers(text) {
 function stats(text) {
   const s = clean(text).toLowerCase();
   if (/probabilit|chance|dice|die|coin|flip|card|deck|marble|ball/.test(s)) return null;
-  const kind = /\b(?:standard deviation|std\.? ?dev\.?|sd)\b/.test(s) ? 'sd'
+  // Weighted average: values must be paired with their weights, never pooled
+  // into one unweighted list ("80 with weight 2 and 90 with weight 3").
+  if (/weight/.test(s)) {
+    let pairStrs = [...s.matchAll(/(-?\d+(?:\.\d+)?)\s*(?:with\s+(?:a\s+)?weight|weight(?:ed)?(?:\s+of)?)\s*(-?\d+(?:\.\d+)?)/g)].map((mm) => [mm[1], mm[2]]);
+    if (pairStrs.length < 2) {
+      const wm = s.match(/weighted[^.]*?of\s+([-\d.,\s]+?)\s+with\s+weights?\s+([-\d.,\s]+?)(?:\.|$)/);
+      if (wm) {
+        const vs = wm[1].match(/-?\d+(?:\.\d+)?/g) || [];
+        const ws = wm[2].match(/-?\d+(?:\.\d+)?/g) || [];
+        if (vs.length >= 2 && vs.length === ws.length) pairStrs = vs.map((v, i) => [v, ws[i]]);
+      }
+    }
+    if (pairStrs.length >= 2) {
+      let num = R.ZERO;
+      let den = R.ZERO;
+      const shown = [];
+      for (const [vs, ws] of pairStrs) {
+        const v = R.decimalToBig(vs);
+        const w = R.decimalToBig(ws);
+        num = R.add(num, R.mul(v, w));
+        den = R.add(den, w);
+        shown.push(`${fmt(v)}×${fmt(w)}`);
+      }
+      if (!R.isZero(den)) {
+        const ans = R.div(num, den);
+        return result('Statistics', fmt(ans), [
+          step('Multiply each value by its weight', `${shown.join(' + ')} = ${fmt(num)}`),
+          step('Divide by the total weight', `${fmt(num)} / ${fmt(den)} = ${fmt(ans)}`),
+        ], { value: R.toNumber(ans) });
+      }
+    }
+  }
+  const kind = /interquartile/.test(s) ? 'iqr'
+    : /(?:first|lower)\s+quartile|\bq1\b/.test(s) ? 'q1'
+    : /(?:third|upper)\s+quartile|\bq3\b/.test(s) ? 'q3'
+    : /\b(?:standard deviation|std\.? ?dev\.?|sd)\b/.test(s) ? 'sd'
     : /\bvariance\b/.test(s) ? 'variance'
     : /\bmedian\b/.test(s) ? 'median'
     : /\bmode\b/.test(s) ? 'mode'
@@ -133,6 +168,35 @@ function stats(text) {
       step('Count how often each value appears', [...counts.entries()].map(([x, c]) => `${num(x)}: ${c}`).join(', ')),
       step('Pick the most frequent', answer),
     ], { value: modes });
+  }
+  if (kind === 'q1' || kind === 'q3' || kind === 'iqr') {
+    const medianOf = (arr) => {
+      const m2 = arr.length;
+      if (m2 % 2 === 1) return arr[(m2 - 1) / 2];
+      return (arr[m2 / 2 - 1] + arr[m2 / 2]) / 2;
+    };
+    if (n < 4) return fail('Quartiles need at least four values in this method.', { topic: 'Statistics' });
+    const half = Math.floor(n / 2);
+    const lowerHalf = sorted.slice(0, half);
+    const upperHalf = n % 2 === 1 ? sorted.slice(half + 1) : sorted.slice(half);
+    const q1 = medianOf(lowerHalf);
+    const q3 = medianOf(upperHalf);
+    const iqr = q3 - q1;
+    if (kind === 'iqr') {
+      return result('Statistics', num(iqr), [
+        step('Sort the values', sorted.join(', ')),
+        step('Find the quartiles (median of each half)', `Q1 = ${num(q1)}, Q3 = ${num(q3)}`),
+        step('Subtract', `IQR = Q3 − Q1 = ${num(q3)} − ${num(q1)} = ${num(iqr)}`),
+      ], { value: iqr });
+    }
+    const which = kind === 'q1' ? q1 : q3;
+    const label = kind === 'q1' ? 'first quartile (Q1)' : 'third quartile (Q3)';
+    const halfUsed = kind === 'q1' ? lowerHalf : upperHalf;
+    return result('Statistics', num(which), [
+      step('Sort the values', sorted.join(', ')),
+      step(`Take the ${kind === 'q1' ? 'lower' : 'upper'} half`, halfUsed.join(', ')),
+      step(`Median of that half (${label})`, num(which)),
+    ], { value: which });
   }
   if (kind === 'range') {
     return result('Statistics', num(range), [
@@ -257,10 +321,15 @@ function probability(text) {
 
   // Expected value of a fair die.
   if (/expected value/.test(s) && /die|dice/.test(s)) {
-    return result('Probability', '3.5', [
-      step('List the outcomes and probabilities', '1, 2, 3, 4, 5, 6 each with probability 1/6'),
-      step('Use E(X) = Σ x·P(x)', `(1+2+3+4+5+6)/6 = 21/6 = 3.5`),
-    ], { value: 3.5 });
+    const wordNums = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
+    let dice = 1;
+    const dm = s.match(/(\d+|one|two|three|four|five|six)\s+(?:dice|die)\b/) || s.match(/\b(two|three|four|five|six)\s+dice\b/);
+    if (dm) dice = /^\d+$/.test(dm[1]) ? Number(dm[1]) : (wordNums[dm[1]] || 1);
+    const val = 3.5 * dice;
+    return result('Probability', `${num(val)}`, [
+      step('Expected value of one die', '(1+2+3+4+5+6)/6 = 3.5'),
+      step(dice === 1 ? 'Use it directly' : `Add the expectations for ${dice} dice`, dice === 1 ? 'E = 3.5' : `${dice} × 3.5 = ${num(val)}`),
+    ], { value: val });
   }
 
   // Dice.

@@ -8,7 +8,16 @@
 const R = require('./rational');
 const E = require('./expr');
 
-const fmt = (v) => (R.isRat(v) ? R.formatRat(v) : R.formatNumber(v));
+const fmt = (v) => {
+  if (R.isRat(v)) {
+    if (v.d > 1000000000000n) {
+      const x = R.toNumber(v);
+      if (Number.isFinite(x) && Math.abs(x - Math.round(x)) < 1e-9) return String(Math.round(x));
+    }
+    return R.formatRat(v);
+  }
+  return R.formatNumber(v);
+};
 const isNum = (v) => R.isRat(v) || (typeof v === 'number' && Number.isFinite(v));
 
 function clean(text) {
@@ -1285,6 +1294,19 @@ function limit(text) {
   const target = /inf/i.test(targetRaw) ? Infinity : Number(targetRaw);
   let node;
   try { node = E.parseExpression(exprText); } catch (err) { return fail(`I could not read that expression: ${err.message}`, { topic: 'Calculus' }); }
+  if (!Number.isFinite(target)) {
+    const em = exprText.replace(/\s+/g, ' ').match(/^\(?\s*1\s*\+\s*(-?\d+(?:\.\d+)?)\s*\/\s*([a-z])\s*\)?\s*\^\s*\(?\s*(-?\d+(?:\.\d+)?)?\s*\2\s*\)?$/i);
+    if (em && em[2].toLowerCase() === String(v).toLowerCase()) {
+      const cval = Number(em[1]);
+      const kval = em[3] ? Number(em[3]) : 1;
+      const power = cval * kval;
+      const val = Math.exp(power);
+      return result('Calculus', `≈ ${fmt(val)}`, [
+        step('Recognise the standard limit', `(1 + ${fmt(cval)}/${v})^(${fmt(kval)}${v}) tends to e^${fmt(power)} as ${v} grows without bound`),
+        step('Evaluate', `e^${fmt(power)} ≈ ${fmt(val)}`),
+      ]);
+    }
+  }
   const poly = E.toPoly(node, v);
   if (poly && Number.isFinite(target)) {
     let val = null;
@@ -1410,6 +1432,7 @@ function tangentLine(text) {
   const exprText = clean(text)
     .replace(/^.*?(?:of|to)\s+/i, '')
     .replace(/\s+(?:at|when)\s+[a-z]\s*=\s*-?\d+(?:\.\d+)?.*$/i, '')
+    .replace(/^[a-z]\s*=\s*/i, '')
     .replace(/[?]/g, '')
     .trim();
   let node;
@@ -1690,6 +1713,27 @@ function sequenceTermCount(text) {
 
 function specialSeries(text) {
   const s = clean(text).toLowerCase();
+  {
+    const mRange = s.match(/sum\s+of\s+(?:all\s+)?(even|odd)?\s*(?:integers?|numbers?)?\s+from\s+(\d+)\s+to\s+(\d+)/i);
+    if (mRange) {
+      const kind = mRange[1] || '';
+      let first = Number(mRange[2]);
+      let last = Number(mRange[3]);
+      if (last >= first) {
+        const stepSize = /even|odd/.test(kind) ? 2 : 1;
+        if (/even/.test(kind)) { if (first % 2) first++; if (last % 2) last--; }
+        if (/odd/.test(kind)) { if (!(first % 2)) first++; if (!(last % 2)) last--; }
+        if (first <= last) {
+          const count = (last - first) / stepSize + 1;
+          const total = (count * (first + last)) / 2;
+          return result('Sequences', `${total}`, [
+            step('Identify the arithmetic series', `From ${first} to ${last} in steps of ${stepSize}: ${count} terms`),
+            step('Use the sum formula', `S = n(first + last)/2 = ${count}(${first} + ${last})/2 = ${total}`),
+          ], { value: total });
+        }
+      }
+    }
+  }
   let m = s.match(/sum\s+of\s+(?:the\s+)?first\s+(\d+)\s+(?:(natural|positive|even|odd)\s+)?(?:numbers?|integers?)/i);
   if (m) {
     const n = Number(m[1]);
@@ -1787,6 +1831,26 @@ function percentSolve(text) {
       step('Convert to a percent', `${fmt(part)}/${fmt(whole)} × 100% = ${fmt(value)}%`),
     ], { value });
   }
+  // Sequential changes: "increased by 10% and then decreased by 10%"
+  {
+    const seq = s.match(/\$?\s*(-?\d+(?:\.\d+)?)[\s\S]*?(increased|raised|grew|grown|decreased|reduced|dropped|cut|fell)\s+by\s+(-?\d+(?:\.\d+)?)\s*(?:%|percent)[\s\S]*?(?:then|followed by|and\s+then)\s+(increased|raised|grew|grown|decreased|reduced|dropped|cut|fell)\s+(?:by\s+)?(-?\d+(?:\.\d+)?)\s*(?:%|percent)/i);
+    if (seq) {
+      let value = Number(seq[1]);
+      const base0 = value;
+      const steps = [];
+      const dirs = [seq[2], seq[4]];
+      const pcts = [Number(seq[3]), Number(seq[5])];
+      for (let i = 0; i < 2; i++) {
+        const inc = /increased|raised|grew|grown/.test(dirs[i]);
+        const delta = (value * pcts[i]) / 100;
+        const next = inc ? value + delta : value - delta;
+        steps.push(step(`${inc ? 'Apply the increase' : 'Apply the decrease'}`, `${fmt(value)} ${inc ? '+' : '−'} ${fmt(delta)} = ${fmt(next)}`));
+        value = next;
+      }
+      return result('Percentages', `${fmt(value)}`, steps, { value });
+      void base0;
+    }
+  }
   m = s.match(/(?:increase|decrease)\s+(-?\d+(?:\.\d+)?)\s+by\s+(-?\d+(?:\.\d+)?)\s*(?:%|percent)/);
   if (m) return changeBy(Number(m[1]), Number(m[2]), /increase/.test(s));
   m = s.match(/(-?\d+(?:\.\d+)?)\s+(?:is\s+)?(?:increased|raised|grown|grew)\s+by\s+(-?\d+(?:\.\d+)?)\s*(?:%|percent)/);
@@ -1813,6 +1877,38 @@ function percentSolve(text) {
 
 function interestSolve(text) {
   const s = clean(text).toLowerCase();
+  // Growth factor at simple interest: "a sum doubles in 8 years at simple interest"
+  {
+    const fw = s.match(/\b(doubles?|triples?|quadruples?)\b/);
+    const ym = s.match(/\bin\s+(\d+(?:\.\d+)?)\s+years?\b/);
+    if (fw && ym && /simple\s+interest/.test(s)) {
+      const factor = /double/.test(fw[1]) ? 2 : /triple/.test(fw[1]) ? 3 : 4;
+      const t = Number(ym[1]);
+      const r = ((factor - 1) * 100) / t;
+      return result('Interest', `${fmt(r)}%`, [
+        step('Write the interest', `The amount grows from P to ${factor}P, so I = ${factor - 1}P`),
+        step('Use I = Prt/100', `${factor - 1}P = P·r·${fmt(t)}/100 gives r = ${fmt(r)}%`),
+      ], { value: r });
+    }
+  }
+  // Time unknown: "in how many years will $2000 at 5% earn $350?"
+  if (/how\s+(?:many\s+)?(?:years|long)|in\s+how\s+many/.test(s) && /interest|earn|invest/.test(s)) {
+    const pMatch = s.match(/\$?\s*(\d+(?:\.\d+)?)\s*(?:dollars?)?[^0-9%]*?(\d+(?:\.\d+)?)\s*%(?:\s*per\s+(?:year|annum))?/)
+      || s.match(/principal[^0-9$]*\$?\s*(\d+(?:\.\d+)?)[\s\S]*?(\d+(?:\.\d+)?)\s*%/);
+    const iMatch = s.match(/(?:earn(?:s|ed)?|interest(?:\s+of)?|gain)[^0-9$]*\$?\s*(\d+(?:\.\d+)?)/);
+    if (pMatch && iMatch && !/compound/.test(s)) {
+      const P = Number(pMatch[1]);
+      const rate = Number(pMatch[2]);
+      const I = Number(iMatch[1]);
+      if (P > 0 && rate > 0) {
+        const t = I / ((P * rate) / 100);
+        return result('Interest', `${fmt(t)} years`, [
+          step('Use the simple-interest formula', 'I = P·r·t, so t = I / (P·r)'),
+          step('Substitute', `t = ${fmt(I)} / (${fmt(P)} × ${fmt(rate / 100)}) = ${fmt(t)} years`),
+        ], { value: t });
+      }
+    }
+  }
   const m = s.match(/(?:principal|invest(?:ed|ment)?|deposit(?:ed)?|borrow(?:ed)?|loan\s+of|amount\s+of)?[^0-9$]*\$?\s*(\d+(?:\.\d+)?)[^0-9%]*?(?:at\s*)?(\d+(?:\.\d+)?)\s*%[^0-9]*?(?:for\s*)?(\d+(?:\.\d+)?)\s*(years?|months?|days?)/);
   if (!m) return null;
   const P = Number(m[1]);
@@ -1874,6 +1970,425 @@ function primeFactors(n) {
   return out;
 }
 
+function functionSolve(text) {
+  const s = clean(text);
+  const defs = new Map();
+  for (const dm of s.matchAll(/([a-zA-Z])\s*\(\s*([a-zA-Z])\s*\)\s*=\s*(.+?)(?=,|;|\s+and\s+[a-zA-Z]\s*\(|\.\s|\s+(?:find|evaluate|calculate|compute)\b|$)/g)) {
+    defs.set(dm[1].toLowerCase(), { var: dm[2], expr: dm[3].trim() });
+  }
+  if (!defs.size) return null;
+  const evalCall = (callText) => {
+    const cm = String(callText).trim().match(/^([a-zA-Z])\s*\(([\s\S]*)\)$/);
+    if (!cm) return null;
+    const def = defs.get(cm[1].toLowerCase());
+    if (!def) return null;
+    const inner = cm[2].trim();
+    let val;
+    try {
+      if (/^[a-zA-Z]\s*\(/.test(inner)) {
+        val = evalCall(inner);
+        if (val === null) return null;
+      } else {
+        val = R.toNumber(E.evalNode(E.parseExpression(inner)));
+      }
+      return R.toNumber(E.evalNode(E.parseExpression(def.expr), { [def.var]: val }));
+    } catch {
+      return null;
+    }
+  };
+  if (/\binverse\b/i.test(s)) {
+    const invMatch = s.match(/inverse\s+(?:of\s+)?([a-zA-Z])\s*\(/i);
+    const name = invMatch ? invMatch[1].toLowerCase() : [...defs.keys()][0];
+    const def = defs.get(name);
+    if (!def) return null;
+    let node;
+    try { node = E.parseExpression(def.expr); } catch { return null; }
+    const poly = E.toPoly(node, def.var);
+    if (!poly || E.polyDegree(poly) !== 1) {
+      return fail('I can invert linear functions here; give the function as a degree-1 expression such as f(x) = 3x - 5.', { topic: 'Functions' });
+    }
+    const a = poly.get(1);
+    const b = poly.get(0) || R.ZERO;
+    const numText = b.n < 0n ? `${def.var} + ${fmt(R.abs(b))}` : `${def.var} - ${fmt(b)}`;
+    const rhs = R.isOne(a) ? numText : `(${numText})/${fmt(a)}`;
+    const answer = `${name}⁻¹(${def.var}) = ${rhs}`;
+    return result('Functions', answer, [
+      step('Write y = f(x)', `y = ${def.expr}`),
+      step('Swap x and y', `x = ${def.expr}`),
+      step('Solve for y', answer),
+    ]);
+  }
+  const target = s.match(/(?:find|evaluate|calculate|compute|what is)\s+([a-zA-Z]\s*\([\s\S]*\))\s*\.?\s*$/i);
+  if (target) {
+    const value = evalCall(target[1]);
+    if (value !== null) {
+      return result('Functions', fmt(value), [
+        step('Evaluate the inner argument', `${target[1].trim()} — work from the inside out where calls are nested`),
+        step('Substitute into the definition', `${target[1].trim()} = ${fmt(value)}`),
+      ], { value });
+    }
+  }
+  return null;
+}
+
+function solveExpLog(text) {
+  const s = clean(text);
+  const NUM = '-?\\d+(?:\\.\\d+)?';
+  let m;
+  const logResult = (base, v, C) => {
+    if (!(base > 0) || base === 1) return fail('A logarithm base must be positive and not equal to 1.', { topic: 'Algebra' });
+    let xText;
+    let approx = false;
+    if (Number.isInteger(C) && Number.isInteger(base)) {
+      if (C >= 0 && C <= 1000) xText = (BigInt(base) ** BigInt(C)).toString();
+      else if (C < 0 && C >= -1000) xText = fmt(R.rat(1n, BigInt(base) ** BigInt(-C)));
+      else { xText = fmt(Math.pow(base, C)); approx = true; }
+    } else {
+      xText = fmt(Math.pow(base, C));
+      approx = true;
+    }
+    const answer = `${v} = ${approx ? '≈ ' : ''}${xText}`;
+    return result('Algebra', answer, [
+      step('Use the definition of a logarithm', `log(${base}) ${v} = ${fmt(C)} means ${v} = ${fmt(base)}^${fmt(C)}`),
+      step('Compute', answer),
+    ]);
+  };
+  m = s.match(new RegExp(`log(?:arithm)?\\s+base\\s+(${NUM})\\s+(?:of\\s+)?\\(?\\s*([a-z])\\s*\\)?\\s*=\\s*(${NUM})`, 'i'));
+  if (m) return logResult(Number(m[1]), m[2], Number(m[3]));
+  m = s.match(new RegExp(`log\\s*_\\s*\\{?\\s*(${NUM})\\s*\\}?\\s*\\(?\\s*([a-z])\\s*\\)?\\s*=\\s*(${NUM})`, 'i'));
+  if (m) return logResult(Number(m[1]), m[2], Number(m[3]));
+  m = s.match(new RegExp(`log\\s*\\(\\s*([a-z])\\s*\\)\\s*=\\s*(${NUM})`, 'i'));
+  if (m) return logResult(10, m[1], Number(m[2]));
+  m = s.match(new RegExp(`\\be\\s*\\^\\s*\\(?\\s*([a-z])\\s*\\)?\\s*=\\s*(${NUM})`, 'i'));
+  if (m) {
+    const b = Number(m[2]);
+    if (!(b > 0)) return fail('e^x is always positive, so there is no real solution.', { topic: 'Algebra' });
+    const x = Math.log(b);
+    const answer = `${m[1]} = ${b === 1 ? '0' : fmt(x)}`;
+    return result('Algebra', answer, [
+      step('Take natural logarithms', `x·ln(e) = ln(${fmt(b)})`),
+      step('Compute', `${m[1]} = ${fmt(x)}${b === 1 ? ' = 0' : ''}`),
+    ]);
+  }
+  m = s.match(new RegExp(`(${NUM})\\s*\\^\\s*\\(?\\s*([^=]+?)\\s*\\)?\\s*=\\s*(${NUM})`));
+  if (m) {
+    const a = Number(m[1]);
+    const b = Number(m[3]);
+    let expNode = null;
+    try { expNode = E.parseExpression(m[2]); } catch { expNode = null; }
+    if (expNode && a > 0 && a !== 1 && b > 0) {
+      const vars = [...E.collectVars(expNode)];
+      if (vars.length === 1) {
+        const v = vars[0];
+        const ep = E.toPoly(expNode, v);
+        if (ep && E.polyDegree(ep) === 1) {
+          const p = ep.get(1);
+          const q = ep.get(0) || R.ZERO;
+          let kRat = null;
+          if (Number.isInteger(a) && Number.isInteger(b) && b >= 1) {
+            let pp = 1n;
+            for (let kk = 0; kk <= 10000; kk++) {
+              if (pp === BigInt(b)) { kRat = R.rat(BigInt(kk), 1n); break; }
+              pp *= BigInt(a);
+              if (a > 1 && pp > BigInt(b)) break;
+            }
+          }
+          if (kRat) {
+            const sol = R.div(R.sub(kRat, q), p);
+            return result('Algebra', `${v} = ${fmt(sol)}`, [
+              step('Rewrite the right side as a power', `${fmt(b)} = ${fmt(a)}^${fmt(kRat)}`),
+              step('Equate the exponents and solve', `${polyToExpression(ep, v)} = ${fmt(kRat)} gives ${v} = ${fmt(sol)}`),
+            ]);
+          }
+          const kval = Math.log(b) / Math.log(a);
+          const sol = (kval - R.toNumber(q)) / R.toNumber(p);
+          return result('Algebra', `${v} ≈ ${fmt(sol)}`, [
+            step('Take logs of both sides', `(${polyToExpression(ep, v)})·ln(${fmt(a)}) = ln(${fmt(b)})`),
+            step('Solve', `${v} ≈ ${fmt(sol)}`),
+          ]);
+        }
+      }
+    }
+  }
+  m = s.match(new RegExp(`(${NUM})\\s*\\^\\s*\\(?\\s*([a-z])\\s*\\)?\\s*=\\s*(${NUM})`));
+  if (m) {
+    const a = Number(m[1]);
+    const v = m[2];
+    const b = Number(m[3]);
+    if (!(a > 0) || a === 1) return fail('An exponential base must be positive and not equal to 1.', { topic: 'Algebra' });
+    if (!(b > 0)) return fail(`${fmt(a)}^x is always positive for real x, so there is no real solution.`, { topic: 'Algebra' });
+    if (Number.isInteger(a) && Number.isInteger(b)) {
+      let p = 1n;
+      const ab = BigInt(a);
+      for (let k = 0; k <= 10000; k++) {
+        if (p === BigInt(b)) {
+          return result('Algebra', `${v} = ${k}`, [
+            step('Rewrite the right side as a power', `${fmt(b)} = ${fmt(a)}^${k}`),
+            step('Equate the exponents', `${v} = ${k}`),
+          ]);
+        }
+        p *= ab;
+        if (p > BigInt(b) && a > 1) break;
+      }
+    }
+    const x = Math.log(b) / Math.log(a);
+    return result('Algebra', `${v} ≈ ${fmt(x)}`, [
+      step('Take logarithms of both sides', `${v}·ln(${fmt(a)}) = ln(${fmt(b)})`),
+      step('Solve', `${v} = ln(${fmt(b)}) / ln(${fmt(a)}) ≈ ${fmt(x)}`),
+    ]);
+  }
+  return null;
+}
+
+function solveInequality(text) {
+  let s = clean(text).replace(/\?+\s*$/, '').trim();
+  s = s.replace(/^(?:solve|find|determine)\s+(?:the\s+)?(?:inequality\s+)?/i, '');
+  s = s.replace(/^[^0-9+\-()]*:\s*/, '');
+  const m = s.match(/^(.+?)\s*(>=|<=|>|<)\s*(.+)$/);
+  if (!m) return null;
+  let ln;
+  let rn;
+  try {
+    ln = E.parseExpression(m[1].trim());
+    rn = E.parseExpression(m[3].trim());
+  } catch {
+    return null;
+  }
+  const vars = new Set([...E.collectVars(ln), ...E.collectVars(rn)]);
+  if (vars.size !== 1) return null;
+  const v = [...vars][0];
+  const op = m[2];
+  const poly = E.toPoly({ t: 'op', op: '-', a: ln, b: rn }, v);
+  if (!poly) return null;
+  const deg = E.polyDegree(poly);
+  const flip = { '>': '<', '<': '>', '>=': '<=', '<=': '>=' };
+  if (deg === 1) {
+    const a = poly.get(1);
+    const b = poly.get(0) || R.ZERO;
+    const root = R.div(R.neg(b), a);
+    const rel = a.n < 0n ? flip[op] : op;
+    const answer = `${v} ${rel} ${fmt(root)}`;
+    const steps = [
+      step('Move everything to one side', `${polyToExpression(poly, v)} ${op} 0`),
+      step('Solve the equality', `${v} = ${fmt(root)}`),
+    ];
+    if (a.n < 0n) steps.push(step('Note the sign flip', `Dividing by the negative coefficient ${fmt(a)} reverses the inequality direction.`));
+    steps.push(step('State the solution', answer));
+    return result('Inequalities', answer, steps);
+  }
+  if (deg === 2) {
+    const a = poly.get(2);
+    const b = poly.get(1) || R.ZERO;
+    const c = poly.get(0) || R.ZERO;
+    const disc = R.sub(R.mul(b, b), R.mul(R.rat(4n, 1n), R.mul(a, c)));
+    const strict = op === '>' || op === '<';
+    const isGreater = op === '>' || op === '>=';
+    if (disc.n < 0n) {
+      const holds = (a.n > 0n) === isGreater;
+      const answer = holds ? 'All real numbers' : 'No solution';
+      return result('Inequalities', answer, [
+        step('Move everything to one side', `${polyToExpression(poly, v)} ${op} 0`),
+        step('Check the discriminant', `b² − 4ac = ${fmt(disc)} < 0, so the expression never equals 0 and keeps the sign of its leading coefficient.`),
+        step('Conclude', answer),
+      ]);
+    }
+    if (disc.n === 0n) {
+      const root = R.div(R.neg(b), R.mul(R.rat(2n, 1n), a));
+      let answer;
+      if (isGreater && strict) answer = `${v} ≠ ${fmt(root)}`;
+      else if (isGreater) answer = 'All real numbers';
+      else if (strict) answer = 'No solution';
+      else answer = `${v} = ${fmt(root)}`;
+      return result('Inequalities', answer, [
+        step('Move everything to one side', `${polyToExpression(poly, v)} ${op} 0`),
+        step('The discriminant is 0', `There is one repeated root, ${v} = ${fmt(root)}.`),
+        step('Conclude', answer),
+      ]);
+    }
+    const sq = sqrtParts(disc);
+    let r1;
+    let r2;
+    let exact = false;
+    if (sq && sq.inside === 1) {
+      const twoA = R.mul(R.rat(2n, 1n), a);
+      const ra = R.div(R.add(R.neg(b), sq.outside), twoA);
+      const rb = R.div(R.sub(R.neg(b), sq.outside), twoA);
+      r1 = R.toNumber(ra) < R.toNumber(rb) ? ra : rb;
+      r2 = R.toNumber(ra) < R.toNumber(rb) ? rb : ra;
+      exact = true;
+    } else {
+      const sd = Math.sqrt(R.toNumber(disc));
+      const twoA = 2 * R.toNumber(a);
+      const nb = R.toNumber(R.neg(b));
+      r1 = (nb - sd) / twoA;
+      r2 = (nb + sd) / twoA;
+      if (r1 > r2) [r1, r2] = [r2, r1];
+    }
+    const f1 = exact ? fmt(r1) : fmt(r1);
+    const f2 = exact ? fmt(r2) : fmt(r2);
+    const open = strict ? '<' : '<=';
+    const openR = strict ? '<' : '<=';
+    const answer = isGreater
+      ? `${v} ${open} ${f1} or ${v} ${openR === '<' ? '>' : '>='} ${f2}`
+      : `${f1} ${open} ${v} ${openR} ${f2}`;
+    return result('Inequalities', `${exact ? '' : '≈ '}${answer}`, [
+      step('Move everything to one side', `${polyToExpression(poly, v)} ${op} 0`),
+      step('Find the roots', `${v} = ${f1} and ${v} = ${f2}`),
+      step('Read the sign intervals', `The parabola is ${a.n > 0n ? 'upward' : 'downward'}, so the ${isGreater ? 'positive' : 'negative'} region is the answer.`),
+    ]);
+  }
+  return null;
+}
+
+function trigEquationSolve(text) {
+  const s = clean(text);
+  const m = s.match(/\b(sin|cos|tan)\s*\(?\s*([a-z])\s*\)?\s*=\s*(-?\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)/i);
+  if (!m) return null;
+  const fn = m[1].toLowerCase();
+  const v = m[2];
+  const kStr = m[3].replace(/\s+/g, '');
+  let k;
+  if (kStr.includes('/')) {
+    const [na, nb] = kStr.split('/').map(Number);
+    k = nb === 0 ? NaN : na / nb;
+  } else {
+    k = Number(kStr);
+  }
+  if ((fn === 'sin' || fn === 'cos') && Math.abs(k) > 1) {
+    return fail(`There is no real angle whose ${fn} is ${fmt(k)}, because ${fn} always lies between -1 and 1.`, { topic: 'Trigonometry' });
+  }
+  let lo = 0;
+  let hi = 360;
+  const bm = s.match(/between\s+(-?\d+(?:\.\d+)?)\s+and\s+(-?\d+(?:\.\d+)?)/i)
+    || s.match(new RegExp(`(-?\\d+(?:\\.\\d+)?)\\s*(?:<=|<)\\s*${v}\\s*(?:<=|<)\\s*(-?\\d+(?:\\.\\d+)?)`));
+  if (bm) {
+    lo = Number(bm[1]);
+    hi = Number(bm[2]);
+  }
+  const useRad = /radians?/i.test(s) || (/\bpi\b/i.test(s) && hi < 20);
+  const toDeg = (rad) => (rad * 180) / Math.PI;
+  let alpha;
+  let bases;
+  let period;
+  if (fn === 'sin') {
+    alpha = toDeg(Math.asin(k));
+    bases = [alpha, 180 - alpha];
+    period = 360;
+  } else if (fn === 'cos') {
+    alpha = toDeg(Math.acos(k));
+    bases = [alpha, -alpha];
+    period = 360;
+  } else {
+    alpha = toDeg(Math.atan(k));
+    bases = [alpha];
+    period = 180;
+  }
+  const found = new Map();
+  for (const base of bases) {
+    for (let n = -3; n <= 3; n++) {
+      const val = base + n * period;
+      if (val >= lo - 1e-9 && val <= hi + 1e-9) found.set(Math.round(val * 1e9), val);
+    }
+  }
+  const sols = [...found.values()].sort((x, y) => x - y);
+  if (!sols.length) return fail(`No solution for ${fn}(${v}) = ${fmt(k)} lies between ${fmt(lo)} and ${fmt(hi)}.`, { topic: 'Trigonometry' });
+  const fmtSol = (deg) => {
+    const nearInt = Math.round(deg);
+    const degText = Math.abs(deg - nearInt) < 1e-9 ? String(nearInt) : String(Number(deg.toFixed(4)));
+    return useRad ? `${Number(((deg * Math.PI) / 180).toFixed(6))}` : `${degText}°`;
+  };
+  const answer = sols.map((d) => `${v} = ${fmtSol(d)}`).join(' or ');
+  return result('Trigonometry', answer, [
+    step('Take the inverse function', `${v} = ${fn}⁻¹(${fmt(k)}) gives the principal value ${fmtSol(alpha)}${useRad ? ' rad' : ''}`),
+    step('Add the period', `${fn} repeats every ${period}°${useRad ? ` (${period}° = ${Number(((period * Math.PI) / 180).toFixed(4))} rad)` : ''}, and the symmetry of ${fn} gives the other family where applicable`),
+    step('Keep the values in range', answer),
+  ]);
+}
+
+function parseComplex(raw) {
+  const t = String(raw).trim().replace(/\s+/g, '');
+  let m = t.match(/^(-?\d+(?:\.\d+)?)([+-])(?:(\d+(?:\.\d+)?))?i$/);
+  if (m) {
+    const im = R.decimalToBig(`${m[2]}${m[3] || '1'}`);
+    return { re: R.decimalToBig(m[1]), im };
+  }
+  m = t.match(/^(-?\d+(?:\.\d+)?)i$/);
+  if (m) return { re: R.ZERO, im: R.decimalToBig(m[1]) };
+  m = t.match(/^(-?)i$/);
+  if (m) return { re: R.ZERO, im: R.decimalToBig(m[1] ? '-1' : '1') };
+  m = t.match(/^(-?\d+(?:\.\d+)?)$/);
+  if (m) return { re: R.decimalToBig(m[1]), im: R.ZERO };
+  return null;
+}
+
+function fmtComplex(z) {
+  if (R.isZero(z.im)) return fmt(z.re);
+  const mag = R.abs(z.im);
+  const coeff = R.isOne(mag) ? 'i' : `${fmt(mag)}i`;
+  if (R.isZero(z.re)) return z.im.n < 0n ? `-${coeff}` : coeff;
+  return `${fmt(z.re)} ${z.im.n < 0n ? '-' : '+'} ${coeff}`;
+}
+
+function complexSolve(text) {
+  const s = clean(text);
+  const modM = s.match(/modulus|magnitude|absolute value/i);
+  if (modM) {
+    const lit = s.slice(modM.index).match(/(-?\d+(?:\.\d+)?(?:\s*[+-]\s*\d*(?:\.\d+)?\s*i)?|-?\d+(?:\.\d+)?\s*i|-?i)\b/);
+    if (lit) {
+      const z = parseComplex(lit[1]);
+      if (z) {
+        const s2 = R.add(R.mul(z.re, z.re), R.mul(z.im, z.im));
+        const sq = sqrtParts(s2);
+        let answer;
+        if (sq && sq.inside === 1) {
+          answer = fmt(sq.outside);
+        } else {
+          answer = `≈ ${fmt(Math.sqrt(R.toNumber(s2)))}`;
+        }
+        return result('Complex numbers', answer, [
+          step('Read the parts', `${fmtComplex(z)} has real part ${fmt(z.re)} and imaginary part ${fmt(z.im)}`),
+          step('Use the modulus formula', `|a + bi| = √(a² + b²) = √(${fmt(s2)})`),
+          step('Compute', answer),
+        ]);
+      }
+    }
+  }
+  const tryOp = (aText, op, bText) => {
+    const A = parseComplex(aText);
+    const B = parseComplex(bText);
+    if (!A || !B) return null;
+    if (R.isZero(A.im) && R.isZero(B.im) && !/i/.test(aText + bText)) return null;
+    let res;
+    if (op === '+') res = { re: R.add(A.re, B.re), im: R.add(A.im, B.im) };
+    else if (op === '-') res = { re: R.sub(A.re, B.re), im: R.sub(A.im, B.im) };
+    else if (op === '*') res = { re: R.sub(R.mul(A.re, B.re), R.mul(A.im, B.im)), im: R.add(R.mul(A.re, B.im), R.mul(A.im, B.re)) };
+    else if (op === '/') {
+      const den = R.add(R.mul(B.re, B.re), R.mul(B.im, B.im));
+      if (R.isZero(den)) return null;
+      res = {
+        re: R.div(R.add(R.mul(A.re, B.re), R.mul(A.im, B.im)), den),
+        im: R.div(R.sub(R.mul(A.im, B.re), R.mul(A.re, B.im)), den),
+      };
+    } else return null;
+    return result('Complex numbers', fmtComplex(res), [
+      step('Expand using i² = −1', `(${fmtComplex(A)}) ${op} (${fmtComplex(B)})`),
+      step('Combine like terms', `= ${fmtComplex(res)}`),
+    ]);
+  };
+  let pm = s.match(/\(([^()]*)\)\s*([*+\-/x×])?\s*\(([^()]*)\)/);
+  if (pm && /i/.test(pm[1] + pm[3])) {
+    const r = tryOp(pm[1], pm[2] || '*', pm[3]);
+    if (r) return r;
+  }
+  const LIT = '(-?\\d+(?:\\.\\d+)?(?:\\s*[+-]\\s*\\d*(?:\\.\\d+)?\\s*i)?|-?\\d+(?:\\.\\d+)?\\s*i|-?i)';
+  const bm = s.match(new RegExp(`${LIT}\\s*([+*\\-/])\\s*${LIT}`));
+  if (bm && /i/.test(bm[1] + bm[3])) {
+    const r = tryOp(bm[1], bm[2], bm[3]);
+    if (r) return r;
+  }
+  return null;
+}
+
 function numberTheory(text) {
   const s = clean(text).toLowerCase();
   // Modular remainder: "remainder when 7^2026 is divided by 100",
@@ -1894,10 +2409,10 @@ function numberTheory(text) {
   let lastDigits = false;
   let digitsCount = null;
   if (!mm) {
-    const lm = s.match(/last\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+digits?\s+of\s+(-?\d+)\s*(?:\^|\*\*)\s*\(?\s*(-?\d+)/);
+    const lm = s.match(/last\s+(?:(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+)?digits?\s+of\s+(-?\d+)\s*(?:\^|\*\*)\s*\(?\s*(-?\d+)/);
     if (lm) {
       const wmap = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
-      digitsCount = /^\d+$/.test(lm[1]) ? Number(lm[1]) : wmap[lm[1]];
+      digitsCount = !lm[1] ? 1 : (/^\d+$/.test(lm[1]) ? Number(lm[1]) : wmap[lm[1]]);
       if (digitsCount != null && digitsCount >= 1 && digitsCount <= 15) {
         mm = [lm[0], lm[2], lm[3], String(10 ** digitsCount)];
         lastDigits = true;
@@ -2175,6 +2690,7 @@ module.exports = {
   derivative, integral, limit, tangentLine, diffNode,
   sequence, specialSeries, parseNumberList,
   fibonacci, sequenceTermCount, discriminant, areaBetweenCurves,
+  functionSolve, solveExpLog, solveInequality, trigEquationSolve, complexSolve,
   percentSolve, interestSolve, profitSolve,
   numberTheory, baseSolve, romanSolve, ratioSolve,
   primeFactors, divisorsOf,

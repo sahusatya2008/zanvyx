@@ -409,6 +409,21 @@ function pyramid(text) {
 }
 
 function polygon(text) {
+  {
+    const low = clean(text).toLowerCase();
+    const sumM = low.match(/sum[^.]*?(\d+(?:\.\d+)?)/);
+    if (/polygon|sides/.test(low) && /sum/.test(low) && /angle/.test(low) && sumM) {
+      const sumDeg = Number(sumM[1]);
+      const nSides = sumDeg / 180 + 2;
+      if (Math.abs(nSides - Math.round(nSides)) < 1e-9 && nSides >= 3) {
+        return result('Geometry', `${Math.round(nSides)} sides`, [
+          step('Use the angle-sum formula', 'Sum of interior angles = (n − 2) × 180°'),
+          step('Solve for n', `n = ${num(sumDeg)}/180 + 2 = ${Math.round(nSides)}`),
+        ], { value: Math.round(nSides) });
+      }
+      return fail('That angle sum does not give a whole number of sides.', { topic: 'Geometry' });
+    }
+  }
   const m = clean(text).match(/\b(?:regular\s+)?(triangle|quadrilateral|pentagon|hexagon|heptagon|octagon|nonagon|decagon|dodecagon|(\d+)-?gon)\b/i);
   if (!m) return null;
   let n;
@@ -490,6 +505,36 @@ function pythagorean(text) {
   return null;
 }
 
+function vectorOps(text) {
+  const low = clean(text).toLowerCase();
+  const lists = [...clean(text).matchAll(/\(\s*(-?\d+(?:\.\d+)?(?:\s*,\s*-?\d+(?:\.\d+)?)+)\s*\)/g)]
+    .map((mm) => mm[1].split(',').map(Number));
+  if (/dot\s+product/.test(low)) {
+    if (lists.length < 2 || lists[0].length !== lists[1].length) {
+      return fail('Give two vectors of the same length, for example: dot product of (1,2,3) and (4,5,6).', { topic: 'Geometry' });
+    }
+    const [A, B] = lists;
+    const val = A.reduce((acc, x, i) => acc + x * B[i], 0);
+    return result('Geometry', `${num(val)}`, [
+      step('Multiply corresponding components', A.map((x, i) => `${num(x)}×${num(B[i])}`).join(' + ')),
+      step('Add the products', `${A.map((x, i) => num(x * B[i])).join(' + ')} = ${num(val)}`),
+    ], { value: val });
+  }
+  if (/magnitude|norm/.test(low) && /vector/.test(low)) {
+    if (!lists.length) return fail('Give the vector components, for example: magnitude of vector (3,4).', { topic: 'Geometry' });
+    const A = lists[0];
+    const ss = A.reduce((acc, x) => acc + x * x, 0);
+    const val = Math.sqrt(ss);
+    const isPerfect = Math.abs(val - Math.round(val)) < 1e-12;
+    const answer = isPerfect ? `${Math.round(val)}` : `√${num(ss)} ≈ ${num(val)}`;
+    return result('Geometry', answer, [
+      step('Square each component', A.map((x) => `${num(x)}² = ${num(x * x)}`).join(', ')),
+      step('Add and take the square root', `√(${A.map((x) => num(x * x)).join(' + ')}) = ${answer}`),
+    ], { value: val });
+  }
+  return null;
+}
+
 function coordinateGeometry(text) {
   let p1 = getPoint(text, ['point 1', 'p1', 'first point', 'a']);
   let p2 = getPoint(text, ['point 2', 'p2', 'second point', 'b']);
@@ -565,6 +610,10 @@ function solveGeometry(text) {
   if (/inscribed/.test(s) && /cylinder/.test(s) && /cone/.test(s)) {
     const insc = inscribedCylinder(text);
     if (insc) return insc;
+  }
+  if (/dot\s+product/.test(s) || ((/magnitude|norm/.test(s)) && /vector/.test(s))) {
+    const vo = vectorOps(text);
+    if (vo) return vo;
   }
   if (/coordinate|points?|midpoint|distance|slope|line through|equation of the line/.test(s)) {
     if (/slope|midpoint|distance/.test(s)) {
@@ -949,6 +998,11 @@ const UNIT_TABLE = {
   pt: { base: 'l', factor: 0.473176473, label: 'US pints' },
   cup: { base: 'l', factor: 0.2365882365, label: 'US cups' },
   floz: { base: 'l', factor: 0.0295735295625, label: 'US fluid ounces' },
+  m3: { base: 'l', factor: 1000, label: 'cubic metres' },
+  cm3: { base: 'l', factor: 0.001, label: 'cubic centimetres' },
+  km3: { base: 'l', factor: 1000000000, label: 'cubic kilometres' },
+  ft3: { base: 'l', factor: 28.316846592, label: 'cubic feet' },
+  in3: { base: 'l', factor: 0.016387064, label: 'cubic inches' },
 
   // speed, base m/s
   'm/s': { base: 'mps', factor: 1, label: 'metres per second' },
@@ -981,6 +1035,12 @@ function unitSolve(text) {
   if (!/\b(?:convert|conversion|how many|how much|in|to|into)\b/i.test(text)) return null;
   const s = clean(text).toLowerCase()
     .replace(/²/g, '^2')
+    .replace(/³/g, '^3')
+    .replace(/\bcubic\s+(centimetres?|centimeters?)\b/g, 'cm^3')
+    .replace(/\bcubic\s+(kilometres?|kilometers?)\b/g, 'km^3')
+    .replace(/\bcubic\s+(metres?|meters?)\b/g, 'm^3')
+    .replace(/\bcubic\s+(feet|foot)\b/g, 'ft^3')
+    .replace(/\bcubic\s+(inches?|inch)\b/g, 'in^3')
     .replace(/\bsquare\s+(centimetres?|centimeters?)\b/g, 'cm^2')
     .replace(/\bsquare\s+(millimetres?|millimeters?)\b/g, 'mm^2')
     .replace(/\bsquare\s+(kilometres?|kilometers?)\b/g, 'km^2')
@@ -1058,6 +1118,9 @@ function normalizeUnit(raw) {
     milesperhour: 'mph', mileshour: 'mph',
     metersperhour: 'km/h', metresperhour: 'km/h',
     squaremetres: 'm2', squaremeters: 'm2', squaremetre: 'm2', squaremeter: 'm2',
+    cubicmetres: 'm3', cubicmeters: 'm3', cubicmetre: 'm3', cubicmeter: 'm3',
+    cubiccentimetres: 'cm3', cubiccentimeters: 'cm3', cubiccentimetre: 'cm3', cubiccentimeter: 'cm3',
+    cubickilometres: 'km3', cubickilometers: 'km3', cubicfeet: 'ft3', cubicinches: 'in3',
     squarecentimetres: 'cm2', squarecentimeters: 'cm2', squarecentimetre: 'cm2', squarecentimeter: 'cm2',
     squaremillimetres: 'mm2', squaremillimeters: 'mm2',
     squarekilometres: 'km2', squarekilometers: 'km2',

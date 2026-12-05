@@ -236,6 +236,43 @@ function mixture(text) {
       step('Compute', `${num(concentration)}%`),
     ], { value: concentration });
   }
+  // Unknown amount first: "How many liters of 20% acid must be mixed with
+  // 10 liters of 50% acid to get a 35% solution?"
+  const m2 = s.match(/how\s+many\s+(liters?|litres?|l|ml|gallons?|grams?|kg)?[^.]*?(\d+(?:\.\d+)?)\s*%\s*(?:solution|acid|sugar|salt|alcohol)?[^.]*?(?:mixed\s+with|plus|add(?:ed)?(?:\s+to)?)\s+(\d+(?:\.\d+)?)\s*(liters?|litres?|l|ml|gallons?|grams?|kg)?\s*(?:of\s+)?(?:a\s+)?(\d+(?:\.\d+)?)\s*%[^.]*?(?:to\s+(?:get|make)|get|make)\s*(?:a\s+)?(\d+(?:\.\d+)?)\s*%/);
+  if (m2) {
+    const c1 = Number(m2[2]);
+    const v2 = Number(m2[3]);
+    const c2 = Number(m2[5]);
+    const ct = Number(m2[6]);
+    const unit = m2[1] || m2[4] || 'liters';
+    if (ct !== c1 && (ct - c1) * (c2 - ct) >= 0) {
+      const x = (v2 * (c2 - ct)) / (ct - c1);
+      if (x > 0) {
+        return result('Word problem', `${num(x)} ${unit}`, [
+          step('Let the unknown amount be x', `${num(c1)}%·x + ${num(c2)}%·${num(v2)} = ${num(ct)}%·(x + ${num(v2)})`),
+          step('Solve for x', `x = ${num(v2)} × (${num(c2)} − ${num(ct)}) / (${num(ct)} − ${num(c1)}) = ${num(x)} ${unit}`),
+        ], { value: x });
+      }
+    }
+  }
+  // "How much 30% acid do I add to 50 liters of 10% acid to get 20%?"
+  const m3 = s.match(/(\d+(?:\.\d+)?)\s*%\s*(?:solution|acid|sugar|salt|alcohol)?[^.]*?(?:add|mix|pour)[^.]*?(?:to|with|into)\s+(\d+(?:\.\d+)?)\s*(liters?|litres?|l|ml|gallons?|grams?|kg)?\s*(?:of\s+)?(?:a\s+)?(\d+(?:\.\d+)?)\s*%(?:\s*(?:solution|acid|sugar|salt|alcohol))?[^.]*?(?:get|make|to\s+(?:get|make))\s*(?:a\s+)?(\d+(?:\.\d+)?)\s*%/);
+  if (m3) {
+    const c1 = Number(m3[1]);
+    const v2 = Number(m3[2]);
+    const c2 = Number(m3[4]);
+    const ct = Number(m3[5]);
+    const unit = m3[3] || 'liters';
+    if (ct !== c1 && (ct - c1) * (c2 - ct) >= 0) {
+      const x = (v2 * (ct - c2)) / (c1 - ct);
+      if (x > 0) {
+        return result('Word problem', `${num(x)} ${unit}`, [
+          step('Let the amount to add be x', `${num(c1)}%·x + ${num(c2)}%·${num(v2)} = ${num(ct)}%·(x + ${num(v2)})`),
+          step('Solve for x', `x = ${num(v2)} × (${num(ct)} − ${num(c2)}) / (${num(c1)} − ${num(ct)}) = ${num(x)} ${unit}`),
+        ], { value: x });
+      }
+    }
+  }
   return null;
 }
 
@@ -296,12 +333,36 @@ function ageProblem(text) {
       ], { value: { younger, older } });
     }
   }
+  // Future/past ages: "In how many years will the father be twice as old?"
+  {
+    const ageMatches = [...s.matchAll(/\bis\s+(\d+)(?:\s+years?\s+old)?\b/g)].map((mm) => Number(mm[1])).filter((v) => v >= 0 && v < 1000);
+    const multMatch = s.match(/\b(twice|double|(\d+(?:\.\d+)?)\s+times)\b/) || s.match(/\b(\d+(?:\.\d+)?)\s+times\s+as\s+old\b/);
+    if (ageMatches.length >= 2 && multMatch && /in\s+how\s+many\s+years|how\s+many\s+years|years\s+(?:from\s+now|later|ago)|when\s/.test(s)) {
+      const k = /twice|double/.test(multMatch[1]) ? 2 : Number(multMatch[2] || multMatch[1]);
+      const older = Math.max(ageMatches[0], ageMatches[1]);
+      const younger = Math.min(ageMatches[0], ageMatches[1]);
+      if (k && k !== 1) {
+        const t = (older - k * younger) / (k - 1);
+        if (t >= 0) {
+          return result('Word problem', `${num(t)} years`, [
+            step('Set up the equation', `${num(older)} + t = ${num(k)}(${num(younger)} + t)`),
+            step('Solve for t', `t = ${num(t)} years`),
+          ], { value: t });
+        }
+        return result('Word problem', `That was ${num(-t)} years ago`, [
+          step('Set up the equation', `${num(older)} + t = ${num(k)}(${num(younger)} + t) with t negative for the past`),
+          step('Solve for t', `t = ${num(t)}, so it happened ${num(-t)} years ago`),
+        ], { value: t });
+      }
+    }
+  }
   return null;
 }
 
 function twoNumbers(text) {
   const s = numberWord(clean(text).toLowerCase());
-  let m = s.match(/sum\s+of\s+(?:two|2)\s+numbers?\s+(?:is|=)\s+(-?\d+)[^.]*?difference\s+(?:is|=)\s+(-?\d+)/);
+  let m = s.match(/(?:2|two)\s+numbers?\s+sum\s+(?:to|is|=)\s+(-?\d+)(?:\.\d+)?[^.]*?difference\s+(?:is|=|of)\s+(-?\d+)(?:\.\d+)?/)
+    || s.match(/sum\s+of\s+(?:two|2)\s+numbers?\s+(?:is|=)\s+(-?\d+)[^.]*?difference\s+(?:is|=)\s+(-?\d+)/);
   if (m) {
     const sum = Number(m[1]);
     const diff = Number(m[2]);
@@ -790,6 +851,139 @@ function borderPath(text) {
   return result('Geometry', answer, steps, { value: root });
 }
 
+function roundTripSpeed(text) {
+  const s = clean(text).toLowerCase();
+  if (!/average\s+speed/.test(s)) return null;
+  if (!/return|back|round\s*trip|whole\s+journey|entire\s+journey|both\s+ways/.test(s)) return null;
+  const speeds = [...s.matchAll(/(\d+(?:\.\d+)?)\s*(km\s*\/\s*h|mph|miles?\s+per\s+hour|kilomet(?:er|re)s?\s*per\s+hour)\b/gi)];
+  if (speeds.length < 2) return null;
+  const s1 = Number(speeds[0][1]);
+  const s2 = Number(speeds[1][1]);
+  if (!(s1 > 0) || !(s2 > 0)) return null;
+  const avg = (2 * s1 * s2) / (s1 + s2);
+  const unit = /mph|miles/i.test(speeds[0][2]) ? 'mph' : 'km/h';
+  return result('Word problem', `${num(avg)} ${unit}`, [
+    step('Same distance each way', 'Let the one-way distance be d. Total distance is 2d and total time is d/s₁ + d/s₂.'),
+    step('Average speed = total distance / total time', `2d / (d/${num(s1)} + d/${num(s2)}) = ${num(avg)} ${unit}`),
+  ], { value: avg });
+}
+
+function maxRectangleArea(text) {
+  const s = clean(text).toLowerCase();
+  if (!/rectangle/.test(s) || !/maximum|max\.?|largest|greatest/.test(s) || !/perimeter/.test(s)) return null;
+  const pm = s.match(/perimeter\s*(?:of\s*)?(?:is|=|:)?\s*(\d+(?:\.\d+)?)/) || s.match(/(\d+(?:\.\d+)?)\s*(?:meters?|metres?|cm|feet|ft|m)?\s*perimeter/);
+  if (!pm) return null;
+  const P = Number(pm[1]);
+  const side = P / 4;
+  const A = side * side;
+  const unitM = s.match(/perimeter[^.]*?\b(meters?|metres?|cm|feet|ft|m)\b/);
+  const unitWord = unitM ? ({ meter: 'meters', meters: 'meters', metre: 'meters', metres: 'meters', m: 'meters', cm: 'cm', feet: 'feet', ft: 'feet' }[unitM[1]] || 'meters') : null;
+  const answer = unitWord ? `${num(A)} square ${unitWord}` : `${num(A)} square units`;
+  return result('Word problem', answer, [
+    step('Write the area in terms of one side', `If one side is x, the other is ${num(P / 2)} − x, so A = x(${num(P / 2)} − x).`),
+    step('Maximise', `dA/dx = 0 gives x = ${num(side)}, so both sides equal ${num(side)} (a square).`),
+    step('Maximum area', answer),
+  ], { value: A });
+}
+
+function tankFillTime(text) {
+  const s = clean(text).toLowerCase();
+  if (!/\b(?:tank|container|pool|bathtub|bucket|reservoir)\b/.test(s)) return null;
+  const grab = (re) => {
+    const mm = s.match(re);
+    return mm ? Number(mm[1]) : null;
+  };
+  const V0 = grab(/contains?\s+(\d+(?:\.\d+)?)/) ?? grab(/currently\s+(?:has|holds?)\s+(\d+(?:\.\d+)?)/);
+  const leak = grab(/leaks?\s+(?:at\s+)?(\d+(?:\.\d+)?)/);
+  const fill = grab(/fill(?:s|ed|ing)?\s+(?:at\s+)?(\d+(?:\.\d+)?)/);
+  const target = grab(/reach(?:es|ed)?\s+(\d+(?:\.\d+)?)/);
+  if (V0 == null || target == null || leak == null || fill == null) return null;
+  const net = fill - leak;
+  if (net > 0 && target > V0) {
+    const t = (target - V0) / net;
+    return result('Word problem', `${num(t)} hours`, [
+      step('Find the net rate', `Fill ${num(fill)} − leak ${num(leak)} = ${num(net)} per hour`),
+      step('Divide the needed gain by the net rate', `(${num(target)} − ${num(V0)}) / ${num(net)} = ${num(t)} hours`),
+    ], { value: t });
+  }
+  if (net < 0 && target < V0) {
+    const t = (V0 - target) / -net;
+    return result('Word problem', `${num(t)} hours`, [
+      step('Find the net rate', `Fill ${num(fill)} − leak ${num(leak)} = ${num(net)} per hour (losing ${num(-net)} per hour)`),
+      step('Divide the needed loss by the net rate', `(${num(V0)} − ${num(target)}) / ${num(-net)} = ${num(t)} hours`),
+    ], { value: t });
+  }
+  return null;
+}
+
+function digitNumber(text) {
+  const s = numberWord(clean(text).toLowerCase());
+  if (!/(?:two|2)-digit/.test(s)) return null;
+  const sumM = s.match(/digits?\s*(?:sum|summing|add(?:s|ed)?\s+up)(?:\s+to)?[^0-9]*?(\d+)/) || s.match(/sum[^0-9]*?(\d+)[^.]*?digits?/);
+  if (!sumM) return null;
+  const S = Number(sumM[1]);
+  const revBig = s.match(/revers\w*[^.]*?(\d+)\s*(?:larger|greater|more|bigger)\s+than/);
+  const revSmall = s.match(/revers\w*[^.]*?(\d+)\s*(?:smaller|less|fewer)\s+than/);
+  let diffBA = null;
+  if (revBig) diffBA = Number(revBig[1]) / 9;
+  else if (revSmall) diffBA = -Number(revSmall[1]) / 9;
+  else return null;
+  if (!Number.isInteger(diffBA)) {
+    return fail('That difference is not a multiple of 9, so no two-digit number fits those conditions.', { topic: 'Word problem' });
+  }
+  const b = (S + diffBA) / 2;
+  const a = S - b;
+  if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1 || b < 0 || b > 9) {
+    return fail('Those conditions do not give a two-digit number.', { topic: 'Word problem' });
+  }
+  const answer = String(10 * a + b);
+  return result('Word problem', answer, [
+    step('Let the digits be a (tens) and b (units)', `a + b = ${S}; the number is 10a + b and its reverse is 10b + a.`),
+    step('Use the reversal difference', `Reversed − original = 9(b − a) = ${num(diffBA * 9)}, so b − a = ${num(diffBA)}.`),
+    step('Solve', `a = ${a} and b = ${b}, so the number is ${answer}`),
+  ], { value: Number(answer) });
+}
+
+function peopleMoney(text) {
+  const s = numberWord(clean(text).toLowerCase());
+  if (!/\bpeople\b/.test(s) || !/adult/.test(s) || !/child/.test(s)) return null;
+  const nM = s.match(/(\d+)\s+people/);
+  const paM = s.match(/adults?\s*(?:paid|pay|pays)?[^.]*?\$?\s*(\d+(?:\.\d+)?)/);
+  const pcM = s.match(/child(?:ren)?\s*(?:paid|pay|pays)?[^.]*?\$?\s*(\d+(?:\.\d+)?)/);
+  const tM = s.match(/total[^0-9$]*\$?\s*(\d+(?:\.\d+)?)/);
+  if (!nM || !paM || !pcM || !tM) return null;
+  const n = Number(nM[1]);
+  const pa = Number(paM[1]);
+  const pc = Number(pcM[1]);
+  const total = Number(tM[1]);
+  if (pa === pc) return null;
+  const adults = (total - pc * n) / (pa - pc);
+  const children = n - adults;
+  if (!Number.isInteger(adults) || adults < 0 || children < 0) return null;
+  return result('Word problem', `${adults} adults and ${children} children`, [
+    step('Set up equations', `a + c = ${n}; ${num(pa)}a + ${num(pc)}c = ${num(total)}`),
+    step('Eliminate c', `Subtract ${num(pc)} × (a + c) from the money equation.`),
+    step('Solve', `a = ${adults} adults, c = ${children} children`),
+  ], { value: { adults, children } });
+}
+
+function physicsWork(text) {
+  const s = clean(text).toLowerCase();
+  if (!/work|gravity|lift|raised|potential/.test(s)) return null;
+  const massM = s.match(/(\d+(?:\.\d+)?)\s*kg\b/);
+  const heightM = s.match(/(?:lifted|raised|height of|up)\s*(\d+(?:\.\d+)?)\s*(?:meters?|metres?|m)\b/) || s.match(/(\d+(?:\.\d+)?)\s*(?:meters?|metres?|m)\s+(?:up|high|above)\b/);
+  if (!massM || !heightM) return null;
+  const gM = s.match(/\bg\s*=\s*(\d+(?:\.\d+)?)/);
+  const g = gM ? Number(gM[1]) : 9.8;
+  const mval = Number(massM[1]);
+  const hval = Number(heightM[1]);
+  const W = mval * g * hval;
+  return result('Word problem', `${num(W)} J`, [
+    step('Use the work-energy relation', 'Work against gravity W = mgh'),
+    step('Substitute', `W = ${num(mval)} × ${num(g)} × ${num(hval)} = ${num(W)} J`),
+  ], { value: W });
+}
+
 function trainMeet(text) {
   const s = clean(text).toLowerCase();
   const times = [...s.matchAll(/leaves?\s+(?:the\s+)?(?:at\s+)?(?:(\d{1,2})(?::(\d{1,2}))?\s*)?(am|pm|o'?clock)/gi)];
@@ -933,6 +1127,10 @@ function solveWordProblem(text) {
     trainsApproach,
     borderPath,
     accelerationSimple,
+    roundTripSpeed,
+    maxRectangleArea,
+    tankFillTime,
+    physicsWork,
     distanceRateTime,
     shopping,
     workProblem,
@@ -942,6 +1140,8 @@ function solveWordProblem(text) {
     twoNumbers,
     coinProblem,
     ticketProblem,
+    peopleMoney,
+    digitNumber,
     rectangleSides,
     pizzaFraction,
     netRate,
@@ -962,4 +1162,4 @@ function solveWordProblem(text) {
   return null;
 }
 
-module.exports = { solveWordProblem, distanceRateTime, shopping, workProblem, mixture, consecutiveIntegers, ageProblem, twoNumbers, ratioKnownPart, mapScale, inverseProportion, ratioProblem, recipeScale, translateLinear, ticketProblem, coinProblem, numberWord, rectangleSides, pizzaFraction, netRate, growthDoubling, trainMeet, trainsApproach, borderPath, accelerationSimple };
+module.exports = { solveWordProblem, distanceRateTime, shopping, workProblem, mixture, consecutiveIntegers, ageProblem, twoNumbers, ratioKnownPart, mapScale, inverseProportion, ratioProblem, recipeScale, translateLinear, ticketProblem, coinProblem, numberWord, rectangleSides, pizzaFraction, netRate, growthDoubling, trainMeet, trainsApproach, borderPath, accelerationSimple, roundTripSpeed, maxRectangleArea, tankFillTime, digitNumber, peopleMoney, physicsWork };

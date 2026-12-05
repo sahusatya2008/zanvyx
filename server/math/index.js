@@ -139,7 +139,7 @@ function stripEquationJunk(s) {
     const rest = m[3].trim();
     if (MATH_FUNCTION_NAMES.has(word)) break; // function names are math: keep them
     if (/^[xX]$/.test(word) || /^[xyzXYZ]$/.test(word)) break; // single-letter math variable: keep it
-    if (rest.startsWith('=') || /^[-+0-9xX(]/.test(rest) || /^[-+0-9]/.test(rest)) {
+    if (rest.startsWith('=') || /^[-+0-9xXeE(]/.test(rest) || /^[-+0-9]/.test(rest)) {
       // The next piece of text is mathematical: drop this filler word.
       t = rest.trim();
       break;
@@ -413,6 +413,7 @@ function derivativeBody(text) {
     .replace(/\s+with\s+respect\s+to\s+[a-z]\b.*$/i, ' ')
     .replace(/[?!\s]+$/, '')
     .trim();
+  body = body.replace(/^[a-zA-Z]\s*\([^)]*\)\s*=\s*/i, '');
   body = powerNotation(body);
   if (!body) return null;
   const after = body.replace(/^d\s*\/\s*d[a-z]\s*/i, '');
@@ -536,6 +537,14 @@ function answerMath(rawText, options = {}) {
     ], { value: R.rat(top, d) }), original);
   }
 
+  // Function definitions/evaluation must run before word problems, whose
+  // loose patterns otherwise read f(2) as an equation to solve for x.
+  {
+    const r = S.functionSolve(text);
+    if (r && r.ok) return finish(r, original);
+    if (r && /\binverse\b/i.test(lower)) return finish(r, original);
+  }
+
   // Area between / under curves must run before word problems and geometry,
   // whose looser patterns otherwise claim phrases like "area between y=…".
   if (/area\s+(?:between|under)\b/i.test(lower)) {
@@ -588,7 +597,7 @@ function answerMath(rawText, options = {}) {
     if (r) return finish(r, original);
   }
   // Sequences and standard series.
-  if (/(?:next\s+(?:term|number)|nth\s+term|\d+(?:st|nd|rd|th)\s+term|sequence|series|sum\s+of\s+(?:the\s+)?first)/i.test(text)) {
+  if (/(?:next\s+(?:term|number)|nth\s+term|\d+(?:st|nd|rd|th)\s+term|sequence|series|sum\s+of\s+(?:the\s+)?first|sum\s+of\s+all\b|sum\s+of\s+(?:even|odd)\s+numbers?\s+from)/i.test(text)) {
     const r = S.specialSeries(text) || S.sequence(text);
     if (r) return finish(r, original);
   }
@@ -613,7 +622,7 @@ function answerMath(rawText, options = {}) {
   }
 
   // Number theory.
-  if (/\b(?:gcd|hcf|lcm|prime|divisors?|factors?|factorization|factorisation|round|remainder|modulo|last\s+\w+\s+digits?)\b/i.test(lower) || /\bmod\s+\d+/i.test(lower)) {
+  if (/\b(?:gcd|hcf|lcm|prime|divisors?|factors?|factorization|factorisation|round|remainder|modulo|last\s+(?:\w+\s+)?digits?)\b/i.test(lower) || /\bmod\s+\d+/i.test(lower)) {
     const r = S.numberTheory(text);
     if (r) return finish(r, original);
   }
@@ -637,7 +646,7 @@ function answerMath(rawText, options = {}) {
   }
 
   // Statistics (its guard refuses probability-shaped input).
-  if (/\b(?:mean|median|mode|range|variance|standard\s+deviation|std\.?\s*dev\.?|average|sum\s+of\s+[\d-])/i.test(lower)) {
+  if (/\b(?:mean|median|mode|range|variance|standard\s+deviation|std\.?\s*dev\.?|average|quartile|weighted|sum\s+of\s+[\d-])/i.test(lower)) {
     const r = D.stats(text);
     if (r) return finish(r, original);
   }
@@ -660,7 +669,7 @@ function answerMath(rawText, options = {}) {
   }
 
   // Geometry.
-  if (/\b(?:circle|rectangle|rectangular|square|triangle|triangles|parallelogram|trapezoid|trapezium|rhombus|cube|prism|cuboid|box|sphere|cylinder|cone|pyramid|polygon|pentagon|hexagon|heptagon|octagon|nonagon|decagon|dodecagon|pythagor\w*|hypotenuse|coordinate|midpoint|slope|distance|line\s+through|area|perimeter|volume|surface)\b/i.test(lower)) {
+  if (/\b(?:circle|rectangle|rectangular|square|triangle|triangles|parallelogram|trapezoid|trapezium|rhombus|cube|prism|cuboid|box|sphere|cylinder|cone|pyramid|polygon|pentagon|hexagon|heptagon|octagon|nonagon|decagon|dodecagon|pythagor\w*|hypotenuse|coordinate|midpoint|slope|distance|line\s+through|area|perimeter|volume|surface|vector|magnitude|dot\s+product)\b/i.test(lower)) {
     const r = G.solveGeometry(text);
     if (r) return finish(r, original);
   }
@@ -707,6 +716,26 @@ function answerMath(rawText, options = {}) {
   // Discriminant of a quadratic.
   if (/\bdiscriminant\b/i.test(lower)) {
     const r = S.discriminant(text);
+    if (r) return finish(r, original);
+  }
+
+  // Function evaluation/inverse, complex numbers, exponential/logarithmic
+  // equations, inequalities and trigonometric equations have specific
+  // shapes that generic equation parsing would mangle.
+  if (/\bmodulus\b/i.test(lower) || /\bcomplex\b/i.test(lower) || /\([^()]*\di[^()]*\)/.test(lower) || /[\d)]\s*(?:\*|x|\/)\s*\(?-?\d*\.?\d*\s*i\b/.test(lower) || /\d\s*i\s*\)\s*\(/.test(lower)) {
+    const r = S.complexSolve(text);
+    if (r && r.ok) return finish(r, original);
+  }
+  {
+    const r = S.solveExpLog(text);
+    if (r) return finish(r, original);
+  }
+  if (/(>=|<=|>|<)/.test(text)) {
+    const r = S.solveInequality(text);
+    if (r && r.ok) return finish(r, original);
+  }
+  {
+    const r = S.trigEquationSolve(text);
     if (r) return finish(r, original);
   }
 
