@@ -572,7 +572,7 @@ function probability(text) {
         const c = counts[color];
         const p1 = c / total;
         const p2 = (c - 1) / (total - 1);
-        return result('Probability', fracText(c, total) + ' × ' + fracText(c - 1, total - 1), [
+        return result('Probability', fracText(c * (c - 1), total * (total - 1)), [
           step('First draw', `${c}/${total}`),
           step('Second draw without replacement', `${c - 1}/${total - 1}`),
           step('Multiply', `${fracText(c, total)} × ${fracText(c - 1, total - 1)} = ${fracText(c * (c - 1), total * (total - 1))}`),

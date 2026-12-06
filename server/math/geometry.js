@@ -108,6 +108,20 @@ function circle(text) {
   const diameter = getNum(text, ['diameter', 'd']);
   const r = radius != null ? radius : (diameter != null ? diameter / 2 : null);
   if (r == null) return fail('Tell me the radius or diameter of the circle.', { topic: 'Geometry' });
+  if (/chord/i.test(text)) {
+    const distM = clean(text).match(/(\d+(?:\.\d+)?)\s*(?:cm|mm|m|units?)?\s+from the (?:centre|center)/i)
+      || clean(text).match(/(?:distance[^0-9]{0,24})(\d+(?:\.\d+)?)\s*(?:cm|mm|m|units?)?\s+(?:from|to)/i);
+    if (distM) {
+      const d = Number(distM[1]);
+      if (d >= r) return fail('A chord cannot lie at or beyond the radius from the centre.', { topic: 'Geometry' });
+      const half = Math.sqrt(r * r - d * d);
+      const len = 2 * half;
+      return result('Geometry', `${num(len)} ${linearUnit(text)}`, [
+        step('Use Pythagoras with the radius', `Half the chord, the radius ${num(r)} and the distance ${num(d)} form a right triangle: half-chord = √(r² − d²) = √(${num(r)}² − ${num(d)}²) = √${num(r * r - d * d)} ≈ ${num(half)}`),
+        step('Double it for the full chord', `Chord = 2 × ${num(half)} ≈ ${num(len)} ${linearUnit(text)}`),
+      ], { value: len });
+    }
+  }
   const unit = areaUnit(text);
   const area = PI * r * r;
   const circumference = 2 * PI * r;
@@ -147,6 +161,33 @@ function rectangle(text) {
       width = Number(m[2]);
     }
   }
+  // Relation between sides: "length is twice its width" + perimeter or area.
+  if (length == null || width == null) {
+    const rel = clean(text).match(/length[^.]*?(?:is\s+)?(twice|double|(\d+(?:\.\d+)?)\s*times|half)\s*(?:its|the)?\s*width/i);
+    const relRev = !rel && clean(text).match(/width[^.]*?(?:is\s+)?(twice|double|(\d+(?:\.\d+)?)\s*times|half)\s*(?:its|the)?\s*length/i);
+    if (rel || relRev) {
+      const tok = (rel || relRev)[1];
+      const mult = /half/i.test(tok) ? 0.5 : /twice|double/i.test(tok) ? 2 : Number((rel || relRev)[2]);
+      const k = rel ? mult : 1 / mult;
+      const perMatch0 = clean(text).match(/perimeter\b[^0-9]{0,40}?(-?\d+(?:\.\d+)?)/i);
+      const areaMatch0 = clean(text).match(/\barea\b[^0-9]{0,40}?(-?\d+(?:\.\d+)?)/i);
+      if (!rel && relRev) { /* width = mult*length handled by k invert below */ }
+      if (relRev) {
+        // width = mult * length  =>  length = width / mult
+        const kk = 1 / mult;
+        if (perMatch0) { const P = Number(perMatch0[1]); width = (P / 2) * (mult / (1 + mult)); length = P / 2 - width; void kk; }
+        else if (areaMatch0) { const A = Number(areaMatch0[1]); length = Math.sqrt(A / mult); width = mult * length; }
+      } else if (perMatch0) {
+        const P = Number(perMatch0[1]);
+        width = P / (2 * (k + 1));
+        length = k * width;
+      } else if (areaMatch0) {
+        const A = Number(areaMatch0[1]);
+        width = Math.sqrt(A / k);
+        length = k * width;
+      }
+    }
+  }
   // One dimension plus area or perimeter is enough to recover the other.
   if (length != null && width == null) {
     const perMatch = clean(text).match(/perimeter\b[^0-9]{0,40}?(-?\d+(?:\.\d+)?)/i);
@@ -168,8 +209,8 @@ function rectangle(text) {
   const perimeter = 2 * (length + width);
   const diagonal = Math.sqrt(length * length + width * width);
   const unit = areaUnit(text);
-  const asksWidth = /(?:find|what\s+is|calculate|determine|solve\s+for|its)\s+(?:the\s+)?width\b|\bwidth\s*\?/i.test(text);
-  const asksLength = /(?:find|what\s+is|calculate|determine|solve\s+for|its)\s+(?:the\s+)?length\b|\blength\s*\?/i.test(text);
+  const asksWidth = /(?:find|what\s+is|calculate|determine|solve\s+for)\s+(?:the\s+|its\s+)?width\b|\bwidth\s*\?/i.test(text);
+  const asksLength = /(?:find|what\s+is|calculate|determine|solve\s+for)\s+(?:the\s+|its\s+)?length\b|\blength\s*\?/i.test(text);
   const wantPerimeter = wants(text, 'perimeter');
   const wantDiagonal = wants(text, 'diagonal');
   if (asksWidth) {
@@ -308,7 +349,7 @@ function rhombus(text) {
   if (!/\brhombus\b/i.test(text)) return null;
   let d1 = getNum(text, ['diagonal 1', 'd1', 'first diagonal']);
   let d2 = getNum(text, ['diagonal 2', 'd2', 'second diagonal']);
-  const pair = clean(text).match(/\bdiagonals?\s*(?:of\s*)?(\d+(?:\.\d+)?)\s*(?:and|,)\s*(\d+(?:\.\d+)?)/i);
+  const pair = clean(text).match(/\bdiagonals?\s*(?:are|is|of|=|:)?\s*(\d+(?:\.\d+)?)\s*(?:cm|mm|m|units?)?\s*(?:and|,)\s*(\d+(?:\.\d+)?)/i);
   if (pair) { d1 = Number(pair[1]); d2 = Number(pair[2]); }
   if (d1 == null || d2 == null) return null;
   const area = 0.5 * d1 * d2;
@@ -492,7 +533,47 @@ function polygon(text) {
   ]);
 }
 
+function rightTriangleAngle(text) {
+  const low = clean(text).toLowerCase();
+  if (!/right triangle/.test(low) || !/angle/.test(low)) return null;
+  const grabSide = (re) => {
+    const mm = low.match(re);
+    return mm ? Number(mm[1]) : null;
+  };
+  const opp = grabSide(/opposite[^0-9]*(\d+(?:\.\d+)?)/);
+  const adj = grabSide(/adjacent[^0-9]*(\d+(?:\.\d+)?)/);
+  const hyp = grabSide(/hypotenuse[^0-9]*(\d+(?:\.\d+)?)/);
+  let fnName = null;
+  let ratio = null;
+  let ratioText = '';
+  if (opp != null && hyp != null) { fnName = 'sin'; ratio = opp / hyp; ratioText = `opposite/hypotenuse = ${num(opp)}/${num(hyp)}`; }
+  else if (adj != null && hyp != null) { fnName = 'cos'; ratio = adj / hyp; ratioText = `adjacent/hypotenuse = ${num(adj)}/${num(hyp)}`; }
+  else if (opp != null && adj != null) { fnName = 'tan'; ratio = opp / adj; ratioText = `opposite/adjacent = ${num(opp)}/${num(adj)}`; }
+  if (fnName == null) return null;
+  if (fnName !== 'tan' && ratio > 1) return fail('Those side lengths cannot form that angle in a right triangle.', { topic: 'Trigonometry' });
+  const rad = fnName === 'sin' ? Math.asin(ratio) : fnName === 'cos' ? Math.acos(ratio) : Math.atan(ratio);
+  const deg = (rad * 180) / Math.PI;
+  return result('Trigonometry', `${num(deg)}°`, [
+    step('Form the ratio', `${fnName}(angle) = ${ratioText}`),
+    step('Take the inverse function', `angle = ${fnName}⁻¹(${num(ratio)}) ≈ ${num(deg)}°`),
+  ], { value: deg });
+}
+
 function pythagorean(text) {
+  if (/ladder/i.test(text)) {
+    const L = (clean(text).match(/ladder\s*(?:of\s*)?(?:length\s*)?(\d+(?:\.\d+)?)\s*(?:cm|mm|m|feet|ft|metres?|meters?)?\s*(?:long|length)?/i) || [])[1];
+    const d = (clean(text).match(/(\d+(?:\.\d+)?)\s*(?:cm|mm|m|feet|ft|metres?|meters?)?\s+from the wall/i) || clean(text).match(/(?:foot|base)[^0-9]*(\d+(?:\.\d+)?)/i) || [])[1];
+    if (L != null && d != null) {
+      const len = Number(L);
+      const dist = Number(d);
+      if (dist >= len) return fail('The foot cannot be farther from the wall than the ladder length.', { topic: 'Geometry' });
+      const h = Math.sqrt(len * len - dist * dist);
+      return result('Geometry', `${num(h)} ${linearUnit(text)}`, [
+        step('Use Pythagoras (ladder is the hypotenuse)', `h² = ${num(len)}² − ${num(dist)}² = ${num(len * len - dist * dist)}`),
+        step('Take the square root', `h ≈ ${num(h)} ${linearUnit(text)}`),
+      ], { value: h });
+    }
+  }
   if (!/(?:pythagor|right triangle|hypotenuse)/i.test(text)) return null;
   let a = getNum(text, ['leg a', 'side a', 'a']);
   let b = getNum(text, ['leg b', 'side b', 'b']);
@@ -641,7 +722,7 @@ function solveGeometry(text) {
     const coord = coordinateGeometry(text);
     if (coord) return coord;
   }
-  if (/pythagor|right triangle|hypotenuse/.test(s)) { const r = pythagorean(text); if (r) return r; }
+  if (/pythagor|right triangle|hypotenuse|ladder/.test(s)) { const ra = rightTriangleAngle(text); if (ra) return ra; const r = pythagorean(text); if (r) return r; }
   if (/sector|\barc\b/.test(s)) { const r = sector(text); if (r) return r; }
   if (/circle/.test(s)) { const r = circle(text); if (r) return r; }
   if (/rectangle|rectangular/.test(s) && !/prism|box/.test(s)) { const r = rectangle(text); if (r) return r; }
@@ -1082,6 +1163,14 @@ function unitSolve(text) {
       step(`Convert to ${to.label}`, `${num(c)} °C = ${num(out)} ${sym(to.label)}`),
     ], { value: out });
   }
+  // "A tank holds 2.5 cubic meters. How many liters is that?"
+  {
+    const hm = s.match(/(-?\d+(?:\.\d+)?)\s+([a-z0-9/^]+(?:\s+[a-z0-9/^]+)*?)\s*\.?\s*how many\s+([a-z0-9/^]+(?:\s+[a-z0-9/^]+)*?)\s+(?:is|are)\s+(?:that|this|there)?\s*[?!.]*\s*$/);
+    if (hm) {
+      const out = convertValue(Number(hm[1]), hm[2], hm[3]);
+      if (out) return out;
+    }
+  }
   // "how many cm in 2.5 m" (target first).  Units may be multi-word such as
   // "miles per hour" or "meters per second".
   m = s.match(/how many\s+([a-z0-9/^]+(?:\s+[a-z0-9/^]+)*?)\s+(?:are\s+)?(?:in|to)\s+(-?\d+(?:\.\d+)?)\s*([a-z0-9/^]+(?:\s+[a-z0-9/^]+)*)/);
@@ -1126,7 +1215,7 @@ function normalizeUnit(raw) {
     grams: 'g', gram: 'g', kilograms: 'kg', kilogram: 'kg', tonnes: 't', tonne: 't',
     seconds: 's', second: 's', minutes: 'min', minute: 'min', hours: 'h', hour: 'h',
     days: 'day', weeks: 'week', years: 'year', liters: 'l', litres: 'l', liter: 'l', litre: 'l',
-    gallons: 'gal', gallon: 'gal', bytes: 'b', byte: 'b', kilobytes: 'kb', megabytes: 'mb',
+    gallons: 'gal', gallon: 'gal', milliliters: 'ml', millilitres: 'ml', liters: 'l', litres: 'l', liter: 'l', litre: 'l', bytes: 'b', byte: 'b', kilobytes: 'kb', megabytes: 'mb',
     gigabytes: 'gb', terabytes: 'tb', 'kmph': 'km/h', 'kmh': 'km/h', 'milesperhour': 'mph',
     hectares: 'hectare', acres: 'acre',
     meterspersecond: 'mps', metrespersecond: 'mps', meterpersecond: 'mps', metrepersecond: 'mps',

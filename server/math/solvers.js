@@ -1714,6 +1714,26 @@ function sequenceTermCount(text) {
 function specialSeries(text) {
   const s = clean(text).toLowerCase();
   {
+    const mm2 = s.match(/sum\s+of\s+(?:all\s+)?multiples\s+of\s+(\d+)\s+between\s+(\d+)\s+and\s+(\d+)/i);
+    if (mm2) {
+      const k = Number(mm2[1]);
+      const lo = Number(mm2[2]);
+      const hi = Number(mm2[3]);
+      if (k > 0 && hi >= lo) {
+        const firstK = Math.ceil(lo / k);
+        const lastK = Math.floor(hi / k);
+        if (lastK >= firstK) {
+          const count = lastK - firstK + 1;
+          const total = (k * (firstK + lastK) * count) / 2;
+          return result('Sequences', `${total}`, [
+            step('First and last multiples', `${k * firstK} to ${k * lastK} (${count} terms)`),
+            step('Use the arithmetic-series sum', `S = n(first + last)/2 = ${count}(${k * firstK} + ${k * lastK})/2 = ${total}`),
+          ], { value: total });
+        }
+      }
+    }
+  }
+  {
     const mRange = s.match(/sum\s+of\s+(?:all\s+)?(even|odd)?\s*(?:integers?|numbers?)?\s+from\s+(\d+)\s+to\s+(\d+)/i);
     if (mRange) {
       const kind = mRange[1] || '';
@@ -1831,6 +1851,42 @@ function percentSolve(text) {
       step('Convert to a percent', `${fmt(part)}/${fmt(whole)} × 100% = ${fmt(value)}%`),
     ], { value });
   }
+  // Discount then tax: "10% discount, then 18% GST on the discounted price"
+  {
+    const gm = s.match(/₹?\s*(\d+(?:\.\d+)?)[\s\S]*?(\d+(?:\.\d+)?)\s*%\s+discount[\s\S]*?(\d+(?:\.\d+)?)\s*%\s*(?:gst|vat|tax)/i);
+    if (gm && /\bthen\b|\bafter\b|charged|gst|vat|tax/i.test(s)) {
+      const base = Number(gm[1]);
+      const disc = Number(gm[2]);
+      const tax = Number(gm[3]);
+      const afterDisc = base * (1 - disc / 100);
+      const total = afterDisc * (1 + tax / 100);
+      return result('Percentages', `${fmt(total)}`, [
+        step('Apply the discount', `${fmt(base)} less ${fmt(disc)}% = ${fmt(afterDisc)}`),
+        step('Apply tax on the discounted price', `${fmt(afterDisc)} × (1 + ${fmt(tax / 100)}) = ${fmt(total)}`),
+      ], { value: total });
+    }
+  }
+  // Reverse sequential changes: result given, find the original amount
+  {
+    const firstCh = s.match(/(increased|decreased|raised|reduced|grew|fell)\s+(?:by\s+)?(\d+(?:\.\d+)?)\s*%/i);
+    const changes = [];
+    if (firstCh) {
+      changes.push({ inc: /increased|raised|grew/.test(firstCh[1].toLowerCase()), pct: Number(firstCh[2]) });
+      const thenM = s.match(/then\s+(increased|decreased|raised|reduced|grew|fell)?\s*(?:by\s+)?(\d+(?:\.\d+)?)\s*%/i);
+      if (thenM) changes.push({ inc: thenM[1] ? /increased|raised|grew/.test(thenM[1].toLowerCase()) : changes[0].inc, pct: Number(thenM[2]) });
+    }
+    const resM = s.match(/result[^0-9]*(\d+(?:\.\d+)?)/) || s.match(/final[^0-9]*(\d+(?:\.\d+)?)/);
+    if (changes.length >= 2 && resM && /(original|starting|initial)/.test(s)) {
+      let factor = 1;
+      for (const ch of changes) factor *= ch.inc ? 1 + ch.pct / 100 : 1 - ch.pct / 100;
+      if (factor !== 0) {
+        const original = Number(resM[1]) / factor;
+        const steps = changes.map((ch) => step(ch.inc ? 'Undo an increase' : 'Undo a decrease', `Divide by ${fmt(ch.inc ? 1 + ch.pct / 100 : 1 - ch.pct / 100)}`));
+        steps.push(step('Original amount', `${fmt(Number(resM[1]))} / ${fmt(factor)} = ${fmt(original)}`));
+        return result('Percentages', `${fmt(original)}`, steps, { value: original });
+      }
+    }
+  }
   // Sequential changes: "increased by 10% and then decreased by 10%"
   {
     const seq = s.match(/\$?\s*(-?\d+(?:\.\d+)?)[\s\S]*?(increased|raised|grew|grown|decreased|reduced|dropped|cut|fell)\s+by\s+(-?\d+(?:\.\d+)?)\s*(?:%|percent)[\s\S]*?(?:then|followed by|and\s+then)\s+(increased|raised|grew|grown|decreased|reduced|dropped|cut|fell)\s+(?:by\s+)?(-?\d+(?:\.\d+)?)\s*(?:%|percent)/i);
@@ -1877,6 +1933,25 @@ function percentSolve(text) {
 
 function interestSolve(text) {
   const s = clean(text).toLowerCase();
+  // EMI / monthly installment: payment = P·r / (1 − (1+r)^(−n))
+  if (/emi|instalment|installment|monthly\s+payment/.test(s)) {
+    const pMatch = s.match(/(?:loan\s+of|borrow(?:ed)?|principal[^0-9]*)\s*(?:₹|rs\.?|\$)?\s*([\d,]+(?:\.\d+)?)/)
+      || s.match(/(?:₹|rs\.?|\$)\s*([\d,]+(?:\.\d+)?)/);
+    const rateM = s.match(/(\d+(?:\.\d+)?)\s*%/);
+    const monthsM = s.match(/(\d+(?:\.\d+)?)\s*months?/);
+    const yearsM = s.match(/(\d+(?:\.\d+)?)\s*years?/);
+    if (pMatch && rateM && (monthsM || yearsM)) {
+      const principal = Number(String(pMatch[1]).replace(/,/g, ''));
+      const monthlyRate = Number(rateM[1]) / 1200;
+      const n = monthsM ? Number(monthsM[1]) : Number(yearsM[1]) * 12;
+      const payment = monthlyRate > 0 ? (principal * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -n)) : principal / n;
+      return result('Interest', `${fmt(payment)} per month`, [
+        step('Monthly rate', `${fmt(Number(rateM[1]))}% per year = ${fmt(monthlyRate)} per month`),
+        step('Use the EMI formula', 'EMI = P·r / (1 − (1+r)^(−n))'),
+        step('Substitute', `P = ${fmt(principal)}, r = ${fmt(monthlyRate)}, n = ${fmt(n)} gives ${fmt(payment)} per month`),
+      ], { value: payment });
+    }
+  }
   // Growth factor at simple interest: "a sum doubles in 8 years at simple interest"
   {
     const fw = s.match(/\b(doubles?|triples?|quadruples?)\b/);
@@ -1968,6 +2043,39 @@ function primeFactors(n) {
   }
   if (n > 1) out.push(n);
   return out;
+}
+
+function conditionalEvaluate(text) {
+  const s = clean(text);
+  const m = s.match(/(.+?)\s*=\s*(-?\d+(?:\.\d+)?)\s*,\s*(?:what\s+is|find|calculate|evaluate|determine)\s+(?:the\s+)?(?:value\s+of\s+)?(.+?)\s*\.?\s*$/i);
+  if (!m) return null;
+  const eqLeft = m[1].trim().replace(/^if\s+/i, '').trim();
+  let node;
+  try { node = E.parseExpression(eqLeft); } catch { return null; }
+  const vars = [...E.collectVars(node)];
+  if (vars.length !== 1) return null;
+  const v = vars[0];
+  const poly = E.toPoly(node, v);
+  if (!poly) return null;
+  const diff = new Map(poly);
+  diff.set(0, R.sub(diff.get(0) || R.ZERO, R.decimalToBig(m[2])));
+  const solved = solvePolynomial(diff, v, '');
+  if (!solved || !solved.ok) return null;
+  const roots = solved.roots || (solved.value !== undefined ? [solved.value] : []);
+  if (roots.length !== 1) return null;
+  let exprNode;
+  const exprText = m[3].trim().replace(/\?+\s*$/, '');
+  try { exprNode = E.parseExpression(exprText); } catch { return null; }
+  let val;
+  try {
+    val = R.toNumber(E.evalNode(exprNode, { [v]: R.toNumber(roots[0]) }));
+  } catch {
+    return null;
+  }
+  return result('Algebra', fmt(val), [
+    step('Solve for the variable', `${v} = ${fmt(roots[0])}`),
+    step('Substitute into the requested expression', `${exprText} = ${fmt(val)}`),
+  ], { value: val });
 }
 
 function functionSolve(text) {
@@ -2690,7 +2798,7 @@ module.exports = {
   derivative, integral, limit, tangentLine, diffNode,
   sequence, specialSeries, parseNumberList,
   fibonacci, sequenceTermCount, discriminant, areaBetweenCurves,
-  functionSolve, solveExpLog, solveInequality, trigEquationSolve, complexSolve,
+  functionSolve, solveExpLog, solveInequality, trigEquationSolve, complexSolve, conditionalEvaluate,
   percentSolve, interestSolve, profitSolve,
   numberTheory, baseSolve, romanSolve, ratioSolve,
   primeFactors, divisorsOf,

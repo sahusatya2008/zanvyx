@@ -35,7 +35,11 @@ function distanceRateTime(text) {
   const speedMentions = (s.match(/(\d+(?:\.\d+)?)\s*(?:km\s*\/\s*h|mph|miles?\s*per\s*hour)/gi) || []).length;
   if (speedMentions >= 2 && /(?:first|next|then|finally|remaining|segment|rest stop|roadwork)/.test(s)) return null;
   const speed = s.match(/(\d+(?:\.\d+)?)\s*(km\s*\/\s*h|km\s*per\s*hour|kilomet(?:er|re)s?\s*per\s*hour|mph|miles?\s*per\s*hour|m\s*\/\s*s|meters?\s*per\s*second|metres?\s*per\s*second)/i);
-  const time = s.match(/(\d+(?:\.\d+)?)\s*(hours?|hrs?|minutes?|mins?|seconds?|secs?|days?)/i);
+  let time = s.match(/(\d+(?:\.\d+)?)\s*(hours?|hrs?|minutes?|mins?|seconds?|secs?|days?)/i);
+  const compositeDur = s.match(/(\d+(?:\.\d+)?)\s*hours?\s*(?:and|,)?\s*(\d+(?:\.\d+)?)\s*minutes?/i);
+  if (compositeDur) {
+    time = [compositeDur[0], String(Number(compositeDur[1]) + Number(compositeDur[2]) / 60), 'hours'];
+  }
   // Remove the speed phrase before looking for a distance.
   const withoutSpeed = speed ? s.replace(speed[0], ' ') : s;
   const dist = withoutSpeed.match(/(\d+(?:\.\d+)?)\s*(km|kilomet(?:er|re)s?|miles?|mi|m|meters?|metres?|feet|ft)/i);
@@ -145,6 +149,7 @@ function shopping(text) {
   // multi-part journeys) belong to the multi-step handlers; never let a
   // lone "for 4 hours" be misread as a $4 unit price.
   if (/unsold|delivery charge|bulk dispatch|per hour for \d|remaining\s+\w+\s+at\b/.test(s)) return null;
+  if (/\bgst\b|\bvat\b|\btax\b/i.test(s)) return null;
 
   // Bulk pricing: "If 5 pens cost $40, how much do 8 pens cost?"  This must be
   // checked before the plain unit-price pattern, which would otherwise read
@@ -299,7 +304,7 @@ function mixture(text) {
 function consecutiveIntegers(text) {
   const s = numberWord(clean(text).toLowerCase());
   const m = s.match(/sum\s+of\s+(\d+)\s+consecutive\s+(integers?|even\s+(?:integers?|numbers?)|odd\s+(?:integers?|numbers?))\s+(?:is|=|to)\s+(-?\d+)/) ||
-    s.match(/(\d+)\s+consecutive\s+(integers?|even\s+(?:integers?|numbers?)|odd\s+(?:integers?|numbers?))\s+sum\s+(?:to|is|=)\s+(-?\d+)/);
+    s.match(/(\d+)\s+consecutive\s+(integers?|even\s+(?:integers?|numbers?)|odd\s+(?:integers?|numbers?))\s+(?:whose\s+)?sum\s+(?:to|is|=)\s+(-?\d+)/);
   if (!m) return null;
   const count = Number(m[1]);
   const kind = m[2];
@@ -890,6 +895,21 @@ function roundTripSpeed(text) {
 
 function maxRectangleArea(text) {
   const s = clean(text).toLowerCase();
+  if (/rectangle/.test(s) && /minimum|smallest|least/.test(s) && /perimeter/.test(s)) {
+    const am = s.match(/area[^0-9]*(\d+(?:\.\d+)?)/);
+    if (am) {
+      const A = Number(am[1]);
+      const side = Math.sqrt(A);
+      const P = 4 * side;
+      const unitM = s.match(/\b(meters?|metres?|cm|feet|ft|m)\b/);
+      const unitWord = unitM ? ({ meter: 'meters', meters: 'meters', metre: 'meters', metres: 'meters', m: 'meters', cm: 'cm', feet: 'feet', ft: 'feet' }[unitM[1]] || 'meters') : null;
+      const answer = unitWord ? `${num(P)} ${unitWord}` : `${num(P)} units`;
+      return result('Word problem', answer, [
+        step('For a fixed area the perimeter is smallest for a square', `With sides x and ${num(A)}/x, the perimeter 2(x + ${num(A)}/x) is minimised when x = √${num(A)}`),
+        step('Side and minimum perimeter', `Side = ${num(side)}, so P = 4 × ${num(side)} = ${answer}`),
+      ], { value: P });
+    }
+  }
   if (!/rectangle/.test(s) || !/maximum|max\.?|largest|greatest/.test(s) || !/perimeter/.test(s)) return null;
   const pm = s.match(/perimeter\s*(?:of\s*)?(?:is|=|:)?\s*(\d+(?:\.\d+)?)/) || s.match(/(\d+(?:\.\d+)?)\s*(?:meters?|metres?|cm|feet|ft|m)?\s*perimeter/);
   if (!pm) return null;
@@ -1201,6 +1221,51 @@ function printersPacks(text) {
   return result('Word problem', `${cur}${num(revenue)}`, steps, { value: revenue });
 }
 
+function shopProfit(text) {
+  const s = clean(text).toLowerCase();
+  if (!/(?:buys?|bought|purchased)/.test(s) || !/(?:sells?|sold)/.test(s)) return null;
+  const buyM = s.match(/buys?\s+(\d+(?:\.\d+)?)\s+(?:\w+\s+){0,2}?at\s+(?:₹|rs\.?|\$)?\s*([\d,]+(?:\.\d+)?)/);
+  const sellM = s.match(/sells?\s+(\d+(?:\.\d+)?)[^.]*?at\s+(?:₹|rs\.?|\$)?\s*([\d,]+(?:\.\d+)?)[^.]*?(?:rest|remaining|others)[^.]*?at\s+(?:₹|rs\.?|\$)?\s*([\d,]+(?:\.\d+)?)/);
+  if (!buyM || !sellM) return null;
+  const qtyB = Number(buyM[1]);
+  const costEach = Number(buyM[2].replace(/,/g, ''));
+  const q1 = Number(sellM[1]);
+  const p1 = Number(sellM[2].replace(/,/g, ''));
+  const p2 = Number(sellM[3].replace(/,/g, ''));
+  const q2 = qtyB - q1;
+  if (!(q2 >= 0)) return null;
+  const cost = qtyB * costEach;
+  const revenue = q1 * p1 + q2 * p2;
+  const profit = revenue - cost;
+  const cur = /₹/.test(text) ? '₹' : (/\$/.test(text) ? '$' : '');
+  return result('Word problem', `${cur}${num(profit)}`, [
+    step('Total cost', `${num(qtyB)} × ${cur}${num(costEach)} = ${cur}${num(cost)}`),
+    step('Total revenue', `${num(q1)} × ${cur}${num(p1)} + ${num(q2)} × ${cur}${num(p2)} = ${cur}${num(revenue)}`),
+    step('Profit', `${cur}${num(revenue)} − ${cur}${num(cost)} = ${cur}${num(profit)}`),
+  ], { value: profit });
+}
+
+function openBoxVolume(text) {
+  const s = clean(text).toLowerCase();
+  if (!/open\s+(?:box|top)|folded\s+up|cut\s+from\s+the\s+(?:four\s+)?corners/.test(s)) return null;
+  const sm = s.match(/square\s+sheet[^0-9]*(\d+(?:\.\d+)?)/)
+    || s.match(/sheet[^0-9]*?(?:side|of)\s*(\d+(?:\.\d+)?)/)
+    || s.match(/(\d+(?:\.\d+)?)\s*(?:cm|m|inches|in)?\s*(?:square\s+)?(?:sheet|cardboard|piece|board)/);
+  if (!sm) return null;
+  const S = Number(sm[1]);
+  if (!(S > 0)) return null;
+  const x = S / 6;
+  const base = S - 2 * x;
+  const V = x * base * base;
+  const unit = /\bcm\b/.test(s) ? 'cm³' : /(?:meters?|metres?|\bm\b)/.test(s) ? 'm³' : /(?:inches|inch|\bin\b)/.test(s) ? 'in³' : 'cubic units';
+  return result('Word problem', `${num(V)} ${unit}`, [
+    step('Write the volume in terms of the cut size x', `V(x) = x(${num(S)} − 2x)²`),
+    step('Differentiate and set to zero', `V′(x) = (${num(S)} − 2x)(${num(S)} − 6x) = 0 gives x = ${num(S)}/6 = ${num(x)}`),
+    step('Dimensions at the maximum', `Height ${num(x)}, base ${num(base)} × ${num(base)}`),
+    step('Maximum volume', `${num(x)} × ${num(base)}² = ${num(V)} ${unit}`),
+  ], { value: V });
+}
+
 function snailClimb(text) {
   const s = clean(text).toLowerCase();
   if (!/(?:snail|frog|ant|insect|climber|monkey|rat|squirrel)/.test(s)) return null;
@@ -1402,6 +1467,8 @@ function solveWordProblem(text) {
     bakeryRevenue,
     journeyCost,
     printersPacks,
+    shopProfit,
+    openBoxVolume,
     snailClimb,
     trainMeet,
     trainsApproach,
@@ -1443,4 +1510,4 @@ function solveWordProblem(text) {
   return null;
 }
 
-module.exports = { solveWordProblem, distanceRateTime, shopping, workProblem, mixture, consecutiveIntegers, ageProblem, twoNumbers, ratioKnownPart, mapScale, inverseProportion, ratioProblem, recipeScale, translateLinear, ticketProblem, coinProblem, numberWord, rectangleSides, pizzaFraction, netRate, growthDoubling, trainMeet, trainsApproach, borderPath, accelerationSimple, roundTripSpeed, maxRectangleArea, tankFillTime, digitNumber, peopleMoney, physicsWork, bakeryRevenue, journeyCost, printersPacks, snailClimb, numberTimes };
+module.exports = { solveWordProblem, distanceRateTime, shopping, workProblem, mixture, consecutiveIntegers, ageProblem, twoNumbers, ratioKnownPart, mapScale, inverseProportion, ratioProblem, recipeScale, translateLinear, ticketProblem, coinProblem, numberWord, rectangleSides, pizzaFraction, netRate, growthDoubling, trainMeet, trainsApproach, borderPath, accelerationSimple, roundTripSpeed, maxRectangleArea, tankFillTime, digitNumber, peopleMoney, physicsWork, bakeryRevenue, journeyCost, printersPacks, snailClimb, numberTimes, shopProfit, openBoxVolume };

@@ -180,9 +180,24 @@ function cleanEquationQuery(text) {
   out = out.replace(/^\s*(?:solve\s+)?for\s+[a-z]\s*:?\s*/i, '').trim();
   out = out.replace(/,\s*[a-zA-Z]\s*=\s*\??\s*$/, '').trim();
   out = out.replace(/,\s*(?:what\s+is|find|determine|calculate)\s+[a-zA-Z]\s*\??\s*$/i, '').trim();
-  let remarkGuard = 0;
-  while (remarkGuard++ < 4 && /[\d)\]]\s+[a-z]{2,}\s*$/i.test(out)) {
-    out = out.replace(/\s+[a-z]{2,}\s*$/i, '').trim();
+  out = out.replace(/\s+by\s+(?:completing|factoring|factorisation|factorization|using|substitution|elimination|graphing)[a-z\s]*$/i, '').trim();
+  {
+    let remarkGuard = 0;
+    let remarkStripped = false;
+    while (remarkGuard++ < 8) {
+      const tm = out.match(/\s([a-z]{2,})\s*$/i);
+      if (tm && !/^(sin|cos|tan|ln|log|exp|sqrt|pi|tau)$/i.test(tm[1])) {
+        const before = out.slice(0, tm.index);
+        if (remarkStripped || /[\d)=]\s*$/.test(before) || /\s[a-z]\s*$/.test(before)) {
+          out = before.trim();
+          remarkStripped = true;
+          continue;
+        }
+      }
+      const sm = remarkStripped && out.match(/\s([a-bd-u])\s*$/i);
+      if (sm) { out = out.slice(0, sm.index).trim(); continue; }
+      break;
+    }
   }
   out = out.replace(/\s*[?!\s]+$/, '').trim();
   return out;
@@ -426,6 +441,7 @@ function derivativeBody(text) {
     .replace(/[?!\s]+$/, '')
     .trim();
   body = body.replace(/^[a-zA-Z]\s*\([^)]*\)\s*=\s*/i, '');
+  body = body.replace(/\s+\([a-z\s!]*\)\s*[!.]*\s*$/i, '').trim();
   body = powerNotation(body);
   if (!body) return null;
   const after = body.replace(/^d\s*\/\s*d[a-z]\s*/i, '');
@@ -469,6 +485,7 @@ function integralBody(text) {
   // that contains no recognisable mathematical expression.
   const mid = body.match(/\b(?:integrals?|integration|antiderivative)\b\s*(?:of\s+)?(.+)$/i) || body.match(/\bintegrate\b\s+(.+)$/i);
   if (mid) body = mid[1].trim();
+  body = body.replace(/\s+\([^()]*\)\s*[!.]*\s*$/i, '').replace(/\s+(?:plz|please|thanks|thank\s+you)\s*$/i, '').trim();
   body = body.replace(/\s*\?+\s*$/g, '').trim();
   if (!body) return null;
   const looksMathy = /[0-9^()]/.test(body) || /^[a-z](?:\s|$)/.test(body) || /\b(?:sin|cos|tan|ln|sqrt|exp|abs)\b/.test(body);
@@ -494,7 +511,10 @@ function answerMath(rawText, options = {}) {
     .replace(/\bintergral\b/gi, 'integral')
     .replace(/\bderivitive\b/gi, 'derivative')
     .replace(/\bdiferentiate\b/gi, 'differentiate')
-    .replace(/\bdifferentate\b/gi, 'differentiate');
+    .replace(/\bdifferentate\b/gi, 'differentiate')
+    .replace(/\bintgrate\b/gi, 'integrate')
+    .replace(/\bintergate\b/gi, 'integrate')
+    .replace(/\b(sinx|cosx|tanx|lnx)\b/gi, (m, w) => `${w.slice(0, -1)}(${w.slice(-1)})`);
   const lower = text.toLowerCase();
 
   const talk = smallTalk(lower);
@@ -551,6 +571,10 @@ function answerMath(rawText, options = {}) {
 
   // Function definitions/evaluation must run before word problems, whose
   // loose patterns otherwise read f(2) as an equation to solve for x.
+  {
+    const r = S.conditionalEvaluate(text);
+    if (r && r.ok) return finish(r, original);
+  }
   {
     const r = S.functionSolve(text);
     if (r && r.ok) return finish(r, original);
@@ -681,7 +705,7 @@ function answerMath(rawText, options = {}) {
   }
 
   // Geometry.
-  if (/\b(?:circle|rectangle|rectangular|square|triangle|triangles|parallelogram|trapezoid|trapezium|rhombus|cube|prism|cuboid|box|sphere|cylinder|cone|pyramid|polygon|pentagon|hexagon|heptagon|octagon|nonagon|decagon|dodecagon|pythagor\w*|hypotenuse|coordinate|midpoint|slope|distance|line\s+through|area|perimeter|volume|surface|vector|magnitude|dot\s+product)\b/i.test(lower)) {
+  if (/\b(?:circle|rectangle|rectangular|square|triangle|triangles|parallelogram|trapezoid|trapezium|rhombus|cube|prism|cuboid|box|sphere|cylinder|cone|pyramid|polygon|pentagon|hexagon|heptagon|octagon|nonagon|decagon|dodecagon|pythagor\w*|hypotenuse|coordinate|midpoint|slope|distance|line\s+through|area|perimeter|volume|surface|vector|magnitude|dot\s+product|ladder)\b/i.test(lower)) {
     const r = G.solveGeometry(text);
     if (r) return finish(r, original);
   }

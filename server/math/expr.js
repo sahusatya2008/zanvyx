@@ -104,6 +104,7 @@ function polishTex(s) {
     if (!g) break;
     t = t.slice(0, idx) + `sqrt(${g[0]})` + t.slice(g[1]);
   }
+  t = t.replace(/\\[dt]?frac\s*\{\s*d\s*\}\s*\{\s*d([a-zA-Z])\s*\}/g, ' d/d$1 ');
   t = convertTexFracs(t);
   t = t.replace(/\\cdot\b|\\times\b/g, '*').replace(/\\div\b/g, '/');
   t = t.replace(/\\pi\b/g, 'pi');
