@@ -31,7 +31,7 @@ function unitsOf(timeUnit) {
 
 function distanceRateTime(text) {
   const s = numberWord(clean(text).toLowerCase());
-  if (!/(?:travel|drive|ride|run|walk|fly|journey|trip|speed|distance)/.test(s)) return null;
+  if (!/(?:travel|drive|ride|run|walk|fly|journey|trip|speed|distance|goes|going|went|move|moves|cover|covers)/.test(s)) return null;
   const speedMentions = (s.match(/(\d+(?:\.\d+)?)\s*(?:km\s*\/\s*h|mph|miles?\s*per\s*hour)/gi) || []).length;
   if (speedMentions >= 2 && /(?:first|next|then|finally|remaining|segment|rest stop|roadwork)/.test(s)) return null;
   const speed = s.match(/(\d+(?:\.\d+)?)\s*(km\s*\/\s*h|km\s*per\s*hour|kilomet(?:er|re)s?\s*per\s*hour|mph|miles?\s*per\s*hour|m\s*\/\s*s|meters?\s*per\s*second|metres?\s*per\s*second)/i);
@@ -149,7 +149,7 @@ function shopping(text) {
   // Bulk pricing: "If 5 pens cost $40, how much do 8 pens cost?"  This must be
   // checked before the plain unit-price pattern, which would otherwise read
   // $40 as the price of one pen.
-  let m = s.match(/(\d+)\s+([a-z ]+?)\s+cost\s+\$?\s*(\d+(?:\.\d+)?)[^.]*?how much (?:do|will|would|does)\s+(\d+)/);
+  let m = s.match(/(\d+)\s+([a-z ]+?)\s+costs?\s*(?:₹|rs\.?|\$)?\s*(\d+(?:\.\d+)?)[^.]*?(?:how much|what)\s+(?:do|will|would|does)?\s*(\d+)/);
   if (m) {
     const q1 = Number(m[1]);
     const c1 = Number(m[3]);
@@ -160,6 +160,20 @@ function shopping(text) {
       step('Find the unit price', `${num(c1)} / ${q1} = ${num(unit)} per item`),
       step('Multiply by the new quantity', `${num(unit)} × ${q2} = ${num(total)}`),
     ], { value: total });
+  }
+
+  // Unit price first (after bulk pricing): "A pen costs 15 rupees, how much for 12 pens?"
+  {
+    const um = s.match(/(?:costs?|priced\s+at|is)\s*(?:₹|rs\.?|\$)?\s*(\d+(?:\.\d+)?)\s*(?:rupees?|dollars?|rs\.?)?[^.]*?how much[^.]*?(\d+)\s+[a-z]+/);
+    if (um) {
+      const price = Number(um[1]);
+      const qty = Number(um[2]);
+      const total = price * qty;
+      return result('Word problem', `$${num(total)}`, [
+        step('Identify the unit price', `${num(price)} each`),
+        step('Multiply', `${num(price)} × ${qty} = ${num(total)}`),
+      ], { value: total });
+    }
   }
 
   // Plain unit price: "Sam buys 3 apples at $2 each. What is the total cost?"
@@ -1187,6 +1201,65 @@ function printersPacks(text) {
   return result('Word problem', `${cur}${num(revenue)}`, steps, { value: revenue });
 }
 
+function snailClimb(text) {
+  const s = clean(text).toLowerCase();
+  if (!/(?:snail|frog|ant|insect|climber|monkey|rat|squirrel)/.test(s)) return null;
+  if (!/(?:well|pole|wall|tree|ladder|building|cliff)/.test(s)) return null;
+  const grab = (re) => {
+    const mm = s.match(re);
+    return mm ? Number(mm[1]) : null;
+  };
+  const depth = grab(/bottom\s+of\s+(?:an?\s+)?(\d+(?:\.\d+)?)\s*(?:-| )?(?:foot|feet|meter|metre|m|inch|inches|cm)?\s*(?:well|pole|wall|tree|ladder|building|cliff)/)
+    ?? grab(/(\d+(?:\.\d+)?)\s*(?:-| )?(?:foot|feet|meter|metre|m|inch|inches)\s+(?:well|pole|wall|tree|ladder|building|cliff)/)
+    ?? grab(/(?:well|pole|wall|tree|ladder|building|cliff)\s+(?:is\s+)?(\d+(?:\.\d+)?)\s*(?:foot|feet|meter|metre|m|inch|inches)?/);
+  const climb = grab(/climbs?\s+(?:up\s+)?(\d+(?:\.\d+)?)\s*(?:feet|foot|meters?|metres?|m|inches|inch)?(?:\s|,)*(?:each day|per day|a day|every day|during the day|by day)?/)
+    ?? grab(/goes?\s+up\s+(\d+(?:\.\d+)?)/)
+    ?? grab(/up\s+(\d+(?:\.\d+)?)\s*(?:feet|foot|meters?|m)\s+(?:each|per|every|a)\s+day/);
+  const slip = grab(/slips?\s+(?:back\s+)?(?:down\s+)?(\d+(?:\.\d+)?)\s*(?:feet|foot|meters?|metres?|m|inches|inch)?/)
+    ?? grab(/slides?\s+(?:back\s+)?(?:down\s+)?(\d+(?:\.\d+)?)/)
+    ?? grab(/falls?\s+(?:back\s+)?(\d+(?:\.\d+)?)/)
+    ?? 0;
+  if (depth == null || climb == null || !(depth > 0) || !(climb > 0)) return null;
+  if (climb >= depth) {
+    return result('Word problem', `Day 1`, [
+      step('Compare one climb with the height', `It climbs ${num(climb)} on the first day, which already covers the ${num(depth)} height`),
+      step('Answer', 'It reaches the top on day 1'),
+    ], { value: 1 });
+  }
+  const net = climb - slip;
+  if (!(net > 0)) {
+    return result('Word problem', 'It never reaches the top', [
+      step('Find the net gain per full day', `${num(climb)} − ${num(slip)} = ${num(net)}`),
+      step('Conclude', 'The net gain is never positive, so it never gets higher overall'),
+    ]);
+  }
+  const fullDays = Math.ceil((depth - climb) / net);
+  const days = fullDays + 1;
+  const beforeFinal = fullDays * net;
+  return result('Word problem', `Day ${days}`, [
+    step('Net gain per full day', `${num(climb)} climbed − ${num(slip)} slipped = ${num(net)} gained per day`),
+    step('Height to gain before the final climb', `${num(depth)} − ${num(climb)} = ${num(depth - climb)} must be gained over full days first`),
+    step('Full days needed', `${num(fullDays)} full days of net gain reach ${num(beforeFinal)}`),
+    step('Final climb', `On day ${days} it climbs ${num(climb)} more and reaches ${num(beforeFinal + climb)}, which is the top`),
+    step('Answer', `Day ${days}`),
+  ], { value: days });
+}
+
+function numberTimes(text) {
+  const s = numberWord(clean(text).toLowerCase());
+  const m = s.match(/(\d+(?:\.\d+)?)\s+times\s+(?:a\s+)?number[^.]*?(?:is|gives|equals?)\s+(-?\d+(?:\.\d+)?)/)
+    || s.match(/number[^.]*?(?:multiplied\s+by|times)\s+(\d+(?:\.\d+)?)[^.]*?(?:gives|is|equals?)\s+(-?\d+(?:\.\d+)?)/);
+  if (!m) return null;
+  const k = Number(m[1]);
+  const target = Number(m[2]);
+  if (!k) return null;
+  const x = target / k;
+  return result('Word problem', `${num(x)}`, [
+    step('Let the number be x', `${num(k)}x = ${num(target)}`),
+    step('Solve', `x = ${num(target)} / ${num(k)} = ${num(x)}`),
+  ], { value: x });
+}
+
 function trainMeet(text) {
   const s = clean(text).toLowerCase();
   const times = [...s.matchAll(/leaves?\s+(?:the\s+)?(?:at\s+)?(?:(\d{1,2})(?::(\d{1,2}))?\s*)?(am|pm|o'?clock)/gi)];
@@ -1329,6 +1402,7 @@ function solveWordProblem(text) {
     bakeryRevenue,
     journeyCost,
     printersPacks,
+    snailClimb,
     trainMeet,
     trainsApproach,
     borderPath,
@@ -1347,6 +1421,7 @@ function solveWordProblem(text) {
     coinProblem,
     ticketProblem,
     peopleMoney,
+    numberTimes,
     digitNumber,
     rectangleSides,
     pizzaFraction,
@@ -1368,4 +1443,4 @@ function solveWordProblem(text) {
   return null;
 }
 
-module.exports = { solveWordProblem, distanceRateTime, shopping, workProblem, mixture, consecutiveIntegers, ageProblem, twoNumbers, ratioKnownPart, mapScale, inverseProportion, ratioProblem, recipeScale, translateLinear, ticketProblem, coinProblem, numberWord, rectangleSides, pizzaFraction, netRate, growthDoubling, trainMeet, trainsApproach, borderPath, accelerationSimple, roundTripSpeed, maxRectangleArea, tankFillTime, digitNumber, peopleMoney, physicsWork, bakeryRevenue, journeyCost, printersPacks };
+module.exports = { solveWordProblem, distanceRateTime, shopping, workProblem, mixture, consecutiveIntegers, ageProblem, twoNumbers, ratioKnownPart, mapScale, inverseProportion, ratioProblem, recipeScale, translateLinear, ticketProblem, coinProblem, numberWord, rectangleSides, pizzaFraction, netRate, growthDoubling, trainMeet, trainsApproach, borderPath, accelerationSimple, roundTripSpeed, maxRectangleArea, tankFillTime, digitNumber, peopleMoney, physicsWork, bakeryRevenue, journeyCost, printersPacks, snailClimb, numberTimes };

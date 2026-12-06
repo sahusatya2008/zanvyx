@@ -336,6 +336,18 @@ const SOLVER_CASES = [
   { q: 'A community printing workshop has two high-speed printers, Printer X and Printer Y, working together on a bulk order of 3,600 brochures. Printer X prints 25% faster than Printer Y, and together they finish the entire 3,600-brochure job in exactly 4 hours. However, 5% of the brochures printed by Printer X and 8% of the brochures printed by Printer Y turn out to be misprinted and cannot be sold. The workshop sells the remaining good brochures in packs of 15 at ₹240 per pack, while any leftover good brochures that do not form a complete pack are donated to a local library. What is the workshop total revenue from selling all the complete packs?', expect: '₹53760' },
   { q: 'Machine A and Machine B produce 2400 bottles in 3 hours together. Machine B is 50% faster than Machine A. 10% of the bottles produced by Machine A and 5% of the bottles produced by Machine B are defective. Good bottles are sold in packs of 20 at ₹300 per pack, and any leftover good bottles are donated. What is the total revenue?', expect: '₹33300' },
 
+  { q: 'A snail is at the bottom of a 10-foot well. Each day it climbs up 3 feet, and each night it slips back 2 feet. On which day does it reach the top?', expect: 'Day 8' },
+  { q: 'A frog is at the bottom of a 20 meter pole. Each day it climbs 5 meters, and each night it slips back 3 meters. When does it reach the top?', expect: 'Day 9' },
+  { q: 'probability of getting both heads when a coin is tossed twice', expect: '1/4' },
+  { q: 'average of the first 10 even numbers', expect: '11' },
+  { q: 'a pen costs 15 rupees, how much for 12 pens?', expect: '180' },
+  { q: 'if 5 notebooks cost 250 rupees, what do 9 notebooks cost?', expect: '450' },
+  { q: 'a train goes at 90 km/h for 1.5 hours, how far does it go?', expect: '135' },
+  { q: 'solve the quadratic equation x^2 - 3x - 10 = 0', expect: ['x = 5', 'x = -2'] },
+  { q: 'two angles of a triangle are 50 degrees and 60 degrees, find the third angle', expect: '70°' },
+  { q: 'what is 2/3 of 90?', expect: '60' },
+  { q: 'a number when multiplied by 7 gives 91. find the number', expect: '13' },
+
   // honesty: non-math and unsupported requests must be declined
   { q: 'What is the capital of France?', ok: false },
   { q: 'Write me a poem about the ocean.', ok: false },

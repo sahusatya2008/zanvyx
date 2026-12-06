@@ -60,6 +60,23 @@ function stats(text) {
       }
     }
   }
+  const feo = s.match(/first\s+(\d+)\s+(even|odd)/);
+  if (feo && /\b(?:mean|average|sum)\b/.test(s) && !/variance|median|mode|range|quartile|standard/.test(s)) {
+    const nn = Number(feo[1]);
+    const gen = Array.from({ length: nn }, (_, i) => (/even/.test(feo[2]) ? 2 * (i + 1) : 2 * i + 1));
+    const gsum = gen.reduce((a2, b2) => a2 + b2, 0);
+    if (/\bsum\b/.test(s) && !/\b(?:mean|average)\b/.test(s)) {
+      return result('Statistics', `${num(gsum)}`, [
+        step('List the terms', gen.join(', ')),
+        step('Add them', `${gen.join(' + ')} = ${num(gsum)}`),
+      ], { value: gsum });
+    }
+    const gm = gsum / nn;
+    return result('Statistics', `${num(gm)}`, [
+      step('List the terms', gen.join(', ')),
+      step('Divide the sum by the count', `${num(gsum)} / ${nn} = ${num(gm)}`),
+    ], { value: gm });
+  }
   const kind = /interquartile/.test(s) ? 'iqr'
     : /(?:first|lower)\s+quartile|\bq1\b/.test(s) ? 'q1'
     : /(?:third|upper)\s+quartile|\bq3\b/.test(s) ? 'q3'
@@ -416,7 +433,8 @@ function probability(text) {
   if (/coin|flip|toss/.test(s)) {
     const headWords = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
     const wordDigits = { one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9', ten: '10' };
-    const cs = s.replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten)\b/g, (w) => wordDigits[w]);
+    const cs = s.replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten)\b/g, (w) => wordDigits[w])
+      .replace(/\btwice\b/g, '2').replace(/\bthrice\b/g, '3').replace(/\bonce\b/g, '1');
     // "At least" and "at most" must be handled before the exact-count pattern,
     // otherwise "at least 1 head" is silently read as "exactly 1 head".
     const atLeast = cs.match(/at least\s+(\d+|one|two|three|four|five|six)\s+heads?\s+(?:in|out of|from)\s+(\d+)/);
@@ -458,7 +476,7 @@ function probability(text) {
       ], { value: favorable / total });
     }
     if (/heads?|tails?/.test(s)) {
-      const nMatch = cs.match(/(\d+)\s+(?:flips?|tosses?|coins?|times)\b/) || cs.match(/(?:flips?|tosses?)\s+(?:a\s+)?(?:coin\s+)?(\d+)\b/);
+      const nMatch = cs.match(/(\d+)\s+(?:flips?|flipped|tosses?|tossed|coins?|times)\b/) || cs.match(/(?:flips?|flipped|tosses?|tossed)\s+(?:a\s+)?(?:coin\s+)?(\d+)\b/);
       const n = nMatch ? Number(nMatch[1]) : 1;
       if (/at least one/.test(s)) {
         const favorable = 2 ** n - 1;
@@ -467,7 +485,7 @@ function probability(text) {
           step('Compute', `1 - 1/${2 ** n} = ${fracText(favorable, 2 ** n)}`),
         ], { value: favorable / 2 ** n });
       }
-      const allMatch = s.match(/all\s+(heads?|tails?)/) || s.match(/every\s+(?:flip|toss)[^.]*?\bheads?\b/) || s.match(/every\s+(?:flip|toss)[^.]*?\btails?\b/);
+      const allMatch = s.match(/all\s+(heads?|tails?)/) || s.match(/both\s+heads?/) || s.match(/every\s+(?:flip|toss)[^.]*?\bheads?\b/) || s.match(/every\s+(?:flip|toss)[^.]*?\btails?\b/);
       if (allMatch) {
         const which = /tails?/.test(allMatch[0]) ? 'tails' : 'heads';
         return result('Probability', fracText(1, 2 ** n), [

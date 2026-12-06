@@ -139,7 +139,8 @@ function stripEquationJunk(s) {
     const rest = m[3].trim();
     if (MATH_FUNCTION_NAMES.has(word)) break; // function names are math: keep them
     if (/^[xX]$/.test(word) || /^[xyzXYZ]$/.test(word)) break; // single-letter math variable: keep it
-    if (rest.startsWith('=') || /^[-+0-9xXeE(]/.test(rest) || /^[-+0-9]/.test(rest)) {
+    const restIsMath = /^[-+0-9xX(]/.test(rest) || /^[eE](?=[\^0-9(])/.test(rest);
+    if (rest.startsWith('=') || restIsMath || /^[-+0-9]/.test(rest)) {
       // The next piece of text is mathematical: drop this filler word.
       t = rest.trim();
       break;
@@ -178,6 +179,7 @@ function cleanEquationQuery(text) {
   out = out.replace(/^\s*(?:solve|find|determine|calculate|work\s+out|figure\s+out|compute)\s+(?:the\s+)?(?:equation\s+)?(?:system\s+(?:of\s+equations?\s*)?)?(?:for\s+[a-z]\s*)?:?\s*/i, '');
   out = out.replace(/^\s*(?:solve\s+)?for\s+[a-z]\s*:?\s*/i, '').trim();
   out = out.replace(/,\s*[a-zA-Z]\s*=\s*\??\s*$/, '').trim();
+  out = out.replace(/,\s*(?:what\s+is|find|determine|calculate)\s+[a-zA-Z]\s*\??\s*$/i, '').trim();
   let remarkGuard = 0;
   while (remarkGuard++ < 4 && /[\d)\]]\s+[a-z]{2,}\s*$/i.test(out)) {
     out = out.replace(/\s+[a-z]{2,}\s*$/i, '').trim();
@@ -225,6 +227,7 @@ function englishArithmetic(text) {
     .replace(/\btimes\b/g, '*')
     .replace(/\bover\b/g, '/')
     .replace(/\bpercent\s+of\b/g, '% of')
+    .replace(/(\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)?)\s+of\s+/g, '$1*')
     .replace(/\s*\([a-z][a-z\s]*\)\s*$/i, '')
     .replace(/[^0-9a-z+\-*/^().!%= ]/g, ' ')
     .replace(/\s+/g, ' ')
@@ -236,11 +239,14 @@ function englishArithmetic(text) {
 /* --------------------------- small talk --------------------------- */
 
 function smallTalk(lower) {
-  const s = lower.replace(/[!.,]+$/g, '').trim();
+  const s = lower.replace(/[!.?,]+$/g, '').trim();
   if (/^(?:hi+|hello|hey|yo|namaste|greetings|good\s+(?:morning|afternoon|evening))$/.test(s)) return 'greeting';
   if (/^(?:thanks|thank\s+you|thx|ty|great|awesome|perfect|nice|cool|good\s+job|well\s+done|ok|okay|got\s+it|understood)$/.test(s)) return 'thanks';
-  if (/^how\s+(?:are\s+you|are\s+u|are\s+you\s+doing|do\s+you\s+feel)$|^how(?:'s| is)\s+it\s+going$|^what(?:'s| is)\s+up$|^how(?:'s| is)\s+(?:everything|life)$/.test(s)) return 'howru';
+  if (/^how\s+(?:are\s+you|are\s+u|are\s+you\s+doing|do\s+you\s+feel)(?:\s+\w+)*$|^how(?:'s| is)\s+it\s+going(?:\s+\w+)*$|^what(?:'s| is)\s+up$|^how(?:'s| is)\s+(?:everything|life)$/.test(s)) return 'howru';
   if (/^(?:wrong|incorrect|not\s+right|that's\s+wrong|thats\s+wrong)$/.test(s)) return 'wrong';
+  if (!/\d/.test(s) && /(?:i\s+(?:cannot|can't|can not)\s+(?:do|complete|solve)|you\s+(?:will\s+)?(?:always\s+)?say\s+the\s+same|same\s+thing\s+(?:again|every)|every\s+day\s+you)/.test(s)) return 'frustrated';
+  if (!/\d/.test(s) && /frustrat|annoying|useless|stupid|dumb|not\s+working|doesn'?t\s+work|bad\s+(?:ai|app|bot)/.test(s)) return 'frustrated';
+  if (/^(?:please\s+)?(?:solve|complete)(\s+(?:it|this))?$/.test(s)) return 'help';
   if (/^(?:who|what)\s+are\s+you$|^what\s+is\s+satyaai$|^your\s+name$/.test(s)) return 'identity';
   if (/^(?:help|what\s+can\s+you\s+do|what\s+do\s+you\s+do|capabilities|how\s+do\s+you\s+work|what\s+can\s+i\s+ask)$/.test(s)) return 'help';
   if (s.length > 0 && !/[a-z0-9]/.test(s) && /[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(s)) return 'greeting';
@@ -250,6 +256,7 @@ function smallTalk(lower) {
 function smallTalkResult(kind) {
   if (kind === 'greeting') return message('Greeting', GREETING_TEXT);
   if (kind === 'howru') return message('Greeting', "I'm doing well, thanks for asking! Ready when you are — send me any math problem, in any wording, and I'll work through it step by step.");
+  if (kind === 'frustrated') return message('Greeting', "You're right to expect better — I'm sorry the last answers fell short. I solve exactly what's asked when I can compute it: send the problem in any words you like (an expression, equation, geometry, or word problem) and I'll work it through step by step. If I truly can't solve a form, I'll say so plainly instead of guessing.");
   if (kind === 'wrong') return message('Greeting', "Sorry about that — please resend the problem (or tell me the answer you expected) and I'll work through it carefully step by step.");
   if (kind === 'thanks') return message('Greeting', THANKS_TEXT);
   if (kind === 'identity') return message('About SatyaAI', IDENTITY_TEXT);

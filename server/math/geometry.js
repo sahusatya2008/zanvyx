@@ -178,6 +178,12 @@ function rectangle(text) {
   if (asksLength) {
     return geoAnswer(text, `${num(length)} ${linearUnit(text)}`, 'Geometry', 'l = P/2 - w or l = A/w', `l = ${num(length)}`, [step('Use the given information', `With width ${num(width)}, the length is ${num(length)}.`)]);
   }
+  if (wantPerimeter && wants(text, 'area')) {
+    return result('Geometry', `Area = ${num(area)} ${unit}; perimeter = ${num(perimeter)} ${linearUnit(text)}`, [
+      step('Area', `A = l × w = ${num(length)} × ${num(width)} = ${num(area)} ${unit}`),
+      step('Perimeter', `P = 2(l + w) = 2(${num(length)} + ${num(width)}) = ${num(perimeter)} ${linearUnit(text)}`),
+    ], { value: { area, perimeter } });
+  }
   if (wantPerimeter) {
     return geoAnswer(text, `${num(perimeter)} ${linearUnit(text)}`, 'Geometry', 'P = 2(l + w)', `P = 2(${num(length)} + ${num(width)})`, [step('Add length and width', `${num(length)} + ${num(width)} = ${num(length + width)}`)]);
   }
@@ -259,6 +265,16 @@ function triangle(text) {
     if (radicand < 0) return fail('Those three side lengths cannot form a triangle.', { topic: 'Geometry' });
     const area = Math.sqrt(radicand);
     return geoAnswer(text, `${num(area)} ${unit}`, 'Geometry', "Heron's formula: A = √(s(s-a)(s-b)(s-c))", `s = (${num(sideA)} + ${num(sideB)} + ${num(sideC)})/2 = ${num(s)}; A = √(${num(s)}×${num(s - sideA)}×${num(s - sideB)}×${num(s - sideC)})`);
+  }
+  if (/third/.test(text) && /\bangles?\b/i.test(text)) {
+    const angles = [...clean(text).matchAll(/(\d+(?:\.\d+)?)\s*(?:degrees|°)/g)].map((mm) => Number(mm[1]));
+    if (angles.length >= 2) {
+      const third = 180 - angles[0] - angles[1];
+      return result('Geometry', `${num(third)}°`, [
+        step('Use the angle-sum property', 'The interior angles of a triangle add to 180°.'),
+        step('Subtract the two given angles', `180 − ${num(angles[0])} − ${num(angles[1])} = ${num(third)}`),
+      ], { value: third });
+    }
   }
   if (/\bangles?\b/i.test(text) && /\b(?:sum|add)\b/i.test(text)) {
     return result('Geometry', '180°', [step('Use the angle-sum property', 'The interior angles of a triangle add to 180°.')]);
