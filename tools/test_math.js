@@ -364,6 +364,16 @@ const SOLVER_CASES = [
   { q: 'convert 5.5 liters to milliliters', expect: '5500' },
   { q: 'A water tank holds 2.5 cubic meters. How many liters is that?', expect: '2500' },
   { q: '\\(\\frac{d}{dx}\\sin(x^2)\\)', expect: 'cos(x^2)' },
+
+  // LaTeX sizing + structure
+  { q: '\\(\\left(1+x\\right)^2 = 4\\)', expect: ['x = 1', 'x = -3'] },
+  { q: '\\(\\dfrac{1}{2}+\\dfrac{1}{3}\\)', expect: '5/6' },
+  { q: '\\(\\tfrac{1}{2}+\\tfrac{1}{3}\\)', expect: '5/6' },
+  { q: '\\(\\sqrt[3]{27} = 3\\)', expect: 'True' },
+  { q: '\\(\\log_2(8)\\)', expect: '3' },
+  { q: '\\(\\log_{2}(8)\\)', expect: '3' },
+  { q: '\\(\\sin\\left(\\frac{\\pi}{2}\\right)\\)', expect: '1' },
+  { q: '\\(\\frac{d}{dx}\\left(\\sin x\\right)\\)', expect: 'cos(x)' },
   { q: 'brooo solve thissss 4x-3=17 i beg', expect: 'x = 5' },
 
   // honesty: non-math and unsupported requests must be declined

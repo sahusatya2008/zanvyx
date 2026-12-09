@@ -1,0 +1,11 @@
+{
+  "name": "satyaai",
+  "version": "1.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "copyright": "Copyright (c) 2026 Satya Narayan Sahu. All rights reserved.",
+  "description": "SatyaAI — fully local mathematics tutor (proprietary)",
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -66,6 +66,13 @@ function polishTex(s) {
   let t = String(s || '');
   t = t.replace(/\\\(|\\\)|\\\[|\\\]|\$/g, ' ');
   t = t.replace(/\\[,;:!]/g, ' ');
+  t = t.replace(/\\quad\b|\\qquad\b/g, ' ');
+  // Drop \left / \right sizing wrappers; keep the actual delimiters.
+  t = t.replace(/\\left(?:\.)?/g, '').replace(/\\right(?:\.)?/g, '').replace(/\\middle/g, '');
+  t = t.replace(/\\mid\b/g, '|').replace(/\\middle\|/g, '|');
+  t = t.replace(/\\left\{|\\{/g, '(').replace(/\\right\}|\\}/g, ')');
+  t = t.replace(/\\log_\{?\s*2\s*\}?/g, 'log2').replace(/\\log_\{?\s*10\s*\}?/g, 'log10').replace(/\\log_\{?\s*e\s*\}?/g, 'ln');
+  t = t.replace(/\\log_\{?\s*([a-zA-Z0-9]+)\s*\}?\s*\(\s*([a-zA-Z0-9]+)\s*\)/g, '(ln($2)/ln($1))');
   let intLo = null;
   let intHi = null;
   const intIdx = t.indexOf('\\int');
@@ -94,6 +101,21 @@ function polishTex(s) {
     t = t.slice(0, intIdx) + '∫ ' + t.slice(i);
   }
   let guardS = 0;
+  // \sqrt[n]{...} -> ((...)^(1/n))
+  let guardR = 0;
+  while (guardR++ < 30) {
+    const idx = t.indexOf('\\sqrt[');
+    if (idx < 0) break;
+    const closeBracket = t.indexOf(']', idx + 6);
+    if (closeBracket < 0) break;
+    const nText = t.slice(idx + 6, closeBracket).trim();
+    let j = closeBracket + 1;
+    while (t[j] === ' ') j++;
+    if (t[j] !== '{') break;
+    const g = parseTexGroup(t, j);
+    if (!g) break;
+    t = t.slice(0, idx) + `((${g[0]})^(1/(${nText})))` + t.slice(g[1]);
+  }
   while (guardS++ < 30) {
     const idx = t.indexOf('\\sqrt');
     if (idx < 0) break;
