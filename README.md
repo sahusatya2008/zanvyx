@@ -1,727 +1,631 @@
 <div align="center">
 
-# SATYA AI
+<img src="docs/banner.svg" width="100%" alt="SatyaAI — a fully local mathematics intelligence"/>
 
-### A fully local, mathematics-only AI tutor that doesn't guess — it *computes*.
+# &nbsp;
 
-**Another universe of mathematical intelligence.**  
-Exact arithmetic. Symbolic algebra. Calculus. Geometry. Trigonometry.  
-Statistics. Probability. Matrices. Optimisation. Word problems.  
-Every step revealed. Every answer verified. Everything on your machine.
+**A mathematics-only AI tutor that computes, verifies, and teaches — entirely on your machine.**
 
-[![License: Proprietary](https://img.shields.io/badge/license-PROPRIETARY-red.svg)]()
-[![Runtime](https://img.shields.io/badge/runtime-100%25%20local-brightgreen.svg)]()
-[![Dependencies](https://img.shields.io/badge/dependencies-zero-blue.svg)]()
-[![Engine](https://img.shields.io/badge/engine-C%20%C2%B7%20Node.js%20%C2%B7%20Python3-black.svg)]()
-[![Port](https://img.shields.io/badge/port-3100-orange.svg)]()
-[![Model](https://img.shields.io/badge/model-9.92M%20from--scratch-8A2BE2.svg)]()
-[![Tests](https://img.shields.io/badge/tests-296%2F296%20checks-success.svg)]()
+[![License: Proprietary](https://img.shields.io/badge/LICENSE-PROPRIETARY-ef4444?style=for-the-badge&logo=shield&logoColor=white)](./LICENSE)
+[![Runtime](https://img.shields.io/badge/RUNTIME-100%25%20LOCAL-22d3ee?style=for-the-badge&logo=lightning&logoColor=white)](#)
+[![Dependencies](https://img.shields.io/badge/RUNTIME%20DEPS-ZERO-34d399?style=for-the-badge&logo=checkmarx&logoColor=white)](#)
+[![Model](https://img.shields.io/badge/MODEL-9.92M%20FROM%20SCRATCH-8b5cf6?style=for-the-badge&logo=openai&logoColor=white)](#the-992m-parameter-transformer)
+[![Tests](https://img.shields.io/badge/CHECKS-300%2F300%20PASS-34d399?style=for-the-badge&logo=testcafe&logoColor=white)](#evaluation--verification)
+[![Port](https://img.shields.io/badge/PORT-3100-f59e0b?style=for-the-badge&logo=localhost&logoColor=white)](#quick-start)
+[![Node](https://img.shields.io/badge/NODE-18%2B-339933?style=for-the-badge&logo=node.js&logoColor=white)](#quick-start)
 
-Copyright © 2026 **Satya Narayan Sahu**. **All rights reserved.**  
-**Strictly prohibited** to copy, modify, or use this project or any part of it  
-for commercial purposes, or any purposes, without explicit written permission.  
-See [LICENSE](./LICENSE).
+<br/>
+
+**Exact arithmetic · symbolic algebra · calculus · geometry · trigonometry · statistics**  
+**probability · matrices · number theory · units · multi-step word problems**
+
+**Every step revealed. Every answer verified. Nothing invented. No cloud.**
+
+<br/>
+
+> **Copyright © 2026 Satya Narayan Sahu. All rights reserved.**  
+> This project is **strictly prohibited** to copy, modify, or use for any commercial purpose  
+> without explicit prior written permission from the copyright holder.  
+> **Publication does not grant a license.** See **[LICENSE](./LICENSE)**.
+
+<br/>
+
+[**Quick start**](#quick-start) · [**Capabilities**](#capabilities) · [**Architecture**](#architecture) · [**The model**](#the-992m-parameter-transformer) · [**API**](#http-api) · [**Testing**](#evaluation--verification) · [**Learning manual**](#-learn-how-it-was-built)
 
 </div>
 
 ---
 
-## Table of contents
+## The idea in one sentence
 
-1. [What makes it extraordinary](#what-makes-it-extraordinary)
-2. [The brain: a three-tier reasoning architecture](#the-brain-a-three-tier-reasoning-architecture)
-3. [Capabilities catalog](#capabilities-catalog)
-4. [Interactive step-by-step engine](#interactive-step-by-step-engine)
-5. [Understanding any way a human asks](#understanding-any-way-a-human-asks)
-6. [Correctness policy: never a wrong answer](#correctness-policy-never-a-wrong-answer)
-7. [The 9.92M-parameter transformer, trained from scratch](#the-992m-parameter-transformer-trained-from-scratch)
-8. [Architecture](#architecture)
-9. [HTTP API](#http-api)
-10. [Quick start](#quick-start)
-11. [Project structure](#project-structure)
-12. [Evaluation & verification](#evaluation--verification)
-13. [Reproducibility](#reproducibility)
-14. [Honest limitations](#honest-limitations)
-15. [Copyright & license](#copyright--license)
+> **Most chatbots *recall* mathematics. SatyaAI *computes* it.**
 
----
+SatyaAI is not a thin wrapper around a pretrained model. It is a ground-up mathematical instrument: a deterministic symbolic and numeric engine that parses a human question, solves it, checks the result, and exposes the derivation — plus a small transformer that was built and trained from scratch and is kept strictly as an **optional, labelled, experimental fallback**.
 
-## What makes it extraordinary
+If the engine cannot verify an answer, it says so. **"I don't know" beats "wrong."**
 
-Most chatbots are a large black box asked to *recite* math. **SatyaAI is the opposite.**  
-It is a ground-up mathematical reasoning engine: nothing is remembered from a pretrained model,  
-nothing is phoned home, and no answer is invented. A question in — a *proof-quality* answer out,  
-computed on the spot, with every derivation exposed.
+<br/>
 
-- **Zero third-party libraries.** No NumPy, no PyTorch serving, no SymPy, no Transformers,  
-  no cloud API, no hidden model. The symbolic core, exact rationals, BPE tokenizer,  
-  hand-coded backprop, AdamW optimiser, KV-cache decoder, HTTP server, NLU router,  
-  and chat UI are implemented in this repository on the **C, Python 3, Node.js, and browser standard libraries**.
-- **Fully local.** No network calls at inference. No telemetry. No data leaves your machine.  
-  No external API keys. It runs on a laptop, offline, deterministic.
-- **Mathematics only, but *all* mathematics.** Arithmetic → advanced school/college topics →  
-  hard composite word problems → optimisation → statistical reasoning. Honest, helpful  
-  declines for anything outside that; **never a confidently wrong answer.**
-- **Genuine understanding, not keyword matching.** A natural-language-understanding router  
-  reads intent across phrasings, paraphrases, sloppy spelling, LaTeX, `casual`/`urgent`/`slang`/`shouted` tones,  
-  and mixed conversation. *“hey can you solve this for me? 5x + 10 = 25”* and  
-  *“Solve for x: 5x + 10 = 25”* and *“BROOO solve 5x+10=25 plz”* all reach the same verified solver.
-- **Step-by-step, conversationally.** The tutor retains per-session context; `next`, `step N`,  
-  `show all`, `explain`, `hint`, `answer`, `check`, `another method`, `simplify` walk you through the derivation.
-- **Interactive follow-ups.** Follow-up questions are resolved against the current problem,  
-  its extracted quantities, and its last results.
+<div align="center">
+
+| Typical math chatbot | **SatyaAI** |
+| :--- | :--- |
+| Recites a plausible-looking answer | **Computes** the answer |
+| Hides its reasoning | **Reveals every step** |
+| Sends your data to a cloud API | **Runs 100% locally** |
+| Cannot verify its output | **Checks by substitution, domain, units** |
+| Guesses when unsure | **Declines honestly** |
+| Depends on npm / cloud / keys | **Zero runtime dependencies** |
+
+</div>
 
 ---
 
-## The brain: a three-tier reasoning architecture
+## At a glance
+
+<div align="center">
+
+| ⚡ | 🧠 | 🤖 | 🧪 | 🔒 |
+| :---: | :---: | :---: | :---: | :---: |
+| **9.92M**<br/>parameters, from scratch | **1,460**<br/>byte-level BPE tokens | **4.66M**<br/>training tokens | **300**<br/>passing checks | **0**<br/>runtime dependencies |
+| **12**<br/>transformer layers | **256**<br/>token context | **61,016**<br/>corpus examples | **275**<br/>solver cases | **3100**<br/>local-only port |
+
+</div>
+
+<br/>
 
 ```text
-                          ┌──────────────────────────────────────────────┐
-human question (any tone) │                                              │
-─────────────────────────►│ 1. NLU router + intent + conversation clean  │
-                          │    • phrase stripping      • LaTeX→math      │
-                          │    • tone removal          • typo correction │
-                          │    • number words          • prefix/suffix   │
-                          │    • schema recognition    • follow-up state │
-                          └──────────────────────┬───────────────────────┘
-                                                 │
-                        ┌────────────────────────▼────────────────────────┐
-                        │ 2. DETERMINISTIC SOLVER CORE  (verified math)   │
-                        │    • exact rationals (BigInt)  • symbolic AST   │
-                        │    • polynomial engine         • equations      │
-                        │    • calculus    • geometry    • trigonometry   │
-                        │    • stats/probability         • matrices       │
-                        │    • combinatorics • number theory • sequences  │
-                        │    • units      • interest     • percentages    │
-                        │    • word-problem schemas      • optimisation   │
-                        │    • concepts   • steps + explanation + checks  │
-                        └────────────────────────┬────────────────────────┘
-                                                 │ verified answer + full steps
-                                                 ▼
-                        ┌────────────────────────────────────────────────┐
-                        │ 3. OPTIONAL EXPERIMENTAL FALLBACK               │
-                        │    • 9.92M-param transformer, trained from scr. │
-                        │    • only if solver DECLINES **and** client     │
-                        │      explicitly passes modelFallback: true      │
-                        │    • clearly labeled, never presented as proof  │
-                        └────────────────────────────────────────────────┘
+              ┌──────────────────────────────────────────────────────────────┐
+              │  deterministic engine   ████████████████████████████████ 100% │  verified answers
+              │  exact rational math    ████████████████████████████████ 100% │  no float drift
+              │  step-by-step tutor     ████████████████████████████████ 100% │  answer + derivation
+              │  neural fallback        ██░░░░░░░░░░░░░░░░░░░░░░░░░░░░  10% │  optional, labelled
+              └──────────────────────────────────────────────────────────────┘
 ```
 
-**Tier 1 — Understanding.** A hand-built natural-language front end normalises Unicode math,  
-LaTeX (`\frac`, `\int_{a}^{b}`, `\sin^{3}x`, `\,dx`, `\pi`, `\sqrt`, `\left/\right`, `\cdot`, `\times`, `\div`, …),  
-power words (“x squared”, “x cubed”, “x to the power of 4”), conversational lead-ins,  
-urgency, emoji, misspellings (“intgrate”, “derivitive”, “intigration”, “thissss”…),  
-and trailing remarks. It extracts *what* is asked, *which* quantities matter, *which* operation to run.
+---
 
-**Tier 2 — The verified math core.** Everything is computed, nothing is canned:
+## Why it feels like another universe
+
+### 🧮 It treats numbers as exact objects, not floats
+
+`2/3 ÷ 4/9` is exactly `3/2`. `1/3 + 1/6` is exactly `1/2`. Probabilities stay as reduced fractions. Polynomial coefficients stay exact. Results are rendered from exact rationals whenever mathematics allows it.
+
+### 🧠 It understands the *mathematical situation*, not a keyword
+
+The natural-language front end normalises Unicode, LaTeX, superscripts, number words, conversational prefixes, urgency, slang, emoji noise, typos, missing spaces, and trailing remarks. Then it routes to a real solver:
 
 ```text
-Exactness      exact BigInt rationals · symbolic AST · exact radicals · exact trig values
-               (π/6, π/4, π/3, …) · exact combinatorics (BigInt) · exact modular powers
-               finite-difference verification · substitute-back checks · domain checks
-               (extraneous roots rejected, denominators checked, improper integrals declined)
-Real compute   numeric scanning + bisection · Simpson integration · numeric roots · EMI
-               Gaussian elimination (exact) · matrix inverse/transpose/determinant/rank
-               recursion · constructive algorithm · proof-free but checkable computation
+"Solve for x: 5x + 10 = 25"
+"hey can you solve this for me? 5x + 10 = 25"
+"BROOO solve 5x+10=25 plz 😭"
+"\(5x+10=25\)"
 ```
 
-**Tier 3 — Tiny transformer (fallback only).** A real decoder-only language model,  
-built, trained, and served from scratch on mathematics. It is *experimental*,  
-it is *not* used for verified answers, it is *off by default*, and when it fires  
-it is *labeled experimental*, not presented as a verified result.
+All four reach the same verified algebra. None of them is answered by a lookup table.
+
+### 🪜 It teaches, not just answers
+
+Every solved problem retains its full derivation in the session. Ask for the next step, a numbered step, an explanation, a hint, the final answer, a verification prompt, an alternative route, or a simplification.
+
+### 🛡️ It refuses to bluff
+
+The engine declines proofs, ambiguous problems, unsupported symbolic forms, divergent integrals, impossible geometry, and out-of-scope requests. A decline lists what would make the problem solvable. The transformer is never allowed to override a verified solver.
+
+### 📴 It is genuinely offline
+
+No external API. No API keys. No telemetry. No hidden model download. The browser, the Node server, the math engine, and the C inference engine all run on your machine.
 
 ---
 
-## Capabilities catalog
+## Quick start
 
-### Arithmetic
-- Integer / fraction / decimal arithmetic, order of operations, brackets, `%`, factorials `!`
-- Exact rational results; improper fractions; mixed numbers; `+ - * / ^`, roots `sqrt`, `cbrt`
-- Fraction ↔ decimal ↔ percent conversions, percentages, percent change, increase/decrease,  
-  sequential percentages (apply, reverse, find original), discounts, GST/VAT/tax,  
-  simple & compound interest (incl. quarterly/monthly/weekly/daily compounding,  
-  interest-time, rate, doubling), EMI / monthly payments, profit & loss, ratios,  
-  proportions, inverse & joint variation, unit rate, scaling, mixture & blend problems,  
-  commission, shopping, pricing, sales tax scenarios
+**Requirements:** a C compiler, **Node.js 18+**, and (only for rebuilding datasets) **Python 3**.
 
-### Algebra
-- Linear equations, multi-step equations, equations with brackets, fractions, absolute value
-- Quadratics (factoring, completing square, quadratic formula, discriminant, exact + approx roots,  
-  repeated roots, no-real roots, complex roots where supported), cubic & higher polynomials,  
-  rational-root extraction, radical equations (extraneous rejection), logarithmic &  
-  exponential equations (`a^x = b`, `a^(x+c) = k`, `a^(px+q) = k`, `e^x = a`, `ln x = k`,  
-  log base `a`, `ln`, `log`, `log10`, `log2`), absolute-value equations,  
-  inequalities (linear, quadratic, sign intervals, interval output, discriminant edge cases)
-- Systems of linear equations (2×2, 3×3, n×n, exact Gaussian elimination)
-- Simplify, expand, factor, evaluate at a point, conditional evaluation  
-  (“if 3x + 7 = 22, what is 5x − 2?”), expression parsing, implicit multiplication `2x`, `(x+1)(x-1)`, `2 sin x`
-- Functions: `f(x)`, `g(x)`, evaluation, composition `f(g(3))`, inverse (linear),  
-  `f(x) = ...`, powers `sin^2 x`, `sin^3 x + cos^3 x`, products, quotients, chains
+```bash
+# 1. enter the project
+cd satya-ai
 
-### Calculus
-- Derivatives: polynomials, sums, products, quotients, powers, constant multiples,  
-  chain rule, `sin`, `cos`, `tan`, `ln`, `exp`, `sqrt`, `e^(kx)`, `ln(x^2+1)`, `x^x`,  
-  `sin(x^2)`, `sin^3`, `cos^3`, implicit-style `\frac{d}{dx}` LaTeX,  
-  clean simplified output, “x cubed”, “x squared”
-- Integrals: indefinite & definite, polynomials, powers, constant multiples,  
-  `1/x`, `ln`, `sin`, `cos`, `e`, `e^(kx)`, `sin^2`, `cos^2`,  
-  rational functions (polynomial division + `ln|ax+b|`, `ln|x|`, `ln|x+2|`,  
-  exact-division quotients, `(x-2)/(x+2)`, `(x²-1)/(x-1)`, `x/(x+3)`, `(2x+3)/(x+1)`,  
-  `(x-2)/(x+2)`, inverse-tangent `∫1/(x²+1)`, chain rule for simple `kx` arguments,  
-  bounds evaluation, numerical Simpson fallback, **improper-divergence honesty**  
-  (e.g. `∫1/x from 0 to 1`, `∫1/x from 1 to infinity` declined, never faked),  
-  multi-part LaTeX `\int_{0}^{\pi/2}`, `\int_0^1`, `\int _{0}^{\pi /2}`,  
-  area between curves (`y=x²` & `y=x`, `x²` & `0`), area under a curve
-- Limits: direct substitution, removable `0/0` factors, rational functions at 0/±∞,  
-  leading-degree analysis, infinity, `sin(x)/x`, `(1+1/x)^x`, `(e^x−1)/x`, `ln` forms,  
-  one-variable real limits
-- Tangent lines, point-slope + simplified slope form, tangent at `x = a`
-- Optimisation: maximum area for fixed perimeter, *minimum perimeter* for fixed area,  
-  maximum rectangle/open-box volume, inscribed-cylinder-in-cone max volume,  
-  rectangle sides from area+perimeter, sides from relations, square vs rectangle extremes,  
-  inscribed shapes, optimisation word problems
-- Acceleration, rates of change, marginal-style discrete problems,  
-  expected-value recurrences, accumulation scenarios
+# 2. build the C engine (optional for solver-only use)
+make
 
-### Geometry
-- Circle, square, rectangle, triangle (base+height, Heron, sides, angle-sum,  
-  **area from 3 coordinates** shoelace, perimeter, third angle, right-triangle angle from  
-  opposite/adjacent/hypotenuse, triangle inequality checks), parallelogram,  
-  trapezoid, rhombus (sides or **diagonals**), cyclic shapes,  
-  similar triangles (scale factor, corresponding sides, area scale `k²`),  
-  similar shapes, Pythagoras (hypotenuse, missing leg, right-triangle checks,  
-  **ladder**, **chord**, legs, right-triangle angle, elevation/depression style reads),  
-  Pythagorean triples, triples generation, sector (area + arc length, degrees + radians),  
-  arc length, regular polygons (n-gon, interior angle sum, interior/exterior angles,  
-  **sides from angle sum**, area & perimeter), inscribed shapes,  
-  cube, rectangular prism, sphere, cylinder, cone, pyramid,  
-  **inscribed cylinder in cone**, **border / path / frame / deck / margin width**  
-  (outside & inside), **maximum-area rectangle**, **minimum-perimeter rectangle**,  
-  area & perimeter **and** both, volume, surface area, distance, midpoint, slope,  
-  line through points, point-line forms, coordinate checks
-- Constructions read in natural language; diagrams inferred from given quantities;  
-  unit-aware output (cm², m², in², ft², km², m³, cm³, in³, square units, cubic units);  
-  composite shapes where deterministic decomposition exists
-- **Vectors:** dot product, magnitude/norm, components; magnitude `|a + bi|`
+# 3. start the tutor
+./scripts/start.sh
+```
 
-### Trigonometry
-- `sin`, `cos`, `tan`, `sec`, `csc`, `cot`, `asin`, `acos`, `atan`, arcsin/arccos/arctan,  
-  hyperbolic forms where supported, degrees & radians, `π`,  
-  exact special angles (0°, 30°, 45°, 60°, 90°, 120°, …), `sin(pi/4)`, `cos(pi/3)`,  
-  `sin(30°)`, `cosd`, `sind`, `tand`, degree↔radian conversion,  
-  **trigonometric equations** (`sin x = k`, `cos x = k`, `tan x = k`,  
-  range `between 0 and 360`, `0 ≤ x ≤ 360`, principal value + symmetry + period,  
-  all solutions in range, no-solution detection `|sin| > 1`),  
-  law of sines, law of cosines, ambiguous-case honesty,  
-  right-triangle solving, sine ratio inversion, cosine ratio inversion, tangent ratio inversion
-- Verified numerically + symbolically; trig *integrals/differentiation* supported  
-  (`sin`, `cos`, `sin^2`, `cos^2`, `sin^3`, `cos^3`, `sin(x²)`, `cos(kx)`, `sin(3x)`, …)
+Open **<http://127.0.0.1:3100>**.
 
-### Statistics
-- Mean (+ exact rational mean), median, mode (multi-modal + no-mode), range, sum, count,  
-  **quartiles Q1/Q3**, **IQR**, percentiles where supported,  
-  population variance, sample variance, population SD, sample SD,  
-  data lists, stem-and-leaf style input, frequency-weighted input where supported,  
-  **weighted average** (value + weight pairs, verified weights, `weighted average of 80  
-  with weight 2 and 90 with weight 3`), reverse-average (find sum from mean×count),  
-  multi-statistic questions (mean + median + mode together, area + perimeter together)
-- Conditional-probability scenarios, tree-reasoning scenarios,  
-  fair/unfair setups where counts are given
+No `npm install`. No internet. No GPU.
 
-### Probability & combinatorics
-- Fair coins (1..n flips, exactly k heads, at least k heads, at most k heads,  
-  all heads, all tails, both heads, at least one head, at least one tail,  
-  P(heads), P(at least one...), P(all...), probability of patterns in fair tosses)
-- Fair dice (single die, two dice, n dice, sums, sum targets, max/min,  
-  P(sum = k), P(sum ≥ k), P(sum ≤ k), matching faces, parity,  
-  **expected value**, expected value of sums, **expected number of rolls**  
-  (threshold sums, absorbing recurrences, e.g. rolls until sum ≥ n))
-- Cards (52-card deck, suits, ranks, aces, kings, queens, jacks, face cards,  
-  draw one, draw n without replacement, draw n with replacement,  
-  P(suit), P(rank), P(suit + rank), two-hearts, both-red etc.)
-- Colored balls / marbles (mixed bags, totals, P(color), P(color + color),  
-  draws with/without replacement, simplified exact fractions, `5/33`, `5/12 × 4/11 → 5/33`)
-- Tickets / raffle scenarios, matching problems, birthday-style scenarios  
-  where supported, **combinations C(n,k)**, **permutations P(n,k)**,  
-  arrangements, subsets, orderings, restrictions where modeled,  
-  Binomial probability `C(n,k) p^k (1-p)^{n-k}`, **Poisson** where supported
-
-### Number theory & discrete
-- Primality, prime factors, prime factorisation, smallest/largest prime factor,  
-  divisors, proper divisors, number of divisors, sum of divisors,  
-  GCD, HCF, LCM (2+ numbers), Euclidean algorithm, gcd/lcm chains,  
-  digit problems (digit sum, digit product, reversed digits, place value,  
-  two-digit conditions, digit constraints), remainders,  
-  **modular arithmetic**: `a mod m`, `a^n mod m`, **modular exponentiation**  
-  (fast repeated squaring, BigInt, no giant powers),  
-  **remainder when a^n is divided by m**, **last digit**, **last k digits**,  
-  Euler φ / Euler reduction where gcd=1, Fermat checks where applicable,  
-  **Chinese-remainder scenarios** where supported, congruences where solvable,  
-  **Fibonacci**, arithmetic sequences, geometric sequences,  
-  nth term, term count, sum of first n, sum from a to b, sums of evens/odds,  
-  sum of multiples in a range, recursive sequences, recurrence checks,  
-  **Roman numerals** both directions,  
-  **Number bases** (binary, octal, decimal, hexadecimal, base-k up to 36,  
-  conversion both directions, arithmetic-in-base checks,  
-  **fractional-base conversion** (`0.5 → 0.1₂`, `10.5 → 1010.1₂`,  
-  non-terminating expansion flagged truncated, exact integer part + fraction part,  
-  leading `-`), number-base phrasing variants
-
-### Word problems (multi-step composite schemas, any tone, real math)
-- **Rate · time · distance:** speed, time, distance, unit conversion,  
-  same-speed proportionality, average speed (arithmetic + harmonic / round trip),  
-  two-mover meeting (same direction, opposite, chasing, head start,  
-  relative speed, meeting time + place + distance),  
-  trains (schedules, leave at X, arrival at Y, 12-hour + 24-hour time,  
-  waiting periods, speed differences, rest stops),  
-  **segmented journeys** (multi-phase speeds, per-phase distances/times,  
-  remaining distance, rest breaks, fuel consumption per phase,  
-  fuel price, overtime bonus on total-duration threshold, **total combined cost**),  
-  fuel efficiency, upstream/downstream, current, wind,  
-  boats, rivers, pipes, tanks, pools, reservoirs,  
-  **fill + leak** (inlet + outlet rates, initial level, target level,  
-  time to reach/overflow/drain, net rate),  
-  tank levels, cistern problems, mixing flows
-- **Money & commerce:** unit price, bulk pricing, profit, loss, markup, discount,  
-  final price, percentage discount + tax, GST, VAT, invoice totals,  
-  cashback, commission, revenue, sales, margins, shopkeeper profit  
-  (buy n at X, sell k at Y, sell rest at Z, total profit/loss),  
-  **bakery / production pipelines** (production rates per hour, production hours,  
-  defect/misprint % per item source, unsold % per item,  
-  discounted repricing, item subtotal, **conditional flat delivery fee**  
-  threshold (added if total < X, waived if total ≥ X),  
-  **packs** (complete packs from good items, pack size, price per pack,  
-  leftover donation/rejection, total revenue)),  
-  **two-machine production** (relative speed +X% faster, +X% slower,  
-  twice as fast, k× as fast, combined output in hours, per-unit defect rates,  
-  pack conversion, revenue),  
-  simple/compound interest, installments, EMI,  
-  depreciation, appreciation, investments, taxes, budgets,  
-  expenses, savings, salary percentages, salary increase then decrease,  
-  cost sharing, splitting bills, invoice arithmetic
-- **Number relationships:** two numbers (sum + product, sum + difference,  
-  sum + ratio, product + sum, consecutive integers, consecutive evens/odds,  
-  digit relations, reversal), ages (current age, older/younger by k,  
-  k times as old, sum of ages, future + past ages,  
-  when will X be k times Y, years ago, years from now),  
-  age with ratios, ages with sums + differences,  
-  **conditional evaluation**, inverse numeric scenarios
-- **Geometry word problems:** frames, borders, walking paths, decks, patios,  
-  margins, picture frames, rectangular gardens/fields/lawns/pools,  
-  perimeter + area + sides, sides from relations, inscribed shapes,  
-  area + perimeter both, triangle + rectangle + circle composites where supported,  
-  scaling, map scales, photo enlargement,  
-  similar figures, scale factor, area scaling `k²`, volume scaling `k³`,  
-  painting/fencing/tiling costs, cost per unit area,  
-  room dimensions, flooring, land areas, unit conversion in word problems
-- **Science-style word problems:** speed, distance, time, acceleration,  
-  work against gravity, force-related `W = mgh`,  
-  unit conversions embedded in sentences, averages over segments,  
-  density/volume/mass relations where supported,  
-  **mixture**: acid/sugar/salt/alcohol, concentration %, volumes,  
-  dilution, adding pure/solution, finding amount to add,  
-  final concentration, two-solution blending,  
-  **work-rate**: A takes t₁, B takes t₂, together, inverse-work,  
-  partial completion, workers × days × rate, remaining work,  
-  **recipes & scaling**,  
-  cooking quantities, ratio scaling, **map scale**,  
-  **inverse proportion**, **direct proportion**, **ratio**,  
-  measurement conversion, temperature conversion in context,  
-  currency-style problems (₹, $, €, £, rupees/dollars/euros/pounds),  
-  international wording, casual punctuation, emotional preambles,  
-  multi-sentence context, instructions inside the question
-
-### Conversation & concepts
-- Greetings, “how are you”, thanks, help, capability questions,  
-  “what can you do”, identity, math concepts (definitions, intuition,  
-  “what is a prime number”, “what is a fraction”, “what is the mean”,  
-  Pythagorean theorem, theorems, terminology),  
-  frustrated users, “wrong”, “it doesn't work”, “same thing every day”,  
-  non-English-style punctuation, emoji-only noise handling,  
-  out-of-scope honest declines (no poetry, no coding, no trivia guessing,  
-  no medical/legal/financial advice beyond arithmetic),  
-  friendly refusal + offer to solve the math, safe handling of malformed input,  
-  long messages, multi-problem messages where separable,  
-  **follow-ups on your last solved problem in the same session**
-
-### Units & conversion
-- Length: mm, cm, m, km, inches, feet, yards, miles, nautical miles,  
-  metre/meter variants, square units, cubic units, area, volume
-- Mass: mg, g, kg, tonnes, ounces, pounds, stone, lbs, kilograms, grams
-- Time: ms, s, min, h, days, weeks, years, hours, minutes, seconds,  
-  composite `h + min`, `h h m`, clock time, 12/24-hour,  
-  AM/PM, schedules, elapsed time, duration arithmetic
-- Volume: ml, l, kl where supported, m³, cm³, in³, ft³,  
-  gallons, quarts, pints, cups, fluid ounces, liters/litres  
-- Speed: m/s, km/h, mph, knots, `km per hour`, `miles per hour`,  
-  `meters per second`, conversion both ways
-- Temperature: Celsius, Fahrenheit, Kelvin, degrees, conversions both ways,  
-  temperature change vs absolute
-- Data: bytes, kilobytes, megabytes, gigabytes, terabytes,  
-  binary vs decimal KB confusion honesty
-- Sound/power/etc. when supported; unknown units honestly declined  
-- **Compound units:** `km/h`, `m/s`, `miles per hour`, `liters per minute`,  
-  `₹ per kg`, `$ per hour`, `km/L`, `m²`, `m³`, `cm²`, `cm³`, `sq ft`, `cu ft`  
-  (where supported), dimensional consistency checks —  
-  never silently convert incompatible quantities
-
----
-
-## Interactive step-by-step engine
-
-When a math problem is solved, SatyaAI retains a per-session `last` solution  
-and a `cursor` tracking revealed steps. The full derivation is generated  
-by the solver itself — every step has a title + detail; nothing is padding.
-
-**Conversation commands** (recognised flexibly, in any session):
-
-| Command | What it does |
-| --- | --- |
-| `next` · `next step` · `continue` · `go on` | Reveal the next step in order |
-| `step N` · `show step N` · `go to step N` | Jump directly to numbered step N |
-| `show all` · `show everything` · `full solution` · `all steps` | Reveal everything remaining + full solution |
-| `explain` · `explain N` · `why N` · `explain this step` | Explain a step (or re-derive) in plain language |
-| `hint` · `give me a hint` · `nudge` | Nudge toward the next step *without* giving the answer |
-| `answer` · `final answer` · `what's the result` | Reveal the final answer only |
-| `check` · `verify` · `is that right?` · `are you sure` | Verify a proposed value against the solution |
-| `another method` · `alternative method` · `another way` · `different approach` | Derive by an alternative route |
-| `simplify` · `simplify the answer` | Simplify a chosen expression / the final answer |
-| `answer` + proposed value + `check` | Check `x = 3` against the solution |
-
-**Routing intelligence:** follow-ups are resolved against current session context.  
-Greetings, tangents, and declines *don't* destroy the stored problem; `next`  
-after `hello` still continues the current derivation. New math problems  
-supersede the old; `sessionId` scopes memory; `/api/session/clear` resets.  
-Stored solutions persist across follow-ups within a session (bounded retention,  
-in-memory, single process); they are *not* shared across sessions.
-
----
-
-## Understanding any way a human asks
-
-The NLU layer does not match fixed keyword templates. It recognises the  
-*mathematical situation* across wording. Real phrasings it accepts include:
+### Try these
 
 ```text
-"What is 2 + 3 * 4?"          "Could you please work out (2/3) / (4/9)?"
-"solve for x: 2x + 5 = 17"    "i am stuck on this problem can you walk me
-                                through the steps for 3x + 7 = 22"
-"URGENT: pls help solve 9x - 4 = 5x + 8!!!"   "SOLVE 2X + 3 = 11"
-"PLSSS HELP 😭 derivative of x^5 - 2x^3 + x (due tomorrow!!)"
-"brooo solve thissss 4x-3=17 i beg"   "yo whats the integral of x^2"
-"integration of 2"            "intgrate sinx plz"      "∫ x^2 dx"
-"Evaluate ∫ from 0 to pi/2 of sin^3 x dx"
-"\(\int_{0}^{\pi /2}\frac{\sin^{3}x}{\sin^{3}x+\cos^{3}x}\,dx\)"
-"find the area of a rectangle whose length is twice its width
- and perimeter is 54 cm; what is its area?"
-"A snail is at the bottom of a 10-foot well. Each day it climbs up 3 feet,
- and each night it slips back 2 feet. On which day does it reach the top?"
-"How much 30% acid do I add to 50 liters of 10% acid to get a 20% solution?"
-"if every day you will say the same thing..."   (still answered kindly)
+2 + 3 * 4
+x^2 - 5x + 6 = 0
+integral of x^2 from 0 to 3
+derivative of sin(x^2)
+area of a circle with radius 5
+mean of 4, 8, 15, 16, 23, 42
+probability of rolling a sum of 7 with two dice
+A train travels 60 km/h for 3 hours. How far does it travel?
+What is the maximum area of a rectangle with perimeter 40 metres?
+Convert 50 miles per hour to metres per second
+A snail is at the bottom of a 10-foot well. Each day it climbs 3 feet and each night slips back 2 feet. On which day does it reach the top?
 ```
 
-- **Tones:** shouting, casual slang, politeness, emotional preambles,  
-  urgency, frustration, emoji noise, typos, missing spaces, shouty caps,  
-  trailing remarks like *“(careful with convention)”* or *“(due tomorrow!!)”*,  
-  conversational lead-ins, polite prefixes, “please”, “pls”, “plz”,  
-  “can u”, “bro”, “yo”, “hi”, “hey”, “so”, “basically”,  
-  mixed instructions + question, multi-sentence narrative setup
-- **Formats:** plain text, Unicode math, LaTeX `\( \)`, `\[ \]`, `$`,  
-  `\frac`, `\dfrac`, `\int`, `\sin`, `\cos`, `\sqrt`, `\pi`,  
-  sub/superscripts, `x^2`, `x²`, `x³`, implicit multiplication,  
-  absolute value `|x + 3|`, `abs(x)`, floor/ceil, factorial,  
-  degree `°`, `π`, `e`, `i`, complex `a + bi`, vectors `(1,2,3)`,  
-  matrices `[[1,2],[3,4]]`, piecewise reading where supported
-- **Language:** clear English; casual grammar; misspellings corrected  
-  for known math terms; number words (“twice”, “thrice”, “three times”,  
-  “two-thirds”, “four fifths”, “x cubed”); Roman-numeral conversion;  
-  honest request to clarify only when truly ambiguous;  
-  honest decline only when truly unsupported — never a fabricated answer
-
----
-
-## Correctness policy: never a wrong answer
-
-**Correctness over coverage.** A safe-but-useless answer isn't acceptable;  
-a confidently wrong answer is worse. Every answer shown as verified  
-is *computed*, then checked where possible:
+Then continue the conversation:
 
 ```text
-✓ exact arithmetic        — integer/fraction exactness, no floating error
-✓ substitute back         — candidate solutions re-inserted into original
-✓ reject extraneous       — radicals, logs, domain, denominators rechecked
-✓ verify identities       — numeric + symbolic cross-checks
-✓ bound evaluation        — definite integrals re-evaluated; singularities caught
-✓ check geometry          — triangle inequality, positive dimensions,
-                            angle consistency, inscribed feasibility
-✓ check statistics        — list completeness, denominator counts, p ∈ [0,1]
-✓ check probability       — exhaustive enumeration for finite cases;
-                            complement checks; normalisation
-✓ check word problems     — re-read extracted quantities; unit consistency;
-                            plausibility checks; result re-derivation
-✓ multi-variant testing   — every shipped feature tested against variants
+next step
+step 3
+hint
+show all
+explain
+check
+another method
+simplify
 ```
 
-**What it will *not* do:** invent numbers; pick a random reading of an  
-ambiguous problem; skip hypotheses; silently square both sides without  
-rejecting extraneous roots; integrate a divergent integral; claim a proof;  
-answer out-of-scope trivia; answer from the neural model unless explicitly  
-requested. When something is outside the solvers it returns a short honest  
-decline listing what would make it solvable. **“I don't know” beats “wrong.”**
+### Stop / restart
 
----
+```bash
+lsof -nP -iTCP:3100 -sTCP:LISTEN -t | xargs kill
+./scripts/start.sh
+```
 
-## The 9.92M-parameter transformer, trained from scratch
-
-The optional neural fallback is a real transformer — every piece hand-built:
-
-- **Architecture:** decoder-only, pre-norm LayerNorm (`ε = 1e-5`),  
-  learned token + positional embeddings, causal masked multi-head self-attention,  
-  feed-forward `C → F → C`, **GELU** (tanh approximation),  
-  final LayerNorm, **tied** output embedding (LM head shares `wte`),  
-  KV-cache incremental inference, temperature + top-k + top-p sampling,  
-  repetition penalty, stop tokens
-- **Config:** `n_layer=12`, `n_head=8`, `n_embd=256`, `block_size=256`,  
-  `n_ff=1024`, `vocab_size=1460` → **9,916,928 parameters**  
-  (measured; no pretrained weights; vocabulary + merges built from scratch;  
-  the vocabulary is a **byte-level BPE** (1,200 merges + 260 byte tokens +  
-  4 special tokens `<|system|>`, `<|user|>`, `<|assistant|>`, `<|end|>`),  
-  trained locally; vocabulary + merge table + tokenized corpus packed;  
-  max example length; all artifacts generated on disk in `datasets_math*`)
-- **Training from scratch:** `tools/train_torch_10m.py` (PyTorch CPU-BLAS trainer;  
-  identical architecture; **answer-only loss** mask matching the C engine  
-  `model_build_answer_mask`; only tokens inside `<|assistant|> ... <|end|>`  
-  count; AdamW; separate decay/no-decay groups; **warmup + cosine schedule**;  
-  gradient clipping; **checkpoint on best validation loss**;  
-  engine-format export (`SATYAMOD`, version, config, packed float32,  
-  tensor layout matching `bind_tensors`); verified by reloading + running  
-  in the C engine; fallback C trainer available (`engine/satya train  
-  --model 12,8,256,256,1024`, slower); `scripts/train_10m.sh` reproduces;  
-  **1,500 steps**, batch 32, lr 0.0012, warmup 150, seed 20261206,  
-  final checkpoint `checkpoints/satya_math_best.bin`  
-- **Corpus:** ~40.5K procedural mathematics examples (exact arithmetic,  
-  algebra, geometry, trig, statistics, probability, matrices,  
-  number theory, word problems, concepts, conversation)  
-  → tone-augmented ~59.8K (`tools/augment_tones.py`,  
-  casual / polite / urgent / shouty / slang variants with **identical answers**,  
-  answer-preserving augmentation, deterministic seed)  
-  → `datasets_math10` packed; source categories + per-category counts  
-  recorded in `datasets_math*/meta.json`
-- **Measured result:** best validation loss **0.5746**  
-  (vs 0.6212 for the earlier 1.5M checkpoint).  
-  **Honesty check:** a small transformer at 9.92M *learns style;*  
-  it is *not* reliable at raw arithmetic or hard reasoning.  
-  Greedy short-answer checks score only ~2/11; free-form output can be wrong.  
-  That is precisely why it is **never** the source of verified answers.
-- **Safety:** no general-purpose pretrained content; mathematics-only corpus;  
-  no cloud calls; no secrets in prompts; no external retrieval.
-
-**The transformer is an *experimental fallback*,** not a replacement  
-for the verified solver. It is used only when (1) the solver honestly  
-declines, (2) `modelFallback` is explicitly `true`, and (3) the client  
-knows output is unverified. Every such reply is prefixed  
-*“Generated by the small experimental transformer, not by the math engine.  
-Treat it as a fallback, not a verified answer.”*
+> **Port note:** SatyaAI owns **3100**. Port **3000** and `snsx.earth` belong to **SNSX SPACE** and are never touched by this project.
 
 ---
 
 ## Architecture
 
-```text
-┌────────────────────────────────────────────────────────────────────────────┐
-│ BROWSER  (vanilla JS + CSS + HTML; progressive step card; dark premium UI) │
-└───────────────────────────────────┬────────────────────────────────────────┘
-                                    │ POST /api/chat   (sessionId + message)
-                                    ▼
-┌────────────────────────────────────────────────────────────────────────────┐
-│ NODE.JS SERVER  (server/server.js; standard library only)                  │
-│  • request validation     • session store      • step cursor               │
-│  • follow-up dispatch     • JSON API           • static file serving       │
-└───────────────────────────────────┬────────────────────────────────────────┘
-                                    │
-              ┌─────────────────────▼───────────────────────┐
-              │ SERVER/MATH  (pure JS; exact; verified)     │
-              │                                             │
-              │  index.js       NLU router + orchestration  │
-              │                 + conversational cleaning   │
-              │                 + follow-ups + concepts     │
-              │                 + LaTeX + power words       │
-              │  expr.js        tokenizer · recursive-      │
-              │                 descent parser · AST ·      │
-              │                 evaluation · polynomials ·  │
-              │                 derivative/integral helpers │
-              │                 + symbolic simplification   │
-              │  rational.js    exact BigInt fractions      │
-              │  solvers.js     arithmetic · algebra ·      │
-              │                 equations · inequalities ·  │
-              │                 exp/log · trig equations ·  │
-              │                 abs · complex · calculus ·  │
-              │                 optimisation · sequences ·  │
-              │                 percentages · interest ·    │
-              │                 EMI · profit · ratios ·     │
-              │                 number theory · modular ·   │
-              │                 bases · Roman · function    │
-              │  geometry.js    2D/3D geometry · trig ·     │
-              │                 polygons · coordinates ·    │
-              │                 vectors · units · conversion│
-              │  data.js        statistics · probability ·  │
-              │                 combinatorics · matrices    │
-              │  word.js        multi-step word-problem     │
-              │                 schemas (see catalog above) │
-              │  concepts.js    exact-phrase math concepts  │
-              └──────────────────┬──────────────────────────┘
-                                 │ (only on honest decline + modelFallback)
-                                 ▼
-              ┌──────────────────────────────────────────┐
-              │ C ENGINE  (engine/*.c; CPU; no deps)     │
-              │  tokenizer.c  byte-level BPE encode/     │
-              │               decode + special tokens    │
-              │  model.c      transformer fwd + manual   │
-              │               backward · KV cache ·      │
-              │               sampling · verified export │
-              │  util.c       tensor allocation ·        │
-              │               checkpoint + state I/O     │
-              │  main.c       `train` / `generate` /     │
-              │               `serve` (hex line protocol)│
-              └──────────────────────────────────────────┘
-                                 │ persistent subprocess `engine/satya serve`
-                                 ▼
-             answer + full steps + source + session state  →  Browser
+```mermaid
+flowchart TB
+    U["Human question<br/>any tone · any format"] --> N["NLU + normalisation<br/>LaTeX · Unicode · typos · intent"]
+    N --> R{"Deterministic router"}
+
+    R -->|"math"| E["Symbolic + numeric engine<br/>exact BigInt rationals"]
+    R -->|"conversation"| T["Tutor layer<br/>steps · hints · follow-ups"]
+    R -->|"unsupported"| D["Honest decline<br/>explain what is missing"]
+
+    E --> A["Verified answer<br/>+ full derivation<br/>+ provenance"]
+
+    A --> S["Node HTTP server<br/>sessions · cursor · API"]
+    S --> B["Browser UI<br/>vanilla JS · zero deps"]
+
+    R -.->|"only if declined AND<br/>modelFallback: true"| M["9.92M transformer<br/>experimental fallback"]
+    M -.-> L["Clearly labelled<br/>NOT verified"]
+
+    subgraph "C engine"
+        M
+    end
+
+    subgraph "Pure JavaScript"
+        N
+        R
+        E
+        T
+        D
+    end
 ```
 
-**Persistence model.** Sessions are in-memory per server process keyed by  
-`sessionId`, retaining `last` (answer + steps + topic + input + value)  
-and `cursor`; greetings/declines don't clear them. No database, no disk  
-session logs, no telemetry. Checkpoint files (`.bin`) hold model weights;  
-`checkpoints/model_info.json` records architecture + training provenance.  
-**Security posture.** No eval of user input; user text never reaches a  
-shell; safe JSON parsing; size limits; local-only bind; no outbound calls;  
-no secrets; proprietary content flagged. The tutor cannot execute code  
-requested by a user.
+### Request lifecycle
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Browser
+    participant Server as Node server
+    participant Router as NLU router
+    participant Solver as Math engine
+    participant Model as C transformer
+
+    Browser->>Server: POST /api/chat {message, sessionId}
+    Server->>Router: answerMath(text, session)
+    Router->>Router: normalise + repair + route
+
+    alt supported and verifiable
+        Router->>Solver: solve / differentiate / integrate / convert
+        Solver-->>Router: answer + steps + checks
+        Router-->>Server: source = "math"
+        Server-->>Browser: verified answer + steps
+    else ambiguous or unsupported
+        Router-->>Server: source = "decline"
+        Note over Server,Model: Fallback is consulted ONLY if modelFallback is explicitly true
+        Server-->>Browser: honest decline + capabilities<br/>(or a labelled experimental reply)
+    end
+```
+
+### The three tiers
+
+| Tier | Role | Technology | Trust |
+| :---: | :--- | :--- | :---: |
+| **1** | Understand the question | Hand-written NLU, LaTeX normaliser, intent routing | — |
+| **2** | Compute the answer | Exact rationals, symbolic AST, polynomial engine, numeric methods | ✅ **Verified** |
+| **3** | Optional fallback | 9.92M decoder-only transformer, trained from scratch | ⚠️ **Experimental** |
+
+Tier 3 exists for exploration and conversational inputs the solvers decline. It is **never** the source of a mathematical answer. It is off by default, requires explicit opt-in, and every reply is labelled.
+
+---
+
+## Capabilities
+
+<details open>
+<summary><b>🧮 Arithmetic & number</b></summary>
+
+- Integer, fraction, decimal arithmetic with exact rationals
+- Order of operations, brackets, powers, roots, factorials, percent
+- Fraction ↔ decimal ↔ percent conversion
+- Mixed numbers ↔ improper fractions
+- Percent of a number, percent change, increase/decrease
+- Sequential percentages, reverse percentages, find the original
+- Discounts, GST/VAT/tax, markup, profit & loss
+- Simple and compound interest, compounding periods, EMI
+- Ratios, proportions, direct/inverse variation, unit rates
+- Number theory: primes, factorisation, divisors, GCD/HCF/LCM
+- Modular arithmetic, modular exponentiation, remainders, last digits
+- Number bases (binary, octal, decimal, hex, base-k, fractional bases)
+- Roman numerals, Fibonacci, arithmetic and geometric sequences
+
+</details>
+
+<details>
+<summary><b>📐 Algebra, equations & functions</b></summary>
+
+- Linear equations, multi-step, brackets, fractions, absolute value
+- Quadratics: factoring, completing the square, quadratic formula, discriminant
+- Exact roots, surd simplification, repeated roots, complex roots
+- Cubic and higher polynomials, rational-root extraction, deflation
+- Radical equations with extraneous-root rejection
+- Rational equations with domain checks
+- Exponential and logarithmic equations (`a^x = b`, `e^x = a`, `ln x = k`, base changes)
+- Inequalities: linear, quadratic, sign intervals, interval notation
+- Systems of linear equations (2×2, 3×3, n×n) via exact Gaussian elimination
+- Simplify, expand, factor, evaluate at a point
+- Conditional evaluation (`if 3x + 7 = 22, what is 5x − 2?`)
+- Functions: evaluation, composition `f(g(3))`, inverse linear functions
+- Complex arithmetic: `a + bi`, modulus, powers
+
+</details>
+
+<details>
+<summary><b>∫ Calculus</b></summary>
+
+- Derivatives: power, sum, product, quotient, chain rule
+- `sin`, `cos`, `tan`, `ln`, `exp`, `sqrt`, `x^x`, nested functions
+- LaTeX derivative notation `\frac{d}{dx}`
+- Indefinite and definite integrals
+- Polynomials, powers, constant multiples, `1/x`, `ln`, trig, exponentials
+- Rational functions via polynomial division + `ln|ax+b|`
+- `∫1/(x²+1)` and selected inverse-trig forms
+- Area under a curve, area between curves
+- Simpson's rule fallback for definite integrals
+- Divergence detection: improper integrals are declined, never faked
+- Limits: substitution, `0/0` factor cancellation, infinity, `sin(x)/x`, `(1+1/x)^x`
+- Tangent lines, point-slope and slope-intercept forms
+- Optimisation: fixed perimeter/area, open-box volume, inscribed cylinder in a cone
+
+</details>
+
+<details>
+<summary><b>📏 Geometry & trigonometry</b></summary>
+
+- Circle, square, rectangle, triangle, parallelogram, trapezoid, rhombus
+- Triangle area by base×height, Heron, coordinates (shoelace)
+- Similar triangles, scale factor, area scale `k²`
+- Pythagoras: hypotenuse, missing leg, ladders, chords, triples
+- Right-triangle angles from side ratios
+- Sector area and arc length, degrees and radians
+- Regular polygons: interior/exterior angles, sides from angle sum
+- 3D: cube, rectangular prism, sphere, cylinder, cone, pyramid
+- Inscribed cylinder in a cone, border/path/frame width problems
+- Coordinate geometry: distance, midpoint, slope, line equations
+- Vectors: dot product, magnitude, components
+- Exact trig values, identities, degree ↔ radian conversion
+- Law of sines and cosines
+- Trig equations with ranges and no-solution detection
+
+</details>
+
+<details>
+<summary><b>📊 Statistics, probability & matrices</b></summary>
+
+- Mean, median, mode, range, sum, count
+- Quartiles Q1/Q3, IQR, percentiles where supported
+- Population/sample variance and standard deviation
+- Weighted averages, reverse averages, first-n even/odd sums
+- Coins, dice, cards, marbles, tickets, raffles
+- With/without replacement, complements, exhaustive finite enumeration
+- Expected value, expected number of rolls, threshold recurrences
+- Combinations `C(n,k)`, permutations `P(n,k)`, arrangements
+- Binomial probability
+- Matrices: determinant, inverse, transpose, multiply, add, subtract, scalar, rank
+
+</details>
+
+<details>
+<summary><b>🧩 Multi-step word problems</b></summary>
+
+- Rate · time · distance, meeting/chasing trains, round trips, average speed
+- Segmented journeys with fuel, rest stops, overtime thresholds, total cost
+- Shopping, discounts, tax, change, unit price, bulk pricing
+- Profit/loss, markup, margins, shopkeeper scenarios
+- Work-rate: A alone, B alone, together, partial completion
+- Mixtures: concentration, dilution, adding pure solution, final concentration
+- Ages: sum/difference, multipliers, past/future, ratios
+- Two numbers: sum/product, sum/difference, ratios, consecutive integers
+- Coins and tickets: counts + total value
+- Digit problems, reversed digits, place value
+- Tank fill/drain with inlet and outlet rates, leaks, overflow
+- Border/path/frame/deck width, garden/field/room dimensions
+- Bakery/production pipelines: rates, defects, packs, conditional delivery fees, revenue
+- Two-machine production with relative speed and defect rates
+- Physics-style work, acceleration, unit conversions in context
+- Recipes, map scales, proportions, inverse proportion
+- Compound durations, clock arithmetic, elapsed time
+
+</details>
+
+<details>
+<summary><b>🔄 Units & conversion</b></summary>
+
+- Length, area, volume, mass, time, speed, temperature, data
+- Metric and imperial units
+- Compound units: `km/h`, `m/s`, `mph`, `km/L`, `m²`, `m³`
+- Composite time (`2 h 30 min`), 12/24-hour clock, elapsed time
+- Affine temperature conversion (Celsius, Fahrenheit, Kelvin)
+- Dimensional consistency checks: incompatible units are refused, never silently converted
+
+</details>
+
+<details>
+<summary><b>💬 Conversation & concepts</b></summary>
+
+- Greetings, thanks, identity, capability questions
+- Math definitions and intuition: prime, fraction, mean, Pythagoras, terminology
+- Frustrated users, "wrong", "it doesn't work", emoji-only noise
+- Out-of-scope honest declines: poetry, coding, trivia, professional advice
+- Follow-ups scoped to the current problem
+- Session memory: greetings and tangents do not destroy the stored derivation
+
+</details>
+
+---
+
+## The interactive tutor
+
+Every solved problem is retained in the session with a step cursor.
+
+| Command | What happens |
+| :--- | :--- |
+| `next` · `next step` · `continue` · `go on` | Reveal the next step |
+| `step N` · `show step N` · `go to step N` | Jump to step N |
+| `show all` · `full solution` · `all steps` | Reveal the complete derivation |
+| `explain` · `explain N` · `why N` | Explain a step in plain language |
+| `hint` · `nudge` | Nudge toward the next step without the answer |
+| `answer` · `final answer` | Reveal only the final answer |
+| `check` · `verify` · `is that right` | Get verification guidance |
+| `another method` · `alternative way` | Request an alternative route |
+| `simplify` · `simpler` | Simplify the answer |
+
+**Session model:** in-memory, per process, 6-hour TTL, LRU-capped, isolated by `sessionId`. A new math problem supersedes the old one. A greeting does not.
+
+---
+
+## Correctness policy
+
+```text
+✓ exact rational arithmetic        — no binary floating-point drift
+✓ substitute-back verification     — roots re-inserted into the original equation
+✓ extraneous-root rejection        — radicals, logs, denominators, domains
+✓ singularity detection            — divergent integrals declined, not faked
+✓ dimension checks                 — incompatible units refused
+✓ geometry sanity checks           — triangle inequality, positive dimensions
+✓ probability validation           — p ∈ [0, 1], complements, exhaustive counts
+✓ statistical consistency          — list completeness, denominator counts
+✓ multi-phrasing regression tests  — every feature tested against variants
+```
+
+**What it will not do:**
+
+- invent a number,
+- pick a reading of an ambiguous problem without saying so,
+- square both sides without rejecting extraneous roots,
+- integrate a divergent integral,
+- claim a general proof,
+- answer out-of-scope trivia,
+- let the neural fallback masquerade as a verified result.
+
+---
+
+## The 9.92M-parameter transformer
+
+The optional fallback is a genuine transformer, built and trained from scratch.
+
+<div align="center">
+
+| Property | Value |
+| :--- | :--- |
+| Architecture | decoder-only, pre-norm, causal self-attention |
+| Layers | **12** |
+| Heads | **8** |
+| Embedding width | **256** |
+| Feed-forward width | **1,024** |
+| Context window | **256 tokens** |
+| Vocabulary | **1,460** (256 bytes + 4 specials + 1,200 BPE merges) |
+| Parameters | **9,916,928** |
+| Activation | GELU (tanh approximation) |
+| Normalisation | LayerNorm, ε = 1e-5 |
+| Output head | tied to token embeddings |
+| Checkpoint | ~38 MB float32 |
+| Best validation loss | **0.5746** |
+| Greedy short-answer check | **2/11** — published honestly |
+
+</div>
+
+### Built from scratch means *from scratch*
+
+- **Tokenizer:** byte-level BPE, trained locally, digit-aligned pretokenisation, fixed 1,460-token vocabulary.
+- **Forward pass:** embeddings, attention, MLP, LayerNorm, GELU, tied head — all implemented in C.
+- **Backward pass:** hand-written gradients for every operation, verified by `gradcheck`.
+- **Optimiser:** AdamW with decay/no-decay parameter groups, warmup + cosine schedule, gradient clipping.
+- **Loss:** answer-only masking; only tokens inside `<|assistant|> … <|end|>` contribute.
+- **Inference:** KV cache, temperature, top-k, top-p, repetition penalty, stop token.
+- **Serving:** persistent `engine/satya serve` subprocess with a hex-framed line protocol.
+- **Checkpoint:** `SATYAMOD` binary format shared by the C trainer and the optional PyTorch exporter.
+
+### Training facts
+
+```text
+Corpus          datasets_math10 (tone-augmented)
+Train examples  59,801
+Train tokens    4,662,571
+Val examples    1,215
+Steps           1,500
+Batch           32
+Learning rate   0.0012 (warmup 150 + cosine)
+Seed            20261206
+Best val loss   0.5746
+```
+
+### The honesty clause
+
+A 9.92M model trained on a narrow synthetic corpus learns **style and format**, not reliable free-running arithmetic. It is retained because it is a complete, self-contained systems artifact and a useful experimental fallback. It is:
+
+- **off by default,**
+- **only used when the solver declines,**
+- **only when the client explicitly sets `"modelFallback": true`,**
+- **never used for follow-ups,**
+- **always labelled `source: "model"` with a warning.**
+
+> **The deterministic engine is the answer. The transformer is the experiment.**
+
+---
+
+## The data pipeline
+
+```mermaid
+flowchart LR
+    A["Procedural generators<br/>answers computed locally"] --> B["datasets_math<br/>40,527 examples"]
+    B --> C["Tone augmentation<br/>+20,489 examples<br/>answers unchanged"]
+    C --> D["datasets_math10<br/>59,801 train examples"]
+    B --> E["Byte-level BPE<br/>1,200 merges"]
+    E --> F["vocab.bin<br/>1,460 tokens"]
+    E --> G["merges.json<br/>stable token IDs"]
+    D --> H["pack_corpus.py<br/>uint16 packing"]
+    G --> H
+    H --> I["train.bin<br/>4,662,571 tokens"]
+    I --> J["Training<br/>answer-only loss"]
+    F --> J
+    J --> K["Checkpoint<br/>9,916,928 params"]
+    K --> L["Node server<br/>optional fallback"]
+    F --> L
+
+    subgraph "Deterministic path (no model needed)"
+        M["server/math<br/>pure JavaScript"]
+    end
+```
+
+**Critical separation:** the deterministic engine does not read the dataset or the model. The corpus trains only the fallback. The verified path is independent.
+
+<div align="center">
+
+| Category | Examples |
+| :--- | ---: |
+| Arithmetic | 9,500 |
+| Algebra | 8,400 |
+| Word problems | 8,000 |
+| Geometry | 4,000 |
+| Trigonometry | 985 |
+| Statistics & probability | 3,500 |
+| Matrices | 1,500 |
+| Number misc | 4,000 |
+| Concepts | 455 |
+| Conversation | 187 |
+| **Total** | **40,527** |
+
+</div>
 
 ---
 
 ## HTTP API
 
-Base URL `http://127.0.0.1:3100`. Content-Type `application/json`.  
-CORS + `OPTIONS` supported for local front-end reuse. Static assets served  
-from `web/`. Port: `PORT` env or first CLI arg; default **3100**; host  
-defaults to loopback; override `HOST`. Port 3000 is reserved by another  
-project on this machine and is *not* used; port 3000/`snsx.earth`  
-belongs to **SNSX SPACE**; SatyaAI keeps **3100** separate.
+Base URL: `http://127.0.0.1:3100` · Content-Type: `application/json`
 
 ### `POST /api/chat`
-
-**Request**
 
 ```json
 {
   "sessionId": "optional-stable-id",
-  "message": "Solve x^2 - 5x + 6 = 0  (or 'next', 'step 2', 'show all', 'hint', ...)",
+  "message": "Solve x^2 - 5x + 6 = 0",
   "modelFallback": false
 }
 ```
-
-`modelFallback` defaults to `false`. Any instruction inside the message  
-to enable it does not count; the caller itself must set it.
-
-**Response** (always JSON; `ok` indicates a verified/handled answer  
-vs honest decline; `source` says who produced it)
 
 ```json
 {
   "sessionId": "…",
   "ok": true,
   "topic": "Algebra",
-  "answer": "x = 3 or x = 2",
-  "text": "x = 3 or x = 2",
-  "steps": [ { "title": "…", "detail": "…" } ],
+  "answer": "x = 2 or x = 3",
+  "text": "x = 2 or x = 3",
+  "steps": [{ "title": "…", "detail": "…" }],
   "source": "math",
-  "value": "3",
-  "approximate": false,
-  "revealed": 1,
-  "totalSteps": 5,
-  "followUp": false,
+  "value": "2, 3",
+  "revealed": 0,
   "cursor": 0,
+  "followUp": false,
+  "totalSteps": 4,
   "followUps": ["next step", "step N", "explain", "show all", "hint", "answer", "check", "another method"]
 }
 ```
 
-- `source: "math"` — verified deterministic answer  
-- `source: "unsupported"` / `"decline"` — honest, helpful decline  
-- `source: "model"` — *experimental* transformer fallback (explicitly  
-  requested; `warning` banner included; **not verified**)  
-- Follow-up responses keep `answer`, `text`, `steps`, `cursor`, `followUp: true`  
-  and include which step(s) were revealed; `sessionId` echoed  
-- Malformed JSON, empty message, oversize input → clean JSON error,  
-  HTTP 4xx; server never crashes on bad user input
+`source` values:
 
-### `GET /api/health`
-```json
-{ "ready": true, "math": true, "model": true, "error": null }
-```
-Reports whether the math engine is loaded, whether an optional checkpoint  
-is available, model header info when readable, session count, version.
+| Source | Meaning |
+| :--- | :--- |
+| `math` | Verified deterministic answer |
+| `math` + `ok: false` | Honest, helpful decline |
+| `model` | Experimental transformer reply — labelled, **not verified** |
 
-### `GET /api/status`
-Extended status: engine ready, checkpoint path + size + params,  
-vocabulary, context, fallback readiness, model-info summary,  
-session stats, uptime. No secrets.
+### Other endpoints
 
-### `POST /api/session/clear`
-```json
-{ "sessionId": "…" }
-```
-Clears retained problem + cursor for that session. Returns `{ "ok": true }`.
+| Method | Path | Purpose |
+| :---: | :--- | :--- |
+| `GET` | `/api/health` | `{ ready, math, model, error }` |
+| `GET` | `/api/status` | engine, checkpoint, dataset, tokenizer, sessions |
+| `POST` | `/api/session/clear` | clear the stored problem and cursor |
+| `GET` | `/` | serve the web UI |
 
-### `GET /`
-Serves `web/index.html`. Static: `/app.js`, `/style.css`, icons.
-
----
-
-## Quick start
-
-**Requirements:** a C compiler (`cc`/`clang`/`gcc`), **Python 3**,  
-**Node.js 18+**, macOS / Linux / Windows-with-POSIX-make  
-(Apple Silicon + other architectures work; **CPU only**, no GPU needed,  
-no `npm install`, no internet).
+### curl
 
 ```bash
-cd satya-ai          # repo root for this project
-make                 # build the C engine (or rely on scripts/start.sh)
-./scripts/start.sh   # start server + UI on http://127.0.0.1:3100
+curl -s http://127.0.0.1:3100/api/chat \
+  -H 'Content-Type: application/json' \
+  -d '{"message":"integral of x^2 from 0 to 3"}'
 ```
 
-Open <http://127.0.0.1:3100>. Try:
+### Python
 
-```text
-2 + 3 * 4
-x^2 - 5x + 6 = 0
-integral of x^2 from 0 to 3
-area of a circle with radius 5
-derivative of sin(x^2)
-mean of 4, 8, 15, 16, 23, 42
-probability of rolling a sum of 7 with two dice
-A train travels 60 km/h for 3 hours. How far does it travel?
-What is the maximum area of a rectangle with perimeter 40 meters?
-Convert 50 miles per hour to meters per second
+```python
+import json, urllib.request
+
+def ask(message, session_id=None, fallback=False):
+    body = json.dumps({
+        "message": message,
+        "sessionId": session_id,
+        "modelFallback": fallback,
+    }).encode()
+    req = urllib.request.Request(
+        "http://127.0.0.1:3100/api/chat",
+        data=body,
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req) as r:
+        return json.load(r)
+
+print(ask("Solve 2x + 5 = 17")["answer"])
 ```
-
-**Stop:** `lsof -nP -iTCP:3100 -sTCP:LISTEN -t | xargs kill`  
-**Restart:** kill, then `./scripts/start.sh`
-
-**If no checkpoint exists:** the app runs *fully correctly* on the  
-deterministic engine. To reproduce the neural checkpoint  
-(`checkpoints/satya_math_best.bin`, ~40 MB), run `./scripts/train_10m.sh`  
-(several hours CPU) or `./scripts/train.sh` (base + earlier pipeline),  
-then restart. No checkpoint download; no pretrained model.
-
-**Environment:** `PORT`, `HOST`, `SATYA_MODEL` (explicit checkpoint  
-path; checked first; falls back to `checkpoints/satya_math_best.bin` →  
-`checkpoints/satya_best.bin` → `checkpoints/satya.bin`),  
-`MODEL_FALLBACK`, `SATYA_SYSTEM`, `NODE_ENV`.  
-Checkpoint selection prints which file loaded; startup failures in  
-fallback mode don't affect verified answers.
 
 ---
 
@@ -729,51 +633,57 @@ fallback mode don't affect verified answers.
 
 ```text
 satya-ai/
-├── LICENSE                     proprietary copyright — all rights reserved
-├── README.md                   this document
-├── package.json                metadata (private; UNLICENSED; no deps)
-├── Makefile                    C build (-O3 -ffast-math -mcpu=native; POSIX)
+├── README.md                     this page
+├── LEARNING_MANUAL.md            the full engineering course
+├── LICENSE                       proprietary — all rights reserved
+├── Makefile                      C build
+├── package.json                  metadata only; private, UNLICENSED
 │
-├── engine/                     from-scratch C transformer engine
-│   ├── satya.h                 public types + API
-│   ├── tokenizer.c             byte-level BPE + specials
-│   ├── model.c                 transformer forward + backward · KV cache
-│   ├── util.c                  tensor + checkpoint I/O + model-info
-│   └── main.c                  CLI: train / generate / serve / gradcheck / tokenize
+├── docs/
+│   └── banner.svg                animated README artwork
+│
+├── engine/                       from-scratch C transformer
+│   ├── satya.h                   types, config, API
+│   ├── tokenizer.c               byte-level BPE
+│   ├── model.c                   forward, backward, KV cache, sampling
+│   ├── util.c                    tensors, checkpoints, RNG
+│   └── main.c                    train / generate / serve / tokenize / gradcheck
 │
 ├── server/
-│   ├── server.js               Node HTTP server + session + routing + fallback
+│   ├── server.js                 HTTP, sessions, fallback client
+│   ├── reasoning.js              legacy grounding module (not on the math path)
 │   └── math/
-│       ├── index.js            NLU router + follow-ups + concepts + LaTeX
-│       ├── expr.js             expression tokenizer/parser/AST/symbolic
-│       ├── rational.js         exact BigInt rationals
-│       ├── solvers.js          algebra/calculus/number theory/percent/…
-│       ├── geometry.js         geometry/trig/units/vectors
-│       ├── data.js             stats/probability/matrices/combinatorics
-│       ├── word.js             composite word-problem schemas
-│       └── concepts.js         math concepts
+│       ├── index.js              NLU router + follow-ups + orchestration
+│       ├── expr.js               parser, AST, polynomials, LaTeX
+│       ├── rational.js           exact BigInt rationals
+│       ├── solvers.js            algebra, calculus, finance, number theory
+│       ├── geometry.js           geometry, trigonometry, units
+│       ├── data.js               statistics, probability, matrices
+│       ├── word.js               multi-step word-problem schemas
+│       └── concepts.js           exact-phrase definitions
 │
-├── web/                        vanilla UI (index.html / app.js / style.css)
+├── web/                          vanilla UI
+│   ├── index.html
+│   ├── app.js
+│   └── style.css
 │
 ├── tools/
-│   ├── build_math_dataset.py   procedural corpus generator
-│   ├── augment_tones.py        tone augmentation (answer-preserving)
-│   ├── pack_corpus.py          uint16 packing + merge reuse
-│   ├── train_bpe.py            byte-level BPE tokenizer trainer
-│   ├── train_torch_10m.py      PyTorch trainer + engine-format export
-│   ├── test_math.js            full verification suite + live HTTP
-│   └── …                       evaluation + diagnostic tools
+│   ├── build_math_dataset.py     procedural corpus
+│   ├── augment_tones.py          answer-preserving tone augmentation
+│   ├── train_bpe.py              byte-level BPE + packing
+│   ├── pack_corpus.py            reuse merges, re-pack text
+│   ├── train_torch_10m.py        optional PyTorch CPU trainer + export
+│   ├── test_math.js              regression + live HTTP suite
+│   └── …                         evaluation and diagnostics
 │
 ├── scripts/
-│   ├── start.sh                build + serve
-│   ├── train.sh                base reproducible pipeline
-│   └── train_10m.sh            9.92M reproducible pipeline
+│   ├── start.sh                  build if needed, then serve
+│   ├── train.sh                  base pipeline
+│   └── train_10m.sh              9.92M pipeline
 │
-├── checkpoints/                checkpoint(s) + model_info.json
-├── checkpoints_10m/            10M run checkpoints (local)
-├── datasets_math/              generated base corpus + vocab + val
-├── datasets_math10/            tone-augmented + packed corpus
-└── datasets/                   base-tokenizer artifacts
+├── checkpoints/                  model_info.json + local weights
+├── datasets_math/                base corpus + vocab + packed tokens
+└── datasets_math10/              tone-augmented corpus + packed tokens
 ```
 
 ---
@@ -781,152 +691,154 @@ satya-ai/
 ## Evaluation & verification
 
 ```bash
-node tools/test_math.js             # FULL suite incl. live HTTP + model checks
-node tools/test_math.js --skip-model
+node tools/test_math.js                  # full suite: solvers + live HTTP + model checks
+node tools/test_math.js --skip-model     # fast solver suite
 node tools/test_math.js --base-url http://127.0.0.1:3100
 node tools/test_math.js --models checkpoints/satya_math_1p5m_best.bin checkpoints/satya_math_best.bin
 ```
 
-**Current status: `checks: 296, failures: 0`; `271/271` solver cases;  
-full run PASS.** (The suite prints live progress; “solver cases”,  
-“follow-ups and session state”, optional “model comparison” sections.  
-Model-comparison scores measure short greedy replies, **not** solver correctness.)
+**Current status:**
 
-**Regression strategy.** Every reported failure from real testing becomes a  
-locked regression case. Batteries in use:
+```text
+solver cases   275/275 passed
+checks         300, failures: 0
+full run       PASS
+```
 
-| Battery | Scope |
-| --- | --- |
-| Base suite | arithmetic, algebra, calculus, geometry, trig, stats, probability, matrices, word problems, concepts, honesty, follow-ups, session, HTTP, model-fallback shape |
-| Extreme battery 1 (67) | hard polynomials, exp/log, trig ranges, inequalities, quartiles, IQR, weighted, mixtures, round trip, ages, digits, complex, vectors, functions, sequences, optimisation |
-| Extreme battery 2 (40) | tangent, area-between, EMI-checkable, maximisation, compound interest, two-digit, etc. |
-| Extreme battery 3 (47) | random casual phrasings + snail-climb + conversational |
-| Random human battery (80) | Fibonacci, unit conversions, percent, compound interest, discounts, similar triangles, discriminant, LaTeX, tones, trailing remarks, honest declines |
-| Composite battery (70) | multi-step commerce, GST, production/packs, segmented journey fuel + overtime, conditional fees, shopkeeper, printers, printing pipeline, EMI, optimisation, geometry, calculus, LaTeX, tone chaos, follow-ups |
+The suite covers arithmetic, algebra, calculus, geometry, trigonometry, statistics, probability, matrices, number theory, bases, units, word problems, concepts, follow-ups, session state, HTTP transport, and fallback shape.
 
-**Cumulative verified totals this project:** 450+ distinct problems  
-re-tested across rounds; all live verified over HTTP; zero known  
-wrong-answer regressions; honestly-declined items listed under  
-[Honest limitations](#honest-limitations).
+The model-comparison section measures **short greedy replies**, not solver correctness, and says so in its own output.
+
+> Every real-world failure is expected to become a permanent regression case.
 
 ---
 
 ## Reproducibility
 
 ```bash
-make clean && make            # rebuild C engine
-./scripts/train_10m.sh        # rebuild corpus + train + export + evaluate
-node tools/test_math.js       # verify
-git diff                      # your changes
+# rebuild the deterministic engine
+make clean && make
+
+# regenerate the corpus
+python3 tools/build_math_dataset.py
+python3 tools/augment_tones.py
+
+# re-pack with the fixed vocabulary
+python3 tools/pack_corpus.py --src datasets_math10 --out datasets_math10
+
+# train the 9.92M transformer (optional)
+./scripts/train_10m.sh
+
+# verify
+node tools/test_math.js
 ```
 
-Deterministic procedural corpus; seeded shuffles; seeded training;  
-checkpoint artifacts are local (`checkpoints*/`), not committed in full;  
-git-committed source + tests + `checkpoints/model_info.json`.  
-No network datasets. No third-party weights. No `npm install`.  
-No changes to ports shared with other projects. No hidden telemetry.
+Deterministic seeds, deterministic procedural generation, fixed tokenizer merges, and committed metadata (`checkpoints/model_info.json`). Large binaries stay local; source, tests, metadata, and documentation are committed.
+
+**Environment variables**
+
+| Variable | Meaning | Default |
+| :--- | :--- | :--- |
+| `PORT` | HTTP port | `3100` |
+| `HOST` | bind address | `127.0.0.1` |
+| `SATYA_MODEL` | explicit checkpoint path | auto-select |
+| `SATYA_SYSTEM` | system prompt override | built-in |
+| `NODE_ENV` | Node environment | unset |
+
+**No checkpoint?** The app still works fully on the deterministic engine. The transformer is optional.
 
 ---
 
 ## Honest limitations
 
-Because correctness is sacred, here is precisely what remains outside  
-the verified solver. These return honest, helpful declines — not wrong answers.
+Correctness is sacred, so the boundaries are published:
 
-- **Proofs.** Concrete numeric/symbolic claims can be checked;  
-  general theorem proving is out of scope. “Prove Fermat’s last theorem”  
-  → declined. “Check whether 37 is prime” → computed.
-- **Advanced symbolic.** Some nonlinear / non-polynomial integrals &  
-  derivatives, improper integrals that diverge, indefinite integrals  
-  outside the supported elementary families, multi-variable calculus,  
-  partial derivatives, Jacobians, gradients, line/surface integrals,  
-  differential equations, Laplace transforms, series convergence tests  
-  beyond supported patterns, asymptotic analysis
-- **General rational-expression cancellation** in simplify contexts;  
-  simplification coverage is broad but not complete for every nested form
-- **Complex roots beyond quadratics**; some higher-degree numeric-only cases
-- **Multi-variable simplification**; matrix forms beyond supported shapes
-- **Solving nonlinear inequalities** beyond supported polynomial cases;  
-  piecewise/conditional scenarios beyond supported ones
-- **Ambiguous problems.** Missing quantities, multiple readings,  
-  unspecified conventions → a short clarifying question or honest decline,  
-  never an invented reading
-- **Singular limits, divergence, undefined forms.** e.g. `sin(1/x)` at 0  
-  without a two-sided match, `0/0` not resolvable, `∞ - ∞`,  
-  division by zero, log of non-positive, `acos` outside `[-1,1]`,  
-  tan at π/2, nonexistent side triples, impossible geometry,  
-  negative discriminant *for real* roots when complex isn't requested
-- **Cryptographic-scale** enormous computations, huge matrix  
-  factorisation, huge prime certification, arbitrary-precision  
-  symbolic simplification at scale
-- **Real-world domain extras.** Physics/chemistry/engineering/economics  
-  problems are supported only insofar as they reduce to checkable  
-  arithmetic / algebra / geometry / statistics / probability / units  
-  shown above; nothing invents outside knowledge; no unit-physics  
-  constants are silently assumed (e.g. `g = 10` only when given)
-- **The neural model is weak.** 9.92M params; short synthetic math corpus;  
-  it is *experimental*, off by default, never verified, never the answer  
-  path; it may say plausible-but-wrong things when invoked
-- **Scope discipline.** No general knowledge, no poetry/coding/writing,  
-  no trivia guessing, no external retrieval, no unsafe content;  
-  math questions it can't verify are declined rather than guessed
+- **Proofs** — concrete claims can be checked; general theorem proving is out of scope.
+- **Advanced symbolic calculus** — multi-variable calculus, differential equations, Laplace transforms, and some non-elementary integrals are declined.
+- **Deep rational simplification** — broad but not complete.
+- **Complex roots beyond quadratics** — some higher-degree cases are numeric-only.
+- **Nonlinear inequalities** — supported polynomial cases only.
+- **Ambiguous problems** — a clarifying decline instead of an invented reading.
+- **Novel composite word problems** — supported schemas only; no guessing.
+- **The transformer** — experimental, not reliable for free-running arithmetic, never the answer path.
+- **General knowledge** — no poetry, coding, trivia, or professional advice.
+
+**The governing rule:** a verified `"I can't do that yet"` is always better than a confident `"here is the answer"` that happens to be wrong.
+
+---
+
+## 📘 Learn how it was built
+
+The full engineering course lives in **[LEARNING_MANUAL.md](./LEARNING_MANUAL.md)**.
+
+It teaches, systematically:
+
+- how the deterministic engine is designed and implemented,
+- how exact rational arithmetic works,
+- how the parser, AST, polynomials, derivatives, and integrals work,
+- how the transformer is built, parameter by parameter,
+- how the tokenizer and checkpoint format work,
+- how the corpus is generated, augmented, tokenized, and packed,
+- how the dataset connects to the model, the server, and the UI,
+- how to train, evaluate, debug, and extend the system,
+- worked traces, a debugging playbook, a glossary, and lab exercises.
+
+If the README is the front door, the manual is the entire building.
 
 ---
 
 ## Copyright & license
 
+<div align="center">
+
+# ⚠️ PROPRIETARY — ALL RIGHTS RESERVED
+
 **Copyright © 2026 Satya Narayan Sahu. All rights reserved.**
 
-This project — including every source file, module, test, dataset,  
-training script, generated corpus, checkpoint, configuration,  
-documentation page, brand name, logo, user interface, and derivative  
-material (the **“Work”**) — is **copyrighted intellectual property**  
-of **Satya Narayan Sahu**.
+</div>
+
+This project — including every source file, module, test, dataset, training script, generated corpus, checkpoint, configuration, documentation page, artwork, brand name, logo, user interface, and derivative material (the **“Work”**) — is the copyrighted intellectual property of **Satya Narayan Sahu**.
 
 ### Strictly prohibited without explicit prior written permission
 
-- ❌ **Copying** any part of the Work, in any form, to any place  
-- ❌ **Cloning**, downloading-for-reuse, reproducing, sharing,  
-  re-uploading, mirroring, or publishing the Work  
-- ❌ **Modifying**, adapting, translating, reformatting, refactoring,  
-  extending, patching, re-training derivatives of,  
-  or creating derivative works from the Work  
-- ❌ **Commercial use** — selling, renting, leasing, sublicensing,  
-  licensing, paid services, integration into commercial products,  
-  SaaS hosting, monetisation, advertising-supported use,  
-  client work, internal commercial tools, or any revenue-generating use  
-- ❌ **Any use at all** beyond what explicit written permission allows  
-- ❌ **Removing or altering** any copyright, license, attribution,  
-  or proprietary notice
+- ❌ **Copying** any part of the Work, in any form, to any place
+- ❌ **Cloning**, downloading for reuse, reproducing, sharing, mirroring, re-uploading, or publishing the Work
+- ❌ **Modifying**, adapting, translating, refactoring, extending, patching, re-training derivatives of, or creating derivative works
+- ❌ **Commercial use** — selling, renting, leasing, sublicensing, paid services, SaaS hosting, integration into commercial products, monetisation, advertising-supported use, client work, or any revenue-generating use
+- ❌ **Any use at all** beyond what explicit written permission allows
+- ❌ **Removing or altering** any copyright, license, attribution, or proprietary notice
 
 ### Terms
 
-No permission is granted by virtue of this repository being visible,  
-accessible, forked, cloned, or published. **Publication does not equal  
-licensing.** Silence does not equal permission. Nothing here creates  
-an open-source, freeware, shared-source, evaluation, or royalty-free  
-arrangement. Any permission must be **explicit, in writing, and signed**  
-by **Satya Narayan Sahu**, and is revocable; it is granted per-case,  
-never implied. The Work is provided “**as is**”, without warranty of any  
-kind; the author disclaims all liability. Violations automatically  
-terminate any permission granted; the copyright holder reserves every  
-right not expressly granted, including **injunctive relief**,  
-**monetary damages**, and **all remedies** under copyright, contract,  
-and other applicable law in every jurisdiction.
+No permission is granted by virtue of this repository being visible, accessible, forked, cloned, or published. **Publication does not equal licensing. Silence does not equal permission.** Nothing here creates an open-source, freeware, shared-source, evaluation, or royalty-free arrangement.
 
-**Licensing inquiries** (including academic, research, personal,  
-commercial, modification, or redistribution requests):  
-contact **Satya Narayan Sahu**, copyright holder.  
-See [LICENSE](./LICENSE) for the full proprietary license text.
+Any permission must be **explicit, in writing, and signed by Satya Narayan Sahu**, and is revocable. The Work is provided **“as is”**, without warranty of any kind. Violations automatically terminate any permission granted. The copyright holder reserves every right not expressly granted, including injunctive relief, monetary damages, and all remedies under copyright, contract, and other applicable law.
+
+**Licensing inquiries:** contact **Satya Narayan Sahu**, copyright holder.  
+See **[LICENSE](./LICENSE)** for the full proprietary license text.
 
 ---
 
 <div align="center">
 
-**SatyaAI — precision. Steps. Verification. Nothing invented.**  
-Built from scratch. Runs anywhere. Belongs to **Satya Narayan Sahu**.
+<br/>
 
-*Copyright © 2026 Satya Narayan Sahu. All rights reserved.*  
-*Copying, modification, commercial use, or any use without explicit written permission is strictly prohibited.*
+### **SATYA AI**
+
+**Compute. Verify. Teach.**
+
+*Exact mathematics. Real steps. No cloud. No guessing.*
+
+<br/>
+
+`C` · `Node.js` · `Python 3` · `Browser`  
+`9,916,928 parameters` · `1,460 tokens` · `300 checks` · `0 runtime dependencies`
+
+<br/>
+
+**Copyright © 2026 Satya Narayan Sahu. All rights reserved.**  
+**Strictly prohibited to copy, modify, or use for commercial purposes without explicit written permission.**
+
+<br/>
 
 </div>

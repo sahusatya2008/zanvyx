@@ -206,6 +206,11 @@ function cleanEquationQuery(text) {
 function englishArithmetic(text) {
   let s = stripQuestionPrefix(text).toLowerCase();
   s = W.numberWord(s);
+  // Group fraction operands around "divided by" before the operator becomes a
+  // bare slash. Without this, "2/3 divided by 4/9" parses left-to-right as
+  // ((2/3)/4)/9 instead of (2/3) / (4/9).
+  const FRAC = String.raw`\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?`;
+  s = s.replace(new RegExp(`(${FRAC})\\s+divided\\s+by\\s+(${FRAC})`, 'g'), '($1) / ($2)');
   // Strip conversational fillers such as "the answer to", "the result of",
   // "the value of" so math expressions are what remains.
   s = s
@@ -217,10 +222,10 @@ function englishArithmetic(text) {
     .replace(/^\s*subtract\s+(.+?)\s+from\s+(.+)$/i, '$2 - $1')
     .replace(/^\s*(?:add|sum\s+of)\s+(.+?)\s+and\s+(.+)$/i, '$1 + $2')
     .replace(/^\s*(?:the\s+)?product\s+of\s+(.+?)\s+and\s+(.+)$/i, '$1 * $2')
-    .replace(/^\s*(?:the\s+)?quotient\s+of\s+(.+?)\s+(?:and|by)\s+(.+)$/i, '$1 / $2')
+    .replace(/^\s*(?:the\s+)?quotient\s+of\s+(.+?)\s+(?:and|by)\s+(.+)$/i, '($1) / ($2)')
     .replace(/^\s*(?:the\s+)?difference\s+(?:of|between)\s+(.+?)\s+and\s+(.+)$/i, '$1 - $2')
     .replace(/^\s*multiply\s+(.+?)\s+(?:and|by)\s+(.+)$/i, '$1 * $2')
-    .replace(/^\s*divide\s+(.+?)\s+by\s+(.+)$/i, '$1 / $2')
+    .replace(/^\s*divide\s+(.+?)\s+by\s+(.+)$/i, '($1) / ($2)')
     .replace(/\bsquare\s+root\s+of\s*\(([^)]+)\)/gi, 'sqrt($1)')
     .replace(/\bsquare\s+root\s+of\s+(-?\d+(?:\.\d+)?(?:\s*[\^*/]\s*\d+(?:\.\d+)?)?)/gi, 'sqrt($1)')
     .replace(/\bcube\s+root\s+of\s*\(([^)]+)\)/gi, 'cbrt($1)')

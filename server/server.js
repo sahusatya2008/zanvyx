@@ -28,6 +28,7 @@ const VOCAB = path.join(ROOT, 'datasets', 'vocab.bin');
 const PORT = Number(process.env.PORT || process.argv[2] || 3100);
 const HOST = process.env.HOST || '127.0.0.1';
 const SYSTEM_PROMPT =
+  process.env.SATYA_SYSTEM ||
   'You are SatyaAI, a mathematics tutor. Answer with a short, clear mathematical response.';
 
 const SESSION_TTL_MS = 1000 * 60 * 60 * 6;
